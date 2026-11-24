@@ -1,0 +1,75 @@
+Actualización Expo SDK 58 — 2026-11-24T12:59:53Z
+Base: 5de503b; Node v26.13.1; npm 12.2.3; Linux 7.3.5-arch1-1; CI=1 EXPO_NO_TELEMETRY=1; comprobaciones online
+
+== ANTES
+$ npx expo install --check  (exit 1)
+  @expo/ui@58.0.27 - expected version: ~58.0.29
+  expo@58.0.23 - expected version: ~58.0.26
+  expo-constants@58.0.15 - expected version: ~58.0.16
+  expo-font@58.0.11 - expected version: ~58.0.12
+  expo-linking@58.0.16 - expected version: ~58.0.17
+  expo-router@58.0.30 - expected version: ~58.0.32
+  expo-secure-store@58.0.2 - expected version: ~58.0.3
+  expo-splash-screen@58.0.13 - expected version: ~58.0.14
+  expo-status-bar@58.0.4 - expected version: ~58.0.5
+  expo-symbols@58.0.4 - expected version: ~58.0.5
+  expo-web-browser@58.0.7 - expected version: ~58.1.0
+  jest-expo@58.0.14 - expected version: ~58.0.15
+$ npx expo-doctor  (exit 1)
+19/20 checks passed. 1 checks failed. Possible issues detected:
+npm ls: 340 paquetes extraños en node_modules (eslint, eslint-config-expo y dependencias, no declarados)
+npm audit (lockfile): 27 (25 moderadas, 2 altas)
+
+== ACTUALIZACIÓN
+$ npx expo install --fix  (exit 0): 12 paquetes; app.json + plugins expo-status-bar, expo-web-browser; npm install eliminó 214 paquetes extraños
+$ npm run lint tras --fix  (exit 1): CommandError: npx expo lint requires ESLint version 8.57.0 or greater. Upgrade eslint or use npx eslint directly.
+$ npx expo install eslint-config-expo "eslint@~9.39.5" -- --save-dev  (exit 0)
+
+== DESPUÉS (árbol local)
+install-check exit=0 seconds=0
+expo-doctor exit=0 seconds=3
+jest exit=0 seconds=20
+regression exit=0 seconds=17
+typecheck exit=0 seconds=3
+lint exit=0 seconds=1
+export-android exit=0 seconds=17
+export-web exit=0 seconds=22
+expo-config exit=0 seconds=0
+install --check: Dependencies are up to date
+expo-doctor: 20/20 checks passed. No issues detected!
+jest: 90 suites / 1455 PASS / 0 FAIL
+regresión: 53 suites / 987 PASS / 0 FAIL
+lint: ✖ 46 problems (0 errors, 46 warnings) — advertencias idénticas a la línea base
+export android: Android Bundled 15422ms node_modules/expo-router/entry.js (1550 modules)
+export web: Web Bundled 20805ms node_modules/expo-router/entry.js (1119 modules); 49 rutas estáticas
+expo config: sdkVersion 58.0.0
+npm audit (lockfile): 22 (22 moderadas, 0 altas); no se ejecutó audit fix
+
+== Áreas funcionales (de la ejecución completa)
+Configuración de integración y Gateway: 2 suites, 29 PASS, 0 FAIL
+Navegación por roles y protección de rutas: 4 suites, 61 PASS, 0 FAIL
+Autenticación simulada y sesión: 6 suites, 42 PASS, 0 FAIL
+Secure Store: 2 suites, 16 PASS, 0 FAIL
+Portal Cliente: 3 suites, 23 PASS, 0 FAIL
+Errores HTTP: 5 suites, 111 PASS, 0 FAIL
+Integración MS4 controlada: 3 suites, 73 PASS, 0 FAIL
+Modo demostración: 1 suites, 6 PASS, 0 FAIL
+
+== REPRODUCIBILIDAD: copia aislada de archivos versionados (sin node_modules ni .env) + npm ci
+npm-ci exit=0 seconds=9
+ls exit=0 seconds=0
+install-check exit=0 seconds=1
+doctor exit=0 seconds=3
+typecheck exit=0 seconds=3
+lint exit=0 seconds=6
+jest exit=0 seconds=36
+export-android exit=0 seconds=16
+npm ci: added 1342 packages, and audited 1343 packages in 9s
+npm ls: 0 extraños / ausentes / inválidos
+install --check: Dependencies are up to date
+expo-doctor: 20/20 checks passed. No issues detected!
+lint: ✖ 46 problems (0 errors, 46 warnings)
+jest: 90 suites / 1455 PASS / 0 FAIL
+export android: Android Bundled 15845ms node_modules/expo-router/entry.js (1550 modules)
+
+Archivos privados .env/.env.local: SHA-256 idénticos antes y después (contenido no impreso)

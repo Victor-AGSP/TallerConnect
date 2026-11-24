@@ -47,7 +47,9 @@
           "photosPermission": "TallerConnect necesita acceso a tu galería para adjuntar fotos y videos de evidencia a las órdenes de trabajo.",
           "cameraPermission": "TallerConnect necesita acceso a la cámara para tomar fotos o videos de evidencia técnica."
         }
-      ]
+      ],
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
