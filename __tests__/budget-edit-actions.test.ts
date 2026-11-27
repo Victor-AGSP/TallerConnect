@@ -56,9 +56,9 @@ describe('acciones de gestión del presupuesto (MS3)', () => {
     expect(last()).toMatchObject({ method: 'put', url: '/presupuestos/5/versiones/2/items', body: { items: ITEMS } });
   });
 
-  it('crea la versión siguiente copiando la última (cuerpo vacío)', async () => {
+  it('no crea una versión si falla la consulta previa', async () => {
     await expect(admin.createVersion('5')).rejects.toThrow();
-    expect(last()).toMatchObject({ method: 'post', url: '/presupuestos/5/versiones', body: {} });
+    expect(last()).toMatchObject({ method: 'get', url: '/presupuestos/5' });
   });
 
   it('envía la versión (solo administrador)', async () => {
@@ -74,7 +74,7 @@ describe('acciones de gestión del presupuesto (MS3)', () => {
         return Promise.reject(new AxiosError('503', 'ERR_BAD_RESPONSE', config, null, response));
       };
     };
-    respond({ detail: 'Coordinación pendiente', presupuesto_id: 5 });
+    respond({ detail: 'Coordinación pendiente', presupuesto_id: 5, orden_id: 31, envio_confirmado: true, aplicacion_confirmada: false, reintento: '/api/presupuestos/5/envio-inicial/aplicacion' });
     await expect(admin.sendVersion?.('5', 2)).rejects.toMatchObject({ name: 'SendApplicationPendingError' });
     await expect(admin.retrySendApplication?.('5')).rejects.toMatchObject({ name: 'SendApplicationPendingError' });
     expect(last()).toMatchObject({ method: 'post', url: '/presupuestos/5/envio-inicial/aplicacion' });

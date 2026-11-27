@@ -73,6 +73,7 @@ function makeActions(withSend = true): jest.Mocked<Required<BudgetEditActions>> 
     replaceItems: jest.fn().mockResolvedValue({}),
     createVersion: jest.fn().mockResolvedValue({}),
     sendVersion: withSend ? jest.fn().mockResolvedValue({}) : (undefined as never),
+    getSendStatus: undefined as never,
     retrySendApplication: withSend ? jest.fn().mockResolvedValue(undefined) : (undefined as never),
   };
 }
@@ -316,7 +317,7 @@ describe('versiones y envío', () => {
     expect(screen.getByText(label)).toBeTruthy();
 
     await fireEvent.press(screen.getByTestId('budget-new-version'));
-    await waitFor(() => expect(actions.createVersion).toHaveBeenCalledWith('5'));
+    await waitFor(() => expect(actions.createVersion).toHaveBeenCalledWith('5', 1));
   });
 
   it('sin acciones de edición (cliente) no se muestra la gestión', async () => {

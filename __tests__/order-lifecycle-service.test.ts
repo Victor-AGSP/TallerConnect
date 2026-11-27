@@ -101,13 +101,13 @@ describe('operaciones del ciclo de vida', () => {
     expect(requests[1]).toMatchObject({ method: 'post', url: '/ordenes/31/cancelacion/confirmacion' });
   });
 
-  it('verifica y confirma la disponibilidad por orden; el 503 pide reintentar', async () => {
+  it('verifica y confirma la disponibilidad por orden; un 503 sin hecho es incierto', async () => {
     handler = (config) =>
       config.method === 'get'
         ? ok(config, { orden_id: 31, disponible: true, repuestos: [] })
         : fail(config, 503, 'aplicación pendiente');
     await expect(service.getOrderAvailability('31')).resolves.toMatchObject({ allAvailable: true });
-    await expect(service.confirmAvailability('31')).rejects.toThrow('Reintenta la confirmación');
+    await expect(service.confirmAvailability('31')).rejects.toMatchObject({ outcome: 'uncertain' });
     expect(requests[1]).toMatchObject({ method: 'post', url: '/inventario/ordenes/31/disponibilidad' });
   });
 

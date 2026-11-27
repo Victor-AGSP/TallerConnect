@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -35,10 +35,11 @@ export interface BudgetEditActions {
     versionNumber: number,
     items: BudgetItemInputDto[],
   ) => Promise<unknown>;
-  createVersion: (budgetId: string) => Promise<unknown>;
+  createVersion: (budgetId: string, expectedVersion?: number) => Promise<unknown>;
   sendVersion?: (budgetId: string, versionNumber: number) => Promise<unknown>;
   /** Reintenta aplicar en la orden un envío ya guardado (503 de coordinación). */
   retrySendApplication?: (budgetId: string) => Promise<void>;
+  getSendStatus?: (budgetId: string, orderId: string) => Promise<'pending' | 'applied' | 'not_sent'>;
 }
 
 interface BudgetManagementPanelProps {
@@ -73,6 +74,16 @@ export function BudgetManagementPanel({
   // Bloqueo síncrono: dos pulsaciones antes del siguiente render no deben
   // generar dos escrituras (presupuestos o versiones duplicadas).
   const inFlight = useRef(false);
+  const firstSent = budget?.versions.some((v) => v.number === 1 && v.sentAt !== null);
+  useEffect(() => {
+    let active = true;
+    if (budget && firstSent && actions.getSendStatus) {
+      void actions.getSendStatus(budget.id, orderId).then((status) => {
+        if (active) setSendPending(status === 'pending' ? 'El envío está registrado. Falta aplicar el estado de la orden.' : null);
+      }).catch(() => { if (active) setError('No pudimos confirmar la aplicación del envío. Actualiza para consultar su estado.'); });
+    }
+    return () => { active = false; };
+  }, [budget?.id, firstSent, actions.getSendStatus, orderId]);
 
   const run = async (kind: Busy, operation: () => Promise<void>, fallback: string) => {
     if (inFlight.current) return;
@@ -171,8 +182,8 @@ export function BudgetManagementPanel({
               run(
                 'version',
                 async () => {
-                  await actions.createVersion(budget.id);
-                  onChanged('Nueva versión creada como borrador con los ítems de la anterior.');
+                  await actions.createVersion(budget.id, version.number);
+                  onChanged('Borrador disponible. Comprueba su contenido antes de editar; la identidad global del intento depende de MS3.');
                 },
                 'No fue posible crear una nueva versión del presupuesto.',
               )

@@ -242,7 +242,8 @@ export function OrderLifecyclePanel({
       question: 'Se reservarán los repuestos del presupuesto aprobado y la orden pasará a En reparación.',
       label: 'Confirmar reserva',
       execute: async () => {
-        await actions.confirmAvailability(order.id);
+        const result = await actions.confirmAvailability(order.id);
+        if (!result?.applied) throw new Error('No se confirmó la aplicación de la reserva. Consulta el estado de la orden.');
         return 'Repuestos reservados. La orden pasa a En reparación.';
       },
     },

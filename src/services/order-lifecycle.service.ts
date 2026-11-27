@@ -10,6 +10,8 @@ import type { WorkOrder } from '@/models/order.model';
 import { apiClient } from '@/services/api/client';
 import { normalizeApiError } from '@/services/api/interceptors';
 import { ordersService } from '@/services/orders.service';
+import { z } from 'zod';
+import { OperationOutcomeError, operationResponse } from './operation-outcome';
 
 const USE_MOCKS = isMockModeEnabled();
 
@@ -238,23 +240,34 @@ export const orderLifecycleService = {
 
   /**
    * POST /inventario/ordenes/{id}/disponibilidad (solo Administrador): reserva
-   * el alcance aprobado y coordina el paso a En reparación. Un 503 indica que
-   * la reserva quedó guardada y debe repetirse la misma operación.
+   * el alcance aprobado y coordina el paso a En reparación. Solo un DTO de
+   * coordinación con identidad confirma persistencia; 503 solo no lo acredita.
    */
   async confirmAvailability(orderId: string): Promise<{ applied: boolean }> {
     const id = requirePositiveId(orderId, 'El identificador de la orden no es válido.');
     requireMocksOff();
     try {
-      const response = await apiClient.post<{ aplicacion_confirmada?: boolean }>(
+      const response = await apiClient.post(
         `/inventario/ordenes/${id}/disponibilidad`,
       );
-      return { applied: response.data?.aplicacion_confirmada !== false };
+      const parsed = z.object({
+        orden_id: z.literal(id), clave_operacion: z.string().min(1),
+        version_presupuesto: z.number().int().positive(),
+        repuestos: z.array(z.object({ repuesto_id: z.number().int().positive(), cantidad: z.number().int().positive() })),
+        aplicacion_confirmada: z.literal(true),
+      }).safeParse(response.data);
+      if (!parsed.success) throw new OperationOutcomeError('incompatible', 'La respuesta de reserva es incompatible. Consulta el estado antes de reintentar.');
+      return { applied: true };
     } catch (error: unknown) {
-      const status = (error as { response?: { status?: number } })?.response?.status;
-      if (status === 503) {
-        throw new Error('La reserva quedó registrada, pero la orden aún no cambia de estado. Reintenta la confirmación.');
+      if (error instanceof OperationOutcomeError) throw error;
+      const { status, data } = operationResponse(error);
+      const detail = data?.detail;
+      const pending = z.object({ orden_id: z.literal(id), clave_operacion: z.string().min(1), reintento: z.literal(`/api/inventario/ordenes/${id}/disponibilidad`) }).safeParse(detail);
+      if (status === 503 && pending.success && !data?.error) {
+        throw new OperationOutcomeError('pending', 'La reserva quedó registrada, pero MS2 no confirmó su aplicación. Reintenta la misma confirmación.', error);
       }
-      fail(error, 'No fue posible confirmar la disponibilidad de repuestos.');
+      const rejected = status !== undefined && [400,401,403,404,409,422].includes(status);
+      throw new OperationOutcomeError(rejected ? 'rejected' : 'uncertain', rejected ? 'La reserva fue rechazada. Consulta el estado antes de continuar.' : 'No se confirmó el resultado de la reserva. Consulta el estado antes de reintentar.', error);
     }
   },
 

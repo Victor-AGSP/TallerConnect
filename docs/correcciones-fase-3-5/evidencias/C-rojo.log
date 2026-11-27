@@ -1,0 +1,107 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/budget-phase35.test.ts --watch=false
+FAIL __tests__/budget-phase35.test.ts
+  ● no afirma una reserva ante 503 sin hecho persistido: {"error": [Object]}
+
+    expect(received).rejects.toMatchObject(expected)
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Object {
+    -   "outcome": "uncertain",
+    - }
+    + [Error: La reserva quedó registrada, pero la orden aún no cambia de estado. Reintenta la confirmación.]
+
+      13 | ])('no afirma una reserva ante 503 sin hecho persistido: %p', async (data, outcome) => {
+      14 |   apiClient.defaults.adapter = async (config) => { throw new AxiosError('503', '', config, null, { status: 503, statusText: '', headers: {}, data, config }); };
+    > 15 |   await expect(orderLifecycleService.confirmAvailability('31')).rejects.toMatchObject({ outcome });
+         |                                                                         ^
+      16 | });
+      17 |
+      18 | it('una reserva 200 vacía es incompatible', async () => {
+
+      at Object.toMatchObject (node_modules/expect/build/index.js:2155:20)
+      at toMatchObject (__tests__/budget-phase35.test.ts:15:73)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/budget-phase35.test.ts:16:2)
+
+  ● no afirma una reserva ante 503 sin hecho persistido: {"detail": "No fue posible validar la orden con el servicio de órdenes"}
+
+    expect(received).rejects.toMatchObject(expected)
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Object {
+    -   "outcome": "uncertain",
+    - }
+    + [Error: La reserva quedó registrada, pero la orden aún no cambia de estado. Reintenta la confirmación.]
+
+      13 | ])('no afirma una reserva ante 503 sin hecho persistido: %p', async (data, outcome) => {
+      14 |   apiClient.defaults.adapter = async (config) => { throw new AxiosError('503', '', config, null, { status: 503, statusText: '', headers: {}, data, config }); };
+    > 15 |   await expect(orderLifecycleService.confirmAvailability('31')).rejects.toMatchObject({ outcome });
+         |                                                                         ^
+      16 | });
+      17 |
+      18 | it('una reserva 200 vacía es incompatible', async () => {
+
+      at Object.toMatchObject (node_modules/expect/build/index.js:2155:20)
+      at toMatchObject (__tests__/budget-phase35.test.ts:15:73)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/budget-phase35.test.ts:16:2)
+
+  ● una reserva 200 vacía es incompatible
+
+    expect(received).rejects.toMatchObject()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"applied": true}
+
+      18 | it('una reserva 200 vacía es incompatible', async () => {
+      19 |   apiClient.defaults.adapter = async (config) => ({ status: 200, statusText: '', headers: {}, data: {}, config });
+    > 20 |   await expect(orderLifecycleService.confirmAvailability('31')).rejects.toMatchObject({ outcome: 'incompatible' });
+         |         ^
+      21 | });
+      22 |
+      23 | it('un 503 previo al envío no es SendApplicationPendingError', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/budget-phase35.test.ts:20:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● un 503 previo al envío no es SendApplicationPendingError
+
+    expect(received).rejects.not.toMatchObject(expected)
+
+    Expected: not {"name": "SendApplicationPendingError"}
+    Received:     [SendApplicationPendingError: El presupuesto quedó enviado, pero la orden aún no refleja el cambio. Reintenta la aplicación.]
+
+      24 |   const actions = createBudgetEditActions({ canSend: true });
+      25 |   jest.spyOn(budgetsService, 'sendBudgetVersion').mockRejectedValue({ originalError: { response: { status: 503, data: { detail: 'MS2 no disponible para validar' } } } });
+    > 26 |   await expect(actions.sendVersion!('5', 1)).rejects.not.toMatchObject({ name: 'SendApplicationPendingError' });
+         |                                                          ^
+      27 | });
+      28 |
+
+      at Object.toMatchObject (node_modules/expect/build/index.js:2155:20)
+      at Object.toMatchObject (__tests__/budget-phase35.test.ts:26:58)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 total
+Snapshots:   0 total
+Time:        0.706 s
+Ran all test suites within paths "__tests__/budget-phase35.test.ts".

@@ -4,6 +4,8 @@ import { normalizeApiError } from '@/services/api/interceptors';
 import { budgetsService } from '@/services/budgets.service';
 import { inventoryService } from '@/services/inventory.service';
 import { partsService } from '@/services/parts.service';
+import { operationResponse, OperationOutcomeError } from '@/services/operation-outcome';
+import { z } from 'zod';
 
 import type { BudgetEditActions } from './BudgetManagementPanel';
 
@@ -20,10 +22,13 @@ export class SendApplicationPendingError extends Error {
 }
 
 /** 503 del microservicio (no de la Gateway saturada, que trae `error`). */
-function isPendingApplication(error: unknown): boolean {
-  const source = (error as { originalError?: unknown })?.originalError ?? error;
-  const response = (source as { response?: { status?: number; data?: Record<string, unknown> } })?.response;
-  return response?.status === 503 && !(response.data && 'error' in response.data);
+function isPendingApplication(error: unknown, budgetId: string): boolean {
+  const response = operationResponse(error);
+  return response.status === 503 && z.object({
+    presupuesto_id: z.literal(Number(budgetId)), orden_id: z.number().int().positive(),
+    envio_confirmado: z.literal(true), aplicacion_confirmada: z.literal(false),
+    reintento: z.literal(`/api/presupuestos/${budgetId}/envio-inicial/aplicacion`),
+  }).safeParse(response.data).success;
 }
 
 /** Resultados de búsqueda que se muestran a la vez. */
@@ -47,25 +52,59 @@ export function createBudgetEditActions({ canSend }: { canSend: boolean }): Budg
     createBudget: (orderId, items) => budgetsService.createBudget({ orden_id: orderId, items }),
     replaceItems: (budgetId, versionNumber, items) =>
       budgetsService.updateBudgetVersionItems(budgetId, versionNumber, { items }),
-    createVersion: (budgetId) => budgetsService.createBudgetVersion(budgetId),
+    createVersion: async (budgetId, expectedVersion) => {
+      const before = await budgetsService.getBudgetById(budgetId);
+      const latest = before.versions.find((v) => v.number === before.latestVersion);
+      if (latest?.status === 'borrador') return before;
+      if (expectedVersion !== undefined && before.latestVersion !== expectedVersion) throw new OperationOutcomeError('rejected', 'El presupuesto cambió en otra sesión. Actualiza antes de crear una versión.');
+      try { return await budgetsService.createBudgetVersion(budgetId); }
+      catch (error) {
+        const status = operationResponse(error).status;
+        if (status !== undefined && ![409,500,502,503,504].includes(status)) throw error;
+        try {
+          const current = await budgetsService.getBudgetById(budgetId);
+          const draft = current.versions.find((v) => v.number === before.latestVersion + 1 && v.status === 'borrador');
+          const signature = (items: { type: string; description: string; partId: string | null; quantity: string | number; unitPrice: string | number }[]) => JSON.stringify(items.map((i) => [i.type,i.description,i.partId,Number(i.quantity),Number(i.unitPrice)]));
+          if (draft && latest && signature(draft.items) === signature(latest.items)) return current;
+        } catch { /* Preserve uncertainty when reconciliation cannot complete. */ }
+        throw new OperationOutcomeError('uncertain', 'No se confirmó la creación de la versión. Actualiza y revisa el borrador disponible; no repitas la creación a ciegas.', error);
+      }
+    },
     ...(canSend
       ? {
           sendVersion: async (budgetId: string, versionNumber: number) => {
             try {
               return await budgetsService.sendBudgetVersion(budgetId, versionNumber);
             } catch (error: unknown) {
-              if (isPendingApplication(error)) throw new SendApplicationPendingError();
+              if (isPendingApplication(error, budgetId)) throw new SendApplicationPendingError();
               throw error;
             }
           },
           retrySendApplication: async (budgetId: string) => {
             if (!/^[1-9]\d*$/.test(budgetId)) throw new Error('El presupuesto no es válido.');
             try {
-              await apiClient.post(`/presupuestos/${budgetId}/envio-inicial/aplicacion`);
+              const response = await apiClient.post(`/presupuestos/${budgetId}/envio-inicial/aplicacion`);
+              if (!z.object({ presupuesto_id: z.literal(Number(budgetId)), orden_id: z.number().int().positive(), estado_aplicado: z.literal(3), historial_id: z.number().int().positive() }).safeParse(response.data).success) {
+                throw new OperationOutcomeError('incompatible', 'MS2 no entregó una confirmación de aplicación válida. Consulta la orden.');
+              }
             } catch (error: unknown) {
-              if (isPendingApplication(error)) throw new SendApplicationPendingError();
+              if (isPendingApplication(error, budgetId)) throw new SendApplicationPendingError();
               const normalized = normalizeApiError(error);
               throw new Error(normalized.message || 'No fue posible aplicar el envío en la orden.');
+            }
+          },
+          getSendStatus: async (budgetId: string, orderId: string) => {
+            try {
+              const response = await apiClient.get(`/presupuestos/${budgetId}/envio-inicial`);
+              const fact = z.object({ presupuesto_id: z.literal(Number(budgetId)), orden_id: z.literal(Number(orderId)), envio_inicial_confirmado: z.literal(true) }).parse(response.data);
+              const order = await apiClient.get(`/ordenes/${fact.orden_id}`);
+              const state = z.object({ orden_id: z.literal(fact.orden_id), estado_codigo: z.number().int().min(1).max(8) }).parse(order.data).estado_codigo;
+              if (state === 2) return 'pending' as const;
+              if (state >= 3 && state <= 7) return 'applied' as const;
+              throw new Error('La orden está en un estado que requiere revisión del envío.');
+            } catch (error) {
+              if (operationResponse(error).status === 409) return 'not_sent' as const;
+              throw error;
             }
           },
         }
