@@ -1,5 +1,6 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
+import { getAllMs2Pages } from '@/services/api/pagination';
 import { HTTP_STATUS } from '@/services/api/types';
 import {
   ServiceError,
@@ -287,20 +288,17 @@ export class MockVehicleAdapter implements VehicleServiceAdapter {
  */
 export class RealVehicleAdapter implements VehicleServiceAdapter {
   async getVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]> {
-    const response = await apiClient.get<VehicleResponseDto[]>('/vehiculos');
-    const mapped = mapVehiclesResponseList(response.data);
+    const mapped = mapVehiclesResponseList((await getAllMs2Pages<VehicleResponseDto>('/vehiculos')) as VehicleResponseDto[]);
     return params ? filterVehiclesByParams(mapped, params) : mapped;
   }
 
   async getMyVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]> {
-    const response = await apiClient.get<VehicleResponseDto[]>('/vehiculos');
-    const mapped = mapVehiclesResponseList(response.data);
+    const mapped = mapVehiclesResponseList((await getAllMs2Pages<VehicleResponseDto>('/vehiculos')) as VehicleResponseDto[]);
     return params ? filterVehiclesByParams(mapped, params) : mapped;
   }
 
   async getAssignedVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]> {
-    const response = await apiClient.get<VehicleResponseDto[]>('/vehiculos/asignados');
-    const mapped = mapVehiclesResponseList(response.data);
+    const mapped = mapVehiclesResponseList((await getAllMs2Pages<VehicleResponseDto>('/vehiculos/asignados')) as VehicleResponseDto[]);
     return params ? filterVehiclesByParams(mapped, params) : mapped;
   }
 

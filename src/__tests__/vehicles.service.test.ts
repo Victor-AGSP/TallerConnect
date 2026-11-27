@@ -44,7 +44,7 @@ describe('vehiclesService (Capa de Servicios de Vehículos)', () => {
 
       const result = await vehiclesService.getVehicles();
 
-      expect(mockedApiClient.get).toHaveBeenCalledWith('/vehiculos');
+      expect(mockedApiClient.get).toHaveBeenCalledWith('/vehiculos', { params: { limite: 100, desde: 0 } });
       expect(result).toHaveLength(1);
       expect(result[0]).toEqual({
         id: '1',
@@ -88,7 +88,7 @@ describe('vehiclesService (Capa de Servicios de Vehículos)', () => {
         cliente_id: 10,
       });
 
-      expect(mockedApiClient.get).toHaveBeenCalledWith('/vehiculos');
+      expect(mockedApiClient.get).toHaveBeenCalledWith('/vehiculos', { params: { limite: 100, desde: 0 } });
       expect(result).toHaveLength(1);
       expect(result[0].plate).toBe('BBCC11');
       expect(result[0].ownerId).toBe('10');
@@ -129,7 +129,7 @@ describe('vehiclesService (Capa de Servicios de Vehículos)', () => {
 
       const result = await vehiclesService.getMyVehicles();
 
-      expect(mockedApiClient.get).toHaveBeenCalledWith('/vehiculos');
+      expect(mockedApiClient.get).toHaveBeenCalledWith('/vehiculos', { params: { limite: 100, desde: 0 } });
       expect(result).toHaveLength(1);
       expect(result[0].plate).toBe('ABCD12');
       expect(result[0].mileage).toBe(65000);
@@ -156,7 +156,7 @@ describe('vehiclesService (Capa de Servicios de Vehículos)', () => {
 
       const result = await vehiclesService.getAssignedVehicles();
 
-      expect(mockedApiClient.get).toHaveBeenCalledWith('/vehiculos/asignados');
+      expect(mockedApiClient.get).toHaveBeenCalledWith('/vehiculos/asignados', { params: { limite: 100, desde: 0 } });
       expect(result).toHaveLength(1);
       expect(result[0].plate).toBe('KJTR45');
     });

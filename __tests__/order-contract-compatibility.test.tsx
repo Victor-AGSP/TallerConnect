@@ -149,7 +149,7 @@ describe('contrato OrdenRespuesta → servicio', () => {
 
     const orders = await ordersService.getOrders();
 
-    expect(mockedApiClient.get).toHaveBeenCalledWith('/ordenes');
+    expect(mockedApiClient.get).toHaveBeenCalledWith('/ordenes', { params: { limite: 100, desde: 0 } });
     expect(orders.map((order) => [order.id, order.status])).toEqual([
       ['31', 'recibido'],
       ['32', 'esperando_diagnostico'],

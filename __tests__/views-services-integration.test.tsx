@@ -86,7 +86,8 @@ describe('vistas de vehículos con VehiclesService real', () => {
         expect(screen.getByTestId('vehicle-list-empty')).toBeTruthy(),
       );
 
-      expect(mockedApiClient.get).toHaveBeenCalledWith(endpoint);
+      // MS2 pagina con limite/desde (contrato 3.1.0): se recorren todas las páginas.
+      expect(mockedApiClient.get).toHaveBeenCalledWith(endpoint, { params: { limite: 100, desde: 0 } });
     },
   );
 

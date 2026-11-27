@@ -1,5 +1,6 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
+import { getAllMs2Pages } from '@/services/api/pagination';
 import { HTTP_STATUS } from '@/services/api/types';
 import { WorkOrder, WorkOrderStatus } from '@/models/order.model';
 import {
@@ -372,8 +373,7 @@ export class MockOrderAdapter implements OrderServiceAdapter {
  */
 export class RealOrderAdapter implements OrderServiceAdapter {
   async getOrders(params?: OrderQueryParamsDto): Promise<WorkOrder[]> {
-    const response = await apiClient.get<OrderResponseDto[]>('/ordenes');
-    const mapped = mapOrdersResponseList(response.data);
+    const mapped = mapOrdersResponseList((await getAllMs2Pages<OrderResponseDto>('/ordenes')) as OrderResponseDto[]);
     return params ? filterOrdersByParams(mapped, params) : mapped;
   }
 
