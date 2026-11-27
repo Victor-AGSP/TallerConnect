@@ -1,0 +1,9 @@
+admin sin OrderLifecyclePanel => Tests:       1 failed, 3 passed, 4 total
+admin sin OrderEvidenceList => Tests:       1 failed, 3 passed, 4 total
+mecánico sin OrderLifecyclePanel => Tests:       1 failed, 3 passed, 4 total
+mecánico sin EvidenceCapturePanel => Tests:       1 failed, 3 passed, 4 total
+cliente sin OrderLifecyclePanel => Tests:       1 failed, 3 passed, 4 total
+cliente sin OrderEvidenceList => Tests:       1 failed, 3 passed, 4 total
+listado admin sin PendingCancellationsSection => Tests:       1 failed, 3 passed, 4 total
+detalle denegado que monta evidencias => Tests:       1 failed, 27 skipped, 28 total
+misma mutación, prueba sustituta de AUD-01 => Tests:       27 skipped, 1 passed, 28 total

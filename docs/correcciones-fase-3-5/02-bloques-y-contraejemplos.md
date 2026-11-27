@@ -85,3 +85,21 @@ Contraste con `ms3_presupuestos/schemas/{catalogo,inventario,presupuesto}.py` y 
 Los identificadores se cubren en F. G-rojo.log: salida 1, siete contraejemplos fallan antes del cambio; las tres pruebas que pasan son de conservación (máximos aceptados, observación de 500 y valores válidos del vehículo). G-verde.log, G-tipos.log, G-lint.log, G-jest-completo.log (112 suites, 1717 pruebas) y G-regresion.log: salida 0.
 
 Riesgo backend: `anio`/`kilometraje` son `Integer` en la base sin validación de rango en Pydantic; un valor seguro en JS, pero mayor que int32, puede devolver un error de base en vez de 422. No se inventa un rango de negocio en el frontend.
+
+## H — Navegación y calidad de pruebas
+
+CODEX-14. Contraejemplo reproducido en un worktree aislado (c79a1d8): retirar `OrderLifecyclePanel` de `(admin)/ordenes/[id]` deja verde la suite completa (112 suites, 1717 pruebas).
+
+`route-composition-phase35.test.tsx` monta layouts (RoleGuard), pantallas, servicios, cliente HTTP e interceptores reales; solo simula el adaptador de red con DTO de MS1/MS2. Cada caso espera la carga de la ruta y una acción final visible y conectada:
+- Administrador `/ordenes/31`: asignación visible; al pulsarla consulta `GET /auth/usuarios` y muestra el mecánico; evidencias presentes.
+- Mecánico asignado `/ordenes-asignadas/31` en reparación: «lista para entrega», captura de evidencias y lista; sin asignación.
+- Cliente `/mis-ordenes/31` recibida: solicitud de cancelación y evidencias; sin herramientas del personal.
+- Administrador `/ordenes`: primera página (`limite=100`, `desde=0`) y sección de cancelaciones conectada a MS2.
+
+H-mutaciones.log: retirar de su ruta el panel de ciclo de vida (admin, mecánico, cliente), las evidencias (admin, cliente), la captura (mecánico) o la sección de cancelaciones (listado) hace fallar exactamente una prueba en cada caso. El árbol se restauró después de cada mutación.
+
+`evidence-role-visibility`: la aserción retirada en AUD-01 («sin lista y sin requests» para Cliente→URL de administración) era literalmente incompatible con la nueva política (la URL compartida abre la pantalla del grupo propio). Se sustituye por una prueba más fuerte: con una orden ajena (404 de MS2) el Cliente queda en su grupo con el detalle denegado, sin evidencias, sin solicitudes a MS4 y sin asignación, captura ni panel de actualización. Una mutación que monta evidencias en el detalle denegado hace fallar la prueba nueva y deja verde la sustituta de AUD-01.
+
+H-verde.log, H-tipos.log, H-lint.log, H-jest-completo.log (113 suites, 1722 pruebas) y H-regresion.log: salida 0. No se crearon pruebas sin un comportamiento identificable: cinco casos nuevos.
+
+Pendiente: el aislamiento real entre dos Clientes o dos Mecánicos lo aplica el servidor y requiere cuentas QA; aquí solo se verifica la presentación ante la respuesta del contrato.

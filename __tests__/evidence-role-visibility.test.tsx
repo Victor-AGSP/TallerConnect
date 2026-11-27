@@ -325,6 +325,27 @@ describe('Visualización de evidencias por rol', () => {
     expect(screen).toHavePathname('/ordenes/31');
   });
 
+  // Sustituye la aserción retirada en AUD-01 («sin lista y sin requests»): la
+  // URL compartida abre la pantalla del grupo propio, pero una orden ajena
+  // (MS2 responde 404 al cliente) no monta evidencias, no consulta MS4 y no
+  // expone herramientas del personal.
+  it('cliente en /(admin)/ordenes/32 ajena: detalle denegado, sin evidencias, sin MS4 y sin herramientas', async () => {
+    mockedOrders.getOrderById.mockRejectedValue(
+      Object.assign(new Error('La orden de trabajo solicitada no existe.'), { status: 404 }),
+    );
+    await openAs('cliente', '/(admin)/ordenes/32');
+
+    await waitFor(() => expect(screen.getByTestId('order-detail-error')).toBeTruthy());
+    expect(getRouteSegments()[0]).toBe('(cliente)');
+    expect(mockedOrders.getOrderById).toHaveBeenCalledWith('32');
+    expect(screen.queryByTestId('order-evidence-show')).toBeNull();
+    expect(screen.queryByTestId('order-evidence-list')).toBeNull();
+    expect(screen.queryByTestId('order-lifecycle-assign')).toBeNull();
+    expect(screen.queryByTestId('evidence-capture-panel')).toBeNull();
+    expect(screen.queryByTestId('order-update-panel')).toBeNull();
+    expect(adapter).not.toHaveBeenCalled();
+  });
+
   it('sesión expirada: el 401 cierra la sesión', async () => {
     handlers.push(fail(401, { detail: 'Token expirado' }));
     await openAs('cliente');
