@@ -17,6 +17,7 @@ import {
 } from '@/constants/theme';
 
 import { BackButton } from './BackButton';
+import { ClientProfileNotice } from './ClientProfileNotice';
 
 interface AppScreenProps {
   eyebrow?: string;
@@ -81,6 +82,7 @@ export function AppScreen({
           </View>
 
           <View style={styles.body}>
+            <ClientProfileNotice />
             {children}
           </View>
         </ScrollView>

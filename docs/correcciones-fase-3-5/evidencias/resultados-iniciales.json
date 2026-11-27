@@ -1,0 +1,59 @@
+{
+  "typecheck": {
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exit_code": 0,
+    "seconds": 3.63
+  },
+  "lint": {
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exit_code": 0,
+    "seconds": 1.89
+  },
+  "jest": {
+    "command": [
+      "npm",
+      "test",
+      "--",
+      "--watch=false"
+    ],
+    "exit_code": 0,
+    "seconds": 25.47
+  },
+  "regression": {
+    "command": [
+      "npm",
+      "run",
+      "test:regression",
+      "--",
+      "--watch=false"
+    ],
+    "exit_code": 0,
+    "seconds": 35.56
+  },
+  "doctor": {
+    "command": [
+      "npx",
+      "--no-install",
+      "expo-doctor"
+    ],
+    "exit_code": 1,
+    "seconds": 70.4
+  },
+  "doctor_with_network": {
+    "command": [
+      "expo-doctor (copia instalada)"
+    ],
+    "exit_code": 1,
+    "checks_passed": 19,
+    "checks_total": 20,
+    "dependency_updates": 0
+  }
+}

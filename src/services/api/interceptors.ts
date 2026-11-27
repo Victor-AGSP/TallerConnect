@@ -2,6 +2,7 @@ import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'ax
 import { ENV, buildGatewayEndpointPath } from '@/config/env';
 import { storage, STORAGE_KEYS } from '@/utils/storage';
 import { useConnectivityStore } from '@/stores/connectivityStore';
+import { isCurrentSession, sessionGeneration } from './session-identity';
 import {
   ApiErrorResponse,
   ApiRequestConfig,
@@ -245,8 +246,19 @@ export function attachAuthTokenInterceptor(client: AxiosInstance): void {
         return config;
       }
 
+      config.__sessionGeneration ??= sessionGeneration();
+      if (!isCurrentSession(config.__sessionGeneration)) throw new axios.CanceledError('Solicitud de una sesión anterior.');
+      if (/\/(vehiculos|ordenes)(?:[/?#]|$)/.test(config.url ?? '')) {
+        // Deferred import avoids the auth service -> client -> store cycle.
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const { useAuthStore } = require('@/stores/authStore');
+        const state = useAuthStore.getState();
+        if (state.isAuthenticated && state.role === 'cliente') await state.ensureClientProfile();
+      }
+
       try {
         const token = await storage.get(STORAGE_KEYS.AUTH_TOKEN);
+        if (!isCurrentSession(config.__sessionGeneration)) throw new axios.CanceledError('Solicitud de una sesión anterior.');
 
         if (token && !config.headers?.get?.('Authorization') && !config.headers?.Authorization) {
           if (config.headers?.set) {
@@ -256,7 +268,7 @@ export function attachAuthTokenInterceptor(client: AxiosInstance): void {
           }
         }
       } catch (error) {
-        console.error('Error al adjuntar token en interceptor de solicitudes:', error);
+        throw error;
       }
 
       return config;
@@ -308,7 +320,7 @@ export function attachErrorInterceptor(client: AxiosInstance): void {
         const isLoginRequest =
           /\/auth\/login(?:[?#]|$)/.test(requestUrl) || requestConfig?.skipAuth;
 
-        if (!isLoginRequest && !isHandlingUnauthorized) {
+        if (!isLoginRequest && isCurrentSession(requestConfig?.__sessionGeneration) && !isHandlingUnauthorized) {
           isHandlingUnauthorized = true;
           console.warn(
             `[Axios Error Interceptor] HTTP ${normalized.status} en ruta protegida (${requestUrl}). Coordinando cierre de sesión...`

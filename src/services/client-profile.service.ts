@@ -1,5 +1,12 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
+import { z } from 'zod';
+
+const profileSchema = z.object({
+  cliente_id: z.number().int().positive().safe(),
+  usuario_id: z.number().int().positive().safe(),
+  telefono: z.string().nullable(),
+});
 
 const USE_MOCKS = isMockModeEnabled();
 
@@ -21,6 +28,6 @@ export const clientProfileService = {
   async ensureProfile(): Promise<ClientProfileResponseDto | null> {
     if (USE_MOCKS) return null;
     const response = await apiClient.post<ClientProfileResponseDto>('/clientes/perfil', {});
-    return response.data ?? null;
+    return profileSchema.parse(response.data);
   },
 };

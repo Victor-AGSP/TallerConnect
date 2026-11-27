@@ -5,6 +5,8 @@ import { authService, getCurrentUser } from '@/services/auth.service';
 import { clientProfileService } from '@/services/client-profile.service';
 import { authResponseSchema } from '@/schemas/auth.schema';
 import { storage, STORAGE_KEYS, StorageError } from '@/utils/storage';
+import { advanceSession } from '@/services/api/session-identity';
+import { isMockModeEnabled } from '@/config/env';
 
 export const AUTH_SESSION_STORAGE_KEY = 'tallerconnect.auth.session';
 
@@ -14,6 +16,8 @@ const emptySession = {
   refreshToken: null,
   role: null,
   isAuthenticated: false,
+  profileStatus: 'idle',
+  profileError: null,
 } as const;
 
 type SessionIssue = { kind: 'restore' | 'logout'; message: string };
@@ -27,6 +31,9 @@ export interface AuthState {
   isLoading: boolean;
   isHydrated: boolean;
   sessionIssue: SessionIssue | null;
+  profileStatus: 'idle' | 'preparing' | 'ready' | 'error' | 'not_required';
+  profileError: string | null;
+  ensureClientProfile: () => Promise<void>;
   login: (credentials: LoginCredentials) => Promise<void>;
   setAuth: (user: User, token: string, refreshToken?: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -39,6 +46,8 @@ function authenticatedState({ user, token, refreshToken }: AuthResponse) {
   return {
     user, token, refreshToken: refreshToken ?? null, role: user.role,
     isAuthenticated: true, isLoading: false, isHydrated: true, sessionIssue: null,
+    profileStatus: user.role === 'cliente' ? 'idle' as const : 'not_required' as const,
+    profileError: null,
   };
 }
 
@@ -55,6 +64,32 @@ async function clearPersistedSession() {
 export const useAuthStore = create<AuthState>((set, get) => {
   let revision = 0;
   let storageQueue: Promise<void> = Promise.resolve();
+  let profileFlight: { revision: number; promise: Promise<void> } | null = null;
+
+  function ensureClientProfile(): Promise<void> {
+    const state = get();
+    if (!state.isAuthenticated) return Promise.reject(new Error('Inicia sesión para preparar tu perfil.'));
+    if (state.role !== 'cliente' || isMockModeEnabled() || state.profileStatus === 'ready') return Promise.resolve();
+    if (profileFlight?.revision === revision) return profileFlight.promise;
+    const operation = revision;
+    const userId = state.user?.id;
+    set({ profileStatus: 'preparing', profileError: null });
+    const promise = (async () => {
+      try {
+        const profile = await clientProfileService.ensureProfile();
+        if (operation !== revision) throw new Error('La sesión cambió.');
+        if (!profile || String(profile.usuario_id) !== userId) throw new Error('Respuesta de perfil incompatible.');
+        set({ profileStatus: 'ready', profileError: null });
+      } catch (error) {
+        if (operation === revision) set({ profileStatus: 'error', profileError: 'No pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.' });
+        throw error;
+      } finally {
+        if (profileFlight?.revision === operation) profileFlight = null;
+      }
+    })();
+    profileFlight = { revision: operation, promise };
+    return promise;
+  }
 
   // Serialize session mutations so an old logout cannot erase a newer login.
   function mutateStorage(action: () => Promise<void>) {
@@ -71,6 +106,7 @@ export const useAuthStore = create<AuthState>((set, get) => {
   }
 
   async function authenticate(load: () => Promise<AuthResponse>) {
+    advanceSession();
     const operation = ++revision;
     set({ ...emptySession, isLoading: true, sessionIssue: null });
     try {
@@ -111,6 +147,7 @@ export const useAuthStore = create<AuthState>((set, get) => {
   }
 
   async function hydrateStoredSession(validateWithBackend: boolean) {
+    advanceSession();
     const operation = ++revision;
     set({ isLoading: true, sessionIssue: null });
     try {
@@ -164,7 +201,10 @@ export const useAuthStore = create<AuthState>((set, get) => {
           return;
         }
       }
-      if (operation === revision) set(authenticatedState(response));
+      if (operation === revision) {
+        set(authenticatedState(response));
+        void ensureClientProfile().catch(() => undefined);
+      }
     } catch {
       if (operation === revision) set({
         ...emptySession, isLoading: false, isHydrated: true,
@@ -181,21 +221,14 @@ export const useAuthStore = create<AuthState>((set, get) => {
     isLoading: true,
     isHydrated: false,
     sessionIssue: null,
+    ensureClientProfile,
     login: async (credentials) => {
       await authenticate(() => authService.login(credentials));
-      // MS2 exige el perfil Cliente antes de vehículos/órdenes (idempotente).
-      // Un fallo no invalida la sesión: se reintenta en el próximo login y las
-      // pantallas informan el error del backend.
-      if (get().role === 'cliente') {
-        try {
-          await clientProfileService.ensureProfile();
-        } catch {
-          // Sin datos sensibles en logs; el error se verá en las vistas.
-        }
-      }
+      void ensureClientProfile().catch(() => undefined);
     },
     setAuth: (user, token, refreshToken) => authenticate(async () => ({ user, token, refreshToken })),
     logout: async () => {
+      advanceSession();
       const operation = ++revision;
       set({ ...emptySession, isLoading: false, isHydrated: true, sessionIssue: null });
       try {

@@ -1,0 +1,100 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/auth-phase35.test.ts --watch=false
+  console.warn
+    [Axios Error Interceptor] HTTP 401 en ruta protegida (/auth/me). Coordinando cierre de sesión...
+
+      311 |         if (!isLoginRequest && !isHandlingUnauthorized) {
+      312 |           isHandlingUnauthorized = true;
+    > 313 |           console.warn(
+          |                   ^
+      314 |             `[Axios Error Interceptor] HTTP ${normalized.status} en ruta protegida (${requestUrl}). Coordinando cierre de sesión...`
+      315 |           );
+      316 |           try {
+
+      at warn (src/services/api/interceptors.ts:313:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (src/services/api/interceptors.ts:337:6)
+      at Axios.request (node_modules/axios/dist/browser/axios.cjs:5902:14)
+
+FAIL __tests__/auth-phase35.test.ts (6.275 s)
+  ● un 401 tardío de A no borra la sesión B
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "synthetic-B"
+    Received: null
+
+      49 |   response.reject(new Error('late'));
+      50 |   await old;
+    > 51 |   expect(useAuthStore.getState().token).toBe('synthetic-B');
+         |                                         ^
+      52 | });
+      53 |
+      54 | it('autentica sin esperar MS2 y comparte una preparación pendiente', async () => {
+
+      at Object.toBe (__tests__/auth-phase35.test.ts:51:41)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● autentica sin esperar MS2 y comparte una preparación pendiente
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          52 | });
+          53 |
+        > 54 | it('autentica sin esperar MS2 y comparte una preparación pendiente', async () => {
+             | ^
+          55 |   const profile = deferred<{ cliente_id: number; usuario_id: number; telefono: null }>();
+          56 |   jest.spyOn(authService, 'login').mockResolvedValue({ user: { ...mockUserByRole.cliente, id: '9' }, token: 'synthetic-C' });
+          57 |   const ensure = jest.spyOn(clientProfileService, 'ensureProfile').mockReturnValue(profile.promise);
+
+          at Object.it (__tests__/auth-phase35.test.ts:54:1)
+
+  ● recupera perfil fallido al rehidratar y no acepta null como preparado
+
+    TypeError: _authStore.useAuthStore.getState(...).ensureClientProfile is not a function
+
+      70 |   const ensure = jest.spyOn(clientProfileService, 'ensureProfile').mockResolvedValueOnce(null)
+      71 |     .mockResolvedValueOnce({ cliente_id: 4, usuario_id: 9, telefono: null });
+    > 72 |   await expect(useAuthStore.getState().ensureClientProfile()).rejects.toThrow();
+         |                                        ^
+      73 |   expect(useAuthStore.getState().profileStatus).toBe('error');
+      74 |   await useAuthStore.getState().hydrateSession();
+      75 |   await useAuthStore.getState().ensureClientProfile();
+
+      at Object.ensureClientProfile (__tests__/auth-phase35.test.ts:72:40)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● un perfil anterior no prepara al usuario nuevo
+
+    TypeError: _authStore.useAuthStore.getState(...).ensureClientProfile is not a function
+
+      83 |   await useAuthStore.getState().setAuth({ ...mockUserByRole.cliente, id: '9' }, 'synthetic-C');
+      84 |   jest.spyOn(clientProfileService, 'ensureProfile').mockReturnValue(profile.promise);
+    > 85 |   const old = useAuthStore.getState().ensureClientProfile().catch(() => undefined);
+         |                                       ^
+      86 |   await useAuthStore.getState().setAuth({ ...mockUserByRole.cliente, id: '10' }, 'synthetic-D');
+      87 |   profile.resolve({ cliente_id: 4, usuario_id: 9, telefono: null });
+      88 |   await old;
+
+      at Object.ensureClientProfile (__tests__/auth-phase35.test.ts:85:39)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 total
+Snapshots:   0 total
+Time:        6.373 s
+Ran all test suites within paths "__tests__/auth-phase35.test.ts".
