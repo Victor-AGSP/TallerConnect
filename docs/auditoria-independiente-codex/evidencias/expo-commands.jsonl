@@ -1,0 +1,8 @@
+{"label": "jest", "cwd": "/tmp/tc-codex-audit/expo", "command": "npm test -- --json --outputFile=/tmp/tc-codex-audit/evidence/expo-jest.json", "exit": 0, "seconds": 38.7, "log": "/tmp/tc-codex-audit/evidence/expo-jest.log"}
+{"label": "regression", "cwd": "/tmp/tc-codex-audit/expo", "command": "npm run test:regression -- --json --outputFile=/tmp/tc-codex-audit/evidence/expo-regression.json", "exit": 0, "seconds": 33.65, "log": "/tmp/tc-codex-audit/evidence/expo-regression.log"}
+{"label": "typecheck", "cwd": "/tmp/tc-codex-audit/expo", "command": "npm run typecheck", "exit": 0, "seconds": 3.22, "log": "/tmp/tc-codex-audit/evidence/expo-typecheck.log"}
+{"label": "lint", "cwd": "/tmp/tc-codex-audit/expo", "command": "npm run lint", "exit": 0, "seconds": 6.98, "log": "/tmp/tc-codex-audit/evidence/expo-lint.log"}
+{"label": "doctor", "cwd": "/tmp/tc-codex-audit/expo", "command": "npx --no-install expo-doctor", "exit": 1, "seconds": 70.4, "log": "/tmp/tc-codex-audit/evidence/expo-doctor.log"}
+{"label": "web", "cwd": "/tmp/tc-codex-audit/expo", "command": "npx --no-install expo export --platform web --output-dir /tmp/tc-codex-audit/expo-web", "exit": 0, "seconds": 2.37, "log": "/tmp/tc-codex-audit/evidence/expo-web.log"}
+{"label": "android", "cwd": "/tmp/tc-codex-audit/expo", "command": "npm run export:android -- --output-dir /tmp/tc-codex-audit/expo-android", "exit": 0, "seconds": 9.14, "log": "/tmp/tc-codex-audit/evidence/expo-android.log"}
+{"label": "audit", "cwd": "/tmp/tc-codex-audit/expo", "command": "npm audit --json", "exit": 1, "seconds": 0.31, "log": "/tmp/tc-codex-audit/evidence/expo-audit.log"}

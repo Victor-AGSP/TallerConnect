@@ -1,0 +1,9 @@
+npm notice run tallerconnect@1.0.0 test:regression
+npm notice run jest --runInBand --config jest.regression.config.cjs --json --outputFile=/tmp/tc-codex-audit/evidence/expo-regression.json
+
+Test Suites: 67 passed, 67 total
+Tests:       1142 passed, 1142 total
+Snapshots:   0 total
+Time:        32.907 s
+Ran all test suites.
+Test results written to: ../evidence/expo-regression.json

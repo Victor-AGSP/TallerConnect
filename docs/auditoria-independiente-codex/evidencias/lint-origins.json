@@ -1,0 +1,324 @@
+[
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 180,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead.",
+    "blame": "e7e4d4df0aca279f59502001ad21772535bfe11e 180 180 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 192,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "6da80774ab01971eb878ccb2f5cb1522d69d28cb 132 192 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 195,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "6da80774ab01971eb878ccb2f5cb1522d69d28cb 135 195 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 199,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead.",
+    "blame": "6da80774ab01971eb878ccb2f5cb1522d69d28cb 139 199 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 208,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "6da80774ab01971eb878ccb2f5cb1522d69d28cb 148 208 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 211,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "6da80774ab01971eb878ccb2f5cb1522d69d28cb 151 211 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 215,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead.",
+    "blame": "6da80774ab01971eb878ccb2f5cb1522d69d28cb 155 215 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 224,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 133 224 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 228,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 138 228 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 232,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 142 232 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 244,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 154 244 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 248,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 158 248 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 252,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 162 252 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 265,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 175 265 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 269,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 179 269 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 273,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 183 273 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 285,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 194 285 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 289,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 198 289 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 300,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 208 300 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 304,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 212 304 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 321,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 227 321 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 325,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 231 325 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 342,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "e7e4d4df0aca279f59502001ad21772535bfe11e 338 342 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 346,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "e7e4d4df0aca279f59502001ad21772535bfe11e 342 346 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 363,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "e7e4d4df0aca279f59502001ad21772535bfe11e 359 363 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 367,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "e7e4d4df0aca279f59502001ad21772535bfe11e 363 367 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 382,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 246 382 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 386,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 250 386 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 401,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 265 401 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 405,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 269 405 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 420,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 284 420 1"
+  },
+  {
+    "file": "src/__tests__/interceptors.test.ts",
+    "line": 424,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "d2d398ca2e105b0a017b6222ef6ed4394b9d2a35 288 424 1"
+  },
+  {
+    "file": "src/components/common/ConnectivityBanner.tsx",
+    "line": 10,
+    "rule": "@typescript-eslint/no-unused-vars",
+    "message": "'colors' is defined but never used.",
+    "blame": "9b7b7d22d841814d581bbbc7c3dedcd96c79994a 10 10 1"
+  },
+  {
+    "file": "src/dto/notification.dto.ts",
+    "line": 4,
+    "rule": "@typescript-eslint/no-unused-vars",
+    "message": "'NotificationPriority' is defined but never used.",
+    "blame": "4d30ec61d7b1dfeb1b12e4e1a51670344f41cbad 4 4 1"
+  },
+  {
+    "file": "src/mappers/evidence.mapper.ts",
+    "line": 23,
+    "rule": "@typescript-eslint/no-unused-vars",
+    "message": "'normalizeContext' is defined but never used.",
+    "blame": "caad6279b624547b2a45061ccc7afec38fbb7402 25 23 1"
+  },
+  {
+    "file": "src/services/api/client.ts",
+    "line": 39,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead.",
+    "blame": "5a8b4c688855dc2855c414df2ffd3c0741b6af85 38 39 1"
+  },
+  {
+    "file": "src/services/api/interceptors.ts",
+    "line": 136,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead.",
+    "blame": "81435f7c7c1bae4714f73c3f6db8f8d9c20674c1 16 136 1"
+  },
+  {
+    "file": "src/services/api/interceptors.ts",
+    "line": 320,
+    "rule": null,
+    "message": "Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-var-requires').",
+    "blame": "5a8b4c688855dc2855c414df2ffd3c0741b6af85 320 320 1"
+  },
+  {
+    "file": "src/services/api/interceptors.ts",
+    "line": 321,
+    "rule": "@typescript-eslint/no-require-imports",
+    "message": "A `require()` style import is forbidden.",
+    "blame": "5a8b4c688855dc2855c414df2ffd3c0741b6af85 321 321 1"
+  },
+  {
+    "file": "src/services/api/types.ts",
+    "line": 14,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "5a8b4c688855dc2855c414df2ffd3c0741b6af85 14 14 1"
+  },
+  {
+    "file": "src/services/auth.service.ts",
+    "line": 50,
+    "rule": "@typescript-eslint/array-type",
+    "message": "Array type using 'Array<T>' is forbidden. Use 'T[]' instead.",
+    "blame": "81453c3b3c3c529271fee22659a6bd74ff38256c 29 50 1"
+  },
+  {
+    "file": "src/services/auth.service.ts",
+    "line": 209,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead.",
+    "blame": "6da80774ab01971eb878ccb2f5cb1522d69d28cb 209 209 1"
+  },
+  {
+    "file": "src/services/auth.service.ts",
+    "line": 222,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead.",
+    "blame": "2247ca0e9ba72e33ba3fff9eaea655783670b7a2 217 222 1"
+  },
+  {
+    "file": "src/services/budgets.service.ts",
+    "line": 1123,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead.",
+    "blame": "a57f5bc7a2a1bf475e03fa7a15f6e109df3d1e99 55 1123 1"
+  },
+  {
+    "file": "src/stores/connectivityStore.ts",
+    "line": 169,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead.",
+    "blame": "9b7b7d22d841814d581bbbc7c3dedcd96c79994a 112 169 1"
+  },
+  {
+    "file": "src/stores/connectivityStore.ts",
+    "line": 187,
+    "rule": "import/no-named-as-default-member",
+    "message": "Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead.",
+    "blame": "99817970fda1c93e45656846ac9ddedc13945191 187 187 1"
+  }
+]

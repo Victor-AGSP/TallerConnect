@@ -1,0 +1,9 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/order-functional.test.tsx __tests__/auth-client-profile.test.ts --json --outputFile=/tmp/tc-codex-audit/evidence/3f48c43.json
+
+Test Suites: 2 passed, 2 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        16.226 s
+Ran all test suites within paths "__tests__/order-functional.test.tsx", "__tests__/auth-client-profile.test.ts".
+Test results written to: ../evidence/3f48c43.json

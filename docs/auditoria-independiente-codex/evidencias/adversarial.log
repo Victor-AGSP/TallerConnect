@@ -1,0 +1,46 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/codex-adversarial.test.tsx --json --outputFile=/tmp/tc-codex-audit/evidence/adversarial.json
+  console.warn
+    [Axios Error Interceptor] HTTP 401 en ruta protegida (/clientes/perfil). Coordinando cierre de sesión...
+
+      311 |         if (!isLoginRequest && !isHandlingUnauthorized) {
+      312 |           isHandlingUnauthorized = true;
+    > 313 |           console.warn(
+          |                   ^
+      314 |             `[Axios Error Interceptor] HTTP ${normalized.status} en ruta protegida (${requestUrl}). Coordinando cierre de sesión...`
+      315 |           );
+      316 |           try {
+
+      at warn (src/services/api/interceptors.ts:313:19)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (src/services/api/interceptors.ts:337:6)
+      at Axios.request (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/axios/dist/browser/axios.cjs:5902:14)
+
+  console.warn
+    [Axios Retry] Reintentando operación segura (GET /synthetic) - Reintento 1/1 tras 1ms
+
+      136 |       const delay = calculateBackoffDelay(config.__retryCount, baseDelay);
+      137 |
+    > 138 |       console.warn(
+          |               ^
+      139 |         `[Axios Retry] Reintentando operación segura (${config.method?.toUpperCase()} ${config.url}) - Reintento ${config.__retryCount}/${maxRetries} tras ${delay}ms`
+      140 |       );
+      141 |
+
+      at warn (src/services/api/retry.ts:138:15)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (src/services/api/retry.ts:146:6)
+      at Axios.request (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/axios/dist/browser/axios.cjs:5902:14)
+
+Test Suites: 1 passed, 1 total
+Tests:       26 passed, 26 total
+Snapshots:   0 total
+Time:        1.636 s, estimated 2 s
+Ran all test suites within paths "__tests__/codex-adversarial.test.tsx".
+Test results written to: ../evidence/adversarial.json

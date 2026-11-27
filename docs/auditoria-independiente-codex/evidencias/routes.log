@@ -1,0 +1,8 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/codex-routes.test.tsx --json --outputFile=/tmp/tc-codex-audit/evidence/routes.json
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        1.665 s, estimated 2 s
+Ran all test suites within paths "__tests__/codex-routes.test.tsx".
+Test results written to: ../evidence/routes.json

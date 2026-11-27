@@ -1,0 +1,530 @@
+commit 4912b1b5a8b6db61f2363863697fb3e0df3b78c4
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:16:01 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:16:01 2026 -0300
+
+    fix(AUD-01): abrir rutas compartidas en el grupo del rol al entrar por URL
+    
+    Expo Router resuelve una URL sin grupo (/ordenes/31, /vehiculos/12,
+    /inventario...) al primer grupo que la declara. Al recargar en web o
+    abrir un enlace directo, un mecánico o cliente caía en (admin) y su
+    RoleGuard lo expulsaba al inicio; el administrador caía en (cliente)
+    para /vehiculos/12. RoleGuard ahora redirige a la misma pantalla en el
+    grupo propio cuando existe (registro src/constants/route-registry.ts,
+    verificado contra src/app por prueba) y, si no, al inicio del rol.
+    
+    Pruebas: navigation-deep-links (7/11 fallan sin el cambio, 11/11 con
+    él) y route-registry. order-role-access y evidence-role-visibility se
+    ajustan: su caso de URL compartida ahora espera la pantalla propia del
+    rol y sigue verificando que no se monta la de otro rol.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/evidence-role-visibility.test.tsx |  11 ++-
+ __tests__/navigation-deep-links.test.tsx    |  78 +++++++++++++++++++
+ __tests__/order-role-access.test.tsx        |  20 ++++-
+ __tests__/route-registry.test.ts            |  79 ++++++++++++++++++++
+ src/components/auth/RoleGuard.tsx           |  16 +++-
+ src/constants/route-registry.ts             | 112 ++++++++++++++++++++++++++++
+ test-utils/test-utils.tsx                   |  10 +++
+ 7 files changed, 320 insertions(+), 6 deletions(-)
+commit 59dd2918dae8517d66e3727eff25884b2fdd579a
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:18:31 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:18:31 2026 -0300
+
+    feat(AUD-02): botón «Atrás» en todas las pantallas internas por rol
+    
+    Los stacks usan headerShown: false y solo el detalle de orden y de
+    vehículo ofrecían retorno; listados, inventario, repuestos, proveedores,
+    presupuestos y la orden asignada del mecánico no tenían salida en web ni
+    en Android sin gesto. AppScreen muestra «Atrás» (BackButton) cuando la
+    pantalla pertenece al grupo de un rol y no es su inicio: con historial
+    hace router.back(); sin historial va a la pantalla ascendente que exista
+    en el grupo (route-registry) o al inicio del rol. OrderDetailScreen y
+    VehicleDetailScreen conservan su «Volver» y ocultan el nuevo para no
+    duplicarlo. El «Volver al inicio» del presupuesto demo usaba back() sin
+    historial y ahora va al portal del cliente.
+    
+    Pruebas: navigation-deep-links +10 (sin historial, con historial y
+    ausencia en el inicio de cada rol). admin-query-states completa su mock
+    de expo-router con useSegments/usePathname que AppScreen ahora usa.
+    1482/1482 PASS, tsc limpio, lint 0 errores / 46 advertencias.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/admin-query-states.test.tsx           |  3 ++
+ __tests__/navigation-deep-links.test.tsx        | 57 ++++++++++++++++++++
+ src/components/budgets/BudgetDetailScreen.tsx   |  2 +-
+ src/components/layout/AppScreen.tsx             | 10 ++++
+ src/components/layout/BackButton.tsx            | 70 +++++++++++++++++++++++++
+ src/components/orders/OrderDetailScreen.tsx     |  2 +
+ src/components/vehicles/VehicleDetailScreen.tsx |  2 +
+ 7 files changed, 145 insertions(+), 1 deletion(-)
+commit 06e76ac8c9810777067080cb84367ea23f407e07
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:26:35 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:26:35 2026 -0300
+
+    feat(AUD-03): gestionar repuestos e ítems del presupuesto de la orden
+    
+    BudgetsService ya implementaba POST /presupuestos, PUT .../items,
+    POST .../versiones y POST .../envio, pero ninguna pantalla los usaba:
+    el presupuesto era de solo lectura y no había forma de agregar
+    repuestos. OrderBudgetView recibe editActions (solo Mecánico y
+    Administrador) y muestra BudgetManagementPanel:
+    - crear presupuesto; buscar repuestos (GET /repuestos?q=) y agregarlos
+      con repuesto_id; mano de obra; cantidad y precio editables; subtotal
+      y total en vivo; quitar ítems; confirmación al descartar cambios;
+    - validaciones de ItemEntrada (descripción 1-200, cantidad > 0 y precio
+      >= 0 con 2 decimales, máx. 100 ítems; unidades enteras si el ítem
+      está vinculado al inventario) y sin duplicar un repuesto;
+    - verificar stock con POST /inventario/disponibilidad (nuevo
+      inventory.service, dto, modelo y mapper) mostrando faltantes;
+    - versiones enviadas/rechazadas/aprobadas no se editan: «Crear nueva
+      versión» / «Proponer modificación» (POST .../versiones copia ítems);
+    - «Enviar al cliente» con confirmación, solo Administrador;
+    - bloqueo síncrono contra doble envío y errores del backend visibles.
+    
+    El contrato del gateway 3.1.0 indica «Mecánico o Administrador» para
+    crear el presupuesto y editar ítems (con orden asignada), así que el
+    mecánico obtiene /(mecanico)/ordenes/[id]/presupuesto enlazado desde
+    sus dos detalles de orden. budget-views-integration pasa de «el
+    mecánico no accede al presupuesto» a abrirlo desde su orden.
+    
+    Pruebas: budget-draft, inventory-availability, budget-edit-actions
+    (ruta/método/cuerpo con cliente HTTP real) y budget-parts-management
+    (+41). Sin validación contra el backend real: no hay cuentas QA.
+    1523/1523 PASS, regresión 59 suites / 1055, tsc limpio.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/budget-draft.test.ts                   |  90 +++
+ __tests__/budget-edit-actions.test.ts            |  72 +++
+ __tests__/budget-parts-management.test.tsx       | 305 ++++++++++
+ __tests__/budget-views-integration.test.tsx      |  16 +-
+ __tests__/inventory-availability.test.ts         | 109 ++++
+ __tests__/navigation-deep-links.test.tsx         |   1 +
+ jest.regression.config.cjs                       |   4 +
+ src/app/(admin)/ordenes/[id]/presupuesto.tsx     |   9 +-
+ src/app/(mecanico)/ordenes-asignadas/[id].tsx    |   8 +-
+ src/app/(mecanico)/ordenes/[id]/presupuesto.tsx  |  31 +
+ src/components/budgets/BudgetManagementPanel.tsx | 700 +++++++++++++++++++++++
+ src/components/budgets/budget-draft.ts           | 139 +++++
+ src/components/budgets/budget-edit-actions.ts    |  36 ++
+ src/components/orders/OrderBudgetView.tsx        |  64 ++-
+ src/components/orders/OrderDetailScreen.tsx      |  23 +-
+ src/constants/route-registry.ts                  |   1 +
+ src/dto/inventory.dto.ts                         |  39 ++
+ src/mappers/inventory.mapper.ts                  |  55 ++
+ src/models/inventory.model.ts                    |  26 +
+ src/services/inventory.service.ts                | 115 ++++
+ 20 files changed, 1814 insertions(+), 29 deletions(-)
+commit 8e8941dfbf312f05b87642bb7a9f00e2a1698a78
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:28:17 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:28:17 2026 -0300
+
+    fix(AUD-04): alinear marcado de notificaciones con el contrato del gateway
+    
+    markAsRead enviaba PATCH /notificaciones/{id}/leida con {leida: true} y
+    markAllAsRead POST /notificaciones/leer-todas; el OpenAPI del gateway
+    3.1.0 publica PATCH /api/notificaciones/{id}/leer y PATCH
+    /api/notificaciones/leer-todas, ambos sin cuerpo, por lo que las dos
+    llamadas responderían 404/405 con el contrato habilitado
+    (EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API). Ninguna vista las usa todavía.
+    El esquema de respuesta 200 no está publicado: se mantiene el mapeo.
+    
+    notifications.service.test actualiza las rutas esperadas al contrato.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ src/__tests__/notifications.service.test.ts | 13 ++++++-------
+ src/services/notifications.service.ts       | 10 +++++-----
+ 2 files changed, 11 insertions(+), 12 deletions(-)
+commit ebf074c7a0a48d2bb6eac2fa71bc9f02402abf9a
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:31:46 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:31:46 2026 -0300
+
+    docs(AUD): informe de auditoría integral y matriz de endpoints
+    
+    docs/auditoria-integral/README.md: resumen ejecutivo, inventario de
+    hallazgos AUD-01..13 con prioridad, matriz de navegación por rol,
+    resultados de pruebas inicial/final, dependencias pendientes de backend
+    y registro de cambios. matriz-endpoints.md: los 94 endpoints del
+    OpenAPI del gateway 3.1.0 clasificados por estado de integración, con
+    sondeo anónimo del gateway UCT (rutas consumidas responden 401).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ docs/auditoria-integral/README.md           | 162 ++++++++++++++++++++++++++++
+ docs/auditoria-integral/matriz-endpoints.md | 106 ++++++++++++++++++
+ 2 files changed, 268 insertions(+)
+commit fb43f5760f52fecd7395aad396984d62bb2be337
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:40:01 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:40:01 2026 -0300
+
+    fix(AUD-05): preparar el perfil Cliente de MS2 tras el login
+    
+    El contrato del gateway 3.1.0 indica que con rol Cliente debe llamarse
+    POST /api/clientes/perfil tras el login antes de usar vehículos u
+    órdenes («sin él, vehículos responde 404»); el frontend nunca lo hacía.
+    client-profile.service lo envía sin cuerpo de identidad (la identidad
+    sale del JWT) y authStore.login lo invoca solo para Cliente. Es
+    idempotente y un fallo no invalida la sesión: se reintenta en el
+    siguiente login y las vistas muestran el error del backend.
+    
+    Pruebas: auth-client-profile (+5).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/auth-client-profile.test.ts  | 61 ++++++++++++++++++++++++++++++++++
+ src/services/client-profile.service.ts | 26 +++++++++++++++
+ src/stores/authStore.ts                | 17 ++++++++--
+ 3 files changed, 102 insertions(+), 2 deletions(-)
+commit 3f48c435b8197479055aa7fd156b67cbfd71156c
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:41:10 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:41:10 2026 -0300
+
+    test(AUD-05): incluir el perfil Cliente en la secuencia end-to-end
+    
+    order-functional verifica la secuencia exacta de solicitudes tras el
+    login. Con AUD-05 el Cliente envía POST /clientes/perfil (contrato
+    gateway 3.1.0) antes de consultar vehículos u órdenes: se agrega a las
+    secuencias esperadas y a los conteos del caso de reintentos. El commit
+    fb43f57 se generó con estas 3 pruebas fallando; este lo corrige.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/order-functional.test.tsx | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+commit de722a7dcb13da388d29d5c58ef0b25dca8ddabd
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:47:12 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:47:12 2026 -0300
+
+    feat(AUD-06): ciclo de vida de la orden de trabajo por rol
+    
+    Los servicios createOrder/assignMechanic/updateOrderStatus/
+    getOrderHistory existían sin pantallas y entrega, devolución,
+    cancelación, disponibilidad por orden y lista de mecánicos no tenían
+    cliente. order-lifecycle.service implementa, según el gateway 3.1.0:
+    - POST /ordenes (Admin; 409 si hay orden activa) desde el vehículo;
+    - PUT /ordenes/{id}/mecanico (Admin) con mecánicos activos de
+      GET /auth/usuarios (paginado, filtro por rol);
+    - PATCH /ordenes/{id}/estado 5→6 (solo Mecánico asignado);
+    - GET/POST /inventario/ordenes/{id}/disponibilidad 4→5 (Admin; 503 =
+      reserva guardada, reintentar);
+    - POST /ordenes/{id}/entrega 6→7 y /devolucion (Admin);
+    - POST /ordenes/{id}/cancelacion (Cliente, motivo) y
+      GET /ordenes/cancelaciones/pendientes + POST .../confirmacion (Admin);
+    - GET /ordenes/{id}/historial bajo demanda (todos los roles).
+    OrderLifecyclePanel solo ofrece las acciones del rol y el estado (el
+    backend sigue autorizando), con confirmación, bloqueo de doble envío,
+    errores del backend y recarga de la orden. No se inventan estados: el
+    PATCH genérico solo se usa para 5→6, el único par sin operación propia.
+    OrderDetailView pasa `refresh` a renderSections (compatible).
+    
+    Pruebas: order-lifecycle-service (16, cliente HTTP real: rutas,
+    cuerpos, 400/403/404/409/500/503/red, paginación de usuarios) y
+    order-lifecycle-panel (19). 1563/1563 PASS, tsc limpio.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/order-lifecycle-panel.test.tsx        | 193 ++++++++++
+ __tests__/order-lifecycle-service.test.ts       | 153 ++++++++
+ src/app/(admin)/ordenes/[id].tsx                |  10 +-
+ src/app/(admin)/ordenes/index.tsx               |   3 +
+ src/app/(cliente)/mis-ordenes/[id].tsx          |  10 +-
+ src/app/(mecanico)/ordenes-asignadas/[id].tsx   |   4 +-
+ src/components/orders/OrderAdminTools.tsx       | 190 ++++++++++
+ src/components/orders/OrderDetailScreen.tsx     |   9 +
+ src/components/orders/OrderDetailView.tsx       |   7 +-
+ src/components/orders/OrderLifecyclePanel.tsx   | 485 ++++++++++++++++++++++++
+ src/components/vehicles/VehicleDetailScreen.tsx |   3 +
+ src/services/order-lifecycle.service.ts         | 285 ++++++++++++++
+ 12 files changed, 1343 insertions(+), 9 deletions(-)
+commit 71b75b5bee4480f0247b502b03a956ed92c29714
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:49:54 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:49:54 2026 -0300
+
+    fix(AUD-07): recorrer todas las páginas de órdenes y vehículos de MS2
+    
+    Los adaptadores reales pedían GET /ordenes, /vehiculos y
+    /vehiculos/asignados sin limite/desde: MS2 responde por defecto 50
+    registros (arreglo sin total), y las vistas filtran, buscan y resumen
+    en el cliente porque el contrato no ofrece esos filtros. Con más de 50
+    órdenes o vehículos el panel, los listados y la búsqueda quedaban
+    incompletos sin aviso. getAllMs2Pages pide limite=100 (máximo del
+    contrato) y avanza desde hasta una página incompleta; sobre 50 páginas
+    informa ListTooLargeError en vez de truncar, y un error en cualquier
+    página se propaga (no se muestra una lista parcial).
+    
+    Pruebas: ms2-pagination (+6). Las aserciones de llamada exacta de
+    orders/vehicles.service, order-contract-compatibility y
+    views-services-integration incluyen ahora { limite: 100, desde: 0 }.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/ms2-pagination.test.ts                | 86 +++++++++++++++++++++++++
+ __tests__/order-contract-compatibility.test.tsx |  2 +-
+ __tests__/views-services-integration.test.tsx   |  3 +-
+ src/__tests__/orders.service.test.ts            |  4 +-
+ src/__tests__/vehicles.service.test.ts          |  8 +--
+ src/services/api/pagination.ts                  | 44 +++++++++++++
+ src/services/orders.service.ts                  |  4 +-
+ src/services/vehicles.service.ts                | 10 ++-
+ 8 files changed, 145 insertions(+), 16 deletions(-)
+commit 68f64884db8216e50e3887a65283555327e4c200
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:52:14 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:52:14 2026 -0300
+
+    feat(AUD-08): registro y edición de vehículos del Cliente
+    
+    createVehicle/updateVehicle existían sin pantalla. Según el gateway
+    3.1.0, POST /vehiculos registra para el cliente autenticado y PATCH
+    /vehiculos/{id} modifica un vehículo suyo (patente y propietario
+    inmutables), por lo que ambas operaciones se ofrecen solo al Cliente.
+    VehicleForm valida VehiculoCrear/Actualizar (patente obligatoria sin
+    formato impuesto, marca/modelo 1-60, año y kilometraje enteros
+    opcionales), envía solo los campos cambiados, bloquea el doble envío y
+    muestra el 409 de patente duplicada. «Mis vehículos» permite registrar
+    (recarga el listado y abre el detalle) y el detalle permite editar.
+    VehicleListView acepta renderHeader. No se agrega eliminación: el
+    contrato no la ofrece.
+    
+    Pruebas: vehicle-form (+13).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/vehicle-form.test.tsx                 | 127 ++++++++++++++++++
+ src/app/(cliente)/mis-vehiculos.tsx             |  26 +++-
+ src/components/vehicles/VehicleDetailScreen.tsx |  22 +++
+ src/components/vehicles/VehicleForm.tsx         | 171 ++++++++++++++++++++++++
+ src/components/vehicles/VehicleListView.tsx     |   7 +
+ 5 files changed, 351 insertions(+), 2 deletions(-)
+commit faf4a91d398f71acbfcb80eb1172f404af4ac609
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 22:59:13 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 22:59:13 2026 -0300
+
+    feat(AUD-09): gestión de repuestos, inventario y proveedores (Admin)
+    
+    Los repuestos solo se podían listar. Según el gateway 3.1.0:
+    - repuestos: alta (POST, proveedor, nombre 1-120, stock inicial >= 0
+      respaldado por un ingreso, umbral particular), edición (PATCH; el
+      stock no se edita aquí), eliminación con confirmación (el backend solo
+      borra los nunca usados), búsqueda q y filtro bajo_umbral de servidor
+      que se conservan al cargar más páginas;
+    - /(admin)/repuestos/[id]: stock físico/comprometido/disponible y
+      compromisos por orden (GET /inventario/stock/{id}), ingreso o ajuste
+      (POST /inventario/movimientos, clave_operacion reutilizada en
+      reintentos para no aplicarlo dos veces) e historial paginado;
+    - alertas (GET /inventario/alertas) y umbral general (GET/PUT), que
+      calcula el backend;
+    - proveedores: alta, edición, eliminación (409 si tiene repuestos) y
+      búsqueda q.
+    No hay precio de catálogo en RepuestoSalida: la gestión de precios
+    queda bloqueada por backend (el precio se fija en el ítem del
+    presupuesto). SparePartListView/SupplierListView/SupplierDetailView
+    aceptan renderHeader/onOpenPart/renderActions (compatibles).
+    
+    Pruebas: inventory-management (+20) y deep link /repuestos/4.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/inventory-management.test.tsx     | 226 +++++++++
+ __tests__/navigation-deep-links.test.tsx    |   1 +
+ src/app/(admin)/proveedores/[id].tsx        |  16 +-
+ src/app/(admin)/proveedores/index.tsx       |  56 ++-
+ src/app/(admin)/repuestos.tsx               |  87 +++-
+ src/app/(admin)/repuestos/[id].tsx          |   9 +
+ src/components/inventory/PartManagement.tsx | 685 ++++++++++++++++++++++++++++
+ src/components/parts/SparePartListView.tsx  |  31 +-
+ src/components/parts/SupplierDetailView.tsx |   8 +-
+ src/components/parts/SupplierListView.tsx   |   6 +
+ src/constants/route-registry.ts             |   1 +
+ src/services/inventory.service.ts           | 193 ++++++++
+ src/services/parts.service.ts               |  40 +-
+ 13 files changed, 1332 insertions(+), 27 deletions(-)
+commit 66fe845ac5d8074b33e91e404d778ba93978e3e2
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 23:00:18 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 23:00:18 2026 -0300
+
+    fix(AUD-10): stock bajo según bajo_umbral de MS3, sin umbral fijo
+    
+    AdminDashboardService contaba como stock bajo cualquier repuesto con
+    stock <= 5 además de `belowThreshold`. El contrato MS3 publica
+    `bajo_umbral`, calculado con el umbral efectivo (particular o general
+    configurable en /inventario/umbral-general); el valor 5 no tenía
+    respaldo. Se usa solo el criterio del backend. El servicio no lo usa
+    ninguna pantalla hoy (solo pruebas); el umbral del modo demo de
+    InventoryScreen (`minimumStock`) se mantiene porque solo aplica con
+    USE_DEMO_DATA.
+    
+    Prueba: hardcoded-threshold (falla sin el cambio).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/hardcoded-threshold.test.ts   | 20 ++++++++++++++++++++
+ src/services/admin-dashboard.service.ts |  4 +++-
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+commit 011493e4601001f8793f7ea7b72393b156673269
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 23:01:38 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 23:01:38 2026 -0300
+
+    refactor(AUD-11): capacidad del mecánico sobre el presupuesto, reversible
+    
+    La edición del presupuesto por el Mecánico (AUD-03) la permite el
+    contrato (gateway 3.1.0 y ya MS3 0.1.0 según
+    docs/visibilidad-campos-por-rol.md), pero antes la app solo la ofrecía
+    al Administrador por una decisión de interfaz no confirmada
+    (docs/integracion-ms3.md). Queda pendiente de confirmación funcional y
+    se concentra en ROLE_CAPABILITIES.MECHANIC_EDITS_BUDGET
+    (src/constants/permissions.ts): en false la vista del mecánico queda en
+    solo lectura sin tocar otro código.
+    
+    Pruebas: role-capabilities (+4, ambos valores).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/role-capabilities.test.tsx            | 41 +++++++++++++++++++++++++
+ src/app/(mecanico)/ordenes/[id]/presupuesto.tsx |  6 ++--
+ src/components/budgets/budget-edit-actions.ts   | 12 ++++++++
+ src/constants/permissions.ts                    | 17 ++++++++++
+ 4 files changed, 73 insertions(+), 3 deletions(-)
+commit 171eb61e37d5728db422a5407f22580121638f50
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 23:03:04 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 23:03:04 2026 -0300
+
+    feat(AUD-12): reintentar la aplicación del envío inicial del presupuesto
+    
+    Si MS2 no confirma el cambio de estado al enviar la primera versión,
+    MS3 guarda el envío y responde 503; antes la app solo mostraba un
+    error y el administrador no tenía cómo completar la coordinación.
+    sendVersion distingue ese 503 (sin `error` de la Gateway) y el panel
+    ofrece «Reintentar aplicación» con POST
+    /presupuestos/{id}/envio-inicial/aplicacion, idempotente según el
+    contrato (no reenvía ni crea otro evento). El 503 de Gateway saturada
+    sigue informándose como error.
+    
+    Pruebas: +2 (panel con reintento pendiente y éxito; detección del 503).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/budget-edit-actions.test.ts            | 17 +++++++++
+ __tests__/budget-parts-management.test.tsx       | 24 +++++++++++++
+ src/components/budgets/BudgetManagementPanel.tsx | 45 +++++++++++++++++++++++-
+ src/components/budgets/budget-edit-actions.ts    | 41 +++++++++++++++++++--
+ 4 files changed, 124 insertions(+), 3 deletions(-)
+commit c1cad5d981b25df0fba69e3c9697b520edd73d66
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 23:05:54 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 23:05:54 2026 -0300
+
+    test(AUD): incluir las suites de la fase 2 en la regresión
+    
+    ms2-pagination, vehicle-form, inventory-management, hardcoded-threshold
+    y role-capabilities no coinciden con los globs existentes (order-*,
+    auth-*, budget-* ya cubren el resto de las suites nuevas).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ jest.regression.config.cjs | 6 ++++++
+ 1 file changed, 6 insertions(+)
+commit 08c231689a571f1060145aad9ad109c42b6f82a3
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 23:08:19 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 23:08:19 2026 -0300
+
+    docs(AUD): informe de la fase 2, matriz revalidada, QA, dependencias y decisiones
+    
+    README consolidado (fases 1 y 2): resumen, hallazgos AUD-01..17,
+    funcionalidades por rol, ciclo de la orden, bloqueos, pruebas inicial
+    y final, archivos y commits. matriz-endpoints separa OpenAPI, código
+    backend (no verificable), publicación en gateway (sondeo GET anónimo:
+    un 401 solo indica ruta publicada, porque el gateway responde 404 antes
+    de autenticar), cliente HTTP, pantalla, mocks y validación real.
+    Nuevos: decisiones-pendientes (D-1..D-8), plan-validacion-qa (17
+    flujos, sin credenciales) y propuesta-dependencias (7 paquetes de
+    Expo, sin aplicar).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ docs/auditoria-integral/README.md                 | 387 +++++++++++++++-------
+ docs/auditoria-integral/decisiones-pendientes.md  |  14 +
+ docs/auditoria-integral/matriz-endpoints.md       | 240 ++++++++------
+ docs/auditoria-integral/plan-validacion-qa.md     |  66 ++++
+ docs/auditoria-integral/propuesta-dependencias.md |  35 ++
+ 5 files changed, 512 insertions(+), 230 deletions(-)
+commit 85b37fae16027701e4ca9aa3eab64b673825976d
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 23:20:25 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 23:20:25 2026 -0300
+
+    chore(D-1): deshabilitar la edición del presupuesto por el mecánico
+    
+    Por instrucción del equipo, la capacidad que el contrato permite
+    (AUD-03/AUD-11) queda deshabilitada hasta la confirmación formal del
+    cambio de requisito: ROLE_CAPABILITIES.MECHANIC_EDITS_BUDGET = false.
+    El mecánico abre el presupuesto de sus órdenes en solo lectura; el
+    mecanismo se conserva y role-capabilities cubre ambos valores.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ __tests__/role-capabilities.test.tsx | 10 +++++++---
+ src/constants/permissions.ts         |  6 +++++-
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+commit d986634de2502d5d2ccbe64839a6c840ae74d519
+Author:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+AuthorDate: Thu Nov 26 23:39:43 2026 -0300
+Commit:     Victor Sepulveda <victorsepulveda.agp@gmail.com>
+CommitDate: Thu Nov 26 23:39:43 2026 -0300
+
+    docs(AUD): cierre fase 2.5 y handoff para auditoría independiente
+    
+    cierre-fase-2-5: estado de Git (base 3704c78, inventario, coautores),
+    deuda AUD-13..17 y nuevos AUD-18..21 sin implementar (paginación sin
+    deduplicar, escrituras no idempotentes ante respuestas ambiguas, login
+    que espera al perfil MS2, falta de pruebas de ruta), auditoría de
+    riesgos (confirmados vs. a validar), 46 avisos ESLint (todos previos
+    según git blame), evaluación de Expo en chore/expo-58.1 (20/20, sin
+    integrar) y revisión crítica de pruebas y de cada prueba modificada.
+    decisiones-pendientes: D-1..D-8 con alternativas, riesgos y
+    responsable; D-1 deshabilitada. validacion-manual: guía web/Android
+    por rol, no ejecutada. handoff-codex: evidencia con archivo:línea y
+    puntos donde buscar errores. README enlaza los documentos nuevos.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ docs/auditoria-integral/README.md                |   7 +-
+ docs/auditoria-integral/cierre-fase-2-5.md       | 371 +++++++++++++++++++++++
+ docs/auditoria-integral/decisiones-pendientes.md | 189 +++++++++++-
+ docs/auditoria-integral/handoff-codex.md         | 195 ++++++++++++
+ docs/auditoria-integral/validacion-manual.md     | 102 +++++++
+ 5 files changed, 849 insertions(+), 15 deletions(-)

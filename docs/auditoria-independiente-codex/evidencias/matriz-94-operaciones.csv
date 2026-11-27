@@ -1,0 +1,95 @@
+servicio,metodo,ruta,openapi_vigente,cliente_referenciado,pantalla_referenciada,clasificacion_anterior,integracion_autenticada,limitacion_independiente
+Gateway,GET,/,True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+Gateway,GET,/api/health,True,—,scripts/demo-preflight.sh,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+Gateway,GET,/api/health/servicios,True,—,scripts/demo-preflight.sh,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+Gateway,GET,/api/health/servicios/{servicio},True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS1,POST,/api/auth/register,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS1,POST,/api/auth/login,True,auth.service,(auth)/login,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS1,GET,/api/auth/me,True,auth.service,rehidratación de sesión,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS1,POST,/api/notificaciones/dispositivos,True,—,—,NO APLICA AL FRONTEND,BLOCKED,AUD-04/AUD-14: método/ruta cotejados; respuesta sin esquema y query no alineada
+MS1,GET,/api/notificaciones/dispositivos,True,—,—,NO APLICA AL FRONTEND,BLOCKED,AUD-04/AUD-14: método/ruta cotejados; respuesta sin esquema y query no alineada
+MS1,DELETE,/api/notificaciones/dispositivos/{dispositivo_id},True,—,—,NO APLICA AL FRONTEND,BLOCKED,AUD-04/AUD-14: método/ruta cotejados; respuesta sin esquema y query no alineada
+MS1,GET,/api/notificaciones/{notificacion_id}/entregas,True,—,—,NO APLICA AL FRONTEND,BLOCKED,AUD-04/AUD-14: método/ruta cotejados; respuesta sin esquema y query no alineada
+MS1,POST,/api/notificaciones/{notificacion_id}/reintentos,True,—,—,NO APLICA AL FRONTEND,BLOCKED,AUD-04/AUD-14: método/ruta cotejados; respuesta sin esquema y query no alineada
+MS1,PATCH,/api/notificaciones/leer-todas,True,notifications.service,—,IMPLEMENTACIÓN PARCIAL,BLOCKED,AUD-04/AUD-14: método/ruta cotejados; respuesta sin esquema y query no alineada
+MS1,PATCH,/api/notificaciones/{notificacion_id}/leer,True,notifications.service,—,IMPLEMENTACIÓN PARCIAL,BLOCKED,AUD-04/AUD-14: método/ruta cotejados; respuesta sin esquema y query no alineada
+MS1,GET,/api/notificaciones,True,notifications.service,panel admin (flag),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,AUD-04/AUD-14: método/ruta cotejados; respuesta sin esquema y query no alineada
+MS3,POST,/api/inventario/ordenes/{orden_id}/disponibilidad,True,order-lifecycle.service,detalle de orden admin 4→5 (AUD-06),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/inventario/ordenes/{orden_id}/disponibilidad,True,order-lifecycle.service,"detalle de orden admin, Esperando repuestos (AUD-06)",IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/clientes/perfil,True,client-profile.service,tras login de Cliente (AUD-05),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/clientes/perfil,True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/vehiculos,True,vehicles.service,(cliente)/mis-vehiculos (AUD-08),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/vehiculos,True,vehicles.service + getAllMs2Pages,"listados admin/cliente, panel",IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,"CODEX-05/06/07: formato parcial, concurrencia y límite"
+MS2,GET,/api/vehiculos/asignados,True,vehicles.service + getAllMs2Pages,(mecanico)/vehiculos-asignados,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,"CODEX-05/06/07: formato parcial, concurrencia y límite"
+MS2,GET,/api/vehiculos/{vehiculo_id},True,vehicles.service,*/vehiculos/[id],IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,PATCH,/api/vehiculos/{vehiculo_id},True,vehicles.service,(cliente)/vehiculos/[id] (AUD-08),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/ordenes/nuevas-atenciones,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/ordenes/nuevas-atenciones/{solicitud_id},True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes/nuevas-atenciones/{solicitud_id}/revision,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes/nuevas-atenciones/{solicitud_id}/orden,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes/{orden_id}/nueva-atencion,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes,True,orders.service via order-lifecycle,(admin)/vehiculos/[id] «Crear orden» (AUD-06),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/ordenes,True,orders.service + getAllMs2Pages,"órdenes admin/mecánico, panel, detalle vehículo",IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,"CODEX-05/06/07: formato parcial, concurrencia y límite"
+MS2,GET,/api/ordenes/{orden_id},True,orders.service,detalles de orden (3 roles),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,PUT,/api/ordenes/{orden_id}/mecanico,True,orders.service via order-lifecycle,detalle de orden admin (AUD-06),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/ordenes/configuracion/capacidad/mecanicos,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,PUT,/api/ordenes/configuracion/capacidad/mecanicos,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/ordenes/configuracion/capacidad/ingresos-diarios,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,PUT,/api/ordenes/configuracion/capacidad/ingresos-diarios,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/ordenes/vehiculo/{vehiculo_id}/historial,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/ordenes/{orden_id}/historial,True,orders.service via order-lifecycle,"detalle de orden, 3 roles (AUD-06)",IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/ordenes/{orden_id}/bitacora,True,order-log.service,MechanicUpdatePanel,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes/{orden_id}/bitacora,True,order-log.service,MechanicUpdatePanel,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,PATCH,/api/ordenes/{orden_id}/estado,True,orders.service via order-lifecycle.markReady,detalle de orden mecánico 5→6 (AUD-06),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes/{orden_id}/entrega,True,order-lifecycle.service,detalle de orden admin 6→7 (AUD-06),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes/{orden_id}/devolucion,True,order-lifecycle.service,"detalle de orden admin, Cancelado (AUD-06)",IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes/{orden_id}/cancelacion,True,order-lifecycle.service,detalle de orden Cliente (AUD-06),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,GET,/api/ordenes/cancelaciones/pendientes,True,order-lifecycle.service,(admin)/ordenes (AUD-06),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,CODEX-12: solo primera página
+MS2,POST,/api/ordenes/{orden_id}/cancelacion/confirmacion,True,order-lifecycle.service,(admin)/ordenes (AUD-06),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes/{orden_id}/decisiones-presupuesto,True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/presupuestos/decisiones/{decision_id},True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/presupuestos/decisiones/{decision_id}/aplicacion,True,budgets.service,presupuesto del Cliente,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS1,GET,/api/auth/usuarios,True,order-lifecycle.service.listMechanics,Asignar mecánico (AUD-06),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,CODEX-13: tope silencioso de 2000 usuarios
+MS1,GET,/api/auth/usuarios/{usuario_id},True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS1,POST,/api/auth/usuarios/{usuario_id}/roles,True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS1,DELETE,/api/auth/usuarios/{usuario_id}/roles/{rol},True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS2,POST,/api/ordenes/{orden_id}/envios-presupuesto,True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS4,POST,/api/evidencias,True,evidence.service,EvidenceCapturePanel,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS4,GET,/api/evidencias,True,evidence.service,OrderEvidenceList,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS4,GET,/api/evidencias/{evidencia_id},True,evidence.service,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS4,GET,/api/evidencias/{evidencia_id}/descarga,True,evidence.service,OrderEvidenceList,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/presupuestos,True,budgets.service,*/ordenes/[id]/presupuesto (AUD-03),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/presupuestos,True,budgets.service,presupuesto de orden (3 roles),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/presupuestos/ordenes/{orden_id}/primera-aprobacion,True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/presupuestos/{presupuesto_id},True,budgets.service,presupuesto de orden,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/presupuestos/{presupuesto_id}/versiones/{numero},True,budgets.service,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/presupuestos/{presupuesto_id}/versiones,True,budgets.service,gestión de presupuesto (AUD-03),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/presupuestos/{presupuesto_id}/modificacion,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,PUT,/api/presupuestos/{presupuesto_id}/versiones/{numero}/items,True,budgets.service,editor de ítems (AUD-03),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/presupuestos/{presupuesto_id}/versiones/{numero}/envio,True,budgets.service,«Enviar al cliente» (AUD-03),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/presupuestos/{presupuesto_id}/envio-inicial,True,—,—,NO APLICA AL FRONTEND,BLOCKED,CODEX-09/10: la recuperación requiere comprobar el hecho persistido
+MS3,POST,/api/presupuestos/{presupuesto_id}/envio-inicial/aplicacion,True,budget-edit-actions,«Reintentar aplicación» (AUD-12),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,CODEX-09/10: la recuperación requiere comprobar el hecho persistido
+MS3,POST,/api/presupuestos/{presupuesto_id}/versiones/{numero}/decision,True,budgets.service,presupuesto del Cliente,IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/repuestos,True,parts.service,"(admin)/repuestos con q/bajo_umbral (AUD-09), inventario, búsqueda del presupuesto",IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/repuestos,True,parts.service,(admin)/repuestos «Registrar» (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/repuestos/{repuesto_id},True,parts.service,(admin)/repuestos/[id] (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,PATCH,/api/repuestos/{repuesto_id},True,parts.service,(admin)/repuestos/[id] (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,DELETE,/api/repuestos/{repuesto_id},True,parts.service,(admin)/repuestos/[id] (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/repuestos/{repuesto_id}/trazabilidad,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/proveedores,True,parts.service,(admin)/proveedores con q (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/proveedores,True,providers.service,(admin)/proveedores «Registrar» (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/proveedores/{proveedor_id},True,parts.service,(admin)/proveedores/[id],IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,PATCH,/api/proveedores/{proveedor_id},True,providers.service,(admin)/proveedores/[id] (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,DELETE,/api/proveedores/{proveedor_id},True,providers.service,(admin)/proveedores/[id] (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/proveedores/{proveedor_id}/trazabilidad,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/inventario/movimientos,True,inventory.service.stockService,(admin)/repuestos/[id] ingreso/ajuste (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/inventario/movimientos,True,inventory.service.stockService,(admin)/repuestos/[id] (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/inventario/stock/{repuesto_id},True,inventory.service.stockService,(admin)/repuestos/[id] (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/inventario/alertas,True,inventory.service.stockService,(admin)/repuestos (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/inventario/umbral-general,True,inventory.service.stockService,(admin)/repuestos (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,PUT,/api/inventario/umbral-general,True,inventory.service.stockService,(admin)/repuestos (AUD-09),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,GET,/api/inventario/historial-umbral,True,—,—,NO IMPLEMENTADO,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/inventario/disponibilidad,True,inventory.service,editor de presupuesto (AUD-03),IMPLEMENTADO SIN VALIDACIÓN REAL,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/inventario/ordenes/{orden_id}/reserva,True,—,—,NO APLICA AL FRONTEND,BLOCKED,Sin evidencia autenticada; ver revisión de contratos
+MS3,POST,/api/inventario/ordenes/{orden_id}/consumos,True,—,—,NO IMPLEMENTADO,BLOCKED,CODEX-01: responsable y automatismo no acreditados; D-4 (no D-5)
+MS3,POST,/api/inventario/ordenes/{orden_id}/liberacion,True,—,—,NO IMPLEMENTADO,BLOCKED,CODEX-01: responsable y automatismo no acreditados; D-4 (no D-5)

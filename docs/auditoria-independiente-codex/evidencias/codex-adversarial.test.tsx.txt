@@ -1,0 +1,165 @@
+import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
+import { cleanup, fireEvent, renderWithProviders, resetStores, screen, waitFor, act, renderRouterWithProviders, getRouteSegments } from '../test-utils';
+import { apiClient } from '@/services/api/client';
+import { getAllMs2Pages, ListTooLargeError } from '@/services/api/pagination';
+import { MovementForm } from '@/components/inventory/PartManagement';
+import { OrderLifecyclePanel } from '@/components/orders/OrderLifecyclePanel';
+import { OrderBudgetView } from '@/components/orders/OrderBudgetView';
+import { createBudgetEditActions, SendApplicationPendingError } from '@/components/budgets/budget-edit-actions';
+import { orderLifecycleService } from '@/services/order-lifecycle.service';
+import { useAuthStore } from '@/stores/authStore';
+import { authService } from '@/services/auth.service';
+import { clientProfileService } from '@/services/client-profile.service';
+import { mockUserByRole } from '@/mocks/users.mock';
+import { storage } from '@/utils/storage';
+import { attachRetryInterceptor } from '@/services/api/retry';
+import { stockService } from '@/services/inventory.service';
+
+// These tests assert counterexamples observed in HEAD. A passing test here
+// confirms the described defect; it does not certify the product.
+const originalAdapter = apiClient.defaults.adapter;
+const ok = (config: InternalAxiosRequestConfig, data: unknown) => Promise.resolve({ data, status: 200, statusText: '', headers: {}, config });
+const fail = (config: InternalAxiosRequestConfig, status: number, data: unknown) => Promise.reject(new AxiosError(String(status), 'ERR_BAD_RESPONSE', config, null, { data, status, statusText: '', headers: {}, config }));
+const deferred = <T,>() => { let resolve!: (v:T)=>void; let reject!: (e:unknown)=>void; const promise=new Promise<T>((a,b)=>{resolve=a;reject=b;}); return {promise,resolve,reject}; };
+beforeEach(async () => { resetStores(); const memory=new Map<string,string>(); jest.spyOn(storage,'get').mockImplementation(async key=>memory.get(key)??null); jest.spyOn(storage,'set').mockImplementation(async(key,value)=>{memory.set(key,value);}); jest.spyOn(storage,'remove').mockImplementation(async key=>{memory.delete(key);}); await useAuthStore.getState().logout(); });
+afterEach(async () => { await cleanup(); apiClient.defaults.adapter=originalAdapter; jest.restoreAllMocks(); });
+
+describe('CODEX pagination counterexamples', () => {
+  it.each([0,1,50,51,100,1000,5000,5001])('static dataset N=%i', async total => {
+    let calls=0;
+    apiClient.defaults.adapter=config=>{calls++; const start=config.params.desde; return ok(config,Array.from({length:Math.max(0,Math.min(100,total-start))},(_,i)=>({id:start+i+1})));};
+    if(total>=5000) { await expect(getAllMs2Pages('/ordenes')).rejects.toBeInstanceOf(ListTooLargeError); expect(calls).toBe(50); }
+    else { await expect(getAllMs2Pages('/ordenes')).resolves.toHaveLength(total); expect(calls).toBe(Math.floor(total/100)+1); }
+  });
+  it('silently accepts a malformed second page as complete', async()=>{
+    apiClient.defaults.adapter=config=>ok(config,config.params.desde===0?Array.from({length:100},(_,i)=>({id:i+1})):{items:[],error:'bad format'});
+    await expect(getAllMs2Pages('/ordenes')).resolves.toHaveLength(100);
+  });
+  it('insertion before offset duplicates id=100 and misses new id=0', async()=>{
+    let rows=Array.from({length:150},(_,i)=>({id:i+1}));
+    apiClient.defaults.adapter=config=>{ const data=rows.slice(config.params.desde,config.params.desde+100); if(config.params.desde===0) rows=[{id:0},...rows]; return ok(config,data); };
+    const all=await getAllMs2Pages<{id:number}>('/ordenes') as {id:number}[];
+    expect(all.filter(x=>x.id===100)).toHaveLength(2); expect(all.some(x=>x.id===0)).toBe(false);
+  });
+  it('deletion before offset omits surviving id=101', async()=>{
+    let rows=Array.from({length:150},(_,i)=>({id:i+1}));
+    apiClient.defaults.adapter=config=>{ const data=rows.slice(config.params.desde,config.params.desde+100); if(config.params.desde===0) rows=rows.slice(1); return ok(config,data); };
+    const all=await getAllMs2Pages<{id:number}>('/ordenes') as {id:number}[];
+    expect(all.some(x=>x.id===101)).toBe(false); expect(rows.some(x=>x.id===101)).toBe(true);
+  });
+});
+
+describe('CODEX inventory and coordination counterexamples',()=>{
+  it('lost response then remount duplicates a movement despite an idempotent simulated server',async()=>{
+    const applied=new Map<string,number>(); let physical=10;
+    const register=jest.fn(async(input:any)=>{if(!applied.has(input.operationKey)){applied.set(input.operationKey,input.quantity);physical+=input.quantity;} throw new Error('response lost after commit');});
+    await renderWithProviders(<MovementForm partId="12" onSaved={()=>{}} register={register}/>);
+    await fireEvent.changeText(screen.getByTestId('movement-quantity'),'2'); await fireEvent.press(screen.getByTestId('movement-submit'));
+    await waitFor(()=>expect(screen.getByTestId('movement-form-error')).toBeTruthy());
+    expect(physical).toBe(12);
+    await cleanup();
+    await renderWithProviders(<MovementForm partId="12" onSaved={()=>{}} register={register}/>);
+    await fireEvent.changeText(screen.getByTestId('movement-quantity'),'2'); await fireEvent.press(screen.getByTestId('movement-submit'));
+    await waitFor(()=>expect(screen.getByTestId('movement-form-error')).toBeTruthy());
+    expect(applied.size).toBe(2); expect(physical).toBe(14);
+  });
+  it('selecting the already selected type invalidates the pending operation key',async()=>{
+    const keys:string[]=[]; const register=jest.fn(async(input:any)=>{keys.push(input.operationKey);throw new Error('lost');});
+    await renderWithProviders(<MovementForm partId="12" onSaved={()=>{}} register={register}/>);
+    await fireEvent.changeText(screen.getByTestId('movement-quantity'),'2'); await fireEvent.press(screen.getByTestId('movement-submit'));
+    await waitFor(()=>expect(screen.getByTestId('movement-form-error')).toBeTruthy());
+    await fireEvent.press(screen.getByTestId('movement-type-ingreso')); await fireEvent.press(screen.getByTestId('movement-submit'));
+    await waitFor(()=>expect(keys).toHaveLength(2)); expect(keys[0]).not.toBe(keys[1]);
+  });
+  it('a Gateway 503 is reported as a persisted reservation',async()=>{
+    apiClient.defaults.adapter=config=>fail(config,503,{detail:'pool saturated',error:{codigo:'GATEWAY_SATURADA'}});
+    await expect(orderLifecycleService.confirmAvailability('31')).rejects.toThrow('La reserva quedó registrada');
+  });
+  it('an empty 200 is interpreted as reservation applied',async()=>{
+    apiClient.defaults.adapter=config=>ok(config,{});
+    await expect(orderLifecycleService.confirmAvailability('31')).resolves.toEqual({applied:true});
+  });
+  it('the panel announces success even when service returns applied=false',async()=>{
+    const actions={confirmAvailability:jest.fn().mockResolvedValue({applied:false})} as any;
+    const order={id:'31',vehicleId:'12',status:'esperando_repuestos',assignedMechanicId:'50'} as any;
+    const onChanged=jest.fn();
+    await renderWithProviders(<OrderLifecyclePanel order={order} role="administrador" actions={actions} onChanged={onChanged}/>);
+    await fireEvent.press(screen.getByTestId('order-lifecycle-confirm-availability')); await fireEvent.press(screen.getByTestId('order-lifecycle-confirm-submit'));
+    await waitFor(()=>expect(onChanged).toHaveBeenCalled()); expect(screen.getByTestId('order-lifecycle-notice')).toHaveTextContent('Repuestos reservados. La orden pasa a En reparación.');
+  });
+  it('a pre-send MS3 503 without a persisted fact is classified as already sent',async()=>{
+    apiClient.defaults.adapter=config=>fail(config,503,{detail:'MS2 no disponible para validar la orden'});
+    await expect(createBudgetEditActions({canSend:true}).sendVersion!('5',1)).rejects.toBeInstanceOf(SendApplicationPendingError);
+  });
+});
+
+describe('CODEX session counterexamples',()=>{
+  it('authentication is published before profile is ready and loading becomes false',async()=>{
+    const profile=deferred<any>(); jest.spyOn(authService,'login').mockResolvedValue({user:mockUserByRole.cliente,token:'synthetic-token-A'});
+    const ensure=jest.spyOn(clientProfileService,'ensureProfile').mockReturnValue(profile.promise);
+    let finished=false; const login=useAuthStore.getState().login({email:'qa@example.test',password:'synthetic'}).then(()=>{finished=true;});
+    await waitFor(()=>expect(ensure).toHaveBeenCalled());
+    expect(useAuthStore.getState()).toMatchObject({isAuthenticated:true,isLoading:false}); expect(finished).toBe(false);
+    profile.resolve(null); await login;
+  });
+  it('a failed profile is not retried on hydration',async()=>{
+    jest.spyOn(authService,'login').mockResolvedValue({user:mockUserByRole.cliente,token:'synthetic-token-A'});
+    const ensure=jest.spyOn(clientProfileService,'ensureProfile').mockRejectedValue(new Error('MS2 unavailable'));
+    await useAuthStore.getState().login({email:'qa@example.test',password:'synthetic'}); await useAuthStore.getState().hydrateSession();
+    expect(ensure).toHaveBeenCalledTimes(1); expect(useAuthStore.getState().isAuthenticated).toBe(true);
+  });
+  it('401 from an older profile request logs out a newer valid session',async()=>{
+    const pending=deferred<any>(); let config!:InternalAxiosRequestConfig;
+    apiClient.defaults.adapter=c=>{config=c;return pending.promise;};
+    jest.spyOn(authService,'login').mockResolvedValue({user:mockUserByRole.cliente,token:'synthetic-token-A'});
+    const oldLogin=useAuthStore.getState().login({email:'qa@example.test',password:'synthetic'});
+    await waitFor(()=>expect(config).toBeDefined());
+    await useAuthStore.getState().logout(); await useAuthStore.getState().setAuth(mockUserByRole.administrador,'synthetic-token-B');
+    expect(useAuthStore.getState().role).toBe('administrador');
+    pending.reject(new AxiosError('expired A','ERR_BAD_RESPONSE',config,null,{data:{detail:'expired A'},status:401,statusText:'',headers:{},config}));
+    await oldLogin;
+    expect(useAuthStore.getState().isAuthenticated).toBe(false);
+  });
+});
+
+describe('CODEX additional counterexamples',()=>{
+  it('two user retries create two versions after two responses are lost',async()=>{
+    let committed=0;const calls:any[]=[];
+    apiClient.defaults.adapter=config=>{calls.push(config);committed++;return Promise.reject(new AxiosError('lost after commit','ECONNABORTED',config));};
+    const actions=createBudgetEditActions({canSend:true});
+    await expect(actions.createVersion('5')).rejects.toThrow();await expect(actions.createVersion('5')).rejects.toThrow();
+    expect(committed).toBe(2);expect(calls.map(c=>c.method)).toEqual(['post','post']);
+    expect(calls.every(c=>!String(c.data).includes('clave_operacion'))).toBe(true);
+  });
+  it('pending send recovery disappears after refreshing persisted sent status',async()=>{
+    const v={number:1,status:'borrador',isModification:false,createdAt:'2026-11-20T10:00:00Z',sentAt:null,total:'1.00',decision:null,items:[{id:'70',type:'mano_de_obra',description:'QA',quantity:'1',unitPrice:'1',subtotal:'1',partId:null}]} as any;
+    const budget={id:'5',orderId:'31',createdAt:v.createdAt,latestVersion:1,latestStatus:v.status,latestTotal:'1',currentVersion:null,versions:[v]} as any;
+    const load=jest.fn().mockResolvedValue(budget);
+    const actions={sendVersion:jest.fn().mockRejectedValue(new SendApplicationPendingError()),retrySendApplication:jest.fn(),createVersion:jest.fn()} as any;
+    await renderWithProviders(<OrderBudgetView eyebrow="QA" orderId="31" loadBudget={load} editActions={actions}/>);
+    await waitFor(()=>expect(screen.getByTestId('budget-send')).toBeTruthy());await fireEvent.press(screen.getByTestId('budget-send'));await fireEvent.press(screen.getByTestId('budget-send-confirm'));
+    await waitFor(()=>expect(screen.getByTestId('budget-send-retry')).toBeTruthy());
+    load.mockResolvedValue({...budget,versions:[{...v,status:'enviada'}]});
+    await fireEvent.press(screen.getByTestId('order-budget-refresh'));
+    await waitFor(()=>expect(screen.queryByTestId('budget-send-retry')).toBeNull());expect(actions.retrySendApplication).not.toHaveBeenCalled();
+  });
+  it('pending cancellations silently hide record 101',async()=>{
+    const calls:any[]=[];apiClient.defaults.adapter=config=>{calls.push(config);const all=Array.from({length:101},(_,i)=>({solicitud_id:i+1,orden_id:i+1,cliente_usuario_id:7,estado_al_solicitar:2,motivo:'QA',estado:'pendiente',solicitada_en:'2026-11-20T10:00:00Z'}));return ok(config,all.slice(config.params.desde,config.params.desde+config.params.limite));};
+    await expect(orderLifecycleService.getPendingCancellations()).resolves.toHaveLength(100);expect(calls).toHaveLength(1);
+  });
+  it('mechanics beyond the first 2000 users are silently omitted',async()=>{
+    let calls=0;apiClient.defaults.adapter=config=>{calls++;const all=Array.from({length:2001},(_,i)=>({id:i+1,is_active:true,roles:[i===2000?'mecanico':'cliente'],full_name:'QA',email:'qa@example.test'}));return ok(config,all.slice(config.params.desde,config.params.desde+config.params.limite));};
+    await expect(orderLifecycleService.listMechanics()).resolves.toEqual([]);expect(calls).toBe(20);
+  });
+  it('an int64 identifier above JS precision is silently redirected to another id',async()=>{
+    const calls:any[]=[];apiClient.defaults.adapter=config=>{calls.push(config);return ok(config,{repuesto_id:9007199254740992,stock:10,disponible:10,comprometido:0});};
+    await stockService.getStock('9007199254740993');expect(calls[0].url).toBe('/inventario/stock/9007199254740992');
+  });
+});
+
+it('CODEX: Retry-After 60 seconds is ignored in favor of local 1ms backoff',async()=>{
+ const timers=jest.spyOn(global,'setTimeout');let calls=0;
+ const client=axios.create({adapter:config=>{calls++;if(calls===1)return Promise.reject(new AxiosError('503','ERR_BAD_RESPONSE',config,null,{status:503,statusText:'',headers:{'retry-after':'60'},data:{},config}));return ok(config,{});}});
+ attachRetryInterceptor(client,{maxRetries:1,retryDelayMs:1});await client.get('/synthetic');
+ expect(calls).toBe(2);expect(timers.mock.calls.some(call=>call[1]===1)).toBe(true);expect(timers.mock.calls.some(call=>call[1]===60000)).toBe(false);
+});

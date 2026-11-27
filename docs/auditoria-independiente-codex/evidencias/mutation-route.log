@@ -1,0 +1,255 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/codex-routes.test.tsx -t real admin route mounts lifecycle --json --outputFile=/tmp/tc-codex-audit/evidence/mutation-route.json
+FAIL __tests__/codex-routes.test.tsx
+  ● real admin route mounts lifecycle action after real service maps HTTP DTO
+
+    Unable to find an element with testID: order-lifecycle-assign
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<View>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<View>[39m
+                    [36m<RNSScreenStack>[39m
+                      [36m<RNSScreen[39m
+                        [33maria-hidden[39m=[32m{false}[39m
+                      [36m>[39m
+                        [36m<RNSScreenContentWrapper>[39m
+                          [36m<RNCSafeAreaView>[39m
+                            [36m<View>[39m
+                              [36m<RCTScrollView>[39m
+                                [36m<View>[39m
+                                  [36m<View>[39m
+                                    [36m<View[39m
+                                      [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                                      [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                                      [33maccessibilityRole[39m=[32m"button"[39m
+                                      [33maccessible[39m=[32m{true}[39m
+                                      [33mtestID[39m=[32m"screen-back"[39m
+                                    [36m>[39m
+                                      [36m<Text>[39m
+                                        [0m‹ Atrás[0m
+                                      [36m</Text>[39m
+                                    [36m</View>[39m
+                                    [36m<Text>[39m
+                                      [0mAdministración[0m
+                                    [36m</Text>[39m
+                                    [36m<Text[39m
+                                      [33maccessibilityRole[39m=[32m"header"[39m
+                                    [36m>[39m
+                                      [0mOrden 31[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0mDetalle de la orden de trabajo y su estado actual.[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View>[39m
+                                    [36m<View[39m
+                                      [33maccessibilityLabel[39m=[32m"Actualizar"[39m
+                                      [33maccessibilityRole[39m=[32m"button"[39m
+                                      [33maccessibilityState[39m=[32m{
+                                        {
+                                          "busy": false,
+                                          "disabled": false,
+                                        }
+                                      }[39m
+                                      [33maccessible[39m=[32m{true}[39m
+                                      [33mtestID[39m=[32m"order-detail-refresh"[39m
+                                    [36m>[39m
+                                      [36m<Text>[39m
+                                        [0mActualizar[0m
+                                      [36m</Text>[39m
+                                    [36m</View>[39m
+                                    [36m<View[39m
+                                      [33mtestID[39m=[32m"order-detail-31"[39m
+                                    [36m>[39m
+                                      [36m<View>[39m
+                                        [36m<View>[39m
+                                          [36m<Text[39m
+                                            [33maccessibilityRole[39m=[32m"header"[39m
+                                          [36m>[39m
+                                            [0m31[0m
+                                          [36m</Text>[39m
+                                          [36m<View[39m
+                                            [33maccessibilityLabel[39m=[32m"Estado de la orden: Esperando diagnóstico"[39m
+                                            [33maccessibilityRole[39m=[32m"text"[39m
+                                            [33maccessible[39m=[32m{true}[39m
+                                          [36m>[39m
+                                            [36m<Text>[39m
+                                              [0mEsperando diagnóstico[0m
+                                            [36m</Text>[39m
+                                          [36m</View>[39m
+                                        [36m</View>[39m
+                                        [36m<View>[39m
+                                          [36m<View[39m
+                                            [33maccessibilityLabel[39m=[32m"Vehículo: 12"[39m
+                                            [33maccessible[39m=[32m{true}[39m
+                                          [36m>[39m
+                                            [36m<Text>[39m
+                                              [0mVehículo[0m
+                                            [36m</Text>[39m
+                                            [36m<Text>[39m
+                                              [0m12[0m
+                                            [36m</Text>[39m
+                                          [36m</View>[39m
+                                          [36m<View[39m
+                                            [33maccessibilityLabel[39m=[32m"Ingreso: 18"[39m
+                                            [33maccessible[39m=[32m{true}[39m
+                                          [36m>[39m
+                                            [36m<Text>[39m
+                                              [0mIngreso[0m
+                                            [36m</Text>[39m
+                                            [36m<Text>[39m
+                                              [0m18[0m
+                                            [36m</Text>[39m
+                                          [36m</View>[39m
+                                          [36m<View[39m
+                                            [33maccessibilityLabel[39m=[32m"Mecánico asignado: 50"[39m
+                                            [33maccessible[39m=[32m{true}[39m
+                                          [36m>[39m
+                                            [36m<Text>[39m
+                                              [0mMecánico asignado[0m
+                                            [36m</Text>[39m
+                                            [36m<Text>[39m
+                                              [0m50[0m
+                                            [36m</Text>[39m
+                                          [36m</View>[39m
+                                          [36m<View[39m
+                                            [33maccessibilityLabel[39m=[32m"Cliente: No disponible"[39m
+                                            [33maccessible[39m=[32m{true}[39m
+                                          [36m>[39m
+                                            [36m<Text>[39m
+                                              [0mCliente[0m
+                                            [36m</Text>[39m
+                                            [36m<Text>[39m
+                                              [0mNo disponible[0m
+                                            [36m</Text>[39m
+                                          [36m</View>[39m
+                                          [36m<View[39m
+                                            [33maccessibilityLabel[39m=[32m"Creada por: 99"[39m
+                                            [33maccessible[39m=[32m{true}[39m
+                                          [36m>[39m
+                                            [36m<Text>[39m
+                                              [0mCreada por[0m
+                                            [36m</Text>[39m
+                                            [36m<Text>[39m
+                                              [0m99[0m
+                                            [36m</Text>[39m
+                                          [36m</View>[39m
+                                          [36m<View[39m
+                                            [33maccessibilityLabel[39m=[32m"Fecha de creación: 20-11-2026"[39m
+                                            [33maccessible[39m=[32m{true}[39m
+                                          [36m>[39m
+                                            [36m<Text>[39m
+                                              [0mFecha de creación[0m
+                                            [36m</Text>[39m
+                                            [36m<Text>[39m
+                                              [0m20-11-2026[0m
+                                            [36m</Text>[39m
+                                          [36m</View>[39m
+                                          [36m<View[39m
+                                            [33maccessibilityLabel[39m=[32m"Última actualización: 20-11-2026"[39m
+                                            [33maccessible[39m=[32m{true}[39m
+                                          [36m>[39m
+                                            [36m<Text>[39m
+                                              [0mÚltima actualización[0m
+                                            [36m</Text>[39m
+                                            [36m<Text>[39m
+                                              [0m20-11-2026[0m
+                                            [36m</Text>[39m
+                                          [36m</View>[39m
+                                        [36m</View>[39m
+                                      [36m</View>[39m
+                                    [36m</View>[39m
+                                    [36m<View[39m
+                                      [33maccessibilityLabel[39m=[32m"Ver presupuesto"[39m
+                                      [33maccessibilityRole[39m=[32m"button"[39m
+                                      [33maccessibilityState[39m=[32m{
+                                        {
+                                          "busy": false,
+                                          "disabled": false,
+                                        }
+                                      }[39m
+                                      [33maccessible[39m=[32m{true}[39m
+                                      [33mtestID[39m=[32m"order-detail-open-budget"[39m
+                                    [36m>[39m
+                                      [36m<Text>[39m
+                                        [0mVer presupuesto[0m
+                                      [36m</Text>[39m
+                                    [36m</View>[39m
+                                    [36m<View[39m
+                                      [33mtestID[39m=[32m"order-evidence-list"[39m
+                                    [36m>[39m
+                                      [36m<Text>[39m
+                                        [0mEvidencias de la orden[0m
+                                      [36m</Text>[39m
+                                      [36m<Text>[39m
+                                        [0mFotografías registradas para la orden 31.[0m
+                                      [36m</Text>[39m
+                                      [36m<View>[39m
+                                        [36m<View[39m
+                                          [33maccessibilityLabel[39m=[32m"Ver evidencias"[39m
+                                          [33maccessibilityRole[39m=[32m"button"[39m
+                                          [33maccessibilityState[39m=[32m{
+                                            {
+                                              "busy": false,
+                                              "disabled": false,
+                                            }
+                                          }[39m
+                                          [33maccessible[39m=[32m{true}[39m
+                                          [33mtestID[39m=[32m"order-evidence-show"[39m
+                                        [36m>[39m
+                                          [36m<Text>[39m
+                                            [0mVer evidencias[0m
+                                          [36m</Text>[39m
+                                        [36m</View>[39m
+                                      [36m</View>[39m
+                                    [36m</View>[39m
+                                  [36m</View>[39m
+                                [36m</View>[39m
+                              [36m</RCTScrollView>[39m
+                            [36m</View>[39m
+                          [36m</RNCSafeAreaView>[39m
+                        [36m</RNSScreenContentWrapper>[39m
+                        [36m<RNSScreenStackHeaderConfig[39m
+                          [33mpointerEvents[39m=[32m"box-none"[39m
+                          [33mtitle[39m=[32m"ordenes/[id]"[39m
+                        [36m/>[39m
+                      [36m</RNSScreen>[39m
+                    [36m</RNSScreenStack>[39m
+                  [36m</View>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"(admin)"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      23 | it('real admin route mounts lifecycle action after real service maps HTTP DTO',async()=>{
+      24 |  await open('administrador','/(admin)/ordenes/31');
+    > 25 |  await waitFor(()=>expect(screen.getByTestId('order-lifecycle-assign')).toBeTruthy());
+         |               ^
+      26 |  expect(requests.some(r=>r.url==='/ordenes/31')).toBe(true);expect(getRouteSegments()[0]).toBe('(admin)');
+      27 | });
+      28 | it('real mechanic budget route remains readonly when no budget exists',async()=>{
+
+      at Object.<anonymous> (__tests__/codex-routes.test.tsx:25:15)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 skipped, 5 total
+Snapshots:   0 total
+Time:        1.484 s
+Ran all test suites within paths "__tests__/codex-routes.test.tsx".
+Test results written to: ../evidence/mutation-route.json

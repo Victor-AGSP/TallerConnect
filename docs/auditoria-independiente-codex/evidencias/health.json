@@ -1,0 +1,1 @@
+{"status":"degradado","gateway":"ok","servicios":{"ms1_auth":{"estado":"tiempo_agotado"},"ms2_taller":{"estado":"ok","latencia_ms":24},"ms3_presupuestos":{"estado":"ok","latencia_ms":28},"ms4_evidencias":{"estado":"tiempo_agotado"}}}

@@ -1,0 +1,16 @@
+{
+  "date_utc": "2026-11-27T15:49:11.680847+00:00",
+  "branch": "Victor",
+  "head": "d986634de2502d5d2ccbe64839a6c840ae74d519",
+  "status": "?? docs/auditoria-independiente-codex/\n",
+  "tracked_diff": "",
+  "index_diff": "",
+  "worktrees": "/home/victor/Documents/Proyectos/TallerConnect                                                                          d986634 [Victor]\n/tmp/claude-1000/-home-victor-Documents-Proyectos-TallerConnect/4729ddb0-0e38-418a-a16d-a8af6650bf9f/scratchpad/wt-expo 7c002ae [chore/expo-58.1]\n",
+  "original_test_files": 104,
+  "report_count": 10,
+  "local_process_cleanup": {
+    "http_server_exit": 130,
+    "firefox_exit": 130,
+    "reason": "intentional interrupt after successful browser checks"
+  }
+}

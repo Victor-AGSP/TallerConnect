@@ -1,0 +1,364 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/order-functional.test.tsx __tests__/auth-client-profile.test.ts --json --outputFile=/tmp/tc-codex-audit/evidence/fb43f57.json
+FAIL __tests__/order-functional.test.tsx (15.947 s)
+  ● caso de uso: consultar una orden de trabajo › el rol cliente inicia sesión, consulta y actualiza una orden, vuelve al panel y cierra la sesión
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "post /clientes/perfil",
+    + ]
+
+      232 |       }
+      233 |       const dashboardRequests = role === 'administrador' ? 5 : 0;
+    > 234 |       expect(adapter.mock.calls.map(([config]) => `${config.method} ${config.url}`)).toEqual(
+          |                                                                                      ^
+      235 |         role === 'administrador'
+      236 |           ? ['get /ordenes', 'get /vehiculos', 'get /ordenes', 'get /presupuestos', 'get /repuestos']
+      237 |           : [],
+
+      at toEqual (__tests__/order-functional.test.tsx:234:86)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: consultar una orden de trabajo › el cliente recupera la orden reintentando tras agotarse los reintentos automáticos
+
+    Unable to find an element with text: Tiempo de espera agotado. El servidor tardó demasiado en responder.
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden 31[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Actualizar"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"order-detail-refresh"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mActualizar[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33mtestID[39m=[32m"order-detail-31"[39m
+                            [36m>[39m
+                              [36m<View>[39m
+                                [36m<View>[39m
+                                  [36m<Text[39m
+                                    [33maccessibilityRole[39m=[32m"header"[39m
+                                  [36m>[39m
+                                    [0m31[0m
+                                  [36m</Text>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Estado de la orden: Esperando diagnóstico"[39m
+                                    [33maccessibilityRole[39m=[32m"text"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mEsperando diagnóstico[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                [36m</View>[39m
+                                [36m<View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Vehículo: 12"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mVehículo[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m12[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Ingreso: 18"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mIngreso[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m18[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Mecánico asignado: 50"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mMecánico asignado[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m50[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Cliente: No disponible"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mCliente[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0mNo disponible[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Creada por: 99"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mCreada por[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m99[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Fecha de creación: 28-09-2026"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mFecha de creación[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m28-09-2026[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Última actualización: 28-09-2026"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mÚltima actualización[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m28-09-2026[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                [36m</View>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver presupuesto"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"order-detail-open-budget"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer presupuesto[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33mtestID[39m=[32m"order-evidence-list"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mEvidencias de la orden[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mFotografías registradas para la orden 31.[0m
+                              [36m</Text>[39m
+                              [36m<View>[39m
+                                [36m<View[39m
+                                  [33maccessibilityLabel[39m=[32m"Ver evidencias"[39m
+                                  [33maccessibilityRole[39m=[32m"button"[39m
+                                  [33maccessibilityState[39m=[32m{
+                                    {
+                                      "busy": false,
+                                      "disabled": false,
+                                    }
+                                  }[39m
+                                  [33maccessible[39m=[32m{true}[39m
+                                  [33mtestID[39m=[32m"order-evidence-show"[39m
+                                [36m>[39m
+                                  [36m<Text>[39m
+                                    [0mVer evidencias[0m
+                                  [36m</Text>[39m
+                                [36m</View>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      311 |     });
+      312 |
+    > 313 |     await waitFor(() =>
+          |                  ^
+      314 |       expect(
+      315 |         screen.getByText(
+      316 |           'Tiempo de espera agotado. El servidor tardó demasiado en responder.',
+
+      at Object.<anonymous> (__tests__/order-functional.test.tsx:313:18)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: consultar vehículos, repuestos y proveedores › el rol cliente consulta sus vehículos desde el panel
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "post /clientes/perfil",
+        "get /vehiculos",
+      ]
+
+      1026 |       await waitFor(() => expect(screen.getByTestId('vehicle-card-12')).toBeTruthy());
+      1027 |       expect(screen).toHavePathname(path);
+    > 1028 |       expect(adapter.mock.calls.map(([config]) => `${config.method} ${config.url}`)).toEqual([
+           |                                                                                      ^
+      1029 |         request,
+      1030 |       ]);
+      1031 |
+
+      at toEqual (__tests__/order-functional.test.tsx:1028:86)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       3 failed, 17 passed, 20 total
+Snapshots:   0 total
+Time:        16.229 s
+Ran all test suites within paths "__tests__/order-functional.test.tsx", "__tests__/auth-client-profile.test.ts".
+Test results written to: ../evidence/fb43f57.json

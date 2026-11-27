@@ -1,0 +1,8 @@
+worktree /home/victor/Documents/Proyectos/TallerConnect
+HEAD d986634de2502d5d2ccbe64839a6c840ae74d519
+branch refs/heads/Victor
+
+worktree /tmp/claude-1000/-home-victor-Documents-Proyectos-TallerConnect/4729ddb0-0e38-418a-a16d-a8af6650bf9f/scratchpad/wt-expo
+HEAD 7c002ae4b6acd575ff02dbf55cb91bd57375edc9
+branch refs/heads/chore/expo-58.1
+

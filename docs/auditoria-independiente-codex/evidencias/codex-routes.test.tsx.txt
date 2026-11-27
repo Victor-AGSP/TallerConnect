@@ -1,0 +1,49 @@
+import { AxiosError } from 'axios';
+import { cleanup, fireEvent, renderRouterWithProviders, resetStores, screen, waitFor, getRouteSegments } from '../test-utils';
+import { apiClient } from '@/services/api/client';
+import { mockUserByRole } from '@/mocks/users.mock';
+
+const originalAdapter=apiClient.defaults.adapter;
+const order={orden_id:31,vehiculo_id:12,ingreso_id:18,estado_codigo:2,mecanico_actual_id:50,creado_por_id:99,creado_en:'2026-11-20T10:00:00Z',actualizado_en:'2026-11-20T10:00:00Z',devuelto_en:null,devuelto_por_id:null};
+const part={repuesto_id:12,proveedor_id:2,nombre:'Filtro QA',proveedor_nombre:'Proveedor QA',stock:10,umbral_particular:null,umbral_efectivo:5,bajo_umbral:false};
+const requests:any[]=[];
+beforeEach(()=>{ resetStores();requests.length=0; apiClient.defaults.adapter=config=>{
+  requests.push(config);let data:any=[];
+  if(config.url==='/ordenes/31')data=order;
+  if(config.url==='/repuestos')data={total:0,desde:0,limite:50,umbral_general:5,repuestos:[]};
+  if(config.url==='/repuestos/12')data=part;
+  if(config.url==='/inventario/stock/12')data={...part,comprometido:0,disponible:10,compromisos:[]};
+  if(config.url==='/presupuestos')data={total:0,desde:0,limite:50,presupuestos:[]};
+  return Promise.resolve({data,status:200,statusText:'',headers:{},config});
+};});
+afterEach(async()=>{await cleanup();apiClient.defaults.adapter=originalAdapter;});
+async function open(role:'cliente'|'administrador'|'mecanico',initialUrl:string){
+ await renderRouterWithProviders('./src/app',{initialUrl,initialAuthState:{user:mockUserByRole[role],role,token:'synthetic-token',isAuthenticated:true,isLoading:false,isHydrated:true,hydrateSession:async()=>{}}});
+}
+it('real admin route mounts lifecycle action after real service maps HTTP DTO',async()=>{
+ await open('administrador','/(admin)/ordenes/31');
+ await waitFor(()=>expect(screen.getByTestId('order-lifecycle-assign')).toBeTruthy());
+ expect(requests.some(r=>r.url==='/ordenes/31')).toBe(true);expect(getRouteSegments()[0]).toBe('(admin)');
+});
+it('real mechanic budget route remains readonly when no budget exists',async()=>{
+ await open('mecanico','/ordenes/31/presupuesto');
+ await waitFor(()=>expect(screen.getByTestId('order-budget-empty')).toBeTruthy());
+ expect(getRouteSegments()[0]).toBe('(mecanico)');expect(screen.queryByTestId('budget-create')).toBeNull();expect(requests.every(r=>r.method==='get')).toBe(true);
+});
+it('real parts route forwards search and threshold filter to HTTP',async()=>{
+ await open('administrador','/(admin)/repuestos');
+ await waitFor(()=>expect(screen.getByTestId('spare-part-list-empty')).toBeTruthy());
+ await fireEvent.changeText(screen.getByTestId('part-search'),'filtro');await fireEvent.press(screen.getByTestId('part-search-submit'));
+ await waitFor(()=>expect(requests.some(r=>r.url==='/repuestos'&&r.params?.q==='filtro')).toBe(true));
+ await fireEvent.press(screen.getByTestId('part-filter-below'));
+ await waitFor(()=>expect(requests.some(r=>r.url==='/repuestos'&&r.params?.q==='filtro'&&r.params?.bajo_umbral===true)).toBe(true));
+});
+it('real part detail mounts movement form after both services respond',async()=>{
+ await open('administrador','/(admin)/repuestos/12');await waitFor(()=>expect(screen.getByTestId('movement-form')).toBeTruthy());
+ expect(requests.some(r=>r.url==='/inventario/stock/12')).toBe(true);
+});
+it('foreign resource 403 through cross-group URL does not display evidence or lifecycle actions',async()=>{
+ apiClient.defaults.adapter=config=>Promise.reject(new AxiosError('denied','ERR_BAD_RESPONSE',config,null,{data:{detail:'denied'},status:403,statusText:'',headers:{},config}));
+ await open('cliente','/(admin)/ordenes/31');await waitFor(()=>expect(screen.getByTestId('order-detail-error')).toBeTruthy());
+ expect(getRouteSegments()[0]).toBe('(cliente)');expect(screen.queryByTestId('order-lifecycle')).toBeNull();expect(screen.queryByTestId('order-evidence-list')).toBeNull();
+});

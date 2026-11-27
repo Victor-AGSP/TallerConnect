@@ -1,0 +1,68 @@
+{
+  "kind": "REAL_EXPO_WEB_UI",
+  "started_at_utc": "2026-11-27T14:25:30.103Z",
+  "scope": "Formulario anónimo compartido: tres repeticiones, ninguna sesión autenticada por rol.",
+  "platform": "Expo Web / Firefox real mediante WebDriver BiDi",
+  "app_url": "http://127.0.0.1:8093/login",
+  "api_url": "http://127.0.0.1:8000/api (sin backend local disponible)",
+  "mock_auth": false,
+  "mock_services": false,
+  "dotenv_loaded": false,
+  "cases": [
+    {
+      "id": "AUTH-C-03",
+      "state": "PASS",
+      "anonymous_shared_form": true,
+      "invalid_email_rejected": true,
+      "empty_fields_rejected": true,
+      "stayed_on_login": true,
+      "login_requests_observed": 0,
+      "screenshot": "AUTH-C-03.png"
+    },
+    {
+      "id": "AUTH-M-03",
+      "state": "PASS",
+      "anonymous_shared_form": true,
+      "invalid_email_rejected": true,
+      "empty_fields_rejected": true,
+      "stayed_on_login": true,
+      "login_requests_observed": 0,
+      "screenshot": "AUTH-M-03.png"
+    },
+    {
+      "id": "AUTH-A-03",
+      "state": "PASS",
+      "anonymous_shared_form": true,
+      "invalid_email_rejected": true,
+      "empty_fields_rejected": true,
+      "stayed_on_login": true,
+      "login_requests_observed": 0,
+      "screenshot": "AUTH-A-03.png"
+    }
+  ],
+  "anonymous_routes": [
+    {
+      "requested_path": "/cliente",
+      "observed_path": "/login",
+      "no_stored_session": true,
+      "private_api_requests_observed": 0,
+      "state": "PASS"
+    },
+    {
+      "requested_path": "/mecanico",
+      "observed_path": "/login",
+      "no_stored_session": true,
+      "private_api_requests_observed": 0,
+      "state": "PASS"
+    },
+    {
+      "requested_path": "/administrador",
+      "observed_path": "/login",
+      "no_stored_session": true,
+      "private_api_requests_observed": 0,
+      "state": "PASS"
+    }
+  ],
+  "browser_version": "160.0.1",
+  "ended_at_utc": "2026-11-27T14:25:32.576Z"
+}

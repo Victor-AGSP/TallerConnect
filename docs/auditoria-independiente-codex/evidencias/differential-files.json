@@ -1,0 +1,503 @@
+[
+  {
+    "change": "M",
+    "file": "__tests__/admin-query-states.test.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "__tests__/auth-client-profile.test.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/budget-draft.test.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/budget-edit-actions.test.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/budget-parts-management.test.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "__tests__/budget-views-integration.test.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "__tests__/evidence-role-visibility.test.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "__tests__/hardcoded-threshold.test.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/inventory-availability.test.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/inventory-management.test.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/ms2-pagination.test.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/navigation-deep-links.test.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "__tests__/order-contract-compatibility.test.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "__tests__/order-functional.test.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "__tests__/order-lifecycle-panel.test.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/order-lifecycle-service.test.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "__tests__/order-role-access.test.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "__tests__/role-capabilities.test.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/route-registry.test.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "__tests__/vehicle-form.test.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "__tests__/views-services-integration.test.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "docs/auditoria-integral/README.md",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "docs/auditoria-integral/cierre-fase-2-5.md",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "docs/auditoria-integral/decisiones-pendientes.md",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "docs/auditoria-integral/handoff-codex.md",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "docs/auditoria-integral/matriz-endpoints.md",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "docs/auditoria-integral/plan-validacion-qa.md",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "docs/auditoria-integral/propuesta-dependencias.md",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "docs/auditoria-integral/validacion-manual.md",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "jest.regression.config.cjs",
+    "previous_authors": [
+      "Victor Sepulveda",
+      "Victor Sepúlveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/__tests__/notifications.service.test.ts",
+    "previous_authors": [
+      "Juan",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/__tests__/orders.service.test.ts",
+    "previous_authors": [
+      "Juan",
+      "LeonardoPlaceres",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/__tests__/vehicles.service.test.ts",
+    "previous_authors": [
+      "Juan",
+      "LeonardoPlaceres",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/app/(admin)/ordenes/[id].tsx",
+    "previous_authors": [
+      "Juan",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/app/(admin)/ordenes/[id]/presupuesto.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/app/(admin)/ordenes/index.tsx",
+    "previous_authors": [
+      "JmonsalvezUct",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/app/(admin)/proveedores/[id].tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/app/(admin)/proveedores/index.tsx",
+    "previous_authors": [
+      "Juan",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/app/(admin)/repuestos.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "src/app/(admin)/repuestos/[id].tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "src/app/(cliente)/mis-ordenes/[id].tsx",
+    "previous_authors": [
+      "Juan",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/app/(cliente)/mis-vehiculos.tsx",
+    "previous_authors": [
+      "Juan",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/app/(mecanico)/ordenes-asignadas/[id].tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "src/app/(mecanico)/ordenes/[id]/presupuesto.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "src/components/auth/RoleGuard.tsx",
+    "previous_authors": [
+      "JmonsalvezUct",
+      "Victor Sepúlveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/components/budgets/BudgetDetailScreen.tsx",
+    "previous_authors": [
+      "JmonsalvezUct",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "src/components/budgets/BudgetManagementPanel.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/components/budgets/budget-draft.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/components/budgets/budget-edit-actions.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/components/inventory/PartManagement.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "src/components/layout/AppScreen.tsx",
+    "previous_authors": [
+      "JmonsalvezUct",
+      "Victor Sepulveda",
+      "Victor-AGSP"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "src/components/layout/BackButton.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/components/orders/OrderAdminTools.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "src/components/orders/OrderBudgetView.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/components/orders/OrderDetailScreen.tsx",
+    "previous_authors": [
+      "JmonsalvezUct",
+      "Juan",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/components/orders/OrderDetailView.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "src/components/orders/OrderLifecyclePanel.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "src/components/parts/SparePartListView.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/components/parts/SupplierDetailView.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/components/parts/SupplierListView.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/components/vehicles/VehicleDetailScreen.tsx",
+    "previous_authors": [
+      "JmonsalvezUct",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "src/components/vehicles/VehicleForm.tsx",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "src/components/vehicles/VehicleListView.tsx",
+    "previous_authors": [
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "src/constants/permissions.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/constants/route-registry.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/dto/inventory.dto.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/mappers/inventory.mapper.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/models/inventory.model.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "src/services/admin-dashboard.service.ts",
+    "previous_authors": [
+      "Juan",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "src/services/api/pagination.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/services/client-profile.service.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "A",
+    "file": "src/services/inventory.service.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "src/services/notifications.service.ts",
+    "previous_authors": [
+      "Juan",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "A",
+    "file": "src/services/order-lifecycle.service.ts",
+    "previous_authors": []
+  },
+  {
+    "change": "M",
+    "file": "src/services/orders.service.ts",
+    "previous_authors": [
+      "Juan",
+      "LeonardoPlaceres",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/services/parts.service.ts",
+    "previous_authors": [
+      "JmonsalvezUct",
+      "Juan",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/services/vehicles.service.ts",
+    "previous_authors": [
+      "JmonsalvezUct",
+      "Juan",
+      "LeonardoPlaceres",
+      "Victor Sepulveda"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "src/stores/authStore.ts",
+    "previous_authors": [
+      "JmonsalvezUct",
+      "Juan",
+      "Victor Sepúlveda",
+      "Victor-AGSP"
+    ]
+  },
+  {
+    "change": "M",
+    "file": "test-utils/test-utils.tsx",
+    "previous_authors": [
+      "Victor-AGSP"
+    ]
+  }
+]

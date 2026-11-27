@@ -1,0 +1,122 @@
+[
+  {
+    "path": "node_modules/@expo/cli",
+    "old": "58.1.21",
+    "new": "58.1.22"
+  },
+  {
+    "path": "node_modules/@expo/config",
+    "old": "58.0.12",
+    "new": "58.0.13"
+  },
+  {
+    "path": "node_modules/@expo/config-plugins",
+    "old": "58.0.13",
+    "new": "58.0.14"
+  },
+  {
+    "path": "node_modules/@expo/fingerprint",
+    "old": "0.21.10",
+    "new": "0.22.0"
+  },
+  {
+    "path": "node_modules/@expo/inline-modules",
+    "old": "0.2.10",
+    "new": "0.2.11"
+  },
+  {
+    "path": "node_modules/@expo/local-build-cache-provider",
+    "old": "58.0.12",
+    "new": "58.0.13"
+  },
+  {
+    "path": "node_modules/@expo/metro-config",
+    "old": "58.0.23",
+    "new": "58.0.24"
+  },
+  {
+    "path": "node_modules/@expo/metro-file-map",
+    "old": "58.0.6",
+    "new": "58.0.7"
+  },
+  {
+    "path": "node_modules/@expo/prebuild-config",
+    "old": "58.0.20",
+    "new": "58.0.21"
+  },
+  {
+    "path": "node_modules/@expo/router-server",
+    "old": "58.0.23",
+    "new": "58.0.24"
+  },
+  {
+    "path": "node_modules/@expo/ui",
+    "old": "58.0.29",
+    "new": "58.0.30"
+  },
+  {
+    "path": "node_modules/@expo/ws-tunnel",
+    "old": "2.0.1",
+    "new": "2.1.1"
+  },
+  {
+    "path": "node_modules/@react-native-masked-view/masked-view",
+    "old": "0.3.2",
+    "new": null
+  },
+  {
+    "path": "node_modules/agent-cli-detector",
+    "old": "0.1.7",
+    "new": "0.1.8"
+  },
+  {
+    "path": "node_modules/babel-preset-expo",
+    "old": "58.0.26",
+    "new": "58.0.27"
+  },
+  {
+    "path": "node_modules/expo",
+    "old": "58.0.26",
+    "new": "58.1.0"
+  },
+  {
+    "path": "node_modules/expo-file-system",
+    "old": "58.0.14",
+    "new": "58.0.15"
+  },
+  {
+    "path": "node_modules/expo-glass-effect",
+    "old": "58.0.5",
+    "new": "58.0.6"
+  },
+  {
+    "path": "node_modules/expo-image",
+    "old": "58.0.18",
+    "new": "58.0.19"
+  },
+  {
+    "path": "node_modules/expo-modules-core",
+    "old": "58.1.0",
+    "new": "58.2.0"
+  },
+  {
+    "path": "node_modules/expo-modules-jsi",
+    "old": "58.0.23",
+    "new": "58.0.24"
+  },
+  {
+    "path": "node_modules/expo-router",
+    "old": "58.0.32",
+    "new": "58.0.33"
+  },
+  {
+    "path": "node_modules/expo-splash-screen",
+    "old": "58.0.14",
+    "new": "58.0.15"
+  },
+  {
+    "path": "node_modules/jest-expo",
+    "old": "58.0.15",
+    "new": "58.0.16"
+  }
+]

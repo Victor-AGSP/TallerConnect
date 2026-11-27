@@ -1,0 +1,80 @@
+cambio,archivo,autores_anteriores
+M,__tests__/admin-query-states.test.tsx,Victor Sepulveda
+A,__tests__/auth-client-profile.test.ts,
+A,__tests__/budget-draft.test.ts,
+A,__tests__/budget-edit-actions.test.ts,
+A,__tests__/budget-parts-management.test.tsx,
+M,__tests__/budget-views-integration.test.tsx,Victor Sepulveda
+M,__tests__/evidence-role-visibility.test.tsx,Victor Sepulveda
+A,__tests__/hardcoded-threshold.test.ts,
+A,__tests__/inventory-availability.test.ts,
+A,__tests__/inventory-management.test.tsx,
+A,__tests__/ms2-pagination.test.ts,
+A,__tests__/navigation-deep-links.test.tsx,
+M,__tests__/order-contract-compatibility.test.tsx,Victor Sepulveda
+M,__tests__/order-functional.test.tsx,Victor Sepulveda
+A,__tests__/order-lifecycle-panel.test.tsx,
+A,__tests__/order-lifecycle-service.test.ts,
+M,__tests__/order-role-access.test.tsx,Victor Sepulveda
+A,__tests__/role-capabilities.test.tsx,
+A,__tests__/route-registry.test.ts,
+A,__tests__/vehicle-form.test.tsx,
+M,__tests__/views-services-integration.test.tsx,Victor Sepulveda
+A,docs/auditoria-integral/README.md,
+A,docs/auditoria-integral/cierre-fase-2-5.md,
+A,docs/auditoria-integral/decisiones-pendientes.md,
+A,docs/auditoria-integral/handoff-codex.md,
+A,docs/auditoria-integral/matriz-endpoints.md,
+A,docs/auditoria-integral/plan-validacion-qa.md,
+A,docs/auditoria-integral/propuesta-dependencias.md,
+A,docs/auditoria-integral/validacion-manual.md,
+M,jest.regression.config.cjs,Victor Sepulveda; Victor Sepúlveda
+M,src/__tests__/notifications.service.test.ts,Juan; Victor Sepulveda
+M,src/__tests__/orders.service.test.ts,Juan; LeonardoPlaceres; Victor Sepulveda
+M,src/__tests__/vehicles.service.test.ts,Juan; LeonardoPlaceres; Victor Sepulveda
+M,src/app/(admin)/ordenes/[id].tsx,Juan; Victor Sepulveda
+M,src/app/(admin)/ordenes/[id]/presupuesto.tsx,Victor Sepulveda
+M,src/app/(admin)/ordenes/index.tsx,JmonsalvezUct; Victor Sepulveda
+M,src/app/(admin)/proveedores/[id].tsx,Victor Sepulveda
+M,src/app/(admin)/proveedores/index.tsx,Juan; Victor Sepulveda
+M,src/app/(admin)/repuestos.tsx,Victor Sepulveda
+A,src/app/(admin)/repuestos/[id].tsx,
+M,src/app/(cliente)/mis-ordenes/[id].tsx,Juan; Victor Sepulveda
+M,src/app/(cliente)/mis-vehiculos.tsx,Juan; Victor Sepulveda
+M,src/app/(mecanico)/ordenes-asignadas/[id].tsx,Victor Sepulveda
+A,src/app/(mecanico)/ordenes/[id]/presupuesto.tsx,
+M,src/components/auth/RoleGuard.tsx,JmonsalvezUct; Victor Sepúlveda
+M,src/components/budgets/BudgetDetailScreen.tsx,JmonsalvezUct; Victor Sepulveda
+A,src/components/budgets/BudgetManagementPanel.tsx,
+A,src/components/budgets/budget-draft.ts,
+A,src/components/budgets/budget-edit-actions.ts,
+A,src/components/inventory/PartManagement.tsx,
+M,src/components/layout/AppScreen.tsx,JmonsalvezUct; Victor Sepulveda; Victor-AGSP
+A,src/components/layout/BackButton.tsx,
+A,src/components/orders/OrderAdminTools.tsx,
+M,src/components/orders/OrderBudgetView.tsx,Victor Sepulveda
+M,src/components/orders/OrderDetailScreen.tsx,JmonsalvezUct; Juan; Victor Sepulveda
+M,src/components/orders/OrderDetailView.tsx,Victor Sepulveda
+A,src/components/orders/OrderLifecyclePanel.tsx,
+M,src/components/parts/SparePartListView.tsx,Victor Sepulveda
+M,src/components/parts/SupplierDetailView.tsx,Victor Sepulveda
+M,src/components/parts/SupplierListView.tsx,Victor Sepulveda
+M,src/components/vehicles/VehicleDetailScreen.tsx,JmonsalvezUct; Victor Sepulveda
+A,src/components/vehicles/VehicleForm.tsx,
+M,src/components/vehicles/VehicleListView.tsx,Victor Sepulveda
+A,src/constants/permissions.ts,
+A,src/constants/route-registry.ts,
+A,src/dto/inventory.dto.ts,
+A,src/mappers/inventory.mapper.ts,
+A,src/models/inventory.model.ts,
+M,src/services/admin-dashboard.service.ts,Juan; Victor Sepulveda
+A,src/services/api/pagination.ts,
+A,src/services/client-profile.service.ts,
+A,src/services/inventory.service.ts,
+M,src/services/notifications.service.ts,Juan; Victor Sepulveda
+A,src/services/order-lifecycle.service.ts,
+M,src/services/orders.service.ts,Juan; LeonardoPlaceres; Victor Sepulveda
+M,src/services/parts.service.ts,JmonsalvezUct; Juan; Victor Sepulveda
+M,src/services/vehicles.service.ts,JmonsalvezUct; Juan; LeonardoPlaceres; Victor Sepulveda
+M,src/stores/authStore.ts,JmonsalvezUct; Juan; Victor Sepúlveda; Victor-AGSP
+M,test-utils/test-utils.tsx,Victor-AGSP

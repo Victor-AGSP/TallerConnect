@@ -1,0 +1,9 @@
+npm notice run tallerconnect@1.0.0 test:regression
+npm notice run jest --runInBand --config jest.regression.config.cjs --json --outputFile=/tmp/tc-codex-audit/evidence/victor-regression.json
+
+Test Suites: 67 passed, 67 total
+Tests:       1143 passed, 1143 total
+Snapshots:   0 total
+Time:        33.648 s
+Ran all test suites.
+Test results written to: ../evidence/victor-regression.json

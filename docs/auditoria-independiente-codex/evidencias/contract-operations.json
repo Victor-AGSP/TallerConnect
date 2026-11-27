@@ -1,0 +1,5490 @@
+[
+  {
+    "method": "get",
+    "path": "/",
+    "summary": "Indice",
+    "description": "Descripción de la Gateway y de los prefijos `/api/*` que enruta.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Successful Response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Response Indice  Get"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/health",
+    "summary": "Health",
+    "description": "El proceso de la Gateway está vivo (no consulta a los microservicios).",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "La Gateway está viva. No consulta a los microservicios, por eso responde 200 aunque MS1 o MS2 estén caídos.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object",
+              "title": "Response Health Api Health Get"
+            },
+            "examples": {
+              "gateway_viva": {
+                "summary": "La Gateway está viva",
+                "value": {
+                  "status": "ok",
+                  "servicio": "gateway"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/health/servicios",
+    "summary": "Health Servicios",
+    "description": "Estado de los cuatro microservicios (`/health/db` en paralelo).\n\n200 con `status: ok` si los cuatro responden; 503 con `status: degradado`\nsi alguno falla. El body no expone URLs internas.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Los cuatro microservicios respondieron a su health check dentro del timeout.",
+        "content": {
+          "application/json": {
+            "schema": {},
+            "examples": {
+              "servicios_ok": {
+                "summary": "Los cuatro microservicios responden",
+                "value": {
+                  "status": "ok",
+                  "gateway": "ok",
+                  "servicios": {
+                    "ms1_auth": {
+                      "estado": "ok",
+                      "latencia_ms": 3
+                    },
+                    "ms2_taller": {
+                      "estado": "ok",
+                      "latencia_ms": 4
+                    },
+                    "ms3_presupuestos": {
+                      "estado": "ok",
+                      "latencia_ms": 2
+                    },
+                    "ms4_evidencias": {
+                      "estado": "ok",
+                      "latencia_ms": 5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "Cache-Control": {
+            "description": "Los health checks no se cachean.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "no-store"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/health/servicios/{servicio}",
+    "summary": "Diagnostico Servicio",
+    "description": "Diagnóstico de un microservicio: proceso, base y (MS4) almacenamiento.\n\n`servicio` es el nombre público: `ms1_auth`, `ms2_taller`,\n`ms3_presupuestos` o `ms4_evidencias`. Las comprobaciones corren en\nparalelo, cada una con `GATEWAY_HEALTH_TIMEOUT_SECONDS`. El body nunca\nexpone URLs internas: el detalle de cada fallo queda en el log.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Todas las comprobaciones del servicio respondieron OK.",
+        "content": {
+          "application/json": {
+            "schema": {},
+            "examples": {
+              "diagnostico_ok": {
+                "summary": "MS4 con proceso, base y almacenamiento en orden",
+                "value": {
+                  "servicio": "ms4_evidencias",
+                  "descripcion": "Evidencia Multimedia",
+                  "estado": "ok",
+                  "comprobaciones": {
+                    "proceso": {
+                      "estado": "ok",
+                      "latencia_ms": 2
+                    },
+                    "base": {
+                      "estado": "ok",
+                      "latencia_ms": 6
+                    },
+                    "almacenamiento": {
+                      "estado": "ok",
+                      "latencia_ms": 11
+                    }
+                  },
+                  "prefijos": [
+                    "/api/evidencia",
+                    "/api/evidencias"
+                  ],
+                  "timeouts": {
+                    "conexion": 3.0,
+                    "lectura": 60.0,
+                    "escritura": 60.0,
+                    "health": 2.0
+                  },
+                  "comprobado_en": "2026-10-31T23:40:00+00:00"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "Cache-Control": {
+            "description": "Los health checks no se cachean.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "no-store"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/auth/register",
+    "summary": "Registrar cliente",
+    "description": "Crea una cuenta con rol Cliente, asignado en el servidor. No requiere autenticación.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/RegistroSolicitud"
+          },
+          "examples": {
+            "registro": {
+              "summary": "Body de registro (el rol lo asigna el servidor)",
+              "value": {
+                "email": "ana@correo.cl",
+                "password": "clave-segura-123",
+                "full_name": "Ana Pérez"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Usuario registrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UsuarioRespuesta"
+            },
+            "examples": {
+              "usuario_registrado": {
+                "summary": "Cliente creado con rol Cliente",
+                "value": {
+                  "id": 7,
+                  "email": "ana@correo.cl",
+                  "full_name": "Ana Pérez",
+                  "roles": [
+                    "cliente"
+                  ],
+                  "is_active": true
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/auth/login",
+    "summary": "Iniciar sesión",
+    "description": "Valida credenciales y devuelve el token de acceso. No requiere autenticación.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/LoginSolicitud"
+          },
+          "examples": {
+            "login": {
+              "summary": "Body de login",
+              "value": {
+                "email": "ana@correo.cl",
+                "password": "clave-segura-123"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Token de acceso y usuario.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TokenRespuesta"
+            },
+            "examples": {
+              "token": {
+                "summary": "Token de ejemplo (no es un JWT real)",
+                "description": "El `access_token` es ficticio: sirve para ver el formato, no habilita ninguna llamada.",
+                "value": {
+                  "access_token": "eyJhbGciOiJIUzI1NiJ9.ejemplo.firma",
+                  "token_type": "bearer",
+                  "user": {
+                    "id": 7,
+                    "email": "ana@correo.cl",
+                    "full_name": "Ana Pérez",
+                    "roles": [
+                      "cliente"
+                    ],
+                    "is_active": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/auth/me",
+    "summary": "Usuario actual",
+    "description": "Devuelve el usuario identificado por el token.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Usuario autenticado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UsuarioRespuesta"
+            },
+            "examples": {
+              "usuario": {
+                "summary": "Usuario del token",
+                "value": {
+                  "id": 7,
+                  "email": "ana@correo.cl",
+                  "full_name": "Ana Pérez",
+                  "roles": [
+                    "cliente"
+                  ],
+                  "is_active": true
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/notificaciones/dispositivos",
+    "summary": "Registrar mi dispositivo para push FCM",
+    "description": "Identidad desde JWT, token de registro FCM y plataforma. No devuelve el token. Repetirlo actualiza el registro (200); una cuenta que registra el mismo dispositivo pasa a ser su propietaria. Los avisos anteriores no se transfieren.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/DispositivoRegistrar"
+          },
+          "examples": {
+            "registro": {
+              "summary": "Token ficticio de pruebas",
+              "value": {
+                "token": "token-fcm-de-ejemplo-no-es-una-credencial-real",
+                "plataforma": "android"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Dispositivo propio registrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DispositivoRespuesta"
+            },
+            "examples": {
+              "dispositivo": {
+                "summary": "Dispositivo registrado sin exponer el token",
+                "value": {
+                  "dispositivo_id": "d42fbe85-5942-4dd7-81b3-f22a423a9980",
+                  "plataforma": "android",
+                  "activo": true,
+                  "creado_en": "2026-11-08T10:00:00Z",
+                  "actualizado_en": "2026-11-08T10:00:00Z"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      },
+      "201": {
+        "description": "Dispositivo propio registrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DispositivoRespuesta"
+            },
+            "examples": {
+              "dispositivo": {
+                "summary": "Dispositivo registrado sin exponer el token",
+                "value": {
+                  "dispositivo_id": "d42fbe85-5942-4dd7-81b3-f22a423a9980",
+                  "plataforma": "android",
+                  "activo": true,
+                  "creado_en": "2026-11-08T10:00:00Z",
+                  "actualizado_en": "2026-11-08T10:00:00Z"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/notificaciones/dispositivos",
+    "summary": "Listar mis dispositivos",
+    "description": "Solo registros propios, sin tokens ni claves. Paginado con `limite`/`desde`; el total viaja en `X-Total-Count`.",
+    "params": [
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Dispositivos propios.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DispositivoRespuesta"
+              }
+            },
+            "examples": {
+              "propios": {
+                "summary": "Dispositivos propios",
+                "value": [
+                  {
+                    "dispositivo_id": "d42fbe85-5942-4dd7-81b3-f22a423a9980",
+                    "plataforma": "android",
+                    "activo": true,
+                    "creado_en": "2026-11-08T10:00:00Z",
+                    "actualizado_en": "2026-11-08T10:00:00Z"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "delete",
+    "path": "/api/notificaciones/dispositivos/{dispositivo_id}",
+    "summary": "Desactivar mi dispositivo",
+    "description": "Baja lógica idempotente; se conserva el historial de intentos. Un registro ajeno devuelve 404.",
+    "params": [],
+    "request": null,
+    "success": {
+      "204": {
+        "description": "Dispositivo desactivado.",
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/notificaciones/{notificacion_id}/entregas",
+    "summary": "Consultar mis intentos de correo y push",
+    "description": "Solo el destinatario del aviso. Aceptada significa aceptación por SMTP/FCM, no lectura por la persona. Un reintento no vuelve a enviar canales ya aceptados ni duplica el aviso lógico.",
+    "params": [
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Estado e intentos de los canales.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/EntregaRespuesta"
+              }
+            },
+            "examples": {
+              "canales": {
+                "summary": "El aviso existe; falta proveedor de correo",
+                "value": [
+                  {
+                    "entrega_id": 1,
+                    "canal": "correo",
+                    "estado": "sin_configuracion",
+                    "intentos": 1,
+                    "aceptada_en": null,
+                    "ultimo_error": "proveedor_no_configurado",
+                    "intentos_registrados": [
+                      {
+                        "numero": 1,
+                        "iniciado_en": "2026-11-08T10:00:00Z",
+                        "finalizado_en": "2026-11-08T10:00:01Z",
+                        "resultado": "sin_configuracion",
+                        "codigo_error": "proveedor_no_configurado"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/notificaciones/{notificacion_id}/reintentos",
+    "summary": "Reintentar canales fallidos de mi aviso",
+    "description": "Solo el destinatario del aviso. Aceptada significa aceptación por SMTP/FCM, no lectura por la persona. Un reintento no vuelve a enviar canales ya aceptados ni duplica el aviso lógico.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Estado e intentos de los canales.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/EntregaRespuesta"
+              }
+            },
+            "examples": {
+              "canales": {
+                "summary": "El aviso existe; falta proveedor de correo",
+                "value": [
+                  {
+                    "entrega_id": 1,
+                    "canal": "correo",
+                    "estado": "sin_configuracion",
+                    "intentos": 1,
+                    "aceptada_en": null,
+                    "ultimo_error": "proveedor_no_configurado",
+                    "intentos_registrados": [
+                      {
+                        "numero": 1,
+                        "iniciado_en": "2026-11-08T10:00:00Z",
+                        "finalizado_en": "2026-11-08T10:00:01Z",
+                        "resultado": "sin_configuracion",
+                        "codigo_error": "proveedor_no_configurado"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "patch",
+    "path": "/api/notificaciones/leer-todas",
+    "summary": "Marcar todos mis avisos como leídos",
+    "description": "Solo la bandeja propia. Conserva la fecha de la primera lectura ante reintentos.",
+    "params": [],
+    "request": null,
+    "success": {
+      "204": {
+        "description": "Avisos propios marcados como leídos.",
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "patch",
+    "path": "/api/notificaciones/{notificacion_id}/leer",
+    "summary": "Marcar un aviso propio como leído",
+    "description": "Idempotente. Un aviso inexistente o ajeno devuelve 404.",
+    "params": [],
+    "request": null,
+    "success": {
+      "204": {
+        "description": "Aviso marcado como leído.",
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/notificaciones",
+    "summary": "Consultar mis notificaciones",
+    "description": "Devuelve la bandeja del usuario autenticado, ordenada de más reciente a más antigua. Cada usuario solo puede ver sus propias notificaciones.",
+    "params": [
+      "solo_no_leidas",
+      "limite",
+      "offset"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Notificaciones del usuario.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/NotificacionRespuesta"
+              }
+            },
+            "examples": {
+              "bandeja_vacia": {
+                "summary": "Sin notificaciones",
+                "description": "La bandeja aún no contiene avisos.",
+                "value": []
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Notificaciones-Total": {
+            "description": "Total de avisos propios que cumplen el filtro, antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "X-Notificaciones-No-Leidas": {
+            "description": "Total de avisos propios sin leer, antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/inventario/ordenes/{orden_id}/disponibilidad",
+    "summary": "Confirmar disponibilidad y reservar repuestos",
+    "description": "Solo Administrador. MS3 reserva las unidades enteras del alcance aprobado si el stock libre las cubre, descontando compromisos de otras órdenes. Luego coordina con MS2 el cambio auditado a En reparación. Una respuesta 503 indica que la reserva quedó persistida y se debe repetir la misma operación para confirmar su aplicación.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Reserva confirmada y transición aplicada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DisponibilidadRepuestosRespuesta"
+            },
+            "examples": {
+              "reserva_confirmada": {
+                "summary": "Reserva confirmada",
+                "description": "El presupuesto aprobado quedó reservado y la orden inició su reparación.",
+                "value": {
+                  "clave_operacion": "disp:31:4",
+                  "orden_id": 31,
+                  "version_presupuesto": 4,
+                  "repuestos": [
+                    {
+                      "repuesto_id": 8,
+                      "cantidad": 2
+                    }
+                  ],
+                  "aplicacion_confirmada": true
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/inventario/ordenes/{orden_id}/disponibilidad",
+    "summary": "Validar el stock para lo que falta usar en una orden",
+    "description": "Requerido = repuestos de la versión aprobada vigente − lo ya consumido por la orden. Sirve para saber si una orden en 'Esperando repuestos' ya puede continuar.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Validar el stock para lo que falta usar en una orden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoDisponibilidad"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "orden_id": 31,
+                  "disponible": false,
+                  "repuestos": [
+                    {
+                      "repuesto_id": 12,
+                      "nombre": "Pastillas de freno delanteras",
+                      "proveedor_nombre": "Repuestos del Sur",
+                      "requerido": 4,
+                      "stock": 8,
+                      "reservado_para_orden": 0,
+                      "comprometido_otras_ordenes": 5,
+                      "disponible": 3,
+                      "alcanza": false,
+                      "faltan": 1
+                    }
+                  ],
+                  "presupuesto_id": 7,
+                  "version": 1
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/clientes/perfil",
+    "summary": "Preparar mi perfil Cliente",
+    "description": "Crea el perfil Cliente de MS2 del usuario autenticado si todavía no existe. Es el paso que sigue al registro público y al login: sin él, vehículos responde 404. Es idempotente: repetirlo o hacerlo en paralelo deja un único perfil (`201` si esta llamada lo creó, `200` si ya existía). La identidad sale del JWT; el body no admite `usuario_id` ni roles. Nunca sobrescribe el teléfono guardado.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/PerfilClientePreparar"
+          },
+          "examples": {
+            "con_telefono": {
+              "summary": "Preparar el perfil con teléfono de contacto",
+              "value": {
+                "telefono": "+56 9 1234 5678"
+              }
+            },
+            "sin_datos": {
+              "summary": "Preparar el perfil sin teléfono (reintento tras login)",
+              "value": {}
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Perfil creado por esta llamada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PerfilClienteRespuesta"
+            },
+            "examples": {
+              "perfil_creado": {
+                "summary": "Perfil creado por esta llamada",
+                "value": {
+                  "cliente_id": 7,
+                  "usuario_id": 42,
+                  "telefono": "+56 9 1234 5678"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      },
+      "200": {
+        "description": "El perfil ya existía; se devuelve sin cambios.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PerfilClienteRespuesta"
+            },
+            "examples": {
+              "perfil_existente": {
+                "summary": "El perfil ya existía; se devuelve sin cambios",
+                "value": {
+                  "cliente_id": 7,
+                  "usuario_id": 42,
+                  "telefono": "+56 9 1234 5678"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/clientes/perfil",
+    "summary": "Consultar mi perfil Cliente",
+    "description": "Devuelve el perfil Cliente de MS2 del usuario autenticado. Solo consulta: si aún no fue preparado responde 404 y no lo crea.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Perfil Cliente del usuario.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PerfilClienteRespuesta"
+            },
+            "examples": {
+              "perfil": {
+                "summary": "Perfil Cliente del usuario autenticado",
+                "value": {
+                  "cliente_id": 7,
+                  "usuario_id": 42,
+                  "telefono": "+56 9 1234 5678"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/vehiculos",
+    "summary": "Registrar un vehículo",
+    "description": "Registra un vehículo para el cliente autenticado. La patente es obligatoria, no vacía y única; no se impone un formato ni un largo funcional específico.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/VehiculoCrear"
+          },
+          "examples": {
+            "vehiculo": {
+              "summary": "Body de registro de vehículo",
+              "value": {
+                "patente": "AB1234",
+                "marca": "Toyota",
+                "modelo": "Corolla",
+                "anio": 2018,
+                "kilometraje": 45000
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Vehículo registrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/VehiculoRespuesta"
+            },
+            "examples": {
+              "vehiculo_registrado": {
+                "summary": "Vehículo del cliente autenticado",
+                "value": {
+                  "vehiculo_id": 12,
+                  "cliente_id": 7,
+                  "patente": "AB1234",
+                  "marca": "Toyota",
+                  "modelo": "Corolla",
+                  "anio": 2018,
+                  "kilometraje": 45000
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/vehiculos",
+    "summary": "Listar vehículos",
+    "description": "Administrador lista todos los vehículos del taller; Cliente lista los suyos. Un Mecánico recibe 403 y usa /api/vehiculos/asignados.",
+    "params": [
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Lista de vehículos.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/VehiculoRespuesta"
+              }
+            },
+            "examples": {
+              "lista": {
+                "summary": "Lista con un vehículo del cliente",
+                "value": [
+                  {
+                    "vehiculo_id": 12,
+                    "cliente_id": 7,
+                    "patente": "AB1234",
+                    "marca": "Toyota",
+                    "modelo": "Corolla",
+                    "anio": 2018,
+                    "kilometraje": 45000
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/vehiculos/asignados",
+    "summary": "Listar vehículos asignados al mecánico",
+    "description": "Solo un Mecánico lista los vehículos con órdenes de trabajo que tiene asignadas.",
+    "params": [
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Lista de vehículos asignados (sin duplicados).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/VehiculoRespuesta"
+              }
+            },
+            "examples": {
+              "lista_asignados": {
+                "summary": "Lista con un vehículo asignado al mecánico",
+                "value": [
+                  {
+                    "vehiculo_id": 12,
+                    "cliente_id": 7,
+                    "patente": "AB1234",
+                    "marca": "Toyota",
+                    "modelo": "Corolla",
+                    "anio": 2018,
+                    "kilometraje": 45000
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/vehiculos/{vehiculo_id}",
+    "summary": "Consultar un vehículo",
+    "description": "Devuelve un vehículo según el rol: Cliente solo el propio, Administrador cualquiera del taller y Mecánico solo los que tiene asignados.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Vehículo encontrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/VehiculoRespuesta"
+            },
+            "examples": {
+              "vehiculo": {
+                "summary": "Vehículo consultado",
+                "value": {
+                  "vehiculo_id": 12,
+                  "cliente_id": 7,
+                  "patente": "AB1234",
+                  "marca": "Toyota",
+                  "modelo": "Corolla",
+                  "anio": 2018,
+                  "kilometraje": 45000
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "patch",
+    "path": "/api/vehiculos/{vehiculo_id}",
+    "summary": "Actualizar parcialmente un vehículo",
+    "description": "Modifica uno o más campos de un vehículo del cliente autenticado (enviar al menos uno). La patente y el propietario son inmutables.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/VehiculoActualizar"
+          },
+          "examples": {
+            "actualizacion_parcial": {
+              "summary": "Body de actualización parcial (al menos un campo)",
+              "value": {
+                "modelo": "Corolla Cross"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Vehículo actualizado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/VehiculoRespuesta"
+            },
+            "examples": {
+              "vehiculo_actualizado": {
+                "summary": "Vehículo con el campo modificado",
+                "value": {
+                  "vehiculo_id": 12,
+                  "cliente_id": 7,
+                  "patente": "AB1234",
+                  "marca": "Toyota",
+                  "modelo": "Corolla Cross",
+                  "anio": 2018,
+                  "kilometraje": 45000
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes/nuevas-atenciones",
+    "summary": "Listar solicitudes de nueva atención visibles",
+    "description": "Cliente ve las propias; Administrador todas, incluso multirrol. Mecánico sin esos roles recibe 403. Orden descendente por fecha e ID. Una lista vacía devuelve 200. No crea órdenes ni consume cupo.",
+    "params": [
+      "situacion",
+      "orden_cancelada_id",
+      "orden_generada_id",
+      "limit",
+      "offset"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Página de solicitudes visibles.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudesNuevaAtencionRespuesta"
+            },
+            "examples": {
+              "pagina": {
+                "summary": "Solicitudes visibles",
+                "value": {
+                  "items": [
+                    {
+                      "solicitud_id": 9,
+                      "orden_cancelada_id": 31,
+                      "vehiculo_id": 12,
+                      "cliente_usuario_id": 7,
+                      "descripcion": "Revisar frenos nuevamente",
+                      "solicitada_en": "2026-11-08T10:00:00Z",
+                      "situacion": "pendiente",
+                      "respuesta": null,
+                      "revisor_id": null,
+                      "revisada_en": null,
+                      "orden_generada_id": null
+                    }
+                  ],
+                  "total": 1,
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes/nuevas-atenciones/{solicitud_id}",
+    "summary": "Consultar una solicitud de nueva atención visible",
+    "description": "Cliente propietario o Administrador. Inexistente y ajena responden el mismo 404.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Solicitud visible.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudNuevaAtencionRespuesta"
+            },
+            "examples": {
+              "solicitud": {
+                "summary": "Solicitud visible",
+                "value": {
+                  "solicitud_id": 9,
+                  "orden_cancelada_id": 31,
+                  "vehiculo_id": 12,
+                  "cliente_usuario_id": 7,
+                  "descripcion": "Revisar frenos nuevamente",
+                  "solicitada_en": "2026-11-08T10:00:00Z",
+                  "situacion": "pendiente",
+                  "respuesta": null,
+                  "revisor_id": null,
+                  "revisada_en": null,
+                  "orden_generada_id": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/nuevas-atenciones/{solicitud_id}/revision",
+    "summary": "Confirmar revisión administrativa de nueva atención",
+    "description": "Solo Administrador, incluida autorrevisión multirrol. Respuesta recortada y no vacía. Identidad del JWT, fecha del servidor. Una revisión confirmada no se edita; repetir exactamente decisión y respuesta devuelve la original. Guarda un evento de aviso junto con la revisión; un fallo de MS1 no la revierte.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/RevisionNuevaAtencionSolicitud"
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Revisión confirmada o repetición idéntica.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudNuevaAtencionRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/nuevas-atenciones/{solicitud_id}/orden",
+    "summary": "Generar orden vinculada a solicitud aceptada",
+    "description": "Administrador, body vacío obligatorio. Crea una orden Recibido sin mecánico y su vínculo en una sola transacción. Aplica una orden activa por vehículo; reutiliza el ingreso abierto o valida cupo para uno nuevo. Repetir devuelve la asociación existente y la orden en su estado actual. No reabre el antecedente. El rechazo de cupo se audita aparte después del rollback.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/GeneracionNuevaAtencionSolicitud"
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Orden y vínculo creados.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GeneracionNuevaAtencionRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      },
+      "200": {
+        "description": "Asociación ya existente; no se crea otra orden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GeneracionNuevaAtencionRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/{orden_id}/nueva-atencion",
+    "summary": "Solicitar nueva atención de una orden cancelada propia",
+    "description": "Cliente propietario, incluso multirrol. Descripción recortada, no vacía, máximo 2000 caracteres. 201 al crear; 200 si ya hay una pendiente con la misma descripción. 409 si el antecedente no está Cancelado o existe otra pendiente/aceptada, aunque ya haya generado orden. Un rechazo permite otra solicitud conservando la anterior. No exige devolución previa, no reserva hora y no crea orden, ingreso ni validación de cupo.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/NuevaAtencionSolicitud"
+          },
+          "examples": {
+            "solicitud": {
+              "summary": "Nueva atención",
+              "value": {
+                "descripcion": "Revisar frenos nuevamente"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Solicitud creada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudNuevaAtencionRespuesta"
+            },
+            "examples": {
+              "pendiente": {
+                "summary": "Solicitud pendiente",
+                "value": {
+                  "solicitud_id": 9,
+                  "orden_cancelada_id": 31,
+                  "vehiculo_id": 12,
+                  "cliente_usuario_id": 7,
+                  "descripcion": "Revisar frenos nuevamente",
+                  "solicitada_en": "2026-11-08T10:00:00Z",
+                  "situacion": "pendiente",
+                  "respuesta": null,
+                  "revisor_id": null,
+                  "revisada_en": null,
+                  "orden_generada_id": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      },
+      "200": {
+        "description": "Pendiente idéntica ya registrada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudNuevaAtencionRespuesta"
+            },
+            "examples": {
+              "pendiente": {
+                "summary": "Solicitud pendiente",
+                "value": {
+                  "solicitud_id": 9,
+                  "orden_cancelada_id": 31,
+                  "vehiculo_id": 12,
+                  "cliente_usuario_id": 7,
+                  "descripcion": "Revisar frenos nuevamente",
+                  "solicitada_en": "2026-11-08T10:00:00Z",
+                  "situacion": "pendiente",
+                  "respuesta": null,
+                  "revisor_id": null,
+                  "revisada_en": null,
+                  "orden_generada_id": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes",
+    "summary": "Crear una orden de trabajo",
+    "description": "Solo un Administrador crea la orden para un vehículo registrado. Si no hay un ingreso abierto, valida el cupo diario antes de crearlo; reutilizar un ingreso abierto no consume otro cupo. La orden comienza en Recibido y puede quedar sin mecánico. Solo se permite una orden activa por vehículo (estado distinto de Entregado o Cancelado). Si ya existe una, responde 409 con su número sin crear ingreso, orden, historial ni validación de cupo.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/OrdenCrear"
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Orden creada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OrdenRespuesta"
+            },
+            "examples": {
+              "recibido": {
+                "summary": "Recibido, sin mecánico",
+                "value": {
+                  "orden_id": 31,
+                  "vehiculo_id": 12,
+                  "ingreso_id": 18,
+                  "estado_codigo": 1,
+                  "mecanico_actual_id": null,
+                  "creado_por_id": 99,
+                  "creado_en": "2026-09-28T10:30:00-03:00",
+                  "actualizado_en": "2026-09-28T10:30:00-03:00",
+                  "devuelto_en": null,
+                  "devuelto_por_id": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes",
+    "summary": "Listar órdenes visibles",
+    "description": "Administrador ve todas; Cliente ve las asociadas a sus vehículos; Mecánico ve las que tiene asignadas. En un usuario multirol se unen sus alcances, y Administrador mantiene visibilidad global.",
+    "params": [
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Lista de órdenes visibles.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/OrdenRespuesta"
+              }
+            },
+            "examples": {
+              "ordenes_visibles": {
+                "summary": "Órdenes visibles en distintos estados",
+                "value": [
+                  {
+                    "orden_id": 31,
+                    "vehiculo_id": 12,
+                    "ingreso_id": 18,
+                    "estado_codigo": 1,
+                    "mecanico_actual_id": null,
+                    "creado_por_id": 99,
+                    "creado_en": "2026-09-28T10:30:00-03:00",
+                    "actualizado_en": "2026-09-28T10:30:00-03:00",
+                    "devuelto_en": null,
+                    "devuelto_por_id": null
+                  },
+                  {
+                    "orden_id": 32,
+                    "vehiculo_id": 12,
+                    "ingreso_id": 18,
+                    "estado_codigo": 2,
+                    "mecanico_actual_id": 50,
+                    "creado_por_id": 99,
+                    "creado_en": "2026-09-28T10:30:00-03:00",
+                    "actualizado_en": "2026-09-28T11:00:00-03:00",
+                    "devuelto_en": null,
+                    "devuelto_por_id": null
+                  }
+                ]
+              },
+              "sin_ordenes": {
+                "summary": "Sin órdenes visibles",
+                "value": []
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes/{orden_id}",
+    "summary": "Consultar una orden visible",
+    "description": "Aplica la misma visibilidad del listado. Una orden inexistente o ajena responde 404 sin revelar su existencia.",
+    "params": [
+      "solo_propietario"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Orden encontrada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OrdenRespuesta"
+            },
+            "examples": {
+              "recibido": {
+                "summary": "Recibido, sin mecánico",
+                "value": {
+                  "orden_id": 31,
+                  "vehiculo_id": 12,
+                  "ingreso_id": 18,
+                  "estado_codigo": 1,
+                  "mecanico_actual_id": null,
+                  "creado_por_id": 99,
+                  "creado_en": "2026-09-28T10:30:00-03:00",
+                  "actualizado_en": "2026-09-28T10:30:00-03:00",
+                  "devuelto_en": null,
+                  "devuelto_por_id": null
+                }
+              },
+              "esperando_diagnostico": {
+                "summary": "Esperando diagnóstico, con mecánico",
+                "value": {
+                  "orden_id": 31,
+                  "vehiculo_id": 12,
+                  "ingreso_id": 18,
+                  "estado_codigo": 2,
+                  "mecanico_actual_id": 50,
+                  "creado_por_id": 99,
+                  "creado_en": "2026-09-28T10:30:00-03:00",
+                  "actualizado_en": "2026-09-28T11:00:00-03:00",
+                  "devuelto_en": null,
+                  "devuelto_por_id": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Orden-Propiedad-Verificada": {
+            "description": "Solo con solo_propietario=true y propiedad confirmada por MS2.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "put",
+    "path": "/api/ordenes/{orden_id}/mecanico",
+    "summary": "Asignar o reasignar el mecánico responsable",
+    "description": "Solo un Administrador asigna o reasigna. La primera asignación cambia Recibido a Esperando diagnóstico y registra los historiales de asignación y estado. Una reasignación conserva el estado; Entregado y Cancelado rechazan la operación. MS2 consulta MS1 con el JWT del Administrador: el destino debe existir, estar activo y tener rol Mecánico (422 en otro caso). Si MS1 no permite validarlo, responde 503 sin guardar cambios.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/AsignacionMecanicoActualizar"
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Responsable actualizado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OrdenRespuesta"
+            },
+            "examples": {
+              "primera_asignacion": {
+                "summary": "Esperando diagnóstico, con mecánico",
+                "value": {
+                  "orden_id": 31,
+                  "vehiculo_id": 12,
+                  "ingreso_id": 18,
+                  "estado_codigo": 2,
+                  "mecanico_actual_id": 50,
+                  "creado_por_id": 99,
+                  "creado_en": "2026-09-28T10:30:00-03:00",
+                  "actualizado_en": "2026-09-28T11:00:00-03:00",
+                  "devuelto_en": null,
+                  "devuelto_por_id": null
+                }
+              },
+              "reasignacion": {
+                "summary": "Reasignación que conserva Esperando diagnóstico",
+                "value": {
+                  "orden_id": 31,
+                  "vehiculo_id": 12,
+                  "ingreso_id": 18,
+                  "estado_codigo": 2,
+                  "mecanico_actual_id": 51,
+                  "creado_por_id": 99,
+                  "creado_en": "2026-09-28T10:30:00-03:00",
+                  "actualizado_en": "2026-09-28T11:00:00-03:00",
+                  "devuelto_en": null,
+                  "devuelto_por_id": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes/configuracion/capacidad/mecanicos",
+    "summary": "Consultar la capacidad máxima por mecánico",
+    "description": "Solo Administrador. Devuelve el máximo configurado y, si se redujo por debajo del uso actual, informa los mecánicos que superan el nuevo límite. Un valor nulo indica que aún no se ha configurado capacidad.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Configuración de capacidad.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CapacidadMecanicoRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "put",
+    "path": "/api/ordenes/configuracion/capacidad/mecanicos",
+    "summary": "Configurar el máximo de órdenes activas por mecánico",
+    "description": "Solo Administrador. El valor debe ser un entero positivo. Cada cambio guarda el valor anterior y el nuevo, el actor y la fecha. Si hay mecánicos sobre el nuevo límite, se informan sin cancelar ni desasignar órdenes existentes.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/CapacidadMecanicoActualizar"
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Configuración actualizada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CapacidadMecanicoRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes/configuracion/capacidad/ingresos-diarios",
+    "summary": "Consultar el cupo diario de ingresos físicos",
+    "description": "Solo Administrador. Devuelve el límite y el número de ingresos físicos de la jornada local actual. Cuenta nuevas estancias, no órdenes que reutilizan un ingreso abierto.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Cupo diario y uso de la jornada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CupoDiarioIngresosRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "put",
+    "path": "/api/ordenes/configuracion/capacidad/ingresos-diarios",
+    "summary": "Configurar el máximo diario de ingresos físicos",
+    "description": "Solo Administrador. El máximo debe ser un entero positivo. Se auditan valor anterior, nuevo, administrador y fecha. Si la jornada ya supera el límite reducido, se informa sin eliminar ingresos; se bloquean nuevos ingresos físicos.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/CupoDiarioIngresosActualizar"
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Cupo diario actualizado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CupoDiarioIngresosRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes/vehiculo/{vehiculo_id}/historial",
+    "summary": "Consultar historial paginado de órdenes por vehículo",
+    "description": "Filtro en MS2 por vehículo y página ordenada por creación descendente, con ID descendente como desempate. Administrador ve todas; Cliente solo un vehículo propio; Mecánico solo sus órdenes actualmente asignadas. Un vehículo visible sin órdenes devuelve items vacío y total 0.",
+    "params": [
+      "limit",
+      "offset"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Página del historial del vehículo.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HistorialOrdenesVehiculoRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes/{orden_id}/historial",
+    "summary": "Consultar el historial de estados de una orden",
+    "description": "Devuelve todos los registros por fecha/hora e identificador ascendente, con el actor, origen y observación. Aplica la misma visibilidad del detalle: Administrador ve todas; Cliente sus vehículos; Mecánico sus órdenes asignadas; multirol combina los alcances. Una orden inexistente o ajena responde 404; una visible sin registros devuelve [].",
+    "params": [
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Historial de estados.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/HistorialEstadoRespuesta"
+              }
+            },
+            "examples": {
+              "con_historial": {
+                "summary": "Dos transiciones registradas",
+                "value": [
+                  {
+                    "historial_id": 41,
+                    "orden_id": 31,
+                    "estado_anterior": 1,
+                    "estado_nuevo": 2,
+                    "actor_usuario_id": 50,
+                    "origen": "usuario",
+                    "fecha_hora": "2026-09-28T11:00:00-03:00",
+                    "observacion": "Inicia evaluación técnica"
+                  },
+                  {
+                    "historial_id": 42,
+                    "orden_id": 31,
+                    "estado_anterior": 2,
+                    "estado_nuevo": 3,
+                    "actor_usuario_id": 50,
+                    "origen": "usuario",
+                    "fecha_hora": "2026-09-28T12:15:00-03:00",
+                    "observacion": null
+                  }
+                ]
+              },
+              "sin_cambios": {
+                "summary": "Orden sin transiciones",
+                "value": []
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes/{orden_id}/bitacora",
+    "summary": "Consultar la bitácora de trabajo de una orden",
+    "description": "Devuelve todos los registros por fecha/hora e identificador ascendente, con el autor, el tipo (observación o acción), el texto y los repuestos utilizados. Aplica la misma visibilidad del detalle: Administrador ve todas; Cliente sus vehículos; Mecánico sus órdenes asignadas; multirol combina los alcances. Una orden inexistente o ajena responde 404; una visible sin registros devuelve [].",
+    "params": [
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Bitácora de trabajo de la orden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/BitacoraRespuesta"
+              }
+            },
+            "examples": {
+              "bitacora": {
+                "summary": "Bitácora con una observación y una acción",
+                "value": [
+                  {
+                    "bitacora_id": 76,
+                    "orden_id": 31,
+                    "autor_usuario_id": 50,
+                    "tipo": "observacion",
+                    "descripcion": "Ruido al frenar en el eje delantero",
+                    "creado_en": "2026-09-28T11:40:00-03:00",
+                    "repuestos": []
+                  },
+                  {
+                    "bitacora_id": 77,
+                    "orden_id": 31,
+                    "autor_usuario_id": 50,
+                    "tipo": "accion",
+                    "descripcion": "Se reemplazaron las pastillas delanteras",
+                    "creado_en": "2026-09-28T12:15:00-03:00",
+                    "repuestos": [
+                      {
+                        "nombre": "Pastillas de freno",
+                        "cantidad": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              "sin_registros": {
+                "summary": "Orden visible sin registros",
+                "value": []
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/{orden_id}/bitacora",
+    "summary": "Registrar una observación o acción en la bitácora",
+    "description": "Registra lo que el mecánico observa o ejecuta sobre una orden sin cambiar su estado. Una observación es una nota libre; una acción puede declarar los repuestos utilizados (texto libre y cantidad). Solo el mecánico asignado o un administrador pueden registrarla. No acepta estado, actor ni fecha en el cuerpo.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/BitacoraCrear"
+          },
+          "examples": {
+            "accion": {
+              "summary": "Acción con repuestos utilizados",
+              "value": {
+                "tipo": "accion",
+                "descripcion": "Se reemplazaron las pastillas delanteras",
+                "repuestos": [
+                  {
+                    "nombre": "Pastillas de freno",
+                    "cantidad": 2
+                  }
+                ]
+              }
+            },
+            "observacion": {
+              "summary": "Observación sin repuestos",
+              "value": {
+                "tipo": "observacion",
+                "descripcion": "Ruido al frenar en el eje delantero"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Entrada registrada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BitacoraRespuesta"
+            },
+            "examples": {
+              "registrada": {
+                "summary": "Entrada registrada por el mecánico asignado",
+                "value": {
+                  "bitacora_id": 77,
+                  "orden_id": 31,
+                  "autor_usuario_id": 50,
+                  "tipo": "accion",
+                  "descripcion": "Se reemplazaron las pastillas delanteras",
+                  "creado_en": "2026-09-28T12:15:00-03:00",
+                  "repuestos": [
+                    {
+                      "nombre": "Pastillas de freno",
+                      "cantidad": 2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "patch",
+    "path": "/api/ordenes/{orden_id}/estado",
+    "summary": "Cambiar el estado de una orden",
+    "description": "Cambia el estado validando rol, catálogo oficial y transición declarada por el dominio. La primera asignación (1 → 2) requiere PUT /api/ordenes/{orden_id}/mecanico; el envío inicial (2 → 3) requiere POST /api/presupuestos/{presupuesto_id}/versiones/{numero}/envio, que coordina la aplicación con MS2; la primera decisión (3 → 4/5/8) requiere POST /api/ordenes/{orden_id}/decisiones-presupuesto con una decisión verificada de MS3. El PATCH directo responde 409 para esos pares, también para usuarios multirrol. Bloquea además 4 → 5 hasta verificar disponibilidad, 6 → 7 hasta registrar la entrega y cualquier destino Cancelado genérico; bloquearlos no implementa esos flujos. Solo permite 5 → 6 al Mecánico asignado; devuelve 403 a otros actores. Esa operación todavía no acredita que el trabajo autorizado haya terminado. Entregado y Cancelado son terminales. Pasar a Cancelado exige un motivo no vacío; en otros destinos es opcional. Los rechazos no modifican estado ni historial y el cambio permitido guarda ambos en la misma transacción local.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/CambioEstadoSolicitud"
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Orden con su nuevo estado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OrdenRespuesta"
+            },
+            "examples": {
+              "esperando_diagnostico": {
+                "summary": "Recibido a Esperando diagnóstico",
+                "value": {
+                  "orden_id": 31,
+                  "vehiculo_id": 12,
+                  "ingreso_id": 18,
+                  "estado_codigo": 2,
+                  "mecanico_actual_id": 50,
+                  "creado_por_id": 99,
+                  "creado_en": "2026-09-28T10:30:00-03:00",
+                  "actualizado_en": "2026-09-28T11:00:00-03:00",
+                  "devuelto_en": null,
+                  "devuelto_por_id": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/{orden_id}/entrega",
+    "summary": "Registrar la entrega física de una orden lista",
+    "description": "Cierra el ciclo normal (6 → 7): registra la fecha de entrega y la identidad que la autorizó, y cierra el ingreso físico en la misma transacción. Solo el Administrador puede invocarla y reemplaza al PATCH directo 6 → 7, que responde 409. Repetir una entrega válida devuelve el registro original sin duplicar historial. Otro estado responde 409; una entrega histórica sin auditoría completa responde 500. No se corrigen automáticamente fechas de salida históricas desconocidas.",
+    "params": [],
+    "request": {
+      "required": false,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/EntregaSolicitud"
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Orden entregada; un reintento conserva la entrega original.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/EntregaOrdenRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/{orden_id}/devolucion",
+    "summary": "Registrar la devolución física de una orden cancelada",
+    "description": "Solo Administrador. Body vacío obligatorio. Conserva Cancelado y registra fecha del servidor y responsable del JWT. Cierra el ingreso en la misma transacción sin agregar historial de estado. Repetir conserva los datos originales. Rechaza con 409 si otra orden del ingreso sigue activa o el ingreso ya está cerrado.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/DevolucionSolicitud"
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Devolución registrada; un reintento conserva la original.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DevolucionOrdenRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/{orden_id}/cancelacion",
+    "summary": "Solicitar la cancelación administrativa de una orden",
+    "description": "El Cliente propietario registra un motivo auditable sin cambiar el estado. Un Administrador debe revisar y confirmar por la operación específica. MS2 verifica en MS3 que no exista una aprobación inicial. Repetir el mismo motivo devuelve la solicitud pendiente existente.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/CancelacionClienteSolicitud"
+          },
+          "examples": {
+            "solicitud": {
+              "summary": "Motivo de la solicitud del cliente",
+              "value": {
+                "motivo": "El cliente no continuará"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Solicitud pendiente de revisión.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudCancelacionRespuesta"
+            },
+            "examples": {
+              "solicitud_creada": {
+                "summary": "Solicitud pendiente de revisión",
+                "value": {
+                  "solicitud_id": 12,
+                  "orden_id": 31,
+                  "cliente_usuario_id": 42,
+                  "estado_al_solicitar": 3,
+                  "motivo": "El cliente no continuará",
+                  "estado": "pendiente",
+                  "solicitada_en": "2026-10-23T10:30:00-03:00",
+                  "administrador_id": null,
+                  "confirmada_en": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      },
+      "200": {
+        "description": "Solicitud pendiente existente.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SolicitudCancelacionRespuesta"
+            },
+            "examples": {
+              "solicitud_existente": {
+                "summary": "Mismo motivo repetido: devuelve la solicitud pendiente",
+                "value": {
+                  "solicitud_id": 12,
+                  "orden_id": 31,
+                  "cliente_usuario_id": 42,
+                  "estado_al_solicitar": 3,
+                  "motivo": "El cliente no continuará",
+                  "estado": "pendiente",
+                  "solicitada_en": "2026-10-23T10:30:00-03:00",
+                  "administrador_id": null,
+                  "confirmada_en": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/ordenes/cancelaciones/pendientes",
+    "summary": "Listar solicitudes pendientes de cancelación",
+    "description": "Solo Administrador. Devuelve los datos necesarios para revisar la solicitud.",
+    "params": [
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Solicitudes pendientes.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SolicitudCancelacionRespuesta"
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/{orden_id}/cancelacion/confirmacion",
+    "summary": "Confirmar administrativamente una cancelación",
+    "description": "Solo Administrador. Vuelve a comprobar en MS3 que no exista aprobación inicial y registra el estado Cancelado con el Administrador confirmante e historial en una transacción.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Orden cancelada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OrdenRespuesta"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/{orden_id}/decisiones-presupuesto",
+    "summary": "Aplicar una decisión de presupuesto",
+    "description": "Cliente propietario. Verifica el hecho en MS3 con el JWT original, deriva el evento y guarda estado e historial atómicamente. Repetir decision_id devuelve la aplicación registrada sin nuevas escrituras. No acepta actor, stock ni destino en el body.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/DecisionOrdenSolicitud"
+          },
+          "examples": {
+            "referencia": {
+              "value": {
+                "decision_id": 9
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Aplicar una decisión de presupuesto",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AplicacionDecisionRespuesta"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "decision_id": 9,
+                  "orden_id": 31,
+                  "estado_aplicado": 8,
+                  "historial_id": 40
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/presupuestos/decisiones/{decision_id}",
+    "summary": "Consultar una decisión persistida",
+    "description": "Solo el cliente que decidió. Devuelve el hecho y la disponibilidad guardada al aprobar; no recalcula stock ni consulta MS2. Una aprobación histórica sin evaluación responde 409.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Consultar una decisión persistida",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DecisionPresupuestoVerificada"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "decision_id": 9,
+                  "orden_id": 31,
+                  "cliente_usuario_id": 42,
+                  "decision": "rechazado",
+                  "primera_decision": true,
+                  "repuestos_disponibles": null,
+                  "motivo": "No autorizo el servicio"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/presupuestos/decisiones/{decision_id}/aplicacion",
+    "summary": "Reintentar la aplicación de una decisión",
+    "description": "Solo el cliente responsable. Reutiliza la decisión existente y su JWT, sin crear otra decisión. Un 503 identifica la decisión registrada cuya aplicación no se confirmó.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Reintentar la aplicación de una decisión",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AplicacionDecisionRespuesta"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "decision_id": 9,
+                  "orden_id": 31,
+                  "estado_aplicado": 8,
+                  "historial_id": 40
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/auth/usuarios",
+    "summary": "Listar todos los usuarios",
+    "description": "Solo Administrador. Una cuenta sin roles se lista con `roles: []`.",
+    "params": [
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Usuarios registrados.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/UsuarioRespuesta"
+              }
+            },
+            "examples": {
+              "ejemplo": {
+                "value": [
+                  {
+                    "id": 7,
+                    "email": "ana@correo.cl",
+                    "full_name": "Ana Pérez",
+                    "roles": [
+                      "cliente",
+                      "mecanico"
+                    ],
+                    "is_active": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/auth/usuarios/{usuario_id}",
+    "summary": "Consultar un usuario por su identificador",
+    "description": "Solo Administrador.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Usuario encontrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UsuarioRespuesta"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "id": 7,
+                  "email": "ana@correo.cl",
+                  "full_name": "Ana Pérez",
+                  "roles": [
+                    "cliente",
+                    "mecanico"
+                  ],
+                  "is_active": true
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/auth/usuarios/{usuario_id}/roles",
+    "summary": "Asignar un rol restringido a un usuario",
+    "description": "Solo Administrador. Asigna un rol a una cuenta existente; un rol desconocido responde 422. La asignación queda registrada con el administrador que la hizo.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/RolAsignarSolicitud"
+          },
+          "examples": {
+            "mecanico": {
+              "value": {
+                "rol": "mecanico"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Usuario con el rol asignado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UsuarioRespuesta"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "id": 7,
+                  "email": "ana@correo.cl",
+                  "full_name": "Ana Pérez",
+                  "roles": [
+                    "cliente",
+                    "mecanico"
+                  ],
+                  "is_active": true
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "delete",
+    "path": "/api/auth/usuarios/{usuario_id}/roles/{rol}",
+    "summary": "Retirar un rol restringido a un usuario",
+    "description": "Solo Administrador. Si era el último rol, la cuenta queda con `roles: []` y la respuesta no falla.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Usuario sin el rol retirado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UsuarioRespuesta"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "id": 7,
+                  "email": "ana@correo.cl",
+                  "full_name": "Ana Pérez",
+                  "roles": [
+                    "cliente"
+                  ],
+                  "is_active": true
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/ordenes/{orden_id}/envios-presupuesto",
+    "summary": "Aplicar el envío inicial de presupuesto verificado en MS3",
+    "description": "Solo Administrador; lo invoca MS3 al enviar la primera versión. Recibe solo `presupuesto_id`, verifica el envío en MS3 con el JWT original y deriva la transición 2 -> 3; no acepta actor ni estado destino. Es idempotente: repetir la referencia devuelve la aplicación registrada.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/EnvioPresupuestoSolicitud"
+          },
+          "examples": {
+            "referencia": {
+              "value": {
+                "presupuesto_id": 7
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Transición aplicada (o ya aplicada).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AplicacionEnvioPresupuestoRespuesta"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "presupuesto_id": 7,
+                  "orden_id": 31,
+                  "estado_aplicado": 3,
+                  "historial_id": 40
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/evidencias",
+    "summary": "Subir una evidencia de una orden",
+    "description": "Formulario multipart con el archivo y sus datos. Solo Mecánico (de una orden que atiende) o Administrador; un Cliente recibe 403 antes de procesar el archivo. MS4 verifica la orden contra MS2 con el mismo JWT antes de guardar nada. El autor sale del token y el `X-Request-ID` queda registrado con la evidencia. La orden no puede estar entregada ni cancelada (409) y un `presupuesto_id` debe pertenecer a la misma orden (MS3). Formatos aceptados: JPG, PNG, WEBP, MP4 y MOV, verificados por su contenido (415 para el resto o si los bytes no coinciden con el tipo declarado; 422 si el archivo está dañado). Fotos hasta 10 MiB (413 de MS4); la Gateway rechaza con 413 un body mayor a 12 MiB.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "multipart/form-data": {
+          "schema": {
+            "$ref": "#/components/schemas/EvidenciaSubida"
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Evidencia guardada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/EvidenciaRespuesta"
+            },
+            "examples": {
+              "evidencia_guardada": {
+                "summary": "Foto de diagnóstico guardada (oculta al cliente)",
+                "value": {
+                  "evidencia_id": "3f2b8c1e-5d4a-4e6b-9c7d-1a2b3c4d5e6f",
+                  "orden_id": 31,
+                  "presupuesto_id": null,
+                  "contexto": "diagnostico",
+                  "tipo_archivo": "foto",
+                  "visible_cliente": false,
+                  "estado": "confirmada",
+                  "nombre_original": "frenos delanteros.jpg",
+                  "content_type": "image/jpeg",
+                  "tamano_bytes": 482133,
+                  "creada_en": "2026-10-07T10:15:00-03:00"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/evidencias",
+    "summary": "Listar las evidencias de una orden",
+    "description": "MS4 verifica primero que la orden sea visible para el usuario (MS2). Cliente: solo las visibles para él, confirmadas y no eliminadas. Mecánico: todas las no eliminadas de las órdenes que atiende. Administrador: todas, incluidas las eliminadas. En un usuario multirol rige el alcance más amplio. Orden de creación ascendente.",
+    "params": [
+      "orden_id",
+      "limite",
+      "desde"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Evidencias de la orden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/EvidenciaRespuesta"
+              }
+            },
+            "examples": {
+              "vista_mecanico": {
+                "summary": "Mecánico o Administrador: todas las de la orden",
+                "value": [
+                  {
+                    "evidencia_id": "3f2b8c1e-5d4a-4e6b-9c7d-1a2b3c4d5e6f",
+                    "orden_id": 31,
+                    "presupuesto_id": null,
+                    "contexto": "diagnostico",
+                    "tipo_archivo": "foto",
+                    "visible_cliente": false,
+                    "estado": "confirmada",
+                    "nombre_original": "frenos delanteros.jpg",
+                    "content_type": "image/jpeg",
+                    "tamano_bytes": 482133,
+                    "creada_en": "2026-10-07T10:15:00-03:00"
+                  },
+                  {
+                    "evidencia_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+                    "orden_id": 31,
+                    "presupuesto_id": null,
+                    "contexto": "resultado_final",
+                    "tipo_archivo": "foto",
+                    "visible_cliente": true,
+                    "estado": "confirmada",
+                    "nombre_original": "entrega.jpg",
+                    "content_type": "image/jpeg",
+                    "tamano_bytes": 391220,
+                    "creada_en": "2026-10-08T17:40:00-03:00"
+                  }
+                ]
+              },
+              "vista_cliente": {
+                "summary": "Cliente dueño: solo las visibles para él",
+                "value": [
+                  {
+                    "evidencia_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+                    "orden_id": 31,
+                    "presupuesto_id": null,
+                    "contexto": "resultado_final",
+                    "tipo_archivo": "foto",
+                    "visible_cliente": true,
+                    "estado": "confirmada",
+                    "nombre_original": "entrega.jpg",
+                    "content_type": "image/jpeg",
+                    "tamano_bytes": 391220,
+                    "creada_en": "2026-10-08T17:40:00-03:00"
+                  }
+                ]
+              },
+              "sin_evidencias": {
+                "summary": "Orden sin evidencias",
+                "value": []
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "X-Total-Count": {
+            "description": "Total de elementos que cumplen los filtros antes de paginar.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/evidencias/{evidencia_id}",
+    "summary": "Consultar una evidencia",
+    "description": "Aplica la misma visibilidad del listado. Una evidencia inexistente, eliminada o fuera del alcance responde el mismo 404, sin revelar su existencia.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Evidencia encontrada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/EvidenciaRespuesta"
+            },
+            "examples": {
+              "evidencia": {
+                "summary": "Evidencia consultada",
+                "value": {
+                  "evidencia_id": "3f2b8c1e-5d4a-4e6b-9c7d-1a2b3c4d5e6f",
+                  "orden_id": 31,
+                  "presupuesto_id": null,
+                  "contexto": "diagnostico",
+                  "tipo_archivo": "foto",
+                  "visible_cliente": false,
+                  "estado": "confirmada",
+                  "nombre_original": "frenos delanteros.jpg",
+                  "content_type": "image/jpeg",
+                  "tamano_bytes": 482133,
+                  "creada_en": "2026-10-07T10:15:00-03:00"
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/evidencias/{evidencia_id}/descarga",
+    "summary": "Obtener la URL de descarga de una evidencia",
+    "description": "Devuelve una URL prefirmada del almacenamiento que vence en `expira_en` segundos (5 minutos por defecto) y fuerza el tipo validado y la descarga como adjunto. El cliente la abre directamente (no pasa por la Gateway) y pide una nueva cuando vence. La respuesta lleva `Cache-Control: no-store` y `X-Content-Type-Options: nosniff`. Mismo 404 que el detalle.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "URL prefirmada de corta duración.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UrlDescargaRespuesta"
+            },
+            "examples": {
+              "url_prefirmada": {
+                "summary": "URL de descarga que vence en 5 minutos",
+                "description": "La firma es ficticia. El cliente abre la URL tal cual; si vence, pide otra a este endpoint.",
+                "value": {
+                  "url": "https://almacenamiento.taller.example/evidencias/ordenes/31/3f2b8c1e5d4a4e6b9c7d1a2b3c4d5e6f.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=300&X-Amz-Signature=...",
+                  "expira_en": 300
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          },
+          "Cache-Control": {
+            "description": "La URL no se debe cachear.",
+            "schema": {
+              "type": "string",
+              "example": "no-store"
+            }
+          },
+          "X-Content-Type-Options": {
+            "description": "El navegador no adivina el tipo.",
+            "schema": {
+              "type": "string",
+              "example": "nosniff"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/presupuestos",
+    "summary": "Crear el presupuesto de una orden",
+    "description": "Mecánico o Administrador. Crea el presupuesto lógico de la orden con su versión 1 en borrador. El mecánico puede proponer ítems sin precio; el administrador completa los importes antes de enviar. MS3 consulta MS2 con el JWT original: exige orden existente y asignación al Mecánico, incluso si además es Cliente propietario. Administrador no requiere asignación. Orden inexistente o no asignada: 404; MS2 no verificable: 503, sin escrituras.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/PresupuestoCrear"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "orden_id": 31,
+                "items": [
+                  {
+                    "tipo": "repuesto",
+                    "descripcion": "Pastillas de freno delanteras",
+                    "cantidad": "1",
+                    "precio_unitario": "38990",
+                    "repuesto_id": 12
+                  },
+                  {
+                    "tipo": "mano_de_obra",
+                    "descripcion": "Cambio de pastillas",
+                    "cantidad": "1",
+                    "precio_unitario": "25000"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Crear el presupuesto de una orden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresupuestoDetalle"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "presupuesto_id": 7,
+                  "orden_id": 31,
+                  "creado_en": "2026-10-20T09:15:00-03:00",
+                  "cantidad_versiones": 1,
+                  "ultima_version": 1,
+                  "estado_ultima_version": "borrador",
+                  "total_ultima_version": "63990.00",
+                  "version_vigente": null,
+                  "versiones": [
+                    {
+                      "numero": 1,
+                      "estado": "borrador",
+                      "es_modificacion": false,
+                      "creado_por_id": 5,
+                      "creado_en": "2026-10-20T09:15:00-03:00",
+                      "enviado_en": null,
+                      "bloqueada_en": null,
+                      "total": "63990.00",
+                      "items": [
+                        {
+                          "item_id": 501,
+                          "tipo": "repuesto",
+                          "descripcion": "Pastillas de freno delanteras",
+                          "cantidad": "1.00",
+                          "precio_unitario": "38990.00",
+                          "subtotal": "38990.00",
+                          "repuesto_id": 12,
+                          "repuesto_nombre": "Pastillas de freno delanteras",
+                          "proveedor_nombre": "Repuestos del Sur"
+                        },
+                        {
+                          "item_id": 502,
+                          "tipo": "mano_de_obra",
+                          "descripcion": "Cambio de pastillas",
+                          "cantidad": "1.00",
+                          "precio_unitario": "25000.00",
+                          "subtotal": "25000.00",
+                          "repuesto_id": null,
+                          "repuesto_nombre": null,
+                          "proveedor_nombre": null
+                        }
+                      ],
+                      "decision": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/presupuestos",
+    "summary": "Listar presupuestos o buscar el de una orden",
+    "description": "Más recientes primero. El Cliente debe indicar `orden_id` de una orden suya y solo ve versiones enviadas.",
+    "params": [
+      "orden_id",
+      "desde",
+      "limite"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Listar presupuestos o buscar el de una orden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PaginaPresupuestos"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "total": 1,
+                  "desde": 0,
+                  "limite": 50,
+                  "presupuestos": [
+                    {
+                      "presupuesto_id": 7,
+                      "orden_id": 31,
+                      "creado_en": "2026-10-20T09:15:00-03:00",
+                      "cantidad_versiones": 1,
+                      "ultima_version": 1,
+                      "estado_ultima_version": "borrador",
+                      "total_ultima_version": "63990.00",
+                      "version_vigente": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/presupuestos/ordenes/{orden_id}/primera-aprobacion",
+    "summary": "Comprobar si una orden tiene una aprobación inicial persistida",
+    "description": "Administrador o Cliente propietario. Consulta el registro de MS3, incluso si MS2 aún no alcanzó a aplicar la transición.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Comprobar si una orden tiene una aprobación inicial persistida.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AprobacionInicialOrdenVerificada"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "orden_id": 31,
+                  "aprobacion_registrada": true
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/presupuestos/{presupuesto_id}",
+    "summary": "Detalle de un presupuesto con sus versiones",
+    "description": "El Cliente solo ve presupuestos de sus órdenes y solo las versiones enviadas.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Detalle de un presupuesto con sus versiones.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresupuestoDetalle"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "presupuesto_id": 7,
+                  "orden_id": 31,
+                  "creado_en": "2026-10-20T09:15:00-03:00",
+                  "cantidad_versiones": 1,
+                  "ultima_version": 1,
+                  "estado_ultima_version": "enviada",
+                  "total_ultima_version": "63990.00",
+                  "version_vigente": null,
+                  "versiones": [
+                    {
+                      "numero": 1,
+                      "estado": "enviada",
+                      "es_modificacion": false,
+                      "creado_por_id": 5,
+                      "creado_en": "2026-10-20T09:15:00-03:00",
+                      "enviado_en": "2026-10-21T16:40:00-03:00",
+                      "bloqueada_en": "2026-10-21T16:40:00-03:00",
+                      "total": "63990.00",
+                      "items": [
+                        {
+                          "item_id": 501,
+                          "tipo": "repuesto",
+                          "descripcion": "Pastillas de freno delanteras",
+                          "cantidad": "1.00",
+                          "precio_unitario": "38990.00",
+                          "subtotal": "38990.00",
+                          "repuesto_id": 12,
+                          "repuesto_nombre": "Pastillas de freno delanteras",
+                          "proveedor_nombre": "Repuestos del Sur"
+                        },
+                        {
+                          "item_id": 502,
+                          "tipo": "mano_de_obra",
+                          "descripcion": "Cambio de pastillas",
+                          "cantidad": "1.00",
+                          "precio_unitario": "25000.00",
+                          "subtotal": "25000.00",
+                          "repuesto_id": null,
+                          "repuesto_nombre": null,
+                          "proveedor_nombre": null
+                        }
+                      ],
+                      "decision": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/presupuestos/{presupuesto_id}/versiones/{numero}",
+    "summary": "Una versión del presupuesto con sus ítems y decisión",
+    "description": "Misma visibilidad que el detalle del presupuesto.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Una versión del presupuesto con sus ítems y decisión.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/VersionDetalle"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "numero": 1,
+                  "estado": "enviada",
+                  "es_modificacion": false,
+                  "creado_por_id": 5,
+                  "creado_en": "2026-10-20T09:15:00-03:00",
+                  "enviado_en": "2026-10-21T16:40:00-03:00",
+                  "bloqueada_en": "2026-10-21T16:40:00-03:00",
+                  "total": "63990.00",
+                  "items": [
+                    {
+                      "item_id": 501,
+                      "tipo": "repuesto",
+                      "descripcion": "Pastillas de freno delanteras",
+                      "cantidad": "1.00",
+                      "precio_unitario": "38990.00",
+                      "subtotal": "38990.00",
+                      "repuesto_id": 12,
+                      "repuesto_nombre": "Pastillas de freno delanteras",
+                      "proveedor_nombre": "Repuestos del Sur"
+                    },
+                    {
+                      "item_id": 502,
+                      "tipo": "mano_de_obra",
+                      "descripcion": "Cambio de pastillas",
+                      "cantidad": "1.00",
+                      "precio_unitario": "25000.00",
+                      "subtotal": "25000.00",
+                      "repuesto_id": null,
+                      "repuesto_nombre": null,
+                      "proveedor_nombre": null
+                    }
+                  ],
+                  "decision": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/presupuestos/{presupuesto_id}/versiones",
+    "summary": "Crear la versión siguiente sin sobrescribir las anteriores",
+    "description": "Mecánico o Administrador. Corrige una versión enviada o propone una modificación tras una aprobación. Sin body (o sin `items`) copia los ítems de la última versión o de `copiar_de`; las versiones previas quedan intactas en el historial.",
+    "params": [],
+    "request": {
+      "required": false,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/NuevaVersion"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "copiar_de": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Crear la versión siguiente sin sobrescribir las anteriores.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresupuestoDetalle"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "presupuesto_id": 7,
+                  "orden_id": 31,
+                  "creado_en": "2026-10-20T09:15:00-03:00",
+                  "cantidad_versiones": 2,
+                  "ultima_version": 2,
+                  "estado_ultima_version": "borrador",
+                  "total_ultima_version": "63990.00",
+                  "version_vigente": null,
+                  "versiones": [
+                    {
+                      "numero": 1,
+                      "estado": "enviada",
+                      "es_modificacion": false,
+                      "creado_por_id": 5,
+                      "creado_en": "2026-10-20T09:15:00-03:00",
+                      "enviado_en": "2026-10-21T16:40:00-03:00",
+                      "bloqueada_en": "2026-10-21T16:40:00-03:00",
+                      "total": "63990.00",
+                      "items": [
+                        {
+                          "item_id": 501,
+                          "tipo": "repuesto",
+                          "descripcion": "Pastillas de freno delanteras",
+                          "cantidad": "1.00",
+                          "precio_unitario": "38990.00",
+                          "subtotal": "38990.00",
+                          "repuesto_id": 12,
+                          "repuesto_nombre": "Pastillas de freno delanteras",
+                          "proveedor_nombre": "Repuestos del Sur"
+                        },
+                        {
+                          "item_id": 502,
+                          "tipo": "mano_de_obra",
+                          "descripcion": "Cambio de pastillas",
+                          "cantidad": "1.00",
+                          "precio_unitario": "25000.00",
+                          "subtotal": "25000.00",
+                          "repuesto_id": null,
+                          "repuesto_nombre": null,
+                          "proveedor_nombre": null
+                        }
+                      ],
+                      "decision": null
+                    },
+                    {
+                      "numero": 2,
+                      "estado": "borrador",
+                      "es_modificacion": false,
+                      "creado_por_id": 5,
+                      "creado_en": "2026-10-20T09:15:00-03:00",
+                      "enviado_en": null,
+                      "bloqueada_en": null,
+                      "total": "63990.00",
+                      "items": [
+                        {
+                          "item_id": 501,
+                          "tipo": "repuesto",
+                          "descripcion": "Pastillas de freno delanteras",
+                          "cantidad": "1.00",
+                          "precio_unitario": "38990.00",
+                          "subtotal": "38990.00",
+                          "repuesto_id": 12,
+                          "repuesto_nombre": "Pastillas de freno delanteras",
+                          "proveedor_nombre": "Repuestos del Sur"
+                        },
+                        {
+                          "item_id": 502,
+                          "tipo": "mano_de_obra",
+                          "descripcion": "Cambio de pastillas",
+                          "cantidad": "1.00",
+                          "precio_unitario": "25000.00",
+                          "subtotal": "25000.00",
+                          "repuesto_id": null,
+                          "repuesto_nombre": null,
+                          "proveedor_nombre": null
+                        }
+                      ],
+                      "decision": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/presupuestos/{presupuesto_id}/modificacion",
+    "summary": "Modificar el presupuesto aprobado (crea obligatoriamente una nueva versión)",
+    "description": "Mecánico o Administrador. La versión aprobada queda bloqueada y sigue vigente hasta que el cliente apruebe la modificación. Sin body (o sin `items`) la nueva versión es una copia editable de la aprobada (`es_modificacion: true`); se ajusta con `PUT .../items` y se envía como siempre.",
+    "params": [],
+    "request": {
+      "required": false,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/Modificacion"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {}
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Modificar el presupuesto aprobado (crea obligatoriamente una nueva versión).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PresupuestoDetalle"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "presupuesto_id": 7,
+                  "orden_id": 31,
+                  "creado_en": "2026-10-20T09:15:00-03:00",
+                  "cantidad_versiones": 2,
+                  "ultima_version": 2,
+                  "estado_ultima_version": "borrador",
+                  "total_ultima_version": "63990.00",
+                  "version_vigente": null,
+                  "versiones": [
+                    {
+                      "numero": 1,
+                      "estado": "enviada",
+                      "es_modificacion": false,
+                      "creado_por_id": 5,
+                      "creado_en": "2026-10-20T09:15:00-03:00",
+                      "enviado_en": "2026-10-21T16:40:00-03:00",
+                      "bloqueada_en": "2026-10-21T16:40:00-03:00",
+                      "total": "63990.00",
+                      "items": [
+                        {
+                          "item_id": 501,
+                          "tipo": "repuesto",
+                          "descripcion": "Pastillas de freno delanteras",
+                          "cantidad": "1.00",
+                          "precio_unitario": "38990.00",
+                          "subtotal": "38990.00",
+                          "repuesto_id": 12,
+                          "repuesto_nombre": "Pastillas de freno delanteras",
+                          "proveedor_nombre": "Repuestos del Sur"
+                        },
+                        {
+                          "item_id": 502,
+                          "tipo": "mano_de_obra",
+                          "descripcion": "Cambio de pastillas",
+                          "cantidad": "1.00",
+                          "precio_unitario": "25000.00",
+                          "subtotal": "25000.00",
+                          "repuesto_id": null,
+                          "repuesto_nombre": null,
+                          "proveedor_nombre": null
+                        }
+                      ],
+                      "decision": null
+                    },
+                    {
+                      "numero": 2,
+                      "estado": "borrador",
+                      "es_modificacion": false,
+                      "creado_por_id": 5,
+                      "creado_en": "2026-10-20T09:15:00-03:00",
+                      "enviado_en": null,
+                      "bloqueada_en": null,
+                      "total": "63990.00",
+                      "items": [
+                        {
+                          "item_id": 501,
+                          "tipo": "repuesto",
+                          "descripcion": "Pastillas de freno delanteras",
+                          "cantidad": "1.00",
+                          "precio_unitario": "38990.00",
+                          "subtotal": "38990.00",
+                          "repuesto_id": 12,
+                          "repuesto_nombre": "Pastillas de freno delanteras",
+                          "proveedor_nombre": "Repuestos del Sur"
+                        },
+                        {
+                          "item_id": 502,
+                          "tipo": "mano_de_obra",
+                          "descripcion": "Cambio de pastillas",
+                          "cantidad": "1.00",
+                          "precio_unitario": "25000.00",
+                          "subtotal": "25000.00",
+                          "repuesto_id": null,
+                          "repuesto_nombre": null,
+                          "proveedor_nombre": null
+                        }
+                      ],
+                      "decision": null
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "put",
+    "path": "/api/presupuestos/{presupuesto_id}/versiones/{numero}/items",
+    "summary": "Reemplazar los ítems de una versión en borrador",
+    "description": "Mecánico o Administrador. Reemplaza la lista completa de ítems; una versión enviada queda congelada (409).",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/ItemsVersion"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "items": [
+                  {
+                    "tipo": "repuesto",
+                    "descripcion": "Pastillas de freno delanteras",
+                    "cantidad": "1",
+                    "precio_unitario": "38990",
+                    "repuesto_id": 12
+                  },
+                  {
+                    "tipo": "mano_de_obra",
+                    "descripcion": "Cambio de pastillas",
+                    "cantidad": "1",
+                    "precio_unitario": "25000"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Reemplazar los ítems de una versión en borrador.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/VersionDetalle"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "numero": 1,
+                  "estado": "borrador",
+                  "es_modificacion": false,
+                  "creado_por_id": 5,
+                  "creado_en": "2026-10-20T09:15:00-03:00",
+                  "enviado_en": null,
+                  "bloqueada_en": null,
+                  "total": "63990.00",
+                  "items": [
+                    {
+                      "item_id": 501,
+                      "tipo": "repuesto",
+                      "descripcion": "Pastillas de freno delanteras",
+                      "cantidad": "1.00",
+                      "precio_unitario": "38990.00",
+                      "subtotal": "38990.00",
+                      "repuesto_id": 12,
+                      "repuesto_nombre": "Pastillas de freno delanteras",
+                      "proveedor_nombre": "Repuestos del Sur"
+                    },
+                    {
+                      "item_id": 502,
+                      "tipo": "mano_de_obra",
+                      "descripcion": "Cambio de pastillas",
+                      "cantidad": "1.00",
+                      "precio_unitario": "25000.00",
+                      "subtotal": "25000.00",
+                      "repuesto_id": null,
+                      "repuesto_nombre": null,
+                      "proveedor_nombre": null
+                    }
+                  ],
+                  "decision": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/presupuestos/{presupuesto_id}/versiones/{numero}/envio",
+    "summary": "Enviar la versión al cliente (queda congelada)",
+    "description": "Solo Administrador. La versión debe ser la última, estar en borrador y tener ítems con precio. El primer envío coordina con MS2 la transición de la orden (`efecto_en_orden: esperando_aprobacion` y `aplicacion_en_orden`). Si la coordinación falla, el envío queda guardado y se responde 503 con una ruta de reintento idempotente.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Enviar la versión al cliente (queda congelada).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoOperacion"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "presupuesto": {
+                    "presupuesto_id": 7,
+                    "orden_id": 31,
+                    "creado_en": "2026-10-20T09:15:00-03:00",
+                    "cantidad_versiones": 1,
+                    "ultima_version": 1,
+                    "estado_ultima_version": "enviada",
+                    "total_ultima_version": "63990.00",
+                    "version_vigente": null,
+                    "versiones": [
+                      {
+                        "numero": 1,
+                        "estado": "enviada",
+                        "es_modificacion": false,
+                        "creado_por_id": 5,
+                        "creado_en": "2026-10-20T09:15:00-03:00",
+                        "enviado_en": "2026-10-21T16:40:00-03:00",
+                        "bloqueada_en": "2026-10-21T16:40:00-03:00",
+                        "total": "63990.00",
+                        "items": [
+                          {
+                            "item_id": 501,
+                            "tipo": "repuesto",
+                            "descripcion": "Pastillas de freno delanteras",
+                            "cantidad": "1.00",
+                            "precio_unitario": "38990.00",
+                            "subtotal": "38990.00",
+                            "repuesto_id": 12,
+                            "repuesto_nombre": "Pastillas de freno delanteras",
+                            "proveedor_nombre": "Repuestos del Sur"
+                          },
+                          {
+                            "item_id": 502,
+                            "tipo": "mano_de_obra",
+                            "descripcion": "Cambio de pastillas",
+                            "cantidad": "1.00",
+                            "precio_unitario": "25000.00",
+                            "subtotal": "25000.00",
+                            "repuesto_id": null,
+                            "repuesto_nombre": null,
+                            "proveedor_nombre": null
+                          }
+                        ],
+                        "decision": null
+                      }
+                    ]
+                  },
+                  "efecto_en_orden": "esperando_aprobacion",
+                  "repuestos_faltantes": [],
+                  "repuestos_reservados": {},
+                  "decision_id": null,
+                  "aplicacion_en_orden": {
+                    "presupuesto_id": 7,
+                    "orden_id": 31,
+                    "estado_aplicado": 3,
+                    "historial_id": 40
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/presupuestos/{presupuesto_id}/envio-inicial",
+    "summary": "Verificar el envío inicial (coordinación con MS2)",
+    "description": "Lo consulta MS2 con el JWT original antes de pasar la orden a 'Esperando aprobación'. Responde el hecho persistido del primer envío.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Verificar el envío inicial (coordinación con MS2).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/EnvioPresupuestoVerificado"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "presupuesto_id": 7,
+                  "orden_id": 31,
+                  "envio_inicial_confirmado": true
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/presupuestos/{presupuesto_id}/envio-inicial/aplicacion",
+    "summary": "Reintentar la aplicación del envío inicial en MS2",
+    "description": "Solo Administrador. No vuelve a enviar la versión ni crea otro evento; si MS2 ya confirmó, devuelve la aplicación existente. Si la verificación sigue fallando responde 503 y conserva el envío para un nuevo reintento.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Reintentar la aplicación del envío inicial en MS2.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AplicacionEnvioPresupuestoRespuesta"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "presupuesto_id": 7,
+                  "orden_id": 31,
+                  "estado_aplicado": 3,
+                  "historial_id": 40
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/presupuestos/{presupuesto_id}/versiones/{numero}/decision",
+    "summary": "Aprobar o rechazar la versión enviada",
+    "description": "Solo el Cliente dueño de la orden. Todo rechazo exige `motivo`; rechazar antes de la primera aprobación cancela el servicio y exige `confirmar_cancelacion: true`. Aprobar deja la orden en `en_reparacion` o `esperando_repuestos` según el stock. Un 503 con `decision_id` permite reintentar la aplicación sin volver a decidir.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/DecisionEntrada"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "decision": "aprobado"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Aprobar o rechazar la versión enviada.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoOperacion"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "presupuesto": {
+                    "presupuesto_id": 7,
+                    "orden_id": 31,
+                    "creado_en": "2026-10-20T09:15:00-03:00",
+                    "cantidad_versiones": 1,
+                    "ultima_version": 1,
+                    "estado_ultima_version": "aprobada",
+                    "total_ultima_version": "63990.00",
+                    "version_vigente": 1,
+                    "versiones": [
+                      {
+                        "numero": 1,
+                        "estado": "aprobada",
+                        "es_modificacion": false,
+                        "creado_por_id": 5,
+                        "creado_en": "2026-10-20T09:15:00-03:00",
+                        "enviado_en": "2026-10-21T16:40:00-03:00",
+                        "bloqueada_en": "2026-10-21T16:40:00-03:00",
+                        "total": "63990.00",
+                        "items": [
+                          {
+                            "item_id": 501,
+                            "tipo": "repuesto",
+                            "descripcion": "Pastillas de freno delanteras",
+                            "cantidad": "1.00",
+                            "precio_unitario": "38990.00",
+                            "subtotal": "38990.00",
+                            "repuesto_id": 12,
+                            "repuesto_nombre": "Pastillas de freno delanteras",
+                            "proveedor_nombre": "Repuestos del Sur"
+                          },
+                          {
+                            "item_id": 502,
+                            "tipo": "mano_de_obra",
+                            "descripcion": "Cambio de pastillas",
+                            "cantidad": "1.00",
+                            "precio_unitario": "25000.00",
+                            "subtotal": "25000.00",
+                            "repuesto_id": null,
+                            "repuesto_nombre": null,
+                            "proveedor_nombre": null
+                          }
+                        ],
+                        "decision": {
+                          "decision_id": 9,
+                          "decision": "aprobado",
+                          "cliente_usuario_id": 42,
+                          "fecha_hora": "2026-10-21T16:40:00-03:00",
+                          "motivo": null
+                        }
+                      }
+                    ]
+                  },
+                  "efecto_en_orden": "en_reparacion",
+                  "repuestos_faltantes": [],
+                  "repuestos_reservados": {
+                    "12": 1
+                  },
+                  "decision_id": 9,
+                  "aplicacion_en_orden": {
+                    "decision_id": 9,
+                    "orden_id": 31,
+                    "estado_aplicado": 5,
+                    "historial_id": 41
+                  }
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/repuestos",
+    "summary": "Listar o buscar repuestos",
+    "description": "Mecánico o Administrador consultan; solo Administrador crea, modifica o elimina. Incluye el umbral general vigente y si cada repuesto está bajo su umbral efectivo.",
+    "params": [
+      "proveedor_id",
+      "q",
+      "bajo_umbral",
+      "con_stock",
+      "ordenar",
+      "desde",
+      "limite"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Listar o buscar repuestos.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PaginaRepuestos"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "total": 1,
+                  "desde": 0,
+                  "limite": 50,
+                  "umbral_general": 5,
+                  "repuestos": [
+                    {
+                      "repuesto_id": 12,
+                      "nombre": "Pastillas de freno delanteras",
+                      "proveedor_id": 3,
+                      "proveedor_nombre": "Repuestos del Sur",
+                      "proveedor_tipo_distribuidor": "oficial",
+                      "stock": 8,
+                      "umbral_particular": null,
+                      "umbral_efectivo": 5,
+                      "bajo_umbral": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/repuestos",
+    "summary": "Registrar un repuesto",
+    "description": "Solo Administrador. El stock inicial queda respaldado por un movimiento de ingreso; sin `umbral_particular` se aplica el umbral general.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/RepuestoCrear"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "proveedor_id": 3,
+                "nombre": "Pastillas de freno delanteras",
+                "stock_inicial": 8
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Registrar un repuesto.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RepuestoSalida"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "repuesto_id": 12,
+                  "nombre": "Pastillas de freno delanteras",
+                  "proveedor_id": 3,
+                  "proveedor_nombre": "Repuestos del Sur",
+                  "proveedor_tipo_distribuidor": "oficial",
+                  "stock": 8,
+                  "umbral_particular": null,
+                  "umbral_efectivo": 5,
+                  "bajo_umbral": false
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/repuestos/{repuesto_id}",
+    "summary": "Detalle de un repuesto",
+    "description": "Mecánico o Administrador consultan; solo Administrador crea, modifica o elimina.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Detalle de un repuesto.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RepuestoSalida"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "repuesto_id": 12,
+                  "nombre": "Pastillas de freno delanteras",
+                  "proveedor_id": 3,
+                  "proveedor_nombre": "Repuestos del Sur",
+                  "proveedor_tipo_distribuidor": "oficial",
+                  "stock": 8,
+                  "umbral_particular": null,
+                  "umbral_efectivo": 5,
+                  "bajo_umbral": false
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "patch",
+    "path": "/api/repuestos/{repuesto_id}",
+    "summary": "Modificar nombre, proveedor o umbral particular",
+    "description": "Solo Administrador. El stock no se modifica aquí (solo con movimientos). `umbral_particular: null` vuelve al umbral general; el cambio queda en el historial.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/RepuestoActualizar"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "umbral_particular": 4,
+                "observacion": "Rotación alta"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Modificar nombre, proveedor o umbral particular.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RepuestoSalida"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "repuesto_id": 12,
+                  "nombre": "Pastillas de freno delanteras",
+                  "proveedor_id": 3,
+                  "proveedor_nombre": "Repuestos del Sur",
+                  "proveedor_tipo_distribuidor": "oficial",
+                  "stock": 8,
+                  "umbral_particular": 4,
+                  "umbral_efectivo": 4,
+                  "bajo_umbral": false
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "delete",
+    "path": "/api/repuestos/{repuesto_id}",
+    "summary": "Eliminar un repuesto que nunca se usó",
+    "description": "Solo Administrador. Un repuesto con movimientos o presupuestos responde 409.",
+    "params": [],
+    "request": null,
+    "success": {
+      "204": {
+        "description": "Eliminar un repuesto que nunca se usó.",
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/repuestos/{repuesto_id}/trazabilidad",
+    "summary": "Trazabilidad repuesto–proveedor",
+    "description": "Proveedor actual, historial de proveedores, ingresos por proveedor y uso por orden. Mecánico o Administrador consultan.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Trazabilidad repuesto–proveedor.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TrazabilidadRepuesto"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "repuesto": {
+                    "repuesto_id": 12,
+                    "nombre": "Pastillas de freno delanteras",
+                    "proveedor_id": 3,
+                    "proveedor_nombre": "Repuestos del Sur",
+                    "proveedor_tipo_distribuidor": "oficial",
+                    "stock": 8,
+                    "umbral_particular": null,
+                    "umbral_efectivo": 5,
+                    "bajo_umbral": false
+                  },
+                  "proveedor_actual": {
+                    "proveedor_id": 3,
+                    "nombre": "Repuestos del Sur",
+                    "tipo_distribuidor": "oficial"
+                  },
+                  "historial_proveedores": [
+                    {
+                      "proveedor_anterior": null,
+                      "proveedor_nuevo": {
+                        "proveedor_id": 3,
+                        "nombre": "Repuestos del Sur",
+                        "tipo_distribuidor": "oficial"
+                      },
+                      "fecha_hora": "2026-10-20T09:15:00-03:00",
+                      "registrado_por_id": 1,
+                      "observacion": null
+                    }
+                  ],
+                  "ingresos_por_proveedor": [
+                    {
+                      "proveedor": {
+                        "proveedor_id": 3,
+                        "nombre": "Repuestos del Sur",
+                        "tipo_distribuidor": "oficial"
+                      },
+                      "ingresos": 2,
+                      "unidades": 10,
+                      "primer_ingreso": "2026-10-20T09:15:00-03:00",
+                      "ultimo_ingreso": "2026-10-21T16:40:00-03:00"
+                    }
+                  ],
+                  "uso_por_orden": [
+                    {
+                      "orden_id": 31,
+                      "reservado": 0,
+                      "consumido": 2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/proveedores",
+    "summary": "Listar o buscar proveedores",
+    "description": "Mecánico o Administrador consultan; solo Administrador crea, modifica o elimina.",
+    "params": [
+      "q",
+      "con_repuestos",
+      "tipo_distribuidor",
+      "desde",
+      "limite"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Listar o buscar proveedores.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PaginaProveedores"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "total": 1,
+                  "desde": 0,
+                  "limite": 50,
+                  "proveedores": [
+                    {
+                      "proveedor_id": 3,
+                      "nombre": "Repuestos del Sur",
+                      "contacto": "ventas@repuestosdelsur.cl",
+                      "tipo_distribuidor": "oficial",
+                      "cantidad_repuestos": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/proveedores",
+    "summary": "Registrar un proveedor",
+    "description": "Solo Administrador.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/ProveedorCrear"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "nombre": "Repuestos del Sur",
+                "contacto": "ventas@repuestosdelsur.cl",
+                "tipo_distribuidor": "oficial"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Registrar un proveedor.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProveedorSalida"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "proveedor_id": 3,
+                  "nombre": "Repuestos del Sur",
+                  "contacto": "ventas@repuestosdelsur.cl",
+                  "tipo_distribuidor": "oficial",
+                  "cantidad_repuestos": 0
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/proveedores/{proveedor_id}",
+    "summary": "Detalle del proveedor con sus repuestos",
+    "description": "Mecánico o Administrador consultan; solo Administrador crea, modifica o elimina.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Detalle del proveedor con sus repuestos.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProveedorDetalle"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "proveedor_id": 3,
+                  "nombre": "Repuestos del Sur",
+                  "contacto": "ventas@repuestosdelsur.cl",
+                  "tipo_distribuidor": "oficial",
+                  "cantidad_repuestos": 1,
+                  "repuestos": [
+                    {
+                      "repuesto_id": 12,
+                      "nombre": "Pastillas de freno delanteras",
+                      "proveedor_id": 3,
+                      "proveedor_nombre": "Repuestos del Sur",
+                      "proveedor_tipo_distribuidor": "oficial",
+                      "stock": 8,
+                      "umbral_particular": null,
+                      "umbral_efectivo": 5,
+                      "bajo_umbral": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "patch",
+    "path": "/api/proveedores/{proveedor_id}",
+    "summary": "Modificar nombre, contacto y/o tipo de distribuidor",
+    "description": "Solo Administrador.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/ProveedorActualizar"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "contacto": "+56 9 1234 5678"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Modificar nombre, contacto y/o tipo de distribuidor.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProveedorSalida"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "proveedor_id": 3,
+                  "nombre": "Repuestos del Sur",
+                  "contacto": "+56 9 1234 5678",
+                  "tipo_distribuidor": "oficial",
+                  "cantidad_repuestos": 1
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "delete",
+    "path": "/api/proveedores/{proveedor_id}",
+    "summary": "Eliminar un proveedor sin repuestos",
+    "description": "Solo Administrador. Un proveedor con repuestos o con trazabilidad registrada responde 409.",
+    "params": [],
+    "request": null,
+    "success": {
+      "204": {
+        "description": "Eliminar un proveedor sin repuestos.",
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/proveedores/{proveedor_id}/trazabilidad",
+    "summary": "Repuestos que el proveedor abastece o abasteció",
+    "description": "Con las unidades entregadas por cada repuesto (`actual: false` si ya no lo abastece).",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Repuestos que el proveedor abastece o abasteció.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TrazabilidadProveedor"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "proveedor": {
+                    "proveedor_id": 3,
+                    "nombre": "Repuestos del Sur",
+                    "tipo_distribuidor": "oficial"
+                  },
+                  "unidades_ingresadas": 10,
+                  "repuestos": [
+                    {
+                      "repuesto_id": 12,
+                      "nombre": "Pastillas de freno delanteras",
+                      "actual": true,
+                      "unidades_ingresadas": 10
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/inventario/movimientos",
+    "summary": "Registrar un movimiento de stock",
+    "description": "Ingreso y ajuste: Administrador. Compromiso, consumo y liberación: Mecánico o Administrador, siempre con `orden_id`. Reenviar la misma `clave_operacion` devuelve el movimiento original con 200 y `repetido: true` (no se aplica dos veces).",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/MovimientoCrear"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "clave_operacion": "ingreso-2026-10-20-0001",
+                "repuesto_id": 12,
+                "tipo": "ingreso",
+                "cantidad": 10,
+                "proveedor_id": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Registrar un movimiento de stock.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoMovimiento"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "movimiento": {
+                    "movimiento_id": 101,
+                    "clave_operacion": "ingreso-2026-10-20-0001",
+                    "repuesto_id": 12,
+                    "tipo": "ingreso",
+                    "cantidad": 10,
+                    "orden_id": null,
+                    "proveedor_id": 3,
+                    "fecha_hora": "2026-10-20T09:15:00-03:00",
+                    "registrado_por_id": 1
+                  },
+                  "stock": {
+                    "repuesto_id": 12,
+                    "nombre": "Pastillas de freno delanteras",
+                    "proveedor_nombre": "Repuestos del Sur",
+                    "stock": 18,
+                    "comprometido": 2,
+                    "disponible": 16,
+                    "umbral_efectivo": 5,
+                    "bajo_umbral": false,
+                    "compromisos": [
+                      {
+                        "orden_id": 31,
+                        "comprometido": 2
+                      }
+                    ]
+                  },
+                  "alerta": {
+                    "activa": false,
+                    "nueva": false
+                  },
+                  "repetido": false
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      },
+      "200": {
+        "description": "Clave repetida: se devuelve el movimiento original.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoMovimiento"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/inventario/movimientos",
+    "summary": "Movimientos de stock (más recientes primero)",
+    "description": "Mecánico o Administrador.",
+    "params": [
+      "repuesto_id",
+      "orden_id",
+      "tipo",
+      "proveedor_id",
+      "desde",
+      "limite"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Movimientos de stock (más recientes primero).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PaginaMovimientos"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "total": 1,
+                  "desde": 0,
+                  "limite": 50,
+                  "movimientos": [
+                    {
+                      "movimiento_id": 101,
+                      "clave_operacion": "ingreso-2026-10-20-0001",
+                      "repuesto_id": 12,
+                      "tipo": "ingreso",
+                      "cantidad": 10,
+                      "orden_id": null,
+                      "proveedor_id": 3,
+                      "fecha_hora": "2026-10-20T09:15:00-03:00",
+                      "registrado_por_id": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/inventario/stock/{repuesto_id}",
+    "summary": "Stock físico, comprometido por orden y disponible",
+    "description": "Mecánico o Administrador.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Stock físico, comprometido por orden y disponible.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/StockSalida"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "repuesto_id": 12,
+                  "nombre": "Pastillas de freno delanteras",
+                  "proveedor_nombre": "Repuestos del Sur",
+                  "stock": 8,
+                  "comprometido": 2,
+                  "disponible": 6,
+                  "umbral_efectivo": 5,
+                  "bajo_umbral": false,
+                  "compromisos": [
+                    {
+                      "orden_id": 31,
+                      "comprometido": 2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/inventario/alertas",
+    "summary": "Repuestos con stock bajo su umbral efectivo",
+    "description": "Los que más faltan primero. Mecánico o Administrador.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Repuestos con stock bajo su umbral efectivo.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PaginaAlertas"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "umbral_general": 5,
+                  "total": 1,
+                  "alertas": [
+                    {
+                      "repuesto_id": 14,
+                      "nombre": "Filtro de aceite",
+                      "proveedor_nombre": "Repuestos del Sur",
+                      "stock": 2,
+                      "umbral_efectivo": 5,
+                      "faltan": 3
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/inventario/umbral-general",
+    "summary": "Umbral general vigente",
+    "description": "`umbral_general: null` si aún no se configura.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Umbral general vigente.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UmbralGeneralSalida"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "umbral_general": 5,
+                  "vigente_desde": "2026-10-20T09:15:00-03:00",
+                  "actualizado_por_id": 1
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "put",
+    "path": "/api/inventario/umbral-general",
+    "summary": "Configurar el umbral general",
+    "description": "Solo Administrador. El cambio queda en el historial.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/UmbralGeneralEntrada"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "umbral_general": 6,
+                "observacion": "Temporada alta"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Configurar el umbral general.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UmbralGeneralSalida"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "umbral_general": 6,
+                  "vigente_desde": "2026-10-21T16:40:00-03:00",
+                  "actualizado_por_id": 1
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "get",
+    "path": "/api/inventario/historial-umbral",
+    "summary": "Cambios de umbral (general y/o de un repuesto)",
+    "description": "Más recientes primero.",
+    "params": [
+      "repuesto_id",
+      "solo_general",
+      "limite"
+    ],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Cambios de umbral (general y/o de un repuesto).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/CambioUmbral"
+              }
+            },
+            "examples": {
+              "ejemplo": {
+                "value": [
+                  {
+                    "historial_id": 4,
+                    "repuesto_id": null,
+                    "valor_anterior": 5,
+                    "valor_nuevo": 6,
+                    "administrador_id": 1,
+                    "fecha_hora": "2026-10-21T16:40:00-03:00",
+                    "observacion": "Temporada alta"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/inventario/disponibilidad",
+    "summary": "Validar si alcanza el stock antes de usar repuestos",
+    "description": "No mueve stock: responde si cada repuesto alcanza y cuántas unidades faltan. Con `orden_id` cuenta como disponible lo que esa orden ya reservó.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/ConsultaDisponibilidad"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "orden_id": 31,
+                "items": [
+                  {
+                    "repuesto_id": 12,
+                    "cantidad": 4
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Validar si alcanza el stock antes de usar repuestos.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoDisponibilidad"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "orden_id": 31,
+                  "disponible": false,
+                  "repuestos": [
+                    {
+                      "repuesto_id": 12,
+                      "nombre": "Pastillas de freno delanteras",
+                      "proveedor_nombre": "Repuestos del Sur",
+                      "requerido": 4,
+                      "stock": 8,
+                      "reservado_para_orden": 0,
+                      "comprometido_otras_ordenes": 5,
+                      "disponible": 3,
+                      "alcanza": false,
+                      "faltan": 1
+                    }
+                  ],
+                  "presupuesto_id": null,
+                  "version": null
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/inventario/ordenes/{orden_id}/reserva",
+    "summary": "Reservar lo que falta usar del presupuesto aprobado (todo o nada)",
+    "description": "Ajusta la reserva de la orden a lo pendiente de su presupuesto aprobado. Si algún repuesto no alcanza no reserva nada y responde `reservado: false` con los faltantes.",
+    "params": [],
+    "request": null,
+    "success": {
+      "200": {
+        "description": "Reservar lo que falta usar del presupuesto aprobado (todo o nada).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoReserva"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "orden_id": 31,
+                  "reservado": true,
+                  "faltantes": [],
+                  "movimientos": [
+                    {
+                      "movimiento_id": 102,
+                      "clave_operacion": "reserva-orden-31-v1",
+                      "repuesto_id": 12,
+                      "tipo": "compromiso",
+                      "cantidad": 2,
+                      "orden_id": 31,
+                      "proveedor_id": null,
+                      "fecha_hora": "2026-10-20T09:15:00-03:00",
+                      "registrado_por_id": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/inventario/ordenes/{orden_id}/consumos",
+    "summary": "Descontar varios repuestos usados en la orden (todo o nada)",
+    "description": "Usa primero lo reservado por la orden; nunca toma lo reservado por otra. Reenviar la misma `clave_operacion` devuelve lo ya aplicado con 200 y `repetido: true`.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/ConsumoOrden"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "clave_operacion": "consumo-orden-31-0001",
+                "items": [
+                  {
+                    "repuesto_id": 12,
+                    "cantidad": 2
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "201": {
+        "description": "Descontar varios repuestos usados en la orden (todo o nada).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoOperacionOrden"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "orden_id": 31,
+                  "movimientos": [
+                    {
+                      "movimiento_id": 103,
+                      "clave_operacion": "consumo-orden-31-0001",
+                      "repuesto_id": 12,
+                      "tipo": "consumo",
+                      "cantidad": 2,
+                      "orden_id": 31,
+                      "proveedor_id": null,
+                      "fecha_hora": "2026-10-20T09:15:00-03:00",
+                      "registrado_por_id": 1
+                    }
+                  ],
+                  "repetido": false
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      },
+      "200": {
+        "description": "Clave repetida: no se descontó de nuevo.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoOperacionOrden"
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "post",
+    "path": "/api/inventario/ordenes/{orden_id}/liberacion",
+    "summary": "Liberar todo lo reservado por la orden",
+    "description": "Por ejemplo, al cancelarla. Idempotente por `clave_operacion`.",
+    "params": [],
+    "request": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/LiberacionOrden"
+          },
+          "examples": {
+            "ejemplo": {
+              "value": {
+                "clave_operacion": "liberacion-orden-31"
+              }
+            }
+          }
+        }
+      }
+    },
+    "success": {
+      "200": {
+        "description": "Liberar todo lo reservado por la orden.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResultadoOperacionOrden"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "orden_id": 31,
+                  "movimientos": [
+                    {
+                      "movimiento_id": 104,
+                      "clave_operacion": "liberacion-orden-31",
+                      "repuesto_id": 12,
+                      "tipo": "liberacion",
+                      "cantidad": 2,
+                      "orden_id": 31,
+                      "proveedor_id": null,
+                      "fecha_hora": "2026-10-20T09:15:00-03:00",
+                      "registrado_por_id": 1
+                    }
+                  ],
+                  "repetido": false
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "X-Request-ID": {
+            "description": "Identificador de la petición. La Gateway lo genera si el cliente no envía uno válido; es el mismo valor de `error.request_id`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc-123"
+          }
+        }
+      }
+    }
+  }
+]

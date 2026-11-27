@@ -1,0 +1,10 @@
+import http.server, pathlib
+root=pathlib.Path('/tmp/tc-codex-audit/victor-web')
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self,*a,**kw): super().__init__(*a,directory=str(root),**kw)
+    def do_GET(self):
+        path=self.path.split('?')[0]
+        if not (root/path.lstrip('/')).exists():
+            self.path=path+'.html' if (root/(path.lstrip('/')+'.html')).exists() else '/index.html'
+        super().do_GET()
+http.server.ThreadingHTTPServer(('127.0.0.1',8093),Handler).serve_forever()

@@ -1,0 +1,12 @@
+{
+  "branch": "Victor",
+  "head": "d986634de2502d5d2ccbe64839a6c840ae74d519",
+  "status_before_reports": "",
+  "origin_local": "5de503b17e78d60e66492056ac24daaf11a5b7c8",
+  "ahead_behind": "0\t19",
+  "worktrees": "/home/victor/Documents/Proyectos/TallerConnect                                                                          d986634 [Victor]\n/tmp/claude-1000/-home-victor-Documents-Proyectos-TallerConnect/4729ddb0-0e38-418a-a16d-a8af6650bf9f/scratchpad/wt-expo 7c002ae [chore/expo-58.1]\n",
+  "node": "v26.13.1",
+  "npm": "12.2.3",
+  "git_fsck_exit": 0,
+  "protected_diff": ""
+}

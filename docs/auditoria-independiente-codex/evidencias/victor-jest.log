@@ -1,0 +1,9 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --json --outputFile=/tmp/tc-codex-audit/evidence/victor-jest.json
+
+Test Suites: 104 passed, 104 total
+Tests:       1611 passed, 1611 total
+Snapshots:   0 total
+Time:        136.355 s
+Ran all test suites.
+Test results written to: ../evidence/victor-jest.json

@@ -1,0 +1,6 @@
+npm notice run tallerconnect@1.0.0 npx
+npm notice run 'expo' install --check
+Networking has been disabled
+Unable to reach well-known versions endpoint. Using local dependency map expo/bundledNativeModules.json for version validation
+Dependency validation is unreliable in offline-mode
+Dependencies are up to date

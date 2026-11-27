@@ -1,0 +1,9 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/order-lifecycle-panel.test.tsx __tests__/navigation-deep-links.test.tsx __tests__/order-role-access.test.tsx __tests__/budget-views-integration.test.tsx __tests__/order-functional.test.tsx --json --outputFile=/tmp/tc-codex-audit/evidence/mutation-existing.json
+
+Test Suites: 5 passed, 5 total
+Tests:       97 passed, 97 total
+Snapshots:   0 total
+Time:        17.756 s
+Ran all test suites within paths "__tests__/order-lifecycle-panel.test.tsx", "__tests__/navigation-deep-links.test.tsx", "__tests__/order-role-access.test.tsx", "__tests__/budget-views-integration.test.tsx", "__tests__/order-functional.test.tsx".
+Test results written to: ../evidence/mutation-existing.json
