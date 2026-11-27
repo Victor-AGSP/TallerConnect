@@ -33,5 +33,11 @@ module.exports = {
     '**/__tests__/route-registry.test.ts',
     '**/__tests__/navigation-deep-links.test.tsx',
     '**/__tests__/inventory-availability.test.ts',
+    // Fase 2: paginación MS2, vehículos, inventario, umbral y capacidades por rol.
+    '**/__tests__/ms2-pagination.test.ts',
+    '**/__tests__/vehicle-form.test.tsx',
+    '**/__tests__/inventory-management.test.tsx',
+    '**/__tests__/hardcoded-threshold.test.ts',
+    '**/__tests__/role-capabilities.test.tsx',
   ],
 };
