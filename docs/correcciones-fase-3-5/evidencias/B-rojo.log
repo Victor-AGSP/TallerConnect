@@ -1,0 +1,55 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/inventory-phase35.test.tsx --watch=false
+  console.error
+    You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one.
+
+      at popActScope (node_modules/react/cjs/react.development.js:630:17)
+      at node_modules/react/cjs/react.development.js:920:17
+
+  console.error
+    You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one.
+
+      at popActScope (node_modules/react/cjs/react.development.js:630:17)
+      at node_modules/react/cjs/react.development.js:920:17
+
+FAIL __tests__/inventory-phase35.test.tsx
+  ● conserva la clave y los datos inciertos después de desmontar
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "2"
+    Received: ""
+
+      39 |   view.unmount();
+      40 |   await renderWithProviders(<MovementForm partId="12" onSaved={saved} register={register} />);
+    > 41 |   await waitFor(() => expect(screen.getByTestId('movement-quantity').props.value).toBe('2'));
+         |                ^
+      42 |   await fireEvent.press(screen.getByTestId('movement-submit'));
+      43 |   await waitFor(() => expect(saved).toHaveBeenCalled());
+      44 |   expect(keys[1]).toBe(keys[0]);
+
+      at Object.<anonymous> (__tests__/inventory-phase35.test.tsx:41:16)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● editar una intención incierta no produce una segunda escritura
+
+    Unable to find an element with testID: movement-quantity
+
+      49 |   const register = jest.fn().mockRejectedValue(new Error('Resultado incierto'));
+      50 |   await renderWithProviders(<MovementForm partId="12" onSaved={jest.fn()} register={register} />);
+    > 51 |   await fireEvent.changeText(screen.getByTestId('movement-quantity'), '2');
+         |                                     ^
+      52 |   await fireEvent.press(screen.getByTestId('movement-submit'));
+      53 |   await waitFor(() => expect(register).toHaveBeenCalledTimes(1));
+      54 |   await fireEvent.changeText(screen.getByTestId('movement-quantity'), '3');
+
+      at Object.getByTestId (__tests__/inventory-phase35.test.tsx:51:37)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        2.369 s
+Ran all test suites within paths "__tests__/inventory-phase35.test.tsx".

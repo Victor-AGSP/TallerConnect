@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'expo-router';
 
 import { StyleSheet, Text, View } from 'react-native';
@@ -10,7 +10,6 @@ import { useDataQuery } from '@/hooks/useDataQuery';
 import type { Part } from '@/models/part.model';
 import type { Provider } from '@/models/provider.model';
 import {
-  createOperationKey,
   stockService,
   type ManualMovementType,
   type StockAlert,
@@ -19,6 +18,9 @@ import {
 import { partsService } from '@/services/parts.service';
 import { providersService } from '@/services/providers.service';
 import { formatDate } from '@/utils/formatters';
+import { useAuthStore } from '@/stores/authStore';
+import { movementJournal } from '@/services/movement-journal';
+import { sessionGeneration, isCurrentSession } from '@/services/api/session-identity';
 
 /** Límites de `RepuestoCrear` (MS3). */
 export const PART_NAME_MAX_LENGTH = 120;
@@ -336,21 +338,46 @@ export function MovementForm({
 }) {
   const [type, setType] = useState<ManualMovementType>('ingreso');
   const [quantity, setQuantity] = useState('');
-  const operationKey = useRef<string | null>(null);
+  const userId = useAuthStore((state) => state.user?.id);
+  const scope = `${userId ?? ''}:${partId}`;
+  const [restoredScope, setRestoredScope] = useState('');
+  const restoring = restoredScope !== scope;
+  const [pending, setPending] = useState(false);
   const { busy, error, setError, run } = useGuard();
+  useEffect(() => {
+    let active = true;
+    const restore = async () => {
+      try {
+        if (!userId) throw new Error('Inicia sesión antes de registrar stock.');
+        const attempt = await movementJournal.load(userId, partId);
+        if (!active) return;
+        if (attempt && attempt.state !== 'confirmed') {
+          setType(attempt.type); setQuantity(String(attempt.quantity)); setPending(true);
+          setError('Resultado anterior incierto. Reintenta el mismo movimiento; no se creará una clave nueva.');
+        } else { setType('ingreso'); setQuantity(''); setPending(false); }
+      } catch (caught) { if (active) setError(messageOf(caught, 'No pudimos recuperar el intento guardado.')); }
+      finally { if (active) setRestoredScope(scope); }
+    };
+    void restore();
+    return () => { active = false; };
+  }, [userId, partId, scope, setError]);
 
   const submit = () => {
     const text = quantity.trim();
-    if (!INTEGER.test(text) || Number(text) === 0) {
+    if (!INTEGER.test(text) || Number(text) === 0 || Math.abs(Number(text)) > 1_000_000 || (type === 'ingreso' && Number(text) < 0)) {
       setError('La cantidad debe ser un número entero distinto de 0.');
       return;
     }
-    operationKey.current ??= createOperationKey();
-    const key = operationKey.current;
+    if (!userId || restoring) { setError('Espera la recuperación del intento e inicia sesión.'); return; }
+    const generation = sessionGeneration();
+    setPending(true);
     void run(async () => {
-      const result = await register({ partId, type, quantity: Number(text), operationKey: key });
-      operationKey.current = null;
-      setQuantity('');
+      const result = await movementJournal.execute(userId, { partId, type, quantity: Number(text) }, async (attempt) => {
+        if (!isCurrentSession(generation)) throw new Error('La sesión cambió.');
+        return register(attempt);
+      });
+      if (!isCurrentSession(generation)) return;
+      setPending(false); setQuantity('');
       onSaved(result.repeated ? 'El movimiento ya estaba registrado.' : 'Movimiento registrado.');
     }, 'No fue posible registrar el movimiento.');
   };
@@ -365,10 +392,9 @@ export function MovementForm({
             testID={`movement-type-${option}`}
             title={MOVEMENT_LABELS[option]}
             variant={type === option ? 'primary' : 'outline'}
-            disabled={busy}
+            disabled={busy || restoring || pending}
             onPress={() => {
               setType(option);
-              operationKey.current = null;
             }}
             style={styles.small}
           />
@@ -385,13 +411,12 @@ export function MovementForm({
         value={quantity}
         onChangeText={(value) => {
           setQuantity(value);
-          operationKey.current = null;
         }}
         keyboardType="numbers-and-punctuation"
-        editable={!busy}
+        editable={!busy && !restoring && !pending}
       />
       <Feedback testID="movement-form" error={error} />
-      <Button testID="movement-submit" title="Registrar movimiento" loading={busy} onPress={submit} />
+      <Button testID="movement-submit" title={pending ? 'Reintentar movimiento original' : 'Registrar movimiento'} loading={busy} disabled={restoring || !userId} onPress={submit} />
     </View>
   );
 }

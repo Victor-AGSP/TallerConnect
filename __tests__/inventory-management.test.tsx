@@ -13,6 +13,9 @@ import type { Part } from '@/models/part.model';
 import { apiClient } from '@/services/api/client';
 import { stockService } from '@/services/inventory.service';
 import { partsService } from '@/services/parts.service';
+import { useAuthStore } from '@/stores/authStore';
+import { mockUserByRole } from '@/mocks/users.mock';
+import { storage } from '@/utils/storage';
 
 const PART: Part = {
   id: '12', name: 'Filtro', providerId: '2', providerName: 'Frenos Chile', stock: 4,
@@ -143,6 +146,13 @@ describe('PartForm', () => {
 });
 
 describe('MovementForm (idempotencia)', () => {
+  beforeEach(() => {
+    useAuthStore.setState({ user: mockUserByRole.administrador, isAuthenticated: true });
+    const persisted = new Map<string, string>();
+    jest.spyOn(storage, 'get').mockImplementation(async (key) => persisted.get(key) ?? null);
+    jest.spyOn(storage, 'set').mockImplementation(async (key, value) => { persisted.set(key, value); });
+  });
+  afterEach(() => jest.restoreAllMocks());
   it('reutiliza la clave al reintentar tras un error y genera otra tras el éxito', async () => {
     const register = jest.fn()
       .mockRejectedValueOnce(new Error('Tiempo de espera agotado'))
