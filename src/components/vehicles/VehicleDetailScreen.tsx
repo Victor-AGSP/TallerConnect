@@ -172,6 +172,7 @@ function VehicleDetailScreenContent({
   if (errorMessage || !vehicle) {
     return (
       <AppScreen
+        showBack={false}
         eyebrow="Vehículos"
         title="Detalle"
         subtitle={getRoleSubtitle(role)}
@@ -201,6 +202,7 @@ function VehicleDetailScreenContent({
 
   return (
     <AppScreen
+      showBack={false}
       eyebrow="Vehículos"
       title={getRoleTitle(role)}
       subtitle={getRoleSubtitle(role)}

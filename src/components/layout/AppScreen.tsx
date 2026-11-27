@@ -16,11 +16,18 @@ import {
   spacing,
 } from '@/constants/theme';
 
+import { BackButton } from './BackButton';
+
 interface AppScreenProps {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   children: ReactNode;
+  /**
+   * Muestra «Atrás» en las pantallas internas del rol (por defecto). Usar
+   * `false` solo cuando la pantalla ya ofrece su propio retorno equivalente.
+   */
+  showBack?: boolean;
 }
 
 export function AppScreen({
@@ -28,6 +35,7 @@ export function AppScreen({
   title,
   subtitle,
   children,
+  showBack = true,
 }: AppScreenProps) {
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -50,6 +58,8 @@ export function AppScreen({
           }
         >
           <View style={styles.header}>
+            {showBack ? <BackButton /> : null}
+
             {eyebrow ? (
               <Text style={styles.eyebrow}>
                 {eyebrow}

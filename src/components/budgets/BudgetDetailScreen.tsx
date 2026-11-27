@@ -140,7 +140,7 @@ function DemoBudgetDetailScreen() {
       <Button
         title="Volver al inicio"
         variant="outline"
-        onPress={() => router.back()}
+        onPress={() => router.replace('/(cliente)/cliente')}
         style={styles.backButton}
       />
     </AppScreen>

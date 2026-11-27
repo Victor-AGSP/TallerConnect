@@ -8,6 +8,9 @@ import type { WorkOrder } from '@/models/order.model';
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: jest.fn(), replace: jest.fn() }),
+  // AppScreen consulta la ruta para decidir si muestra «Atrás».
+  useSegments: () => [],
+  usePathname: () => '/',
 }));
 jest.mock('@/services/orders.service', () => ({ ordersService: { getOrders: jest.fn() } }));
 jest.mock('@/services/vehicles.service', () => ({ vehiclesService: { getVehicles: jest.fn() } }));

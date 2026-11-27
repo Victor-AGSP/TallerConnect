@@ -134,6 +134,7 @@ function OrderDetailScreenContent({
   if (errorMessage || !order) {
     return (
       <AppScreen
+        showBack={false}
         eyebrow="Orden de trabajo"
         title="Detalle"
         subtitle="No fue posible mostrar la información solicitada."
@@ -162,6 +163,7 @@ function OrderDetailScreenContent({
 
   return (
     <AppScreen
+      showBack={false}
       eyebrow="Orden de trabajo"
       title={`Orden #${order.id}`}
       subtitle={getStatusLabel(order.status)}

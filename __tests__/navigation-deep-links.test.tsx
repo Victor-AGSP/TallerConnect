@@ -1,7 +1,10 @@
 import type { AxiosAdapter } from 'axios';
+import { router as appRouter } from 'expo-router';
 
 import {
+  act,
   cleanup,
+  fireEvent,
   renderRouterWithProviders,
   resetStores,
   screen,
@@ -76,3 +79,57 @@ describe('enlaces directos a rutas compartidas entre roles', () => {
     expect(screen).toHavePathname(expectedPath);
   });
 });
+
+describe('botón «Atrás» de las pantallas internas', () => {
+  const open = async (role: UserRole, url: string) => {
+    const view = renderRouterWithProviders('./src/app', {
+      initialUrl: url,
+      initialAuthState: sessionForRole(role),
+    });
+    await view;
+  };
+
+  it.each<[UserRole, string]>([
+    ['administrador', '/administrador'],
+    ['mecanico', '/mecanico'],
+    ['cliente', '/cliente'],
+  ])('no aparece en el inicio del %s', async (role, url) => {
+    await open(role, url);
+    expect(screen.queryByTestId('screen-back')).toBeNull();
+  });
+
+  it.each<[UserRole, string, string]>([
+    // Sin historial (enlace directo o recarga): pantalla ascendente del grupo.
+    ['administrador', '/proveedores/4', '/proveedores'],
+    ['administrador', '/ordenes/31/presupuesto', '/ordenes/31'],
+    ['administrador', '/repuestos', '/administrador'],
+    ['cliente', '/mis-ordenes/31/presupuesto', '/mis-ordenes/31'],
+    ['cliente', '/mis-ordenes/31', '/cliente'],
+    ['mecanico', '/vehiculos-asignados', '/mecanico'],
+  ])('%s en %s sin historial vuelve a %s', async (role, url, expected) => {
+    await open(role, url);
+
+    await fireEvent.press(screen.getByTestId('screen-back'));
+
+    expect(screen).toHavePathname(expected);
+    expect(getRouteSegments()[0]).toBe(ROLE_GROUP[role]);
+  });
+
+  it('con historial vuelve a la pantalla anterior', async () => {
+    await open('mecanico', '/mecanico');
+    await act(async () => {
+      appRouter.push('/(mecanico)/inventario');
+    });
+    expect(screen).toHavePathname('/inventario');
+
+    await fireEvent.press(screen.getByTestId('screen-back'));
+
+    expect(screen).toHavePathname('/mecanico');
+  });
+});
+
+const ROLE_GROUP: Record<UserRole, string> = {
+  administrador: '(admin)',
+  mecanico: '(mecanico)',
+  cliente: '(cliente)',
+};
