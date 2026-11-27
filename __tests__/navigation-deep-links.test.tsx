@@ -104,6 +104,7 @@ describe('botón «Atrás» de las pantallas internas', () => {
     ['administrador', '/proveedores/4', '/proveedores'],
     ['administrador', '/ordenes/31/presupuesto', '/ordenes/31'],
     ['administrador', '/repuestos', '/administrador'],
+    ['administrador', '/repuestos/4', '/repuestos'],
     ['cliente', '/mis-ordenes/31/presupuesto', '/mis-ordenes/31'],
     ['cliente', '/mis-ordenes/31', '/cliente'],
     ['mecanico', '/vehiculos-asignados', '/mecanico'],

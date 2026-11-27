@@ -1,4 +1,6 @@
-import { StyleSheet, Text } from 'react-native';
+import type { ReactNode } from 'react';
+
+import { StyleSheet, Text, View } from 'react-native';
 
 import {
   Button,
@@ -24,6 +26,15 @@ export interface SparePartListViewProps {
 
   /** Página posterior desde `offset`. Sin ella solo se muestra la primera página. */
   loadMoreSpareParts?: (offset: number) => Promise<PagedList<SparePart>>;
+
+  /** Contenido sobre el listado: búsqueda, filtros, alta, alertas. */
+  renderHeader?: (controls: { refresh: () => Promise<void> }) => ReactNode;
+
+  /** Abre la gestión de un repuesto (solo Administrador). */
+  onOpenPart?: (partId: string) => void;
+
+  /** Mensaje del listado vacío (p. ej. cuando hay filtros activos). */
+  emptyMessage?: string;
 }
 
 const FALLBACK_ERROR = 'No fue posible cargar los repuestos.';
@@ -35,6 +46,9 @@ export function SparePartListView({
   eyebrow,
   loadSpareParts,
   loadMoreSpareParts,
+  renderHeader,
+  onOpenPart,
+  emptyMessage = 'Todavía no hay repuestos registrados en el inventario.',
 }: SparePartListViewProps) {
   const { data, errorMessage, isLoading, isRefreshing, refresh } =
     useDataQuery(loadSpareParts, FALLBACK_ERROR);
@@ -54,6 +68,7 @@ export function SparePartListView({
       title="Repuestos"
       subtitle="Inventario de repuestos con su proveedor y stock."
     >
+      {renderHeader ? renderHeader({ refresh }) : null}
       {isLoading || (isRefreshing && !data) ? (
         <Loading testID="spare-part-list-loading" message="Cargando repuestos..." />
       ) : errorMessage ? (
@@ -66,7 +81,7 @@ export function SparePartListView({
         <EmptyState
           testID="spare-part-list-empty"
           title="Sin repuestos"
-          message="Todavía no hay repuestos registrados en el inventario."
+          message={emptyMessage}
           actionLabel="Actualizar"
           onAction={refresh}
         />
@@ -86,7 +101,17 @@ export function SparePartListView({
           </Text>
 
           {parts.map((part) => (
-            <SparePartCard key={part.id} part={part} />
+            <View key={part.id}>
+              <SparePartCard part={part} />
+              {onOpenPart ? (
+                <Button
+                  testID={`spare-part-open-${part.id}`}
+                  title={`Gestionar ${part.name}`}
+                  variant="outline"
+                  onPress={() => onOpenPart(part.id)}
+                />
+              ) : null}
+            </View>
           ))}
 
           {loadMoreError ? (

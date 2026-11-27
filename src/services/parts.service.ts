@@ -482,6 +482,12 @@ export interface PageRequest {
  * Parámetros `desde`/`limite` de una página posterior a la primera. La primera
  * se pide sin parámetros (el MS3 aplica `desde=0` y `limite=50`).
  */
+/** Filtros de servidor del listado de repuestos. */
+export interface SparePartFilters {
+  query?: string;
+  belowThreshold?: boolean;
+}
+
 function pageParams(page?: PageRequest): { desde: number; limite: number } | undefined {
   if (!page || page.offset === 0) return undefined;
   const limit = page.limit ?? MS3_PAGE_SIZE;
@@ -609,15 +615,29 @@ export class PartsService {
    * Lista los repuestos ordenados por nombre. Sin `page` consulta la primera página.
    * Ruta Gateway: GET /api/repuestos?desde=&limite=
    */
-  async getSpareParts(page?: PageRequest): Promise<PagedList<SparePart>> {
+  async getSpareParts(page?: PageRequest, filters?: SparePartFilters): Promise<PagedList<SparePart>> {
+    const query = filters?.query?.trim() ?? '';
+    if (query.length > 120) {
+      throw new Error('La búsqueda admite como máximo 120 caracteres.');
+    }
     if (USE_MOCKS) {
       await new Promise((resolve) => setTimeout(resolve, 200));
-      return mockPage(mockSpareParts, page);
+      const filtered = mockSpareParts.filter(
+        (part) =>
+          (!query || part.name.toLowerCase().includes(query.toLowerCase())) &&
+          (!filters?.belowThreshold || part.belowThreshold),
+      );
+      return mockPage(filtered, page);
     }
 
     try {
-      const params = pageParams(page);
-      const response = params
+      // Filtros del contrato GET /api/repuestos: q (máx. 120) y bajo_umbral.
+      const params = {
+        ...(pageParams(page) ?? {}),
+        ...(query ? { q: query } : {}),
+        ...(filters?.belowThreshold ? { bajo_umbral: true } : {}),
+      };
+      const response = Object.keys(params).length > 0
         ? await apiClient.get<SparePartsPageDto>('/repuestos', { params })
         : await apiClient.get<SparePartsPageDto>('/repuestos');
       return mapSparePartsPage(response.data);
@@ -631,14 +651,20 @@ export class PartsService {
    * Lista los proveedores. Sin `page` consulta la primera página.
    * Ruta Gateway: GET /api/proveedores?desde=&limite=
    */
-  async getSuppliers(page?: PageRequest): Promise<PagedList<Supplier>> {
+  async getSuppliers(page?: PageRequest, filters?: { query?: string }): Promise<PagedList<Supplier>> {
+    const query = filters?.query?.trim() ?? '';
     if (USE_MOCKS) {
       await new Promise((resolve) => setTimeout(resolve, 200));
-      return mockPage(mockSuppliers, page);
+      return mockPage(
+        mockSuppliers.filter((s) => !query || s.name.toLowerCase().includes(query.toLowerCase())),
+        page,
+      );
     }
 
     try {
-      const params = pageParams(page);
+      // Búsqueda `q` del contrato GET /api/proveedores.
+      const paging = pageParams(page);
+      const params = paging || query ? { ...(paging ?? {}), ...(query ? { q: query } : {}) } : undefined;
       const response = params
         ? await apiClient.get<SuppliersPageDto>('/proveedores', { params })
         : await apiClient.get<SuppliersPageDto>('/proveedores');

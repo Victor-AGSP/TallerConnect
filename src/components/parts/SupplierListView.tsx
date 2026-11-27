@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 import {
@@ -25,6 +26,9 @@ export interface SupplierListViewProps {
   /** Página posterior desde `offset`. Sin ella solo se muestra la primera página. */
   loadMoreSuppliers?: (offset: number) => Promise<PagedList<Supplier>>;
 
+  /** Contenido sobre el listado (búsqueda y alta de proveedores). */
+  renderHeader?: (controls: { refresh: () => Promise<void> }) => ReactNode;
+
   /** Abre el detalle del proveedor seleccionado. */
   onSelectSupplier: (supplierId: string) => void;
 }
@@ -39,6 +43,7 @@ export function SupplierListView({
   loadSuppliers,
   loadMoreSuppliers,
   onSelectSupplier,
+  renderHeader,
 }: SupplierListViewProps) {
   const { data, errorMessage, isLoading, isRefreshing, refresh } =
     useDataQuery(loadSuppliers, FALLBACK_ERROR);
@@ -58,6 +63,7 @@ export function SupplierListView({
       title="Proveedores"
       subtitle="Proveedores de repuestos del taller."
     >
+      {renderHeader ? renderHeader({ refresh }) : null}
       {isLoading || (isRefreshing && !data) ? (
         <Loading testID="supplier-list-loading" message="Cargando proveedores..." />
       ) : errorMessage ? (

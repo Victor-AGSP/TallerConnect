@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 
 import { StyleSheet, Text } from 'react-native';
 
@@ -26,6 +26,9 @@ export interface SupplierDetailViewProps {
    * porque dispara la carga.
    */
   loadSupplier: (id: string) => Promise<SupplierDetail>;
+
+  /** Acciones sobre el proveedor cargado (edición y eliminación, Administrador). */
+  renderActions?: (supplier: SupplierDetail, controls: { refresh: () => Promise<void> }) => ReactNode;
 }
 
 const FALLBACK_ERROR = 'No fue posible cargar el proveedor.';
@@ -37,6 +40,7 @@ export function SupplierDetailView({
   eyebrow,
   supplierId,
   loadSupplier,
+  renderActions,
 }: SupplierDetailViewProps) {
   const query = useMemo(
     () => (supplierId ? () => loadSupplier(supplierId) : null),
@@ -85,6 +89,8 @@ export function SupplierDetailView({
             <Text style={styles.label}>CONTACTO</Text>
             <Text style={styles.contact}>{supplier.contact}</Text>
           </Card>
+
+          {renderActions ? renderActions(supplier, { refresh }) : null}
 
           {supplier.parts.length === 0 ? (
             <EmptyState
