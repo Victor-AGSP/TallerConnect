@@ -1,0 +1,34 @@
+npm notice run tallerconnect@1.0.0 npx
+npm notice run 'expo' export --platform android --output-dir /tmp/claude-1000/-home-victor-Documents-Proyectos-TallerConnect/483a21af-e757-45d1-a910-ed6cab048644/scratchpad/dist-android
+env: load .env.local .env
+env: export EXPO_PUBLIC_API_URL EXPO_PUBLIC_APP_ENV EXPO_PUBLIC_DEMO_WORKFLOW EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API EXPO_PUBLIC_USE_MOCK_AUTH EXPO_PUBLIC_USE_MOCK_SERVICES EXPO_PUBLIC_HTTP_TRACE
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+Android Bundled 9370ms node_modules/expo-router/entry.js (1573 modules)
+
+› Assets (27):
+node_modules/@expo-google-fonts/material-symbols/400Regular/MaterialSymbols_400Regular.ttf (976KB)
+node_modules/expo-router/assets/arrow_down.png (9.5KB)
+node_modules/expo-router/assets/arrow_right.xml (307B)
+node_modules/expo-router/assets/checkmark.xml (312B)
+node_modules/expo-router/assets/error.png (469B)
+node_modules/expo-router/assets/file.png (138B)
+node_modules/expo-router/assets/forward.png (188B)
+node_modules/expo-router/assets/pkg.png (364B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.png (653B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon.png (4 variations | 152B)
+node_modules/expo-router/assets/react-navigation/elements/clear-icon.png (4 variations | 425B)
+node_modules/expo-router/assets/react-navigation/elements/close-icon.png (4 variations | 235B)
+node_modules/expo-router/assets/react-navigation/elements/search-icon.png (4 variations | 599B)
+node_modules/expo-router/assets/sitemap.png (465B)
+node_modules/expo-router/assets/unmatched.png (4.8KB)
+
+› android bundles (1):
+_expo/static/js/android/entry-57a40cac8df64b44848dcc20dfdec796.hbc (4.7MB)
+
+› Files (1):
+metadata.json (1.9KB)
+
+Exported: /tmp/claude-1000/-home-victor-Documents-Proyectos-TallerConnect/483a21af-e757-45d1-a910-ed6cab048644/scratchpad/dist-android
