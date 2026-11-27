@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { StyleSheet, Text, View } from 'react-native';
 
 import {
@@ -29,6 +31,9 @@ export interface VehicleListViewProps {
    */
   loadVehicles: () => Promise<Vehicle[]>;
   onOpenVehicle?: (vehicleId: string) => void;
+
+  /** Contenido sobre el listado (p. ej. el registro de vehículos del Cliente). */
+  renderHeader?: (controls: { refresh: () => Promise<void> }) => ReactNode;
 }
 
 const FALLBACK_ERROR = 'No fue posible cargar los vehículos.';
@@ -47,6 +52,7 @@ export function VehicleListView({
   emptyMessage,
   loadVehicles,
   onOpenVehicle,
+  renderHeader,
 }: VehicleListViewProps) {
   const { data, errorMessage, isLoading, isRefreshing, refresh } =
     useDataQuery(loadVehicles, FALLBACK_ERROR);
@@ -55,6 +61,7 @@ export function VehicleListView({
 
   return (
     <AppScreen eyebrow={eyebrow} title={title} subtitle={subtitle}>
+      {renderHeader ? renderHeader({ refresh }) : null}
       {isLoading ? (
         <Loading
           testID="vehicle-list-loading"

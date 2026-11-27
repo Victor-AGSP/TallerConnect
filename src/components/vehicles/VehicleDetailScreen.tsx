@@ -12,6 +12,7 @@ import {
 } from '@/components/common';
 import { AppScreen } from '@/components/layout/AppScreen';
 import { CreateOrderForVehicle } from '@/components/orders/OrderAdminTools';
+import { VehicleForm } from '@/components/vehicles/VehicleForm';
 import { colors, radius, spacing } from '@/constants/theme';
 import type { UserRole } from '@/constants/roles';
 import type { Vehicle } from '@/models/vehicle.model';
@@ -115,6 +116,7 @@ function VehicleDetailScreenContent({
   };
 
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
+  const [editing, setEditing] = useState(false);
   const [orders, setOrders] = useState<WorkOrder[]>([]);
   const [ordersError, setOrdersError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -261,6 +263,26 @@ function VehicleDetailScreenContent({
         </Card>
 
         {role === 'administrador' ? <CreateOrderForVehicle vehicleId={vehicle.id} /> : null}
+
+        {role === 'cliente' ? (
+          editing ? (
+            <VehicleForm
+              vehicle={vehicle}
+              onCancel={() => setEditing(false)}
+              onSaved={(updated) => {
+                setEditing(false);
+                setVehicle(updated);
+              }}
+            />
+          ) : (
+            <Button
+              testID="vehicle-edit-start"
+              title="Editar vehículo"
+              variant="outline"
+              onPress={() => setEditing(true)}
+            />
+          )
+        ) : null}
 
         <Button
           title={isRefreshing ? 'Actualizando...' : 'Actualizar datos'}
