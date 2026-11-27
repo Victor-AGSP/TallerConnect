@@ -10,6 +10,8 @@ import { useDataQuery } from '@/hooks/useDataQuery';
 import type { Part } from '@/models/part.model';
 import type { Provider } from '@/models/provider.model';
 import {
+  INVENTORY_MAX_UNITS,
+  INVENTORY_OBSERVATION_MAX_LENGTH,
   stockService,
   type ManualMovementType,
   type StockAlert,
@@ -29,6 +31,9 @@ const messageOf = (caught: unknown, fallback: string) =>
   caught instanceof Error && caught.message ? caught.message : fallback;
 
 const NON_NEGATIVE_INTEGER = /^\d+$/;
+/** Stock y umbrales de MS3: entero de 0 a 1.000.000 (sin pérdida de precisión). */
+const isUnitCount = (text: string) =>
+  NON_NEGATIVE_INTEGER.test(text) && Number(text) <= INVENTORY_MAX_UNITS;
 const INTEGER = /^-?\d+$/;
 
 /** Ejecuta una operación con bloqueo síncrono contra pulsaciones repetidas. */
@@ -120,8 +125,8 @@ export function PartForm({
       setError('Selecciona el proveedor del repuesto.');
       return;
     }
-    if (threshold.trim() && !NON_NEGATIVE_INTEGER.test(threshold.trim())) {
-      setError('El umbral debe ser un número entero mayor o igual a 0.');
+    if (threshold.trim() && !isUnitCount(threshold.trim())) {
+      setError('El umbral debe ser un número entero entre 0 y 1.000.000.');
       return;
     }
     const thresholdValue = threshold.trim() ? Number(threshold.trim()) : null;
@@ -135,13 +140,17 @@ export function PartForm({
         setError('No hay cambios que guardar.');
         return;
       }
+      if (observation.trim().length > INVENTORY_OBSERVATION_MAX_LENGTH) {
+        setError(`La observación admite como máximo ${INVENTORY_OBSERVATION_MAX_LENGTH} caracteres.`);
+        return;
+      }
       if (observation.trim()) changes.observacion = observation.trim();
       void run(async () => onSaved(await updatePart(part.id, changes)), 'No fue posible guardar el repuesto.');
       return;
     }
 
-    if (!NON_NEGATIVE_INTEGER.test(initialStock.trim())) {
-      setError('El stock inicial debe ser un número entero mayor o igual a 0.');
+    if (!isUnitCount(initialStock.trim())) {
+      setError('El stock inicial debe ser un número entero entre 0 y 1.000.000.');
       return;
     }
     void run(
@@ -193,7 +202,7 @@ export function PartForm({
           editable={!busy}
         />
         {part ? (
-          <Input testID="part-form-observation" label="Observación (opcional)" value={observation} onChangeText={setObservation} editable={!busy} />
+          <Input testID="part-form-observation" label="Observación (opcional)" value={observation} onChangeText={setObservation} maxLength={INVENTORY_OBSERVATION_MAX_LENGTH} editable={!busy} />
         ) : null}
       </View>
       <Feedback testID="part-form" error={error} />
@@ -280,8 +289,8 @@ export function GeneralThresholdEditor({
     }, 'No fue posible consultar el umbral general.');
 
   const save = () => {
-    if (!NON_NEGATIVE_INTEGER.test(value.trim())) {
-      setError('El umbral general debe ser un entero mayor o igual a 0.');
+    if (!isUnitCount(value.trim())) {
+      setError('El umbral general debe ser un entero entre 0 y 1.000.000.');
       return;
     }
     void run(async () => {

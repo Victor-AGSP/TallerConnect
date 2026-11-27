@@ -27,7 +27,8 @@ const INTEGER = /^-?\d+$/;
 function parseOptionalInteger(value: string): number | null | undefined {
   const text = value.trim();
   if (!text) return null;
-  return INTEGER.test(text) ? Number(text) : undefined;
+  // JSON entero sin pérdida: un valor mayor que 2^53 − 1 cambiaría al convertirse.
+  return INTEGER.test(text) && Number.isSafeInteger(Number(text)) ? Number(text) : undefined;
 }
 
 /**

@@ -1,0 +1,624 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/forms-contract-phase35.test.tsx --watch=false
+FAIL __tests__/forms-contract-phase35.test.tsx (6.329 s)
+  ● PartForm según RepuestoCrear/RepuestoActualizar › rechaza stock "1000001" / umbral "" fuera del contrato sin enviar
+
+    Unable to find an element with testID: part-form-error
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"part-create-form"[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<Text[39m
+            [33maccessibilityRole[39m=[32m"header"[39m
+          [36m>[39m
+            [0mRegistrar repuesto[0m
+          [36m</Text>[39m
+          [36m<View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mNombre[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Nombre"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-name"[39m
+                [33mvalue[39m=[32m"Filtro"[39m
+              [36m/>[39m
+            [36m</View>[39m
+            [36m<Text>[39m
+              [0mProveedor: [0m
+              [0mFrenos Chile[0m
+            [36m</Text>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Elegir proveedor"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessibilityState[39m=[32m{
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }[39m
+              [33maccessible[39m=[32m{true}[39m
+              [33mtestID[39m=[32m"part-form-pick-provider"[39m
+            [36m>[39m
+              [36m<Text>[39m
+                [0mElegir proveedor[0m
+              [36m</Text>[39m
+            [36m</View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Frenos Chile"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessibilityState[39m=[32m{
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }[39m
+              [33maccessible[39m=[32m{true}[39m
+              [33mtestID[39m=[32m"part-form-provider-2"[39m
+            [36m>[39m
+              [36m<Text>[39m
+                [0mFrenos Chile[0m
+              [36m</Text>[39m
+            [36m</View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mStock inicial[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Stock inicial"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-stock"[39m
+                [33mvalue[39m=[32m"1000001"[39m
+              [36m/>[39m
+            [36m</View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mUmbral particular (vacío = umbral general)[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Umbral particular (vacío = umbral general)"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-threshold"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Registrar repuesto"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+            [33mtestID[39m=[32m"part-form-submit"[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mRegistrar repuesto[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Cancelar"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mCancelar[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      48 |       await renderWithProviders(<PartForm onSaved={jest.fn()} onCancel={jest.fn()} loadProviders={providers} createPart={createPart} />);
+      49 |       await fillNewPart(stock, threshold);
+    > 50 |       await waitFor(() => expect(screen.getByTestId('part-form-error')).toHaveTextContent(/1\.000\.000/));
+         |                    ^
+      51 |       expect(createPart).not.toHaveBeenCalled();
+      52 |     },
+      53 |   );
+
+      at __tests__/forms-contract-phase35.test.tsx:50:20
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● PartForm según RepuestoCrear/RepuestoActualizar › rechaza stock "4" / umbral "1000001" fuera del contrato sin enviar
+
+    Unable to find an element with testID: part-form-error
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"part-create-form"[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<Text[39m
+            [33maccessibilityRole[39m=[32m"header"[39m
+          [36m>[39m
+            [0mRegistrar repuesto[0m
+          [36m</Text>[39m
+          [36m<View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mNombre[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Nombre"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-name"[39m
+                [33mvalue[39m=[32m"Filtro"[39m
+              [36m/>[39m
+            [36m</View>[39m
+            [36m<Text>[39m
+              [0mProveedor: [0m
+              [0mFrenos Chile[0m
+            [36m</Text>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Elegir proveedor"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessibilityState[39m=[32m{
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }[39m
+              [33maccessible[39m=[32m{true}[39m
+              [33mtestID[39m=[32m"part-form-pick-provider"[39m
+            [36m>[39m
+              [36m<Text>[39m
+                [0mElegir proveedor[0m
+              [36m</Text>[39m
+            [36m</View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Frenos Chile"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessibilityState[39m=[32m{
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }[39m
+              [33maccessible[39m=[32m{true}[39m
+              [33mtestID[39m=[32m"part-form-provider-2"[39m
+            [36m>[39m
+              [36m<Text>[39m
+                [0mFrenos Chile[0m
+              [36m</Text>[39m
+            [36m</View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mStock inicial[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Stock inicial"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-stock"[39m
+                [33mvalue[39m=[32m"4"[39m
+              [36m/>[39m
+            [36m</View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mUmbral particular (vacío = umbral general)[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Umbral particular (vacío = umbral general)"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-threshold"[39m
+                [33mvalue[39m=[32m"1000001"[39m
+              [36m/>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Registrar repuesto"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+            [33mtestID[39m=[32m"part-form-submit"[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mRegistrar repuesto[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Cancelar"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mCancelar[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      48 |       await renderWithProviders(<PartForm onSaved={jest.fn()} onCancel={jest.fn()} loadProviders={providers} createPart={createPart} />);
+      49 |       await fillNewPart(stock, threshold);
+    > 50 |       await waitFor(() => expect(screen.getByTestId('part-form-error')).toHaveTextContent(/1\.000\.000/));
+         |                    ^
+      51 |       expect(createPart).not.toHaveBeenCalled();
+      52 |     },
+      53 |   );
+
+      at __tests__/forms-contract-phase35.test.tsx:50:20
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● PartForm según RepuestoCrear/RepuestoActualizar › rechaza stock "99999999999999999999" / umbral "" fuera del contrato sin enviar
+
+    Unable to find an element with testID: part-form-error
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"part-create-form"[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<Text[39m
+            [33maccessibilityRole[39m=[32m"header"[39m
+          [36m>[39m
+            [0mRegistrar repuesto[0m
+          [36m</Text>[39m
+          [36m<View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mNombre[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Nombre"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-name"[39m
+                [33mvalue[39m=[32m"Filtro"[39m
+              [36m/>[39m
+            [36m</View>[39m
+            [36m<Text>[39m
+              [0mProveedor: [0m
+              [0mFrenos Chile[0m
+            [36m</Text>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Elegir proveedor"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessibilityState[39m=[32m{
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }[39m
+              [33maccessible[39m=[32m{true}[39m
+              [33mtestID[39m=[32m"part-form-pick-provider"[39m
+            [36m>[39m
+              [36m<Text>[39m
+                [0mElegir proveedor[0m
+              [36m</Text>[39m
+            [36m</View>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Frenos Chile"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessibilityState[39m=[32m{
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }[39m
+              [33maccessible[39m=[32m{true}[39m
+              [33mtestID[39m=[32m"part-form-provider-2"[39m
+            [36m>[39m
+              [36m<Text>[39m
+                [0mFrenos Chile[0m
+              [36m</Text>[39m
+            [36m</View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mStock inicial[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Stock inicial"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-stock"[39m
+                [33mvalue[39m=[32m"99999999999999999999"[39m
+              [36m/>[39m
+            [36m</View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mUmbral particular (vacío = umbral general)[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Umbral particular (vacío = umbral general)"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-threshold"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Registrar repuesto"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+            [33mtestID[39m=[32m"part-form-submit"[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mRegistrar repuesto[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Cancelar"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mCancelar[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      48 |       await renderWithProviders(<PartForm onSaved={jest.fn()} onCancel={jest.fn()} loadProviders={providers} createPart={createPart} />);
+      49 |       await fillNewPart(stock, threshold);
+    > 50 |       await waitFor(() => expect(screen.getByTestId('part-form-error')).toHaveTextContent(/1\.000\.000/));
+         |                    ^
+      51 |       expect(createPart).not.toHaveBeenCalled();
+      52 |     },
+      53 |   );
+
+      at __tests__/forms-contract-phase35.test.tsx:50:20
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● PartForm según RepuestoCrear/RepuestoActualizar › rechaza una observación de más de 500 caracteres
+
+    Unable to find an element with testID: part-form-error
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"part-edit-form"[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<Text[39m
+            [33maccessibilityRole[39m=[32m"header"[39m
+          [36m>[39m
+            [0mEditar repuesto[0m
+          [36m</Text>[39m
+          [36m<View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mNombre[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Nombre"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-name"[39m
+                [33mvalue[39m=[32m"Filtro"[39m
+              [36m/>[39m
+            [36m</View>[39m
+            [36m<Text>[39m
+              [0mProveedor: [0m
+              [0mFrenos Chile[0m
+            [36m</Text>[39m
+            [36m<View[39m
+              [33maccessibilityLabel[39m=[32m"Elegir proveedor"[39m
+              [33maccessibilityRole[39m=[32m"button"[39m
+              [33maccessibilityState[39m=[32m{
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }[39m
+              [33maccessible[39m=[32m{true}[39m
+              [33mtestID[39m=[32m"part-form-pick-provider"[39m
+            [36m>[39m
+              [36m<Text>[39m
+                [0mElegir proveedor[0m
+              [36m</Text>[39m
+            [36m</View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mUmbral particular (vacío = umbral general)[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Umbral particular (vacío = umbral general)"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-threshold"[39m
+                [33mvalue[39m=[32m"3"[39m
+              [36m/>[39m
+            [36m</View>[39m
+            [36m<View>[39m
+              [36m<Text>[39m
+                [0mObservación (opcional)[0m
+              [36m</Text>[39m
+              [36m<TextInput[39m
+                [33maccessibilityLabel[39m=[32m"Observación (opcional)"[39m
+                [33meditable[39m=[32m{true}[39m
+                [33mtestID[39m=[32m"part-form-observation"[39m
+                [33mvalue[39m=[32m"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"[39m
+              [36m/>[39m
+            [36m</View>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Guardar cambios"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+            [33mtestID[39m=[32m"part-form-submit"[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mGuardar cambios[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Cancelar"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mCancelar[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      59 |     await fireEvent.changeText(screen.getByTestId('part-form-observation'), 'x'.repeat(501));
+      60 |     await fireEvent.press(screen.getByTestId('part-form-submit'));
+    > 61 |     await waitFor(() => expect(screen.getByTestId('part-form-error')).toHaveTextContent(/500/));
+         |                  ^
+      62 |     expect(updatePart).not.toHaveBeenCalled();
+      63 |   });
+      64 |
+
+      at Object.<anonymous> (__tests__/forms-contract-phase35.test.tsx:61:18)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● umbral general según UmbralGeneralEntrada › el servicio rechaza valores fuera de 0–1.000.000 y observaciones de más de 500 sin enviar
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: undefined
+
+      76 |   it('el servicio rechaza valores fuera de 0–1.000.000 y observaciones de más de 500 sin enviar', async () => {
+      77 |     const put = jest.spyOn(apiClient, 'put').mockResolvedValue({ status: 200, data: {} });
+    > 78 |     await expect(stockService.setGeneralThreshold(1_000_001)).rejects.toThrow(/1\.000\.000/);
+         |           ^
+      79 |     await expect(stockService.setGeneralThreshold(3, 'x'.repeat(501))).rejects.toThrow(/500/);
+      80 |     expect(put).not.toHaveBeenCalled();
+      81 |     await stockService.setGeneralThreshold(1_000_000, 'x'.repeat(500));
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/forms-contract-phase35.test.tsx:78:11)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● umbral general según UmbralGeneralEntrada › el editor no envía un umbral superior al máximo
+
+    Unable to find an element with text: /1\.000\.000/
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"general-threshold"[39m
+      [36m>[39m
+        [36m<View>[39m
+          [36m<Text[39m
+            [33maccessibilityRole[39m=[32m"header"[39m
+          [36m>[39m
+            [0mUmbral general de stock[0m
+          [36m</Text>[39m
+          [36m<Text>[39m
+            [0mVigente: [0m
+            [0m1000001[0m
+          [36m</Text>[39m
+          [36m<View>[39m
+            [36m<Text>[39m
+              [0mNuevo umbral general[0m
+            [36m</Text>[39m
+            [36m<TextInput[39m
+              [33maccessibilityLabel[39m=[32m"Nuevo umbral general"[39m
+              [33meditable[39m=[32m{true}[39m
+              [33mtestID[39m=[32m"general-threshold-value"[39m
+              [33mvalue[39m=[32m"1000001"[39m
+            [36m/>[39m
+          [36m</View>[39m
+          [36m<View[39m
+            [33maccessibilityLabel[39m=[32m"Guardar umbral"[39m
+            [33maccessibilityRole[39m=[32m"button"[39m
+            [33maccessibilityState[39m=[32m{
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }[39m
+            [33maccessible[39m=[32m{true}[39m
+            [33mtestID[39m=[32m"general-threshold-save"[39m
+          [36m>[39m
+            [36m<Text>[39m
+              [0mGuardar umbral[0m
+            [36m</Text>[39m
+          [36m</View>[39m
+          [36m<Text[39m
+            [33mtestID[39m=[32m"general-threshold-notice"[39m
+          [36m>[39m
+            [0mUmbral general actualizado.[0m
+          [36m</Text>[39m
+        [36m</View>[39m
+      [36m</View>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      94 |     await fireEvent.changeText(screen.getByTestId('general-threshold-value'), '1000001');
+      95 |     await fireEvent.press(screen.getByTestId('general-threshold-save'));
+    > 96 |     await waitFor(() => expect(screen.getByText(/1\.000\.000/)).toBeTruthy());
+         |                  ^
+      97 |     expect(service.setGeneralThreshold).not.toHaveBeenCalled();
+      98 |   });
+      99 | });
+
+      at Object.<anonymous> (__tests__/forms-contract-phase35.test.tsx:96:18)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● VehicleForm: año y kilometraje › rechaza enteros que no se representan sin pérdida
+
+    expect(received).toBeTruthy()
+
+    Received: undefined
+
+      104 |   it('rechaza enteros que no se representan sin pérdida', () => {
+      105 |     const { errors } = validateVehicleFields({ ...base, year: '99999999999999999999', mileage: '9007199254740993' }, 'create');
+    > 106 |     expect(errors.year).toBeTruthy();
+          |                         ^
+      107 |     expect(errors.mileage).toBeTruthy();
+      108 |   });
+      109 |
+
+      at Object.toBeTruthy (__tests__/forms-contract-phase35.test.tsx:106:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       7 failed, 3 passed, 10 total
+Snapshots:   0 total
+Time:        6.418 s, estimated 7 s
+Ran all test suites within paths "__tests__/forms-contract-phase35.test.tsx".

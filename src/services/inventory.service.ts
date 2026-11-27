@@ -170,6 +170,10 @@ interface MovementDto {
 }
 
 export const MOVEMENT_MAX_QUANTITY = 1_000_000;
+/** `UmbralGeneralEntrada`/`RepuestoCrear`/`RepuestoActualizar` (MS3): umbrales y stock 0–1.000.000. */
+export const INVENTORY_MAX_UNITS = 1_000_000;
+/** `observacion` de umbrales y cambios de repuesto (MS3): 1–500 caracteres. */
+export const INVENTORY_OBSERVATION_MAX_LENGTH = 500;
 export const MOVEMENTS_PAGE_SIZE = 50;
 
 /**
@@ -298,10 +302,13 @@ export const stockService = {
 
   /** PUT /inventario/umbral-general (Administrador). */
   async setGeneralThreshold(value: number, observation?: string): Promise<void> {
-    if (!Number.isInteger(value) || value < 0) {
-      throw new Error('El umbral general debe ser un entero mayor o igual a 0.');
+    if (!Number.isSafeInteger(value) || value < 0 || value > INVENTORY_MAX_UNITS) {
+      throw new Error('El umbral general debe ser un entero entre 0 y 1.000.000.');
     }
     const text = observation?.trim();
+    if (text && text.length > INVENTORY_OBSERVATION_MAX_LENGTH) {
+      throw new Error(`La observación admite como máximo ${INVENTORY_OBSERVATION_MAX_LENGTH} caracteres.`);
+    }
     await request(
       () => apiClient.put('/inventario/umbral-general', { umbral_general: value, ...(text ? { observacion: text } : {}) }),
       'No fue posible actualizar el umbral general.',

@@ -63,3 +63,25 @@ CODEX-17. `services/api/ids.ts` (`parseContractId`/`requireContractId`): entero 
 F-rojo.log: salida 1, 36 contraejemplos fallan antes del cambio; las 5 pruebas que pasan son de conservación (retroceso local con valor inválido, máximo de dos reintentos, escrituras sin retry, MAX_SAFE_INTEGER aceptado, filtros válidos exactos). F-verde.log, F-tipos.log, F-lint.log, F-jest-completo.log (111 suites, 1707 pruebas) y F-regresion.log: salida 0.
 
 Dependencia externa: el gateway publica `Retry-After` en segundos; el soporte de fechas HTTP es defensivo. No hay evidencia de identificadores reales > 2^53 en MS2/MS3.
+
+## G — Contratos y formularios
+
+Contraste con `ms3_presupuestos/schemas/{catalogo,inventario,presupuesto}.py` y `ms2_taller/schemas/{vehiculo,orden,cliente}.py` (todos con `str_strip_whitespace`).
+
+| Formulario | Contrato | Estado previo | Corrección |
+|---|---|---|---|
+| Ítems de presupuesto | descripción 1–200; cantidad > 0, 10 dígitos/2 decimales; precio ≥ 0, 12/2; ≤ 100 ítems; repuesto_id según tipo | Conforme | — |
+| Precio unitario | Manual, por defecto 0 | Conforme (D-3): ítem nuevo vacío, sin precio de catálogo ni de presupuestos anteriores | — |
+| Decisión | motivo ≤ 1000 | Conforme | — |
+| Alta de repuesto | nombre 1–120; stock_inicial 0–1.000.000; umbral 0–1.000.000 o null | Sin tope de stock ni umbral | Tope 1.000.000 en UI |
+| Edición de repuesto | observación 1–500 | Sin tope | Tope 500 en UI y `maxLength` |
+| Umbral general | 0–1.000.000; observación 1–500 | Sin tope en UI ni servicio | Tope en UI y servicio |
+| Proveedor | nombre 1–120; contacto 1–200; oficial/genérico | Conforme | — |
+| Movimiento manual | ±1.000.000, ajuste ≠ 0, ingreso > 0 | Conforme | — |
+| Disponibilidad | 1–100 ítems, cantidad 1–1.000.000 | Conforme | — |
+| Vehículo | marca/modelo 1–60; patente no vacía; año/km enteros | Enteros mayores que 2^53 perdían precisión | Exige entero seguro |
+| Observaciones de órdenes | MS2 sin máximo | Límite de producto de 1000 en el frontend | Se conserva y se documenta como más restrictivo que el contrato |
+
+Los identificadores se cubren en F. G-rojo.log: salida 1, siete contraejemplos fallan antes del cambio; las tres pruebas que pasan son de conservación (máximos aceptados, observación de 500 y valores válidos del vehículo). G-verde.log, G-tipos.log, G-lint.log, G-jest-completo.log (112 suites, 1717 pruebas) y G-regresion.log: salida 0.
+
+Riesgo backend: `anio`/`kilometraje` son `Integer` en la base sin validación de rango en Pydantic; un valor seguro en JS, pero mayor que int32, puede devolver un error de base en vez de 422. No se inventa un rango de negocio en el frontend.
