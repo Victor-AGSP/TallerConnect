@@ -1,5 +1,5 @@
 import { Fragment, useCallback } from 'react';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import { EvidenceCapturePanel } from '@/components/evidence/EvidenceCapturePanel';
 import { OrderEvidenceList } from '@/components/evidence/OrderEvidenceList';
@@ -18,11 +18,16 @@ import { ordersService } from '@/services/orders.service';
  */
 export default function OrdenAsignadaScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
+  const router = useRouter();
 
   const loadOrder = useCallback(
     (orderId: string) => ordersService.getOrderById(orderId),
     [],
   );
+
+  const openBudget = useCallback(() => {
+    if (id) router.push({ pathname: '/(mecanico)/ordenes/[id]/presupuesto' as never, params: { id } });
+  }, [id, router]);
 
   // `key` reinicia formularios, selección y envíos al cambiar de orden.
   const renderSections = useCallback(
@@ -41,6 +46,7 @@ export default function OrdenAsignadaScreen() {
       eyebrow="Área de trabajo"
       orderId={id}
       loadOrder={loadOrder}
+      onOpenBudget={openBudget}
       renderSections={renderSections}
     />
   );

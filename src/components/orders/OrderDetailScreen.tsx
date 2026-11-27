@@ -63,6 +63,13 @@ function formatDate(value: string): string {
   });
 }
 
+/** Presupuesto de la orden en el grupo de cada rol (el mecánico lo gestiona). */
+const BUDGET_PATH: Record<UserRole, string> = {
+  cliente: '/(cliente)/mis-ordenes/[id]/presupuesto',
+  mecanico: '/(mecanico)/ordenes/[id]/presupuesto',
+  administrador: '/(admin)/ordenes/[id]/presupuesto',
+};
+
 export function OrderDetailScreen(props: OrderDetailScreenProps) {
   return <OrderDetailScreenContent key={props.orderId} {...props} />;
 }
@@ -271,15 +278,13 @@ function OrderDetailScreenContent({
           </View>
         </Card>
 
-        {role === 'cliente' || role === 'administrador' ? (
-          <Button
-            title="Ver presupuesto"
-            onPress={() => router.push({
-              pathname: (role === 'cliente' ? '/mis-ordenes/[id]/presupuesto' : '/ordenes/[id]/presupuesto') as never,
-              params: { id: order.id },
-            })}
-          />
-        ) : null}
+        <Button
+          title="Ver presupuesto"
+          onPress={() => router.push({
+            pathname: BUDGET_PATH[role] as never,
+            params: { id: order.id },
+          })}
+        />
         {role === 'mecanico' ? (
           <>
             <MechanicUpdatePanel key={`update-${order.id}`} order={order} />

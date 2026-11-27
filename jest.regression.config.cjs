@@ -29,5 +29,9 @@ module.exports = {
     '**/__tests__/parts-*.test.ts?(x)',
     // Evidencias fotográficas (MS4).
     '**/__tests__/evidence-*.test.ts?(x)',
+    // Auditoría integral: rutas por rol, retorno y disponibilidad de stock.
+    '**/__tests__/route-registry.test.ts',
+    '**/__tests__/navigation-deep-links.test.tsx',
+    '**/__tests__/inventory-availability.test.ts',
   ],
 };

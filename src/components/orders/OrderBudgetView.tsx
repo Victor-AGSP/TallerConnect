@@ -10,6 +10,10 @@ import {
   Input,
   Loading,
 } from '@/components/common';
+import {
+  BudgetManagementPanel,
+  type BudgetEditActions,
+} from '@/components/budgets/BudgetManagementPanel';
 import { AppScreen } from '@/components/layout/AppScreen';
 import { StatusPill, type StatusTone } from '@/components/ui/StatusPill';
 import { useDataQuery } from '@/hooks/useDataQuery';
@@ -49,6 +53,9 @@ export interface OrderBudgetViewProps {
 
   /** Solo para el cliente dueño de la orden. */
   decisionActions?: BudgetDecisionActions;
+
+  /** Solo para Mecánico y Administrador: crear y editar ítems y versiones. */
+  editActions?: BudgetEditActions;
 }
 
 /** Resultado de una decisión ya aplicada, que se conserva tras recargar. */
@@ -102,6 +109,7 @@ function OrderBudgetViewContent({
   orderId,
   loadBudget,
   decisionActions,
+  editActions,
 }: OrderBudgetViewProps) {
   const query = useMemo(
     () => (orderId ? () => loadBudget(orderId) : null),
@@ -112,6 +120,15 @@ function OrderBudgetViewContent({
     useDataQuery(query, FALLBACK_ERROR);
 
   const [outcome, setOutcome] = useState<DecisionOutcome | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const handleChanged = useCallback(
+    (message: string) => {
+      setNotice(message);
+      void refresh();
+    },
+    [refresh],
+  );
 
   const handleDecided = useCallback(
     (result: DecisionOutcome) => {
@@ -144,13 +161,29 @@ function OrderBudgetViewContent({
           onRetry={refresh}
         />
       ) : !budget || !version ? (
-        <EmptyState
-          testID="order-budget-empty"
-          title="Sin presupuesto"
-          message="La orden todavía no tiene un presupuesto disponible."
-          actionLabel="Actualizar"
-          onAction={refresh}
-        />
+        <>
+          {notice ? (
+            <Text testID="order-budget-notice" accessibilityLiveRegion="polite" style={styles.resultText}>
+              {notice}
+            </Text>
+          ) : null}
+          <EmptyState
+            testID="order-budget-empty"
+            title="Sin presupuesto"
+            message="La orden todavía no tiene un presupuesto disponible."
+            actionLabel="Actualizar"
+            onAction={refresh}
+          />
+          {editActions ? (
+            <BudgetManagementPanel
+              orderId={orderId}
+              budget={null}
+              version={undefined}
+              actions={editActions}
+              onChanged={handleChanged}
+            />
+          ) : null}
+        </>
       ) : (
         <>
           <Button
@@ -161,6 +194,12 @@ function OrderBudgetViewContent({
             onPress={refresh}
             style={styles.refreshButton}
           />
+
+          {notice ? (
+            <Text testID="order-budget-notice" accessibilityLiveRegion="polite" style={styles.resultText}>
+              {notice}
+            </Text>
+          ) : null}
 
           {outcome ? (
             <Card
@@ -194,6 +233,17 @@ function OrderBudgetViewContent({
                 version={version}
                 actions={decisionActions}
                 onDecided={handleDecided}
+              />
+            ) : null}
+
+            {editActions ? (
+              <BudgetManagementPanel
+                key={`${budget.id}-${version.number}-${version.status}`}
+                orderId={orderId}
+                budget={budget}
+                version={version}
+                actions={editActions}
+                onChanged={handleChanged}
               />
             ) : null}
           </Card>

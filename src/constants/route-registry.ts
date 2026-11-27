@@ -38,6 +38,7 @@ export const ROLE_SCREEN_ROUTES: Record<UserRole, readonly string[]> = {
     '/mecanico',
     '/ordenes',
     '/ordenes/[id]',
+    '/ordenes/[id]/presupuesto',
     '/ordenes-asignadas/[id]',
     '/vehiculos',
     '/vehiculos/[id]',

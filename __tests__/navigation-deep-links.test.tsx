@@ -57,6 +57,7 @@ const CASES: [UserRole, string, string, string][] = [
   ['mecanico', '/ordenes/31', '(mecanico)', '/ordenes/31'],
   ['mecanico', '/vehiculos/12', '(mecanico)', '/vehiculos/12'],
   ['mecanico', '/inventario', '(mecanico)', '/inventario'],
+  ['mecanico', '/ordenes/31/presupuesto', '(mecanico)', '/ordenes/31/presupuesto'],
   ['administrador', '/vehiculos/12', '(admin)', '/vehiculos/12'],
   ['administrador', '/ordenes/31/presupuesto', '(admin)', '/ordenes/31/presupuesto'],
   ['cliente', '/ordenes/31', '(cliente)', '/ordenes/31'],

@@ -17,6 +17,7 @@ import MiOrdenScreen from '@/app/(cliente)/mis-ordenes/[id]';
 import MiOrdenPresupuestoScreen from '@/app/(cliente)/mis-ordenes/[id]/presupuesto';
 import MecanicoLayout from '@/app/(mecanico)/_layout';
 import OrdenAsignadaScreen from '@/app/(mecanico)/ordenes-asignadas/[id]';
+import MecanicoOrdenPresupuestoScreen from '@/app/(mecanico)/ordenes/[id]/presupuesto';
 import type { UserRole } from '@/constants/roles';
 import { mockUserByRole } from '@/mocks/users.mock';
 import type { Budget, BudgetDecisionResult } from '@/models/budget.model';
@@ -60,6 +61,7 @@ const screenRoutes = {
   '(cliente)/mis-ordenes/[id]': MiOrdenScreen,
   '(cliente)/mis-ordenes/[id]/presupuesto': MiOrdenPresupuestoScreen,
   '(mecanico)/ordenes-asignadas/[id]': OrdenAsignadaScreen,
+  '(mecanico)/ordenes/[id]/presupuesto': MecanicoOrdenPresupuestoScreen,
 };
 
 /** Layouts reales (RoleGuard): restricciones por rol. */
@@ -74,6 +76,7 @@ const guardedRoutes = {
   '(cliente)/mis-ordenes/[id]/presupuesto': MiOrdenPresupuestoScreen,
   '(mecanico)/_layout': MecanicoLayout,
   '(mecanico)/mecanico': () => <Text>Panel mecánico</Text>,
+  '(mecanico)/ordenes/[id]/presupuesto': MecanicoOrdenPresupuestoScreen,
 };
 
 const order: WorkOrder = {
@@ -219,6 +222,9 @@ describe('Orden → presupuesto', () => {
   it.each([
     ['cliente', '/mis-ordenes/31', '/mis-ordenes/31/presupuesto'],
     ['administrador', '/ordenes/31', '/ordenes/31/presupuesto'],
+    // Contrato MS3 (gateway 3.1.0): «Mecánico o Administrador» crean el
+    // presupuesto y editan sus ítems; MS3 exige que la orden esté asignada.
+    ['mecanico', '/ordenes-asignadas/31', '/ordenes/31/presupuesto'],
   ] as const)(
     'el %s abre el presupuesto desde el detalle de la orden',
     async (role, orderPath, budgetPath) => {
@@ -238,15 +244,6 @@ describe('Orden → presupuesto', () => {
       expect(mockedBudgets.getBudgetForOrder).toHaveBeenCalledWith('31');
     },
   );
-
-  it('el mecánico no tiene acceso al presupuesto desde la orden', async () => {
-    mockedOrders.getOrderById.mockResolvedValueOnce(order);
-
-    await renderAs('mecanico', '/ordenes-asignadas/31');
-    await waitForTestId('order-detail-31');
-
-    expect(screen.queryByTestId('order-detail-open-budget')).toBeNull();
-  });
 });
 
 describe('Representación del presupuesto', () => {
@@ -518,7 +515,6 @@ describe('Decisión del cliente', () => {
 describe('Restricciones de acceso por rol', () => {
   it.each([
     ['cliente', '/ordenes/31/presupuesto', '/cliente', 'Portal cliente'],
-    ['mecanico', '/ordenes/31/presupuesto', '/mecanico', 'Panel mecánico'],
     ['administrador', '/mis-ordenes/31/presupuesto', '/administrador', 'Panel administrador'],
     ['mecanico', '/mis-ordenes/31/presupuesto', '/mecanico', 'Panel mecánico'],
   ] as const)(
