@@ -9,6 +9,11 @@
 | [decisiones-pendientes.md](decisiones-pendientes.md) | D-1 a D-8. |
 | [plan-validacion-qa.md](plan-validacion-qa.md) | Plan de validación autenticada real. |
 | [propuesta-dependencias.md](propuesta-dependencias.md) | Los 7 paquetes de Expo. |
+| [cierre-fase-2-5.md](cierre-fase-2-5.md) | **Fase 2.5:** estado de Git, deuda AUD-13 a AUD-21, riesgos, ESLint, evaluación de Expo y revisión de pruebas. |
+| [validacion-manual.md](validacion-manual.md) | Guía manual web y Android por rol. **No ejecutada.** |
+| [handoff-codex.md](handoff-codex.md) | Entrega para la auditoría independiente. |
+
+> **Actualización (Fase 2.5, `85b37fa`):** D-1 está **deshabilitada** (`ROLE_CAPABILITIES.MECHANIC_EDITS_BUDGET = false`): el mecánico ve el presupuesto en solo lectura. Donde este README dice que el mecánico edita el presupuesto, describe la capacidad implementada, que hoy está apagada. Cifras al cierre: Jest 1611, regresión 1143. La rama `chore/expo-58.1` deja Expo Doctor en 20/20 sin integrarse.
 
 ---
 
@@ -102,7 +107,7 @@ Ver [matriz-endpoints.md](matriz-endpoints.md).
 | Solicitar cancelación | ✔ (estados 1–3) | — | — | Con mocks |
 | Confirmar cancelación y registrar devolución | — | — | ✔ | Con mocks |
 | Bitácora y evidencias | Ver | Registrar | Ver | Con mocks (fases anteriores) |
-| Crear o editar presupuesto y repuestos del presupuesto | — | ✔ | ✔ | Con mocks; Decisión (D-1) para el mecánico |
+| Crear o editar presupuesto y repuestos del presupuesto | — | Solo lectura (D-1 deshabilitada) | ✔ | Con mocks; Decisión (D-1) |
 | Enviar presupuesto y reintentar la aplicación | — | — | ✔ | Con mocks |
 | Aprobar o rechazar presupuesto | ✔ | — | — | Con mocks |
 | Gestionar repuestos (CRUD, búsqueda, filtro) | — | Consulta | ✔ | Con mocks |
