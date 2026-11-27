@@ -4,6 +4,7 @@ import {
   renderRouter,
   type MockContextConfig,
   type RenderRouterOptions,
+  screen as routerScreen,
 } from 'expo-router/testing-library';
 
 import type { AuthState } from '@/stores/authStore';
@@ -70,4 +71,13 @@ export function renderRouterWithProviders(
     ...options,
     wrapper: composeProviders(wrapper),
   });
+}
+
+/**
+ * Segmentos de la ruta actual, con el grupo (`(admin)`, ...) incluido.
+ * `screen.getSegments` existe en tiempo de ejecución pero no en los tipos
+ * publicados por expo-router/testing-library.
+ */
+export function getRouteSegments(): string[] {
+  return (routerScreen as unknown as { getSegments(): string[] }).getSegments();
 }

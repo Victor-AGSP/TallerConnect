@@ -15,6 +15,7 @@ import {
   resetStores,
   screen,
   waitFor,
+  getRouteSegments,
 } from '../test-utils';
 import ClienteOrderDetailRoute from '@/app/(cliente)/ordenes/[id]';
 import MecanicoOrderDetailRoute from '@/app/(mecanico)/ordenes/[id]';
@@ -306,7 +307,6 @@ describe('Visualización de evidencias por rol', () => {
 
   it.each<[UserRole, string]>([
     ['cliente', '/ordenes-asignadas/31'],
-    ['cliente', '/(admin)/ordenes/31'],
     ['mecanico', '/mis-ordenes/31'],
   ])('%s no accede a %s: la guarda redirige sin solicitudes', async (role, path) => {
     await openAs(role, path);
@@ -314,6 +314,15 @@ describe('Visualización de evidencias por rol', () => {
     await waitFor(() => expect(screen).toHavePathname(role === 'cliente' ? '/cliente' : '/mecanico'));
     expect(screen.queryByTestId('order-evidence-list')).toBeNull();
     expect(adapter).not.toHaveBeenCalled();
+  });
+
+  it('cliente en /(admin)/ordenes/31 abre su propio detalle, no el de administración', async () => {
+    await openAs('cliente', '/(admin)/ordenes/31');
+
+    // `/ordenes/[id]` también existe en el grupo del cliente (RoleGuard): la
+    // pantalla montada es la del grupo (cliente), con el alcance de su rol.
+    await waitFor(() => expect(getRouteSegments()[0]).toBe('(cliente)'));
+    expect(screen).toHavePathname('/ordenes/31');
   });
 
   it('sesión expirada: el 401 cierra la sesión', async () => {

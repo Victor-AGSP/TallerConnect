@@ -1,5 +1,6 @@
 import {
   Redirect,
+  usePathname,
 } from 'expo-router';
 
 import {
@@ -20,6 +21,11 @@ import {
 import {
   getRouteByRole,
 } from '@/constants/routes';
+
+import {
+  isRoleScreen,
+  toRoleGroupPath,
+} from '@/constants/route-registry';
 
 import {
   colors,
@@ -43,6 +49,7 @@ export function RoleGuard({
     isAuthenticated,
     isLoading,
   } = useAuthStore();
+  const pathname = usePathname();
 
   if (isLoading) {
     return (
@@ -62,9 +69,16 @@ export function RoleGuard({
   }
 
   if (user.role !== role) {
+    // Una URL compartida entre grupos (enlace directo o recarga en web) puede
+    // resolverse al grupo de otro rol: se abre la misma pantalla en el grupo
+    // propio. Si el rol no la tiene, se vuelve a su inicio.
+    const href = isRoleScreen(user.role, pathname)
+      ? toRoleGroupPath(user.role, pathname)
+      : getRouteByRole(user.role);
+
     return (
       <Redirect
-        href={getRouteByRole(user.role)}
+        href={href as never}
       />
     );
   }

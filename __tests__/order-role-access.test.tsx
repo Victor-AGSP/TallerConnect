@@ -13,6 +13,7 @@ import {
   resetStores,
   screen,
   waitFor,
+  getRouteSegments,
 } from '../test-utils';
 import AdminLayout from '@/app/(admin)/_layout';
 import OrdenScreen from '@/app/(admin)/ordenes/[id]';
@@ -22,6 +23,7 @@ import MiOrdenScreen from '@/app/(cliente)/mis-ordenes/[id]';
 import MecanicoLayout from '@/app/(mecanico)/_layout';
 import OrdenAsignadaScreen from '@/app/(mecanico)/ordenes-asignadas/[id]';
 import type { UserRole } from '@/constants/roles';
+import { ROLE_GROUPS, isRoleScreen } from '@/constants/route-registry';
 import { mockUserByRole } from '@/mocks/users.mock';
 import { apiClient } from '@/services/api/client';
 import { useAuthStore } from '@/stores/authStore';
@@ -48,9 +50,11 @@ const routes = {
   '(cliente)/_layout': ClienteLayout,
   '(cliente)/cliente': () => <Text>Portal cliente</Text>,
   '(cliente)/mis-ordenes/[id]': MiOrdenScreen,
+  '(cliente)/ordenes/[id]': () => <Text>Detalle propio del cliente</Text>,
   '(mecanico)/_layout': MecanicoLayout,
   '(mecanico)/mecanico': () => <Text>Órdenes del mecánico</Text>,
   '(mecanico)/ordenes-asignadas/[id]': OrdenAsignadaScreen,
+  '(mecanico)/ordenes/[id]': () => <Text>Detalle propio del mecánico</Text>,
 };
 
 const ORDER_PATH_BY_ROLE = {
@@ -186,11 +190,19 @@ describe('vistas de órdenes: protección visual por rol', () => {
       });
       await router;
 
-      await waitFor(() =>
-        expect(screen).toHavePathname(HOME_BY_ROLE[role].path),
-      );
+      const target = ORDER_PATH_BY_ROLE[otherRole];
+      if (isRoleScreen(role, target)) {
+        // URL compartida entre grupos: se abre la pantalla propia del rol
+        // (aquí un sustituto), nunca la del otro rol.
+        await waitFor(() => expect(getRouteSegments()[0]).toBe(ROLE_GROUPS[role]));
+        expect(screen).toHavePathname(target);
+      } else {
+        await waitFor(() =>
+          expect(screen).toHavePathname(HOME_BY_ROLE[role].path),
+        );
+        expect(screen.getByText(HOME_BY_ROLE[role].content)).toBeTruthy();
+      }
 
-      expect(screen.getByText(HOME_BY_ROLE[role].content)).toBeTruthy();
       expect(screen.queryByTestId('order-detail-31')).toBeNull();
       expect(adapter).not.toHaveBeenCalled();
     },
