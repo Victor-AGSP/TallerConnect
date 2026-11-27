@@ -155,7 +155,7 @@ describe('NotificationsService & Notification Adapters', () => {
       expect(orders).not.toHaveBeenCalled();
     });
 
-    it('consume GET /notificaciones, PATCH /notificaciones/{id}/leida y POST /notificaciones/leer-todas cuando el contrato está habilitado', async () => {
+    it('consume GET /notificaciones, PATCH /notificaciones/{id}/leer y PATCH /notificaciones/leer-todas (contrato gateway 3.1.0) cuando está habilitado', async () => {
       const service = new NotificationsService(
         new RealNotificationAdapter({ contractEnabled: true })
       );
@@ -201,20 +201,19 @@ describe('NotificationsService & Notification Adapters', () => {
 
       const readItem = await service.markAsRead(101);
       expect(mockedApiClient.patch).toHaveBeenCalledWith(
-        '/notificaciones/101/leida',
-        { leida: true }
+        '/notificaciones/101/leer'
       );
       expect(readItem.read).toBe(true);
 
-      mockedApiClient.post.mockResolvedValueOnce({
+      mockedApiClient.patch.mockResolvedValueOnce({
         data: { actualizadas: 3 },
       } as never);
 
       const count = await service.markAllAsRead();
-      expect(mockedApiClient.post).toHaveBeenCalledWith(
-        '/notificaciones/leer-todas',
-        {}
+      expect(mockedApiClient.patch).toHaveBeenLastCalledWith(
+        '/notificaciones/leer-todas'
       );
+      expect(mockedApiClient.post).not.toHaveBeenCalled();
       expect(count).toBe(3);
     });
 

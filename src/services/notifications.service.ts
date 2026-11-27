@@ -296,9 +296,9 @@ export class RealNotificationAdapter implements NotificationServiceAdapter {
       return { ...found, read: true };
     }
 
+    // Contrato gateway 3.1.0: PATCH /api/notificaciones/{id}/leer, sin cuerpo.
     const response = await apiClient.patch<NotificationResponseDto>(
-      `${ENV.ROUTES.NOTIFICATIONS}/${targetId}/leida`,
-      { leida: true }
+      `${ENV.ROUTES.NOTIFICATIONS}/${targetId}/leer`
     );
     return mapNotificationResponse(response.data);
   }
@@ -314,9 +314,9 @@ export class RealNotificationAdapter implements NotificationServiceAdapter {
       return unread.length;
     }
 
-    const response = await apiClient.post<MarkNotificationReadResponseDto>(
-      `${ENV.ROUTES.NOTIFICATIONS}/leer-todas`,
-      {}
+    // Contrato gateway 3.1.0: PATCH /api/notificaciones/leer-todas, sin cuerpo.
+    const response = await apiClient.patch<MarkNotificationReadResponseDto>(
+      `${ENV.ROUTES.NOTIFICATIONS}/leer-todas`
     );
     return typeof response.data?.actualizadas === 'number'
       ? response.data.actualizadas
