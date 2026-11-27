@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { AuthResponse, LoginCredentials, User } from '@/models';
 import type { UserRole } from '@/constants/roles';
 import { authService, getCurrentUser } from '@/services/auth.service';
+import { clientProfileService } from '@/services/client-profile.service';
 import { authResponseSchema } from '@/schemas/auth.schema';
 import { storage, STORAGE_KEYS, StorageError } from '@/utils/storage';
 
@@ -51,7 +52,7 @@ async function clearPersistedSession() {
   }
 }
 
-export const useAuthStore = create<AuthState>((set) => {
+export const useAuthStore = create<AuthState>((set, get) => {
   let revision = 0;
   let storageQueue: Promise<void> = Promise.resolve();
 
@@ -180,7 +181,19 @@ export const useAuthStore = create<AuthState>((set) => {
     isLoading: true,
     isHydrated: false,
     sessionIssue: null,
-    login: (credentials) => authenticate(() => authService.login(credentials)),
+    login: async (credentials) => {
+      await authenticate(() => authService.login(credentials));
+      // MS2 exige el perfil Cliente antes de vehículos/órdenes (idempotente).
+      // Un fallo no invalida la sesión: se reintenta en el próximo login y las
+      // pantallas informan el error del backend.
+      if (get().role === 'cliente') {
+        try {
+          await clientProfileService.ensureProfile();
+        } catch {
+          // Sin datos sensibles en logs; el error se verá en las vistas.
+        }
+      }
+    },
     setAuth: (user, token, refreshToken) => authenticate(async () => ({ user, token, refreshToken })),
     logout: async () => {
       const operation = ++revision;
