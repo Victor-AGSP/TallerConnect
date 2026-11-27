@@ -230,11 +230,13 @@ describe('caso de uso: consultar una orden de trabajo', () => {
       if (role === 'administrador') {
         await screen.findByRole('button', { name: 'Ver vehículos registrados' });
       }
-      const dashboardRequests = role === 'administrador' ? 5 : 0;
+      // El Cliente prepara su perfil de MS2 tras el login (AUD-05, contrato 3.1.0).
+      const loginRequests = role === 'cliente' ? ['post /clientes/perfil'] : [];
+      const dashboardRequests = role === 'administrador' ? 5 : loginRequests.length;
       expect(adapter.mock.calls.map(([config]) => `${config.method} ${config.url}`)).toEqual(
         role === 'administrador'
           ? ['get /ordenes', 'get /vehiculos', 'get /ordenes', 'get /presupuestos', 'get /repuestos']
-          : [],
+          : loginRequests,
       );
 
       await openOrder(orderPath);
@@ -286,8 +288,10 @@ describe('caso de uso: consultar una orden de trabajo', () => {
 
   it('el cliente recupera la orden reintentando tras agotarse los reintentos automáticos', async () => {
     jest.spyOn(console, 'warn').mockImplementation(() => {});
-    // Petición inicial y los dos reintentos automáticos de GET (retry.ts).
+    // Perfil Cliente tras el login (AUD-05); luego la petición inicial y los
+    // dos reintentos automáticos de GET (retry.ts).
     adapter
+      .mockImplementationOnce((config) => ok(config, { cliente_id: 1, usuario_id: 1, telefono: null }))
       .mockImplementationOnce(timeout)
       .mockImplementationOnce(timeout)
       .mockImplementationOnce(timeout)
@@ -317,7 +321,8 @@ describe('caso de uso: consultar una orden de trabajo', () => {
         ),
       ).toBeTruthy(),
     );
-    expect(adapter).toHaveBeenCalledTimes(3);
+    // 1 perfil Cliente + petición inicial + 2 reintentos automáticos.
+    expect(adapter).toHaveBeenCalledTimes(4);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Reintentar' }));
 
@@ -325,7 +330,7 @@ describe('caso de uso: consultar una orden de trabajo', () => {
       expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
     );
     expect(screen.queryByTestId('order-detail-error')).toBeNull();
-    expect(adapter).toHaveBeenCalledTimes(4);
+    expect(adapter).toHaveBeenCalledTimes(5);
     expect(useAuthStore.getState().isAuthenticated).toBe(true);
   });
 });
@@ -1025,9 +1030,9 @@ describe('caso de uso: consultar vehículos, repuestos y proveedores', () => {
       await fireEvent.press(screen.getByRole('button', { name: button }));
       await waitFor(() => expect(screen.getByTestId('vehicle-card-12')).toBeTruthy());
       expect(screen).toHavePathname(path);
-      expect(adapter.mock.calls.map(([config]) => `${config.method} ${config.url}`)).toEqual([
-        request,
-      ]);
+      expect(adapter.mock.calls.map(([config]) => `${config.method} ${config.url}`)).toEqual(
+        role === 'cliente' ? ['post /clientes/perfil', request] : [request],
+      );
 
       await goBack();
       await waitFor(() => expect(screen).toHavePathname(home));
