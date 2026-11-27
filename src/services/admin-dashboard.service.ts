@@ -223,7 +223,9 @@ export function buildAdminDashboardFromDomain(input: {
     };
   });
 
-  const lowStockParts = parts.filter((p) => p.belowThreshold || p.stock <= 5);
+  // `bajo_umbral` lo calcula MS3 con el umbral efectivo (particular o general);
+  // no se aplica un umbral fijo en el frontend (antes: `stock <= 5`).
+  const lowStockParts = parts.filter((p) => p.belowThreshold);
 
   const pendingCount = Math.max(
     waitingApprovalOrders.length,
