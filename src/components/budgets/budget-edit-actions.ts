@@ -1,3 +1,4 @@
+import { ROLE_CAPABILITIES } from '@/constants/permissions';
 import { budgetsService } from '@/services/budgets.service';
 import { inventoryService } from '@/services/inventory.service';
 import { partsService } from '@/services/parts.service';
@@ -33,4 +34,15 @@ export function createBudgetEditActions({ canSend }: { canSend: boolean }): Budg
         }
       : {}),
   };
+}
+
+/**
+ * Acciones del mecánico asignado: propone ítems, no envía. Pendiente de
+ * confirmación funcional: con `MECHANIC_EDITS_BUDGET = false` su vista del
+ * presupuesto queda en solo lectura.
+ */
+export function mechanicBudgetEditActions(
+  enabled: boolean = ROLE_CAPABILITIES.MECHANIC_EDITS_BUDGET,
+): BudgetEditActions | undefined {
+  return enabled ? createBudgetEditActions({ canSend: false }) : undefined;
 }

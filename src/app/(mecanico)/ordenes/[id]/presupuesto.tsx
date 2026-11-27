@@ -1,12 +1,12 @@
 import { useCallback } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 
-import { createBudgetEditActions } from '@/components/budgets/budget-edit-actions';
+import { mechanicBudgetEditActions } from '@/components/budgets/budget-edit-actions';
 import { OrderBudgetView } from '@/components/orders/OrderBudgetView';
 import { budgetsService } from '@/services/budgets.service';
 
-/** El mecánico asignado propone ítems; el envío al cliente es del administrador. */
-const editActions = createBudgetEditActions({ canSend: false });
+/** Pendiente de confirmación funcional (ROLE_CAPABILITIES.MECHANIC_EDITS_BUDGET). */
+const editActions = mechanicBudgetEditActions();
 
 /**
  * Presupuesto de una orden asignada al mecánico (MS3). MS3 exige que la orden
