@@ -1,5 +1,6 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
+import { requireContractId } from '@/services/api/ids';
 import { HTTP_STATUS } from '@/services/api/types';
 import {
   ServiceError,
@@ -61,10 +62,8 @@ export function buildPartQueryParams(
 
   const rawProviderId = params.proveedor_id ?? params.providerId;
   if (rawProviderId !== undefined && rawProviderId !== null && String(rawProviderId).trim() !== '') {
-    const parsedProvider = Number(String(rawProviderId).replace(/\D/g, '') || rawProviderId);
-    if (Number.isFinite(parsedProvider) && parsedProvider > 0) {
-      query.proveedor_id = parsedProvider;
-    }
+    // Un filtro inválido no se transforma en otro proveedor ni se descarta en silencio.
+    query.proveedor_id = requireContractId(String(rawProviderId).trim(), 'El proveedor indicado no es válido.');
   }
 
   if (params.q !== undefined && params.q !== null && params.q.trim() !== '') {
@@ -405,11 +404,11 @@ export class RealPartAdapter implements PartServiceAdapter {
   }
 
   async createPart(data: CreatePartRequestDto): Promise<DomainPart> {
-    const numericProviderId = Number(data.proveedor_id);
     const payload: CreatePartRequestDto = {
-      proveedor_id: Number.isNaN(numericProviderId)
-        ? data.proveedor_id
-        : numericProviderId,
+      proveedor_id: requireContractId(
+        typeof data.proveedor_id === 'number' ? data.proveedor_id : String(data.proveedor_id),
+        'El proveedor indicado no es válido.'
+      ),
       nombre: data.nombre.trim(),
       ...(data.stock_inicial !== undefined
         ? { stock_inicial: data.stock_inicial }
@@ -430,19 +429,18 @@ export class RealPartAdapter implements PartServiceAdapter {
     data: UpdatePartRequestDto
   ): Promise<DomainPart> {
     const partId = String(id);
-    const numericProviderId =
-      data.proveedor_id !== undefined && data.proveedor_id !== null
-        ? Number(data.proveedor_id)
-        : undefined;
 
     const payload: UpdatePartRequestDto = {
       ...(data.nombre !== undefined ? { nombre: data.nombre } : {}),
       ...(data.proveedor_id !== undefined
         ? {
             proveedor_id:
-              numericProviderId !== undefined && !Number.isNaN(numericProviderId)
-                ? numericProviderId
-                : data.proveedor_id,
+              data.proveedor_id === null
+                ? null
+                : requireContractId(
+                    typeof data.proveedor_id === 'number' ? data.proveedor_id : String(data.proveedor_id),
+                    'El proveedor indicado no es válido.'
+                  ),
           }
         : {}),
       ...(data.umbral_particular !== undefined

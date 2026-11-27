@@ -8,6 +8,7 @@ import type { AvailabilityResponseDto } from '@/dto/inventory.dto';
 import type { AvailabilityResult } from '@/models/inventory.model';
 import type { WorkOrder } from '@/models/order.model';
 import { apiClient } from '@/services/api/client';
+import { requireContractId } from '@/services/api/ids';
 import { normalizeApiError } from '@/services/api/interceptors';
 import { getAllMs2Pages, readArrayPage } from './api/pagination';
 import { ordersService } from '@/services/orders.service';
@@ -89,8 +90,7 @@ const statusOf = (code: number | null | undefined): WorkOrderStatus | null =>
   typeof code === 'number' ? (ORDER_STATUS_BY_CODE[code] ?? null) : null;
 
 function requirePositiveId(id: string, message: string): number {
-  if (!/^[1-9]\d*$/.test(id)) throw new Error(message);
-  return Number(id);
+  return requireContractId(id, message);
 }
 
 /** Traduce errores HTTP al mensaje del backend; los locales se propagan. */
@@ -135,8 +135,8 @@ export const orderLifecycleService = {
 
   /** POST /ordenes (solo Administrador). 409 si el vehículo ya tiene una orden activa. */
   createOrder(vehicleId: string): Promise<WorkOrder> {
-    requirePositiveId(vehicleId, 'El vehículo indicado no es válido.');
-    return ordersService.createOrder({ vehiculo_id: Number(vehicleId) });
+    const vehiculoId = requirePositiveId(vehicleId, 'El vehículo indicado no es válido.');
+    return ordersService.createOrder({ vehiculo_id: vehiculoId });
   },
 
   /** PUT /ordenes/{id}/mecanico (solo Administrador): asigna o reasigna. */

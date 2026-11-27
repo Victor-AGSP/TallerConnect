@@ -7,6 +7,7 @@ import {
 import { mockParts } from '@/mocks/parts.mock';
 import type { AvailabilityResult, RequiredPart } from '@/models/inventory.model';
 import { apiClient } from '@/services/api/client';
+import { requireContractId } from '@/services/api/ids';
 import { normalizeApiError } from '@/services/api/interceptors';
 
 const USE_MOCKS = isMockModeEnabled();
@@ -16,8 +17,7 @@ export const AVAILABILITY_MAX_ITEMS = 100;
 export const AVAILABILITY_MAX_QUANTITY = 1_000_000;
 
 function toPositiveInteger(value: string, message: string): number {
-  if (!/^[1-9]\d*$/.test(value)) throw new Error(message);
-  return Number(value);
+  return requireContractId(value, message);
 }
 
 /** Valida la consulta antes de enviarla, con las reglas del contrato. */

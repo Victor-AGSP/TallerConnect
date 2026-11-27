@@ -1,5 +1,6 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
+import { requireContractId } from '@/services/api/ids';
 import { HTTP_STATUS } from '@/services/api/types';
 import {
   ServiceError,
@@ -48,10 +49,8 @@ export function buildBudgetQueryParams(
   const query: Record<string, number> = {};
   const rawOrderId = params.orden_id ?? params.orderId;
   if (rawOrderId !== undefined && rawOrderId !== null && String(rawOrderId).trim() !== '') {
-    const parsedOrder = Number(String(rawOrderId).replace(/\D/g, '') || rawOrderId);
-    if (Number.isFinite(parsedOrder) && parsedOrder > 0) {
-      query.orden_id = parsedOrder;
-    }
+    // Un filtro inválido no se transforma en otra orden ni se descarta en silencio.
+    query.orden_id = requireContractId(String(rawOrderId).trim(), 'El identificador de la orden no es válido.');
   }
 
   const offset = params.desde ?? params.skip;
@@ -749,15 +748,17 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     versionNumber: number
   ): Promise<BudgetVersion> {
     const response = await apiClient.get<BudgetVersionResponseDto>(
-      `/presupuestos/${String(budgetId)}/versiones/${Number(versionNumber)}`
+      `/presupuestos/${String(budgetId)}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}`
     );
     return mapBudgetVersionResponse(response.data);
   }
 
   async createBudget(data: CreateBudgetRequestDto): Promise<Budget> {
-    const numericOrderId = Number(data.orden_id);
     const payload = {
-      orden_id: Number.isNaN(numericOrderId) ? data.orden_id : numericOrderId,
+      orden_id: requireContractId(
+        typeof data.orden_id === 'number' ? data.orden_id : String(data.orden_id),
+        'El identificador de la orden no es válido.'
+      ),
       ...(data.items !== undefined ? { items: data.items } : {}),
     };
     const response = await apiClient.post<BudgetDetailResponseDto>(
@@ -784,7 +785,7 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     data: UpdateBudgetVersionItemsRequestDto
   ): Promise<BudgetVersion> {
     const response = await apiClient.put<BudgetVersionResponseDto>(
-      `/presupuestos/${String(budgetId)}/versiones/${Number(versionNumber)}/items`,
+      `/presupuestos/${String(budgetId)}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}/items`,
       { items: data.items }
     );
     return mapBudgetVersionResponse(response.data);
@@ -795,7 +796,7 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     versionNumber: number
   ): Promise<Budget> {
     const response = await apiClient.post<BudgetOperationResultDto>(
-      `/presupuestos/${String(budgetId)}/versiones/${Number(versionNumber)}/envio`
+      `/presupuestos/${String(budgetId)}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}/envio`
     );
     return mapBudgetDetailResponse(response.data.presupuesto);
   }
@@ -813,7 +814,7 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
         : {}),
     };
     const response = await apiClient.post<BudgetOperationResultDto>(
-      `/presupuestos/${String(budgetId)}/versiones/${Number(versionNumber)}/decision`,
+      `/presupuestos/${String(budgetId)}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}/decision`,
       payload
     );
     return mapBudgetDetailResponse(response.data.presupuesto);
@@ -1110,10 +1111,7 @@ const DECISION_REASON_MAX_LENGTH = 1000;
 
 /** Identificador entero positivo, como exige el contrato. */
 function requirePositiveId(id: string, message: string): number {
-  if (!/^[1-9]\d*$/.test(id)) {
-    throw new Error(message);
-  }
-  return Number(id);
+  return requireContractId(id, message);
 }
 
 /** Detecta la respuesta 503 que indica una decisión ya registrada. */

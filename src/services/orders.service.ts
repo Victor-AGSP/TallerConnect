@@ -1,5 +1,6 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
+import { requireContractId } from '@/services/api/ids';
 import { assertServerPageParams, getAllMs2Pages, readArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
 import { HTTP_STATUS } from '@/services/api/types';
 import { WorkOrder, WorkOrderStatus } from '@/models/order.model';
@@ -449,9 +450,11 @@ export class RealOrderAdapter implements OrderServiceAdapter {
     data: AssignMechanicRequestDto
   ): Promise<WorkOrder> {
     const orderId = String(id);
-    const numericId = Number(data.mecanico_id);
     const payload = {
-      mecanico_id: Number.isNaN(numericId) ? data.mecanico_id : numericId,
+      mecanico_id: requireContractId(
+        typeof data.mecanico_id === 'number' ? data.mecanico_id : String(data.mecanico_id),
+        'Selecciona un mecánico válido.'
+      ),
       ...(data.observacion !== undefined ? { observacion: data.observacion } : {}),
     };
     const response = await apiClient.put<OrderResponseDto>(

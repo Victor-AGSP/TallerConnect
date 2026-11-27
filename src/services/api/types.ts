@@ -92,6 +92,8 @@ export interface ApiRequestConfig<D = unknown> extends AxiosRequestConfig<D> {
    * Contador interno de reintentos ya ejecutados en la petición.
    */
   __retryCount?: number;
+  /** Milisegundos ya esperados en la cadena de reintentos (presupuesto). */
+  __retryWaitedMs?: number;
   __sessionGeneration?: number;
   __retryStartedAt?: number;
 }

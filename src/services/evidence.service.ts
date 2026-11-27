@@ -1,5 +1,6 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
+import { parseContractId } from '@/services/api/ids';
 import { HTTP_STATUS } from '@/services/api/types';
 import {
   ServiceError,
@@ -313,10 +314,7 @@ export class RealEvidenceAdapter implements EvidenceServiceAdapter {
   }
 
   async getEvidencesByOrder(orderId: string | number): Promise<Evidence[]> {
-    const numericOrderId = Number(orderId);
-    const resolvedOrderId = Number.isNaN(numericOrderId)
-      ? orderId
-      : numericOrderId;
+    const resolvedOrderId = requirePositiveId(String(orderId));
 
     const response = await apiClient.get<EvidenceResponseDto[]>('/evidencias', {
       params: { orden_id: resolvedOrderId },
@@ -616,13 +614,14 @@ const RETRYABLE_STATUSES = [429, 503];
 
 /** Identificador entero positivo, como exige el contrato. */
 function requirePositiveId(id: string): number {
-  if (!/^[1-9]\d*$/.test(id)) {
+  const parsed = parseContractId(id);
+  if (parsed === null) {
     throw new EvidenceServiceError(
       'El identificador de la orden no es válido.',
       'EVIDENCE_INVALID_ORDER',
     );
   }
-  return Number(id);
+  return parsed;
 }
 
 /**

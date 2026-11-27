@@ -53,3 +53,13 @@ AUD-04/AUD-14. Fuente: MS1 `routers/notificaciones.py` y `schemas/notificacion.p
 E-rojo.log: salida 1, 15/15 contraejemplos fallan antes del cambio. E-verde.log, E-tipos.log, E-lint.log, E-jest-completo.log (110 suites, 1666 pruebas) y E-regresion.log: salida 0.
 
 Límites: `ENABLE_NOTIFICATIONS_API` sigue gobernando el uso del contrato; con 404/501 se conserva la derivación operativa existente. Sin cuentas QA no se ha verificado la bandeja autenticada real.
+
+## F — Retry-After e identificadores
+
+CODEX-15. `parseRetryAfter` acepta segundos enteros no negativos y fechas HTTP en GMT (una fecha pasada equivale a 0); valores negativos, decimales, con unidades, vacíos o desbordados se ignoran y se usa el retroceso local. La espera es el máximo entre el retroceso y `Retry-After`. Una espera mayor que 30 s no se acorta: se devuelve el error sin reintentar. Las esperas acumuladas tienen un presupuesto de 30 s, se mantiene el máximo de dos reintentos y la espera se interrumpe con la señal de la solicitud (navegación, actualización, desmontaje). El reenvío vuelve a pasar por el interceptor de sesión, que cancela solicitudes de una sesión anterior. Siguen sin reintento automático POST, PUT, PATCH y DELETE.
+
+CODEX-17. `services/api/ids.ts` (`parseContractId`/`requireContractId`): entero positivo que cabe sin pérdida (≤ 2^53 − 1), sin extraer dígitos ni redondear. Se aplica en stock/movimientos/disponibilidad (MS3), ciclo de vida de órdenes (entrega, devolución, cancelación, asignación, alta), presupuestos (filtro `orden_id`, alta, versión en las rutas), repuestos (filtro y alta/edición de proveedor), asignación de mecánico del adaptador real y evidencias. Los filtros de presupuestos y repuestos dejaban `ot-00124` → 124 y `ab12cd3` → 123, o descartaban el filtro en silencio; ahora se rechazan. Los adaptadores simulados no cambian.
+
+F-rojo.log: salida 1, 36 contraejemplos fallan antes del cambio; las 5 pruebas que pasan son de conservación (retroceso local con valor inválido, máximo de dos reintentos, escrituras sin retry, MAX_SAFE_INTEGER aceptado, filtros válidos exactos). F-verde.log, F-tipos.log, F-lint.log, F-jest-completo.log (111 suites, 1707 pruebas) y F-regresion.log: salida 0.
+
+Dependencia externa: el gateway publica `Retry-After` en segundos; el soporte de fechas HTTP es defensivo. No hay evidencia de identificadores reales > 2^53 en MS2/MS3.

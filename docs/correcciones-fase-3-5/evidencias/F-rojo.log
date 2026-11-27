@@ -1,0 +1,628 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/retry-ids-phase35.test.ts --watch=false
+FAIL __tests__/retry-ids-phase35.test.ts (5.734 s)
+  ● parseRetryAfter › interpreta "0"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      24 |     ['Fri, 27 Nov 2026 11:59:00 GMT', 0],
+      25 |   ])('interpreta %p', (value, expected) => {
+    > 26 |     expect(parseRetryAfter(value, NOW)).toBe(expected);
+         |                           ^
+      27 |   });
+      28 |
+      29 |   it.each([undefined, null, '', ' ', '-1', '1.5', '3s', 'mañana', '9'.repeat(400)])(
+
+      at __tests__/retry-ids-phase35.test.ts:26:27
+
+  ● parseRetryAfter › interpreta "3"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      24 |     ['Fri, 27 Nov 2026 11:59:00 GMT', 0],
+      25 |   ])('interpreta %p', (value, expected) => {
+    > 26 |     expect(parseRetryAfter(value, NOW)).toBe(expected);
+         |                           ^
+      27 |   });
+      28 |
+      29 |   it.each([undefined, null, '', ' ', '-1', '1.5', '3s', 'mañana', '9'.repeat(400)])(
+
+      at __tests__/retry-ids-phase35.test.ts:26:27
+
+  ● parseRetryAfter › interpreta "120"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      24 |     ['Fri, 27 Nov 2026 11:59:00 GMT', 0],
+      25 |   ])('interpreta %p', (value, expected) => {
+    > 26 |     expect(parseRetryAfter(value, NOW)).toBe(expected);
+         |                           ^
+      27 |   });
+      28 |
+      29 |   it.each([undefined, null, '', ' ', '-1', '1.5', '3s', 'mañana', '9'.repeat(400)])(
+
+      at __tests__/retry-ids-phase35.test.ts:26:27
+
+  ● parseRetryAfter › interpreta "Fri, 27 Nov 2026 12:00:05 GMT"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      24 |     ['Fri, 27 Nov 2026 11:59:00 GMT', 0],
+      25 |   ])('interpreta %p', (value, expected) => {
+    > 26 |     expect(parseRetryAfter(value, NOW)).toBe(expected);
+         |                           ^
+      27 |   });
+      28 |
+      29 |   it.each([undefined, null, '', ' ', '-1', '1.5', '3s', 'mañana', '9'.repeat(400)])(
+
+      at __tests__/retry-ids-phase35.test.ts:26:27
+
+  ● parseRetryAfter › interpreta "Fri, 27 Nov 2026 11:59:00 GMT"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      24 |     ['Fri, 27 Nov 2026 11:59:00 GMT', 0],
+      25 |   ])('interpreta %p', (value, expected) => {
+    > 26 |     expect(parseRetryAfter(value, NOW)).toBe(expected);
+         |                           ^
+      27 |   });
+      28 |
+      29 |   it.each([undefined, null, '', ' ', '-1', '1.5', '3s', 'mañana', '9'.repeat(400)])(
+
+      at __tests__/retry-ids-phase35.test.ts:26:27
+
+  ● parseRetryAfter › ignora el valor inválido undefined
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      30 |     'ignora el valor inválido %p',
+      31 |     (value) => {
+    > 32 |       expect(parseRetryAfter(value, NOW)).toBeNull();
+         |                             ^
+      33 |     },
+      34 |   );
+      35 | });
+
+      at __tests__/retry-ids-phase35.test.ts:32:29
+
+  ● parseRetryAfter › ignora el valor inválido null
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      30 |     'ignora el valor inválido %p',
+      31 |     (value) => {
+    > 32 |       expect(parseRetryAfter(value, NOW)).toBeNull();
+         |                             ^
+      33 |     },
+      34 |   );
+      35 | });
+
+      at __tests__/retry-ids-phase35.test.ts:32:29
+
+  ● parseRetryAfter › ignora el valor inválido ""
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      30 |     'ignora el valor inválido %p',
+      31 |     (value) => {
+    > 32 |       expect(parseRetryAfter(value, NOW)).toBeNull();
+         |                             ^
+      33 |     },
+      34 |   );
+      35 | });
+
+      at __tests__/retry-ids-phase35.test.ts:32:29
+
+  ● parseRetryAfter › ignora el valor inválido " "
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      30 |     'ignora el valor inválido %p',
+      31 |     (value) => {
+    > 32 |       expect(parseRetryAfter(value, NOW)).toBeNull();
+         |                             ^
+      33 |     },
+      34 |   );
+      35 | });
+
+      at __tests__/retry-ids-phase35.test.ts:32:29
+
+  ● parseRetryAfter › ignora el valor inválido "-1"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      30 |     'ignora el valor inválido %p',
+      31 |     (value) => {
+    > 32 |       expect(parseRetryAfter(value, NOW)).toBeNull();
+         |                             ^
+      33 |     },
+      34 |   );
+      35 | });
+
+      at __tests__/retry-ids-phase35.test.ts:32:29
+
+  ● parseRetryAfter › ignora el valor inválido "1.5"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      30 |     'ignora el valor inválido %p',
+      31 |     (value) => {
+    > 32 |       expect(parseRetryAfter(value, NOW)).toBeNull();
+         |                             ^
+      33 |     },
+      34 |   );
+      35 | });
+
+      at __tests__/retry-ids-phase35.test.ts:32:29
+
+  ● parseRetryAfter › ignora el valor inválido "3s"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      30 |     'ignora el valor inválido %p',
+      31 |     (value) => {
+    > 32 |       expect(parseRetryAfter(value, NOW)).toBeNull();
+         |                             ^
+      33 |     },
+      34 |   );
+      35 | });
+
+      at __tests__/retry-ids-phase35.test.ts:32:29
+
+  ● parseRetryAfter › ignora el valor inválido "mañana"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      30 |     'ignora el valor inválido %p',
+      31 |     (value) => {
+    > 32 |       expect(parseRetryAfter(value, NOW)).toBeNull();
+         |                             ^
+      33 |     },
+      34 |   );
+      35 | });
+
+      at __tests__/retry-ids-phase35.test.ts:32:29
+
+  ● parseRetryAfter › ignora el valor inválido "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+
+    TypeError: (0 , _retry.parseRetryAfter) is not a function
+
+      30 |     'ignora el valor inválido %p',
+      31 |     (value) => {
+    > 32 |       expect(parseRetryAfter(value, NOW)).toBeNull();
+         |                             ^
+      33 |     },
+      34 |   );
+      35 | });
+
+      at __tests__/retry-ids-phase35.test.ts:32:29
+
+  ● reintento con Retry-After › espera los segundos pedidos por el servidor ante 429
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [1795780800000, 1795780800010]
+
+      66 |     const { calls, request } = clientReplying([status], { 'retry-after': '3' });
+      67 |     await jest.advanceTimersByTimeAsync(2999);
+    > 68 |     expect(calls).toHaveLength(1);
+         |                   ^
+      69 |     await jest.advanceTimersByTimeAsync(1);
+      70 |     await expect(request).resolves.toMatchObject({ status: 200 });
+      71 |     expect(calls[1] - calls[0]).toBe(3000);
+
+      at toHaveLength (__tests__/retry-ids-phase35.test.ts:68:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● reintento con Retry-After › espera los segundos pedidos por el servidor ante 503
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [1795780800000, 1795780800010]
+
+      66 |     const { calls, request } = clientReplying([status], { 'retry-after': '3' });
+      67 |     await jest.advanceTimersByTimeAsync(2999);
+    > 68 |     expect(calls).toHaveLength(1);
+         |                   ^
+      69 |     await jest.advanceTimersByTimeAsync(1);
+      70 |     await expect(request).resolves.toMatchObject({ status: 200 });
+      71 |     expect(calls[1] - calls[0]).toBe(3000);
+
+      at toHaveLength (__tests__/retry-ids-phase35.test.ts:68:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● reintento con Retry-After › respeta una fecha HTTP
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4000
+    Received: 10
+
+      76 |     await jest.advanceTimersByTimeAsync(4000);
+      77 |     await expect(request).resolves.toMatchObject({ status: 200 });
+    > 78 |     expect(calls[1] - calls[0]).toBe(4000);
+         |                                 ^
+      79 |   });
+      80 |
+      81 |   it('un valor inválido usa el retroceso local', async () => {
+
+      at Object.toBe (__tests__/retry-ids-phase35.test.ts:78:33)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● reintento con Retry-After › una espera superior al límite no se acorta: se informa el error sin reintentar
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          86 |   });
+          87 |
+        > 88 |   it('una espera superior al límite no se acorta: se informa el error sin reintentar', async () => {
+             |   ^
+          89 |     const { calls, request } = clientReplying([503], { 'retry-after': '600' });
+          90 |     const settled = expect(request).rejects.toMatchObject({ response: { status: 503 } });
+          91 |     await jest.advanceTimersByTimeAsync(0);
+
+          at it (__tests__/retry-ids-phase35.test.ts:88:3)
+          at Object.describe (__tests__/retry-ids-phase35.test.ts:37:1)
+
+  ● reintento con Retry-After › el presupuesto total de espera corta la cadena de reintentos
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 3
+    Received array:  [1795780800000, 1795780800010, 1795780800030]
+
+      100 |     await jest.advanceTimersByTimeAsync(20_000);
+      101 |     await settled;
+    > 102 |     expect(calls).toHaveLength(2);
+          |                   ^
+      103 |   });
+      104 |
+      105 |   it('no supera dos reintentos aunque el servidor pida esperas cortas', async () => {
+
+      at Object.toHaveLength (__tests__/retry-ids-phase35.test.ts:102:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● reintento con Retry-After › la cancelación durante la espera detiene el reintento
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 3
+    Received array:  [1795780800000, 1795780800010, 1795780800030]
+
+      137 |     await jest.advanceTimersByTimeAsync(10_000);
+      138 |     await settled;
+    > 139 |     expect(calls).toHaveLength(1);
+          |                   ^
+      140 |   });
+      141 | });
+      142 |
+
+      at Object.toHaveLength (__tests__/retry-ids-phase35.test.ts:139:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › el stock rechaza 9007199254740992 sin consultar otro repuesto
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  ["/inventario/stock/9007199254740992"]
+
+      162 |   it.each(unsafe)('el stock rechaza %s sin consultar otro repuesto', async (id) => {
+      163 |     await expect(stockService.getStock(id)).rejects.toThrow();
+    > 164 |     expect(urls).toHaveLength(0);
+          |                  ^
+      165 |   });
+      166 |
+      167 |   it.each(unsafe)('la entrega rechaza la orden %s sin enviar la solicitud', async (id) => {
+
+      at toHaveLength (__tests__/retry-ids-phase35.test.ts:164:18)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › el stock rechaza 9007199254740993 sin consultar otro repuesto
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  ["/inventario/stock/9007199254740992"]
+
+      162 |   it.each(unsafe)('el stock rechaza %s sin consultar otro repuesto', async (id) => {
+      163 |     await expect(stockService.getStock(id)).rejects.toThrow();
+    > 164 |     expect(urls).toHaveLength(0);
+          |                  ^
+      165 |   });
+      166 |
+      167 |   it.each(unsafe)('la entrega rechaza la orden %s sin enviar la solicitud', async (id) => {
+
+      at toHaveLength (__tests__/retry-ids-phase35.test.ts:164:18)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › el stock rechaza 111111111111111111111111111111 sin consultar otro repuesto
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  ["/inventario/stock/1.111111111111111e+29"]
+
+      162 |   it.each(unsafe)('el stock rechaza %s sin consultar otro repuesto', async (id) => {
+      163 |     await expect(stockService.getStock(id)).rejects.toThrow();
+    > 164 |     expect(urls).toHaveLength(0);
+          |                  ^
+      165 |   });
+      166 |
+      167 |   it.each(unsafe)('la entrega rechaza la orden %s sin enviar la solicitud', async (id) => {
+
+      at toHaveLength (__tests__/retry-ids-phase35.test.ts:164:18)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › la entrega rechaza la orden 9007199254740992 sin enviar la solicitud
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: undefined
+
+      166 |
+      167 |   it.each(unsafe)('la entrega rechaza la orden %s sin enviar la solicitud', async (id) => {
+    > 168 |     await expect(orderLifecycleService.registerDelivery(id)).rejects.toThrow();
+          |           ^
+      169 |     expect(urls).toHaveLength(0);
+      170 |   });
+      171 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/retry-ids-phase35.test.ts:168:11)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/retry-ids-phase35.test.ts:170:4)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › la entrega rechaza la orden 9007199254740993 sin enviar la solicitud
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: undefined
+
+      166 |
+      167 |   it.each(unsafe)('la entrega rechaza la orden %s sin enviar la solicitud', async (id) => {
+    > 168 |     await expect(orderLifecycleService.registerDelivery(id)).rejects.toThrow();
+          |           ^
+      169 |     expect(urls).toHaveLength(0);
+      170 |   });
+      171 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/retry-ids-phase35.test.ts:168:11)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/retry-ids-phase35.test.ts:170:4)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › la entrega rechaza la orden 111111111111111111111111111111 sin enviar la solicitud
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: undefined
+
+      166 |
+      167 |   it.each(unsafe)('la entrega rechaza la orden %s sin enviar la solicitud', async (id) => {
+    > 168 |     await expect(orderLifecycleService.registerDelivery(id)).rejects.toThrow();
+          |           ^
+      169 |     expect(urls).toHaveLength(0);
+      170 |   });
+      171 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/retry-ids-phase35.test.ts:168:11)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/retry-ids-phase35.test.ts:170:4)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › la asignación rechaza el mecánico 9007199254740992 antes de construir la solicitud
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      177 |       threw = true;
+      178 |     }
+    > 179 |     expect(threw).toBe(true);
+          |                   ^
+      180 |     expect(urls).toHaveLength(0);
+      181 |   });
+      182 |
+
+      at toBe (__tests__/retry-ids-phase35.test.ts:179:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › la asignación rechaza el mecánico 9007199254740993 antes de construir la solicitud
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      177 |       threw = true;
+      178 |     }
+    > 179 |     expect(threw).toBe(true);
+          |                   ^
+      180 |     expect(urls).toHaveLength(0);
+      181 |   });
+      182 |
+
+      at toBe (__tests__/retry-ids-phase35.test.ts:179:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › la asignación rechaza el mecánico 111111111111111111111111111111 antes de construir la solicitud
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      177 |       threw = true;
+      178 |     }
+    > 179 |     expect(threw).toBe(true);
+          |                   ^
+      180 |     expect(urls).toHaveLength(0);
+      181 |   });
+      182 |
+
+      at toBe (__tests__/retry-ids-phase35.test.ts:179:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › la asignación real no convierte un mecánico inválido en otro valor
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 2
+    Received array:  ["/ordenes/31/mecanico", "/ordenes/31/mecanico"]
+
+      184 |     await expect(new RealOrderAdapter().assignMechanic('31', { mecanico_id: '9007199254740993' })).rejects.toThrow();
+      185 |     await expect(new RealOrderAdapter().assignMechanic('31', { mecanico_id: 'mec-7' })).rejects.toThrow();
+    > 186 |     expect(urls).toHaveLength(0);
+          |                  ^
+      187 |   });
+      188 |
+      189 |   it.each([['ot-00124'], ['ab12cd3'], ['9007199254740993'], ['0']])(
+
+      at Object.toHaveLength (__tests__/retry-ids-phase35.test.ts:186:18)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › el filtro de presupuestos no extrae dígitos de "ot-00124" ni lo descarta en silencio
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      190 |     'el filtro de presupuestos no extrae dígitos de %p ni lo descarta en silencio',
+      191 |     (orderId) => {
+    > 192 |       expect(() => buildBudgetQueryParams({ orderId })).toThrow();
+          |                                                         ^
+      193 |     },
+      194 |   );
+      195 |
+
+      at toThrow (__tests__/retry-ids-phase35.test.ts:192:57)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › el filtro de presupuestos no extrae dígitos de "ab12cd3" ni lo descarta en silencio
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      190 |     'el filtro de presupuestos no extrae dígitos de %p ni lo descarta en silencio',
+      191 |     (orderId) => {
+    > 192 |       expect(() => buildBudgetQueryParams({ orderId })).toThrow();
+          |                                                         ^
+      193 |     },
+      194 |   );
+      195 |
+
+      at toThrow (__tests__/retry-ids-phase35.test.ts:192:57)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › el filtro de presupuestos no extrae dígitos de "9007199254740993" ni lo descarta en silencio
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      190 |     'el filtro de presupuestos no extrae dígitos de %p ni lo descarta en silencio',
+      191 |     (orderId) => {
+    > 192 |       expect(() => buildBudgetQueryParams({ orderId })).toThrow();
+          |                                                         ^
+      193 |     },
+      194 |   );
+      195 |
+
+      at toThrow (__tests__/retry-ids-phase35.test.ts:192:57)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › el filtro de presupuestos no extrae dígitos de "0" ni lo descarta en silencio
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      190 |     'el filtro de presupuestos no extrae dígitos de %p ni lo descarta en silencio',
+      191 |     (orderId) => {
+    > 192 |       expect(() => buildBudgetQueryParams({ orderId })).toThrow();
+          |                                                         ^
+      193 |     },
+      194 |   );
+      195 |
+
+      at toThrow (__tests__/retry-ids-phase35.test.ts:192:57)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › el filtro de repuestos rechaza el proveedor "prov-3"
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      195 |
+      196 |   it.each([['prov-3'], ['9007199254740993']])('el filtro de repuestos rechaza el proveedor %p', (providerId) => {
+    > 197 |     expect(() => buildPartQueryParams({ providerId })).toThrow();
+          |                                                        ^
+      198 |   });
+      199 |
+      200 |   it('los filtros válidos se conservan exactos', () => {
+
+      at toThrow (__tests__/retry-ids-phase35.test.ts:197:56)
+
+  ● identificadores sin pérdida de precisión (CODEX-17) › el filtro de repuestos rechaza el proveedor "9007199254740993"
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      195 |
+      196 |   it.each([['prov-3'], ['9007199254740993']])('el filtro de repuestos rechaza el proveedor %p', (providerId) => {
+    > 197 |     expect(() => buildPartQueryParams({ providerId })).toThrow();
+          |                                                        ^
+      198 |   });
+      199 |
+      200 |   it('los filtros válidos se conservan exactos', () => {
+
+      at toThrow (__tests__/retry-ids-phase35.test.ts:197:56)
+
+Test Suites: 1 failed, 1 total
+Tests:       36 failed, 5 passed, 41 total
+Snapshots:   0 total
+Time:        5.831 s
+Ran all test suites within paths "__tests__/retry-ids-phase35.test.ts".

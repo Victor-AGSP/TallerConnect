@@ -1,4 +1,4 @@
-import { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios';
+import { AxiosError, AxiosInstance, CanceledError, InternalAxiosRequestConfig } from 'axios';
 import { ApiRequestConfig, RetryConfig } from './types';
 
 /**
@@ -75,11 +75,58 @@ export function calculateBackoffDelay(
   return baseDelayMs * Math.pow(2, exponent);
 }
 
+/** Mayor espera individual que la app acepta; si el servidor pide más, se informa el error. */
+export const MAX_RETRY_AFTER_MS = 30_000;
+
+/** Suma máxima de esperas en la cadena de reintentos de una solicitud. */
+export const RETRY_BUDGET_MS = 30_000;
+
 /**
- * Promesa de espera para el retroceso entre reintentos.
+ * `Retry-After` (RFC 9110 §10.2.3): segundos enteros no negativos o fecha HTTP.
+ * Devuelve milisegundos o `null` si el valor no es válido.
  */
-export function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+export function parseRetryAfter(value: unknown, now: number = Date.now()): number | null {
+  if (typeof value !== 'string') return null;
+  const text = value.trim();
+  if (!text) return null;
+  if (/^\d+$/.test(text)) {
+    const seconds = Number(text);
+    return Number.isSafeInteger(seconds * 1000) ? seconds * 1000 : null;
+  }
+  // Solo fechas con zona GMT (IMF-fixdate y formatos obsoletos admitidos).
+  if (!/GMT$/.test(text)) return null;
+  const at = Date.parse(text);
+  return Number.isFinite(at) ? Math.max(0, at - now) : null;
+}
+
+function retryAfterOf(error: AxiosError): number | null {
+  const headers = error.response?.headers as
+    | { get?: (name: string) => unknown; [name: string]: unknown }
+    | undefined;
+  const raw = headers?.get?.('retry-after') ?? headers?.['retry-after'] ?? headers?.['Retry-After'];
+  return parseRetryAfter(raw);
+}
+
+/**
+ * Promesa de espera para el retroceso entre reintentos; una señal abortada
+ * la interrumpe con `CanceledError`.
+ */
+export function sleep(ms: number, signal?: AbortSignal | null): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new CanceledError());
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new CanceledError());
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener?.('abort', onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener?.('abort', onAbort, { once: true });
+  });
 }
 
 /**
@@ -131,15 +178,30 @@ export function attachRetryInterceptor(
         return Promise.reject(error);
       }
 
-      config.__retryCount += 1;
+      // REGLA 4: Retry-After manda sobre el retroceso local; si pide más de lo
+      // aceptable o agota el presupuesto, no se reintenta antes de tiempo.
+      const retryAfter = retryAfterOf(error);
+      if (retryAfter !== null && retryAfter > MAX_RETRY_AFTER_MS) {
+        return Promise.reject(error);
+      }
+      const delay = Math.max(
+        calculateBackoffDelay(config.__retryCount + 1, baseDelay),
+        retryAfter ?? 0
+      );
+      const waited = config.__retryWaitedMs ?? 0;
+      if (waited + delay > RETRY_BUDGET_MS) {
+        return Promise.reject(error);
+      }
 
-      const delay = calculateBackoffDelay(config.__retryCount, baseDelay);
+      config.__retryCount += 1;
+      config.__retryWaitedMs = waited + delay;
 
       console.warn(
         `[Axios Retry] Reintentando operación segura (${config.method?.toUpperCase()} ${config.url}) - Reintento ${config.__retryCount}/${maxRetries} tras ${delay}ms`
       );
 
-      await sleep(delay);
+      // REGLA 5: una navegación o sesión que cancela la solicitud corta la espera.
+      await sleep(delay, config.signal as AbortSignal | undefined);
 
       // Re-despachar la solicitud en la instancia del cliente
       return client(config);
