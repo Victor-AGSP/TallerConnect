@@ -303,7 +303,7 @@ export class AdminDashboardService {
 
   async markNotificationAsRead(
     notificationId: string | number
-  ): Promise<WorkshopNotification> {
+  ): Promise<void> {
     return notificationsService.markAsRead(notificationId);
   }
 }

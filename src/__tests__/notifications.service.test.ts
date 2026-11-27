@@ -106,14 +106,13 @@ describe('NotificationsService & Notification Adapters', () => {
       expect(stockAlerts).toHaveLength(1);
       expect(stockAlerts[0].id).toBe('not-002');
 
-      const marked = await service.markAsRead('not-001');
-      expect(marked.read).toBe(true);
+      await service.markAsRead('not-001');
+      expect((await service.getNotifications()).find((n) => n.id === 'not-001')?.read).toBe(true);
 
       const unreadCountAfterOne = await service.getUnreadCount();
       expect(unreadCountAfterOne).toBe(2);
 
-      const updatedAll = await service.markAllAsRead();
-      expect(updatedAll).toBe(2);
+      await expect(service.markAllAsRead()).resolves.toBeUndefined();
       expect(await service.getUnreadCount()).toBe(0);
     });
 
@@ -160,61 +159,51 @@ describe('NotificationsService & Notification Adapters', () => {
         new RealNotificationAdapter({ contractEnabled: true })
       );
 
+      // NotificacionRespuesta de MS1 (schemas/notificacion.py).
       mockedApiClient.get.mockResolvedValueOnce({
         data: [
           {
             notificacion_id: 101,
+            tipo: 'orden.estado_cambiado',
+            orden_id: 124,
+            vehiculo_id: 12,
             titulo: 'Orden actualizada',
-            mensaje: 'La orden OT-00124 pasó a control de calidad.',
-            categoria: 'order_status',
-            prioridad: 'normal',
-            leida: false,
+            mensaje: 'La orden 124 pasó a control de calidad.',
+            ocurrido_en: '2026-03-30T14:59:00.000Z',
             creado_en: '2026-03-30T15:00:00.000Z',
-            rol_destino: 'administrador',
-            orden_id: 'ot-00124',
+            leida: false,
+            leida_en: null,
           },
         ],
+        headers: { 'x-notificaciones-total': '1' },
       } as never);
 
       const list = await service.getNotifications({
         role: ROLES.ADMINISTRADOR,
       });
 
+      // AUD-14: el rol no viaja; MS1 pagina con limite/offset.
       expect(mockedApiClient.get).toHaveBeenCalledWith('/notificaciones', {
-        params: { role: ROLES.ADMINISTRADOR },
+        params: { limite: 100, offset: 0 },
         skipSessionLogoutOn403: true,
       });
       expect(service.getContractStatus()).toBe('available');
       expect(list).toHaveLength(1);
-      expect(list[0].id).toBe('101');
+      expect(list[0]).toMatchObject({ id: '101', orderId: '124', category: 'order_status' });
 
-      mockedApiClient.patch.mockResolvedValueOnce({
-        data: {
-          notificacion_id: 101,
-          titulo: 'Orden actualizada',
-          mensaje: 'La orden OT-00124 pasó a control de calidad.',
-          categoria: 'order_status',
-          prioridad: 'normal',
-          leida: true,
-        },
-      } as never);
-
-      const readItem = await service.markAsRead(101);
+      // 204 sin cuerpo.
+      mockedApiClient.patch.mockResolvedValueOnce({ status: 204, data: '' } as never);
+      await expect(service.markAsRead(101)).resolves.toBeUndefined();
       expect(mockedApiClient.patch).toHaveBeenCalledWith(
         '/notificaciones/101/leer'
       );
-      expect(readItem.read).toBe(true);
 
-      mockedApiClient.patch.mockResolvedValueOnce({
-        data: { actualizadas: 3 },
-      } as never);
-
-      const count = await service.markAllAsRead();
+      mockedApiClient.patch.mockResolvedValueOnce({ status: 204, data: '' } as never);
+      await expect(service.markAllAsRead()).resolves.toBeUndefined();
       expect(mockedApiClient.patch).toHaveBeenLastCalledWith(
         '/notificaciones/leer-todas'
       );
       expect(mockedApiClient.post).not.toHaveBeenCalled();
-      expect(count).toBe(3);
     });
 
     it('hace fallback elegante a avisos derivados cuando el endpoint /notificaciones devuelve 404 (contrato aún no publicado)', async () => {
@@ -237,8 +226,18 @@ describe('NotificationsService & Notification Adapters', () => {
       expect(list.length).toBeGreaterThan(0);
 
       const firstId = list[0].id;
-      const marked = await service.markAsRead(firstId);
-      expect(marked.read).toBe(true);
+      await service.markAsRead(firstId);
+      // El endpoint sigue sin publicarse: la nueva consulta vuelve a derivar.
+      mockedApiClient.get.mockRejectedValueOnce(
+        new ServiceError({
+          message: 'Not Found',
+          status: HTTP_STATUS.NOT_FOUND,
+          code: 'NOT_FOUND',
+          domain: 'notifications',
+        })
+      );
+      const after = await service.getNotifications();
+      expect(after.find((n) => n.id === firstId)?.read).toBe(true);
     });
   });
 });

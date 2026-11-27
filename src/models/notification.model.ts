@@ -27,4 +27,10 @@ export interface WorkshopNotification {
   vehicleId: string | null;
   budgetId: string | null;
   partId: string | null;
+  /** `tipo` de NotificacionRespuesta (MS1); ausente en avisos derivados o simulados. */
+  type?: string;
+  /** `solicitud_id` de nuevas atenciones (MS1). */
+  requestId?: string | null;
+  occurredAt?: string;
+  readAt?: string | null;
 }

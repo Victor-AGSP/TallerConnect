@@ -1,13 +1,8 @@
 import { ENV, isMockModeEnabled } from '@/config/env';
-import {
-  MarkNotificationReadResponseDto,
-  NotificationQueryParamsDto,
-  NotificationResponseDto,
-} from '@/dto/notification.dto';
+import { NotificationQueryParamsDto } from '@/dto/notification.dto';
 import {
   deriveWorkshopNotificationsFromDomain,
-  mapNotificationResponse,
-  mapNotificationsResponseList,
+  mapContractNotification,
 } from '@/mappers/notification.mapper';
 import { mockNotifications } from '@/mocks/notifications.mock';
 import {
@@ -15,6 +10,7 @@ import {
   WorkshopNotification,
 } from '@/models/notification.model';
 import { apiClient } from '@/services/api/client';
+import { headerCount } from '@/services/api/pagination';
 import { HTTP_STATUS, type ApiRequestConfig } from '@/services/api/types';
 import { budgetsService } from '@/services/budgets.service';
 import { ordersService } from '@/services/orders.service';
@@ -27,6 +23,23 @@ import {
 export { ServiceError, normalizeNotificationServiceError };
 
 const USE_MOCKS = isMockModeEnabled();
+
+/** `limite` máximo de GET /notificaciones (MS1: 1–100, por defecto 50). */
+const NOTIFICATIONS_PAGE_LIMIT = 100;
+
+/** Identificador de aviso: entero positivo seguro, sin conversiones con pérdida. */
+export function parseNotificationId(id: string | number): string {
+  const text = String(id);
+  if (!/^[1-9]\d*$/.test(text) || !Number.isSafeInteger(Number(text))) {
+    throw new ServiceError({
+      message: 'El identificador del aviso no es válido.',
+      status: HTTP_STATUS.UNPROCESSABLE_ENTITY,
+      code: 'NOTIFICATION_INVALID_ID',
+      domain: 'notifications',
+    });
+  }
+  return text;
+}
 
 /**
  * Filtra y pagina localmente una lista de notificaciones según NotificationQueryParamsDto.
@@ -83,8 +96,10 @@ export interface NotificationServiceAdapter {
     params?: NotificationQueryParamsDto
   ): Promise<WorkshopNotification[]>;
   getUnreadCount(params?: NotificationQueryParamsDto): Promise<number>;
-  markAsRead(id: string | number): Promise<WorkshopNotification>;
-  markAllAsRead(): Promise<number>;
+  /** MS1 responde 204 sin cuerpo: no hay notificación que devolver. */
+  markAsRead(id: string | number): Promise<void>;
+  /** MS1 responde 204 sin cuerpo: no publica cuántos avisos actualizó. */
+  markAllAsRead(): Promise<void>;
   getContractStatus(): NotificationContractStatus;
   resetMocks?(): void;
 }
@@ -136,7 +151,7 @@ export class MockNotificationAdapter implements NotificationServiceAdapter {
     return list.length;
   }
 
-  async markAsRead(id: string | number): Promise<WorkshopNotification> {
+  async markAsRead(id: string | number): Promise<void> {
     await this.simulateDelay();
     const targetId = String(id);
     const index = this.notifications.findIndex((n) => n.id === targetId);
@@ -149,25 +164,14 @@ export class MockNotificationAdapter implements NotificationServiceAdapter {
       });
     }
 
-    const updated: WorkshopNotification = {
-      ...this.notifications[index],
-      read: true,
-    };
-    this.notifications[index] = updated;
-    return { ...updated };
+    this.notifications[index] = { ...this.notifications[index], read: true };
   }
 
-  async markAllAsRead(): Promise<number> {
+  async markAllAsRead(): Promise<void> {
     await this.simulateDelay();
-    let count = 0;
-    this.notifications = this.notifications.map((item) => {
-      if (!item.read) {
-        count += 1;
-        return { ...item, read: true };
-      }
-      return item;
-    });
-    return count;
+    this.notifications = this.notifications.map((item) =>
+      item.read ? item : { ...item, read: true }
+    );
   }
 }
 
@@ -232,60 +236,122 @@ export class RealNotificationAdapter implements NotificationServiceAdapter {
     return filterNotificationsByParams(derived, params);
   }
 
-  async getNotifications(
-    params?: NotificationQueryParamsDto
-  ): Promise<WorkshopNotification[]> {
-    if (!this.contractEnabled) {
-      return this.buildDerivedFallbackNotifications(params);
-    }
+  private statusOf(error: unknown): number | null {
+    return typeof error === 'object' &&
+      error !== null &&
+      'status' in error &&
+      typeof (error as { status: unknown }).status === 'number'
+      ? (error as { status: number }).status
+      : null;
+  }
 
+  /** Ejecuta la consulta del contrato y cae en la derivación solo si el endpoint no está publicado. */
+  private async withContract<T>(
+    query: () => Promise<T>,
+    fallback: () => Promise<T>
+  ): Promise<T> {
+    if (!this.contractEnabled) return fallback();
     try {
-      const response = params
-        ? await apiClient.get<NotificationResponseDto[]>(
-            ENV.ROUTES.NOTIFICATIONS,
-            ({ params, skipSessionLogoutOn403: true } as ApiRequestConfig)
-          )
-        : await apiClient.get<NotificationResponseDto[]>(
-            ENV.ROUTES.NOTIFICATIONS,
-            ({ skipSessionLogoutOn403: true } as ApiRequestConfig)
-          );
-
+      const result = await query();
       this.contractStatus = 'available';
-      const mapped = mapNotificationsResponseList(response.data);
-      return params ? filterNotificationsByParams(mapped, params) : mapped;
+      return result;
     } catch (error: unknown) {
-      const status =
-        typeof error === 'object' &&
-        error !== null &&
-        'status' in error &&
-        typeof (error as { status: unknown }).status === 'number'
-          ? (error as { status: number }).status
-          : null;
-
-      if (this.isContractUnavailableStatus(status)) {
-        return this.buildDerivedFallbackNotifications(params);
-      }
-
+      if (this.isContractUnavailableStatus(this.statusOf(error))) return fallback();
       throw error;
     }
   }
 
-  async getUnreadCount(params?: NotificationQueryParamsDto): Promise<number> {
-    const notifications = await this.getNotifications({
-      ...params,
-      unreadOnly: true,
-    });
-    return notifications.length;
+  private requestPage(offset: number, limit: number, unreadOnly: boolean) {
+    return apiClient.get<unknown>(ENV.ROUTES.NOTIFICATIONS, {
+      params: {
+        limite: limit,
+        offset,
+        ...(unreadOnly ? { solo_no_leidas: true } : {}),
+      },
+      skipSessionLogoutOn403: true,
+    } as ApiRequestConfig);
   }
 
-  async markAsRead(id: string | number): Promise<WorkshopNotification> {
-    const targetId = String(id);
+  /**
+   * GET /notificaciones (MS1) recorriendo `offset` por filas recibidas hasta
+   * `X-Notificaciones-Total`. El orden es `creado_en` descendente sin snapshot:
+   * un aviso nuevo desplaza la lista, por lo que se deduplica por id y un total
+   * que cambia entre páginas se informa en vez de mostrar una bandeja dudosa.
+   */
+  private async fetchContractNotifications(unreadOnly: boolean): Promise<WorkshopNotification[]> {
+    const items: WorkshopNotification[] = [];
+    const seen = new Set<string>();
+    let offset = 0;
+    let total: number | null | undefined;
 
+    for (;;) {
+      const response = await this.requestPage(offset, NOTIFICATIONS_PAGE_LIMIT, unreadOnly);
+      const rows: unknown = response.data;
+      if (!Array.isArray(rows) || rows.length > NOTIFICATIONS_PAGE_LIMIT) {
+        throw new Error('El servidor devolvió una lista de notificaciones inválida.');
+      }
+      const pageTotal = headerCount(response.headers, 'X-Notificaciones-Total');
+      if (total === undefined) total = pageTotal;
+      else if (pageTotal !== total) {
+        throw new Error('Las notificaciones cambiaron mientras se cargaban. Actualiza la bandeja.');
+      }
+
+      let fresh = 0;
+      for (const item of rows.map(mapContractNotification)) {
+        if (seen.has(item.id)) continue;
+        seen.add(item.id);
+        items.push(item);
+        fresh += 1;
+      }
+
+      offset += rows.length;
+      const hasMore = total !== null ? offset < total : rows.length === NOTIFICATIONS_PAGE_LIMIT;
+      if (!hasMore) return items;
+      if (rows.length === 0 || fresh === 0) {
+        throw new Error('La bandeja de notificaciones llegó incompleta. Actualiza la bandeja.');
+      }
+    }
+  }
+
+  async getNotifications(
+    params?: NotificationQueryParamsDto
+  ): Promise<WorkshopNotification[]> {
+    // MS1 ya filtra por destinatario: el rol no viaja (AUD-14) ni oculta avisos.
+    const unreadOnly = (params?.solo_no_leidas ?? params?.unreadOnly) === true;
+    return this.withContract(
+      async () => filterNotificationsByParams(
+        await this.fetchContractNotifications(unreadOnly),
+        params
+      ),
+      () => this.buildDerivedFallbackNotifications(params)
+    );
+  }
+
+  async getUnreadCount(params?: NotificationQueryParamsDto): Promise<number> {
+    const narrowed = Boolean(
+      params?.categoria ?? params?.category ?? params?.orden_id ?? params?.orderId
+    );
+    return this.withContract(
+      async () => {
+        if (!narrowed) {
+          const response = await this.requestPage(0, 1, false);
+          const unread = headerCount(response.headers, 'X-Notificaciones-No-Leidas');
+          if (unread !== null) return unread;
+        }
+        const unreadItems = await this.fetchContractNotifications(true);
+        return filterNotificationsByParams(unreadItems, { ...params, unreadOnly: true }).length;
+      },
+      async () => (await this.buildDerivedFallbackNotifications({ ...params, unreadOnly: true })).length
+    );
+  }
+
+  async markAsRead(id: string | number): Promise<void> {
     if (!this.contractEnabled || this.contractStatus === 'unavailable_fallback') {
+      const targetId = String(id);
       this.readFallbackIds.add(targetId);
       const all = await this.buildDerivedFallbackNotifications();
-      const found = all.find((item) => item.id === targetId);
-      if (!found) {
+      if (!all.some((item) => item.id === targetId)) {
+        this.readFallbackIds.delete(targetId);
         throw new ServiceError({
           message: 'El aviso o notificación solicitado no existe.',
           status: HTTP_STATUS.NOT_FOUND,
@@ -293,34 +359,24 @@ export class RealNotificationAdapter implements NotificationServiceAdapter {
           domain: 'notifications',
         });
       }
-      return { ...found, read: true };
+      return;
     }
 
-    // Contrato gateway 3.1.0: PATCH /api/notificaciones/{id}/leer, sin cuerpo.
-    const response = await apiClient.patch<NotificationResponseDto>(
-      `${ENV.ROUTES.NOTIFICATIONS}/${targetId}/leer`
-    );
-    return mapNotificationResponse(response.data);
+    // Contrato 3.1.0: PATCH /notificaciones/{id}/leer → 204 sin cuerpo.
+    await apiClient.patch(`${ENV.ROUTES.NOTIFICATIONS}/${parseNotificationId(id)}/leer`);
   }
 
-  async markAllAsRead(): Promise<number> {
+  async markAllAsRead(): Promise<void> {
     if (!this.contractEnabled || this.contractStatus === 'unavailable_fallback') {
-      const unread = await this.buildDerivedFallbackNotifications({
-        unreadOnly: true,
-      });
+      const unread = await this.buildDerivedFallbackNotifications({ unreadOnly: true });
       for (const item of unread) {
         this.readFallbackIds.add(item.id);
       }
-      return unread.length;
+      return;
     }
 
-    // Contrato gateway 3.1.0: PATCH /api/notificaciones/leer-todas, sin cuerpo.
-    const response = await apiClient.patch<MarkNotificationReadResponseDto>(
-      `${ENV.ROUTES.NOTIFICATIONS}/leer-todas`
-    );
-    return typeof response.data?.actualizadas === 'number'
-      ? response.data.actualizadas
-      : 0;
+    // Contrato 3.1.0: PATCH /notificaciones/leer-todas → 204 sin cuerpo.
+    await apiClient.patch(`${ENV.ROUTES.NOTIFICATIONS}/leer-todas`);
   }
 }
 
@@ -402,7 +458,7 @@ export class NotificationsService {
   /**
    * Marca un aviso/notificación individual como leído.
    */
-  async markAsRead(id: string | number): Promise<WorkshopNotification> {
+  async markAsRead(id: string | number): Promise<void> {
     try {
       return await this.adapter.markAsRead(id);
     } catch (error: unknown) {
@@ -416,7 +472,7 @@ export class NotificationsService {
   /**
    * Marca todos los avisos pendientes como leídos.
    */
-  async markAllAsRead(): Promise<number> {
+  async markAllAsRead(): Promise<void> {
     try {
       return await this.adapter.markAllAsRead();
     } catch (error: unknown) {

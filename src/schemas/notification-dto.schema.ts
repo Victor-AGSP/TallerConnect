@@ -44,3 +44,29 @@ export const notificationResponseDtoSchema = z
 export const notificationResponseListDtoSchema = z.array(
   notificationResponseDtoSchema
 );
+
+/** Entero positivo seguro: un id que no cabe en Number no se convierte en silencio. */
+const contractIdSchema = z.number().int().positive().safe();
+const instantSchema = z.string().min(1);
+
+/**
+ * NotificacionRespuesta de MS1 (schemas/notificacion.py), contrato 3.1.0.
+ * Prioridad, categoría y rol de destino no forman parte del contrato.
+ */
+export const notificacionRespuestaSchema = z.object({
+  notificacion_id: contractIdSchema,
+  tipo: z.string().min(1),
+  orden_id: contractIdSchema.nullable(),
+  vehiculo_id: contractIdSchema.nullable(),
+  titulo: z.string(),
+  mensaje: z.string(),
+  ocurrido_en: instantSchema,
+  creado_en: instantSchema,
+  leida: z.boolean(),
+  leida_en: instantSchema.nullable(),
+  solicitud_id: contractIdSchema.nullable().optional(),
+  presupuesto_id: contractIdSchema.nullable().optional(),
+  repuesto_id: contractIdSchema.nullable().optional(),
+});
+
+export type NotificacionRespuestaDto = z.infer<typeof notificacionRespuestaSchema>;

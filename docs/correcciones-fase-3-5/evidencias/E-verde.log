@@ -1,0 +1,8 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/notifications-phase35.test.ts src/__tests__/notifications.service.test.ts src/__tests__/admin-services-integration.test.tsx __tests__/admin-query-states.test.tsx --watch=false
+
+Test Suites: 4 passed, 4 total
+Tests:       37 passed, 37 total
+Snapshots:   0 total
+Time:        1.483 s, estimated 2 s
+Ran all test suites within paths "__tests__/notifications-phase35.test.ts", "src/__tests__/notifications.service.test.ts", "src/__tests__/admin-services-integration.test.tsx", "__tests__/admin-query-states.test.tsx".

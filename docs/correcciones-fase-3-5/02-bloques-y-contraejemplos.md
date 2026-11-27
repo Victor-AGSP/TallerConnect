@@ -38,3 +38,18 @@ D-rojo.log: salida 1, seis contraejemplos antes del cambio. En la recuperación,
 Pruebas nuevas discriminantes (verificadas con mutaciones que las hacen fallar): página corta con total pendiente, filtros locales con paginación, presupuesto agotado, avance por filas recibidas, concurrencia, actualización con respuesta tardía, error intermedio, página incompatible, cambio de consulta y desmontaje. D-verde.log, D-tipos.log, D-lint.log, D-jest-completo.log y D-regresion.log: salida 0. La regresión incluye ahora todas las suites `*-phase35` y use-offset-list.
 
 Límites: el offset de MS1/MS2 no da snapshot; una inserción o borrado concurrente puede omitir filas que no se recuperan y solo se indica que el listado puede cambiar. Los conteos de las vistas son de lo cargado. Sin dispositivo Android ni integración autenticada real: la compatibilidad web/Android se basa en `AbortController`/axios del runtime existente y en pruebas Jest.
+
+## E — Notificaciones
+
+AUD-04/AUD-14. Fuente: MS1 `routers/notificaciones.py` y `schemas/notificacion.py` (NotificacionRespuesta); el gateway expone `X-Notificaciones-Total` y `X-Notificaciones-No-Leidas` por CORS.
+
+- GET envía solo `limite` (100), `offset` y `solo_no_leidas`; el rol ya no viaja (AUD-14) ni filtra localmente, porque MS1 entrega solo los avisos del destinatario. Recorre `offset` por filas recibidas hasta `X-Notificaciones-Total`, deduplica por id (orden `creado_en` desc sin snapshot), y un total que cambia, una página incompatible o una página sin avance son errores visibles.
+- Conteo de no leídos desde `X-Notificaciones-No-Leidas` (una consulta de `limite=1`); con filtros locales de categoría u orden se cuenta sobre la bandeja de no leídas.
+- Esquema estricto `notificacionRespuestaSchema`: ids enteros positivos seguros, `tipo` obligatorio, `orden_id`/`vehiculo_id`/`leida_en` nulables, `solicitud_id`/`presupuesto_id`/`repuesto_id` opcionales nulables. El modelo añade `type`, `requestId`, `occurredAt` y `readAt`. Un cuerpo no arreglo deja de convertirse en bandeja vacía.
+- Prioridad, categoría y destino no se leen del backend: categoría derivada de `tipo` (`orden.estado_cambiado` → estado de orden; resto → sistema), prioridad predeterminada del frontend y destino `all`.
+- PATCH `/notificaciones/{id}/leer` y `/leer-todas` aceptan 204 sin cuerpo y devuelven `void`: no se mapea una notificación vacía ni se inventa `actualizadas`. El id se valida antes de construir la ruta.
+- Las pruebas históricas que exigían `role` en la query, cuerpo en el PATCH y contador se reescribieron sobre el payload real; las que leían el valor devuelto por `markAsRead` verifican ahora el estado leído con una consulta posterior.
+
+E-rojo.log: salida 1, 15/15 contraejemplos fallan antes del cambio. E-verde.log, E-tipos.log, E-lint.log, E-jest-completo.log (110 suites, 1666 pruebas) y E-regresion.log: salida 0.
+
+Límites: `ENABLE_NOTIFICATIONS_API` sigue gobernando el uso del contrato; con 404/501 se conserva la derivación operativa existente. Sin cuentas QA no se ha verificado la bandeja autenticada real.

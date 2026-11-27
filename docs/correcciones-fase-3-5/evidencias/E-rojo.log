@@ -1,0 +1,358 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/notifications-phase35.test.ts --watch=false
+FAIL __tests__/notifications-phase35.test.ts
+  ● consulta con limite/offset sin rol y recorre todas las páginas según X-Notificaciones-Total
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 101
+    Received length: 0
+    Received array:  []
+
+      53 |   const list = await service().getNotifications({ role: ROLES.ADMINISTRADOR });
+      54 |
+    > 55 |   expect(list).toHaveLength(101);
+         |                ^
+      56 |   expect(calls.map((c) => c.params)).toEqual([{ limite: 100, offset: 0 }, { limite: 100, offset: 100 }]);
+      57 | });
+      58 |
+
+      at Object.toHaveLength (__tests__/notifications-phase35.test.ts:55:16)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● avanza por filas recibidas y deduplica avisos repetidos por un aviso nuevo
+
+    ServiceError: Cannot read properties of undefined (reading 'offset')
+
+      410 |   const message = validationMsg || normalized.message || fallbackMessage;
+      411 |
+    > 412 |   return new ServiceError({
+          |          ^
+      413 |     message,
+      414 |     status,
+      415 |     code,
+
+      at normalizeNotificationServiceError (src/services/service-error.ts:412:10)
+      at NotificationsService.<anonymous> (src/services/notifications.service.ts:381:46)
+          at Generator.throw (<anonymous>)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _throw (node_modules/@babel/runtime/helpers/asyncToGenerator.js:20:9)
+
+  ● solo_no_leidas viaja al backend en vez de filtrarse localmente
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+      Object {
+    -   "limite": 100,
+    -   "offset": 0,
+    -   "solo_no_leidas": true,
+    +   "unreadOnly": true,
+      }
+
+      76 |   const calls = serve(() => ({ headers: { 'x-notificaciones-total': '1' }, data: [aviso(9)] }));
+      77 |   await service().getNotifications({ unreadOnly: true });
+    > 78 |   expect(calls[0].params).toEqual({ limite: 100, offset: 0, solo_no_leidas: true });
+         |                           ^
+      79 | });
+      80 |
+      81 | it('el conteo de no leídos usa X-Notificaciones-No-Leidas', async () => {
+
+      at Object.toEqual (__tests__/notifications-phase35.test.ts:78:27)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● el conteo de no leídos usa X-Notificaciones-No-Leidas
+
+    expect(received).resolves.toBe(expected) // Object.is equality
+
+    Expected: 137
+    Received: 1
+
+      84 |     data: [aviso(1)],
+      85 |   }));
+    > 86 |   await expect(service().getUnreadCount()).resolves.toBe(137);
+         |                                                     ^
+      87 |   expect(calls).toHaveLength(1);
+      88 | });
+      89 |
+
+      at Object.toBe (node_modules/expect/build/index.js:2140:20)
+      at Object.toBe (__tests__/notifications-phase35.test.ts:86:53)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● mapea tipo, solicitud_id y nulabilidad sin inventar prioridad, categoría o destino
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 7
+    + Received  + 3
+
+      Object {
+        "budgetId": null,
+    -   "category": "system",
+    +   "category": "budget_approval",
+        "createdAt": "2026-11-20T10:00:01-03:00",
+        "id": "7",
+    -   "occurredAt": "2026-11-20T10:00:00-03:00",
+        "orderId": null,
+        "partId": null,
+    -   "priority": "normal",
+    +   "priority": "critical",
+        "read": true,
+    -   "readAt": "2026-11-21T09:00:00-03:00",
+    -   "requestId": "44",
+    -   "targetRole": "all",
+    -   "type": "nueva_atencion.solicitada",
+    +   "targetRole": "mecanico",
+        "vehicleId": "12",
+      }
+
+      101 |   const [item] = await service().getNotifications();
+      102 |
+    > 103 |   expect(item).toMatchObject({
+          |                ^
+      104 |     id: '7', type: 'nueva_atencion.solicitada', requestId: '44', orderId: null, vehicleId: '12',
+      105 |     budgetId: null, partId: null, read: true, readAt: '2026-11-21T09:00:00-03:00',
+      106 |     occurredAt: '2026-11-20T10:00:00-03:00', createdAt: '2026-11-20T10:00:01-03:00',
+
+      at Object.toMatchObject (__tests__/notifications-phase35.test.ts:103:16)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● el tipo orden.estado_cambiado se presenta como cambio de estado de orden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "order_status"
+    Received: "system"
+
+      112 |   serve(() => ({ headers: { 'x-notificaciones-total': '1' }, data: [aviso(3)] }));
+      113 |   const [item] = await service().getNotifications();
+    > 114 |   expect(item.category).toBe('order_status');
+          |                         ^
+      115 | });
+      116 |
+      117 | it.each([
+
+      at Object.toBe (__tests__/notifications-phase35.test.ts:114:25)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● rechaza un cuerpo que no es arreglo en vez de mostrar una bandeja vacía o incompleta
+
+    expect(received).rejects.toBeTruthy()
+
+    Received promise resolved instead of rejected
+    Resolved to value: []
+
+      123 | ])('rechaza %s en vez de mostrar una bandeja vacía o incompleta', async (_name, data) => {
+      124 |   serve(() => ({ headers: { 'x-notificaciones-total': '1' }, data }));
+    > 125 |   await expect(service().getNotifications()).rejects.toBeTruthy();
+          |         ^
+      126 | });
+      127 |
+      128 | it('rechaza un total de notificaciones no numérico', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/notifications-phase35.test.ts:125:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/notifications-phase35.test.ts:126:2)
+
+  ● rechaza un aviso sin tipo en vez de mostrar una bandeja vacía o incompleta
+
+    expect(received).rejects.toBeTruthy()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"budgetId": null, "category": "system", "createdAt": "2026-11-20T10:00:01-03:00", "id": "1", "message": "La orden cambió de estado.", "orderId": "31", "partId": null, "priority": "normal", "read": false, "targetRole": "all", "title": "Aviso 1", "vehicleId": "12"}]
+
+      123 | ])('rechaza %s en vez de mostrar una bandeja vacía o incompleta', async (_name, data) => {
+      124 |   serve(() => ({ headers: { 'x-notificaciones-total': '1' }, data }));
+    > 125 |   await expect(service().getNotifications()).rejects.toBeTruthy();
+          |         ^
+      126 | });
+      127 |
+      128 | it('rechaza un total de notificaciones no numérico', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/notifications-phase35.test.ts:125:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/notifications-phase35.test.ts:126:2)
+
+  ● rechaza un identificador textual en vez de mostrar una bandeja vacía o incompleta
+
+    expect(received).rejects.toBeTruthy()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"budgetId": null, "category": "system", "createdAt": "2026-11-20T10:00:01-03:00", "id": "1", "message": "La orden cambió de estado.", "orderId": "31", "partId": null, "priority": "normal", "read": false, "targetRole": "all", "title": "Aviso 1", "vehicleId": "12"}]
+
+      123 | ])('rechaza %s en vez de mostrar una bandeja vacía o incompleta', async (_name, data) => {
+      124 |   serve(() => ({ headers: { 'x-notificaciones-total': '1' }, data }));
+    > 125 |   await expect(service().getNotifications()).rejects.toBeTruthy();
+          |         ^
+      126 | });
+      127 |
+      128 | it('rechaza un total de notificaciones no numérico', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/notifications-phase35.test.ts:125:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/notifications-phase35.test.ts:126:2)
+
+  ● rechaza un identificador fuera del rango seguro en vez de mostrar una bandeja vacía o incompleta
+
+    expect(received).rejects.toBeTruthy()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"budgetId": null, "category": "system", "createdAt": "2026-11-20T10:00:01-03:00", "id": "9007199254740992", "message": "La orden cambió de estado.", "orderId": "31", "partId": null, "priority": "normal", "read": false, "targetRole": "all", "title": "Aviso 1", "vehicleId": "12"}]
+
+      123 | ])('rechaza %s en vez de mostrar una bandeja vacía o incompleta', async (_name, data) => {
+      124 |   serve(() => ({ headers: { 'x-notificaciones-total': '1' }, data }));
+    > 125 |   await expect(service().getNotifications()).rejects.toBeTruthy();
+          |         ^
+      126 | });
+      127 |
+      128 | it('rechaza un total de notificaciones no numérico', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/notifications-phase35.test.ts:125:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/notifications-phase35.test.ts:126:2)
+
+  ● rechaza leida ausente en vez de mostrar una bandeja vacía o incompleta
+
+    expect(received).rejects.toBeTruthy()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"budgetId": null, "category": "system", "createdAt": "2026-11-20T10:00:01-03:00", "id": "1", "message": "La orden cambió de estado.", "orderId": "31", "partId": null, "priority": "normal", "read": false, "targetRole": "all", "title": "Aviso 1", "vehicleId": "12"}]
+
+      123 | ])('rechaza %s en vez de mostrar una bandeja vacía o incompleta', async (_name, data) => {
+      124 |   serve(() => ({ headers: { 'x-notificaciones-total': '1' }, data }));
+    > 125 |   await expect(service().getNotifications()).rejects.toBeTruthy();
+          |         ^
+      126 | });
+      127 |
+      128 | it('rechaza un total de notificaciones no numérico', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/notifications-phase35.test.ts:125:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/notifications-phase35.test.ts:126:2)
+
+  ● rechaza un total de notificaciones no numérico
+
+    expect(received).rejects.toBeTruthy()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"budgetId": null, "category": "system", "createdAt": "2026-11-20T10:00:01-03:00", "id": "1", "message": "La orden cambió de estado.", "orderId": "31", "partId": null, "priority": "normal", "read": false, "targetRole": "all", "title": "Aviso 1", "vehicleId": "12"}]
+
+      128 | it('rechaza un total de notificaciones no numérico', async () => {
+      129 |   serve(() => ({ headers: { 'x-notificaciones-total': 'muchos' }, data: [aviso(1)] }));
+    > 130 |   await expect(service().getNotifications()).rejects.toBeTruthy();
+          |         ^
+      131 | });
+      132 |
+      133 | it('PATCH /leer acepta 204 sin cuerpo y no intenta mapear una notificación', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/notifications-phase35.test.ts:130:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● PATCH /leer acepta 204 sin cuerpo y no intenta mapear una notificación
+
+    expect(received).resolves.toBeUndefined()
+
+    Received promise rejected instead of resolved
+    Rejected to value: [ServiceError: [
+      {
+        "expected": "object",
+        "code": "invalid_type",
+        "path": [],
+        "message": "Invalid input: expected object, received string"
+      }
+    ]]
+
+      133 | it('PATCH /leer acepta 204 sin cuerpo y no intenta mapear una notificación', async () => {
+      134 |   const calls = serve(() => ({ status: 204, data: '' }));
+    > 135 |   await expect(service().markAsRead(101)).resolves.toBeUndefined();
+          |         ^
+      136 |   expect(calls[0]).toMatchObject({ method: 'patch', url: '/notificaciones/101/leer' });
+      137 | });
+      138 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/notifications-phase35.test.ts:135:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● PATCH /leer-todas acepta 204 sin cuerpo y no inventa un contador
+
+    expect(received).resolves.toBeUndefined()
+
+    Received: 0
+
+      139 | it('PATCH /leer-todas acepta 204 sin cuerpo y no inventa un contador', async () => {
+      140 |   const calls = serve(() => ({ status: 204, data: '' }));
+    > 141 |   await expect(service().markAllAsRead()).resolves.toBeUndefined();
+          |                                                    ^
+      142 |   expect(calls[0]).toMatchObject({ method: 'patch', url: '/notificaciones/leer-todas' });
+      143 | });
+      144 |
+
+      at Object.toBeUndefined (node_modules/expect/build/index.js:2140:20)
+      at Object.toBeUndefined (__tests__/notifications-phase35.test.ts:141:52)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● no construye PATCH con un identificador inválido
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 2
+    Received array:  [{"__sessionGeneration": 0, "adapter": [Function anonymous], "allowAbsoluteUrls": true, "baseURL": "http://localhost:8000/api", "data": undefined, "env": {"Blob": [Function Blob], "FormData": [Function FormData]}, "headers": {"Accept": "application/json", "Content-Type": "application/json"}, "maxBodyLength": -1, "maxContentLength": -1, "method": "patch", "timeout": 15000, "transformRequest": [[Function transformRequest]], "transformResponse": [[Function transformResponse]], "transitional": {"advertiseZstdAcceptEncoding": false, "clarifyTimeoutError": false, "encodeBasicAuthUsername": false, "forcedJSONParsing": true, "legacyInterceptorReqResOrdering": true, "silentJSONParsing": true, "validateStatusUndefinedResolves": true}, "url": "/notificaciones/1e3/leer", "validateStatus": [Function validateStatus], "xsrfCookieName": "XSRF-TOKEN", "xsrfHeaderName": "X-XSRF-TOKEN"}, {"__sessionGeneration": 0, "adapter": [Function anonymous], "allowAbsoluteUrls": true, "baseURL": "http://localhost:8000/api", "data": undefined, "env": {"Blob": [Function Blob], "FormData": [Function FormData]}, "headers": {"Accept": "application/json", "Content-Type": "application/json"}, "maxBodyLength": -1, "maxContentLength": -1, "method": "patch", "timeout": 15000, "transformRequest": [[Function transformRequest]], "transformResponse": [[Function transformResponse]], "transitional": {"advertiseZstdAcceptEncoding": false, "clarifyTimeoutError": false, "encodeBasicAuthUsername": false, "forcedJSONParsing": true, "legacyInterceptorReqResOrdering": true, "silentJSONParsing": true, "validateStatusUndefinedResolves": true}, "url": "/notificaciones/0/leer", "validateStatus": [Function validateStatus], "xsrfCookieName": "XSRF-TOKEN", "xsrfHeaderName": "X-XSRF-TOKEN"}]
+
+      147 |   await expect(service().markAsRead('1e3')).rejects.toBeTruthy();
+      148 |   await expect(service().markAsRead(0)).rejects.toBeTruthy();
+    > 149 |   expect(calls).toHaveLength(0);
+          |                 ^
+      150 | });
+      151 |
+
+      at Object.toHaveLength (__tests__/notifications-phase35.test.ts:149:17)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       15 failed, 15 total
+Snapshots:   0 total
+Time:        0.751 s
+Ran all test suites within paths "__tests__/notifications-phase35.test.ts".

@@ -100,10 +100,11 @@ describe('Integración de servicios necesarios del administrador', () => {
     );
     expect(updated.status).toBe('en_reparacion');
 
-    const readNotice = await adminDashboardService.markNotificationAsRead(
-      'not-001'
-    );
-    expect(readNotice.read).toBe(true);
+    await expect(
+      adminDashboardService.markNotificationAsRead('not-001')
+    ).resolves.toBeUndefined();
+    const notices = await notificationsService.getNotifications();
+    expect(notices.find((notice) => notice.id === 'not-001')?.read).toBe(true);
   });
 
   it('construye correctamente el resumen con buildAdminDashboardFromDomain y renderiza AdministradorScreen', async () => {

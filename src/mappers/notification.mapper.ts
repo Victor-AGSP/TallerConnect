@@ -8,7 +8,10 @@ import {
 } from '@/models/notification.model';
 import { WorkOrder } from '@/models/order.model';
 import { Part } from '@/models/part.model';
-import { notificationResponseDtoSchema } from '@/schemas/notification-dto.schema';
+import {
+  notificacionRespuestaSchema,
+  notificationResponseDtoSchema,
+} from '@/schemas/notification-dto.schema';
 
 const CATEGORY_ALIASES: Record<string, NotificationCategory> = {
   order_status: 'order_status',
@@ -70,7 +73,9 @@ function resolveTargetRole(raw?: string | null): Role | 'all' {
 }
 
 /**
- * Transforma un DTO individual de notificación al modelo de dominio `WorkshopNotification`.
+ * Transforma un DTO histórico (anterior al contrato 3.1.0) al modelo de dominio.
+ * El adaptador real usa `mapContractNotification`: MS1 no publica prioridad,
+ * categoría ni rol de destino.
  */
 export function mapNotificationResponse(
   dto: NotificationResponseDto
@@ -110,15 +115,50 @@ export function mapNotificationResponse(
 }
 
 /**
- * Transforma una lista de DTOs de notificación al modelo de dominio.
+ * Transforma una lista de DTOs de notificación al modelo de dominio. Un cuerpo
+ * que no es arreglo es un error, no una bandeja vacía.
  */
 export function mapNotificationsResponseList(
   dtos: NotificationResponseDto[]
 ): WorkshopNotification[] {
   if (!Array.isArray(dtos)) {
-    return [];
+    throw new Error('El servidor devolvió una lista de notificaciones inválida.');
   }
   return dtos.map(mapNotificationResponse);
+}
+
+/** `tipo` acreditado en MS1 → categoría de presentación; el resto queda como aviso del sistema. */
+const CONTRACT_TYPE_CATEGORY: Record<string, NotificationCategory> = {
+  'orden.estado_cambiado': 'order_status',
+};
+
+const idOrNull = (value: number | null | undefined) => (value == null ? null : String(value));
+
+/**
+ * NotificacionRespuesta (MS1) → modelo. La categoría se deriva de `tipo`; la
+ * prioridad es la predeterminada del frontend y el destino es `all` porque MS1
+ * ya entrega solo los avisos del usuario autenticado.
+ */
+export function mapContractNotification(dto: unknown): WorkshopNotification {
+  const v = notificacionRespuestaSchema.parse(dto);
+  return {
+    id: String(v.notificacion_id),
+    title: v.titulo,
+    message: v.mensaje,
+    category: CONTRACT_TYPE_CATEGORY[v.tipo] ?? 'system',
+    priority: 'normal',
+    read: v.leida,
+    createdAt: v.creado_en,
+    targetRole: 'all',
+    orderId: idOrNull(v.orden_id),
+    vehicleId: idOrNull(v.vehiculo_id),
+    budgetId: idOrNull(v.presupuesto_id),
+    partId: idOrNull(v.repuesto_id),
+    type: v.tipo,
+    requestId: idOrNull(v.solicitud_id),
+    occurredAt: v.ocurrido_en,
+    readAt: v.leida_en,
+  };
 }
 
 /**
