@@ -1,0 +1,147 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/order-pagination-phase35.test.ts --watch=false
+FAIL __tests__/order-pagination-phase35.test.ts
+  ● recorre 5000 registros con total, sin frontera ficticia
+
+    expect(received).resolves.toHaveLength()
+
+    Received promise rejected instead of resolved
+    Rejected to value: [ListTooLargeError: El listado supera los 5000 registros que la aplicación puede mostrar.]
+
+       9 |     data: Array.from({ length: Math.max(0, Math.min(config.params.limite,total-config.params.desde)) }, (_, i) => ({ id: config.params.desde+i+1 })),
+      10 |   });
+    > 11 |   await expect(getAllMs2Pages('/ordenes')).resolves.toHaveLength(total);
+         |         ^
+      12 | });
+      13 | it('rechaza una página intermedia incompatible', async () => {
+      14 |   apiClient.defaults.adapter = async (config) => ({ status: 200, statusText: '', config, headers: {},
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/order-pagination-phase35.test.ts:11:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/order-pagination-phase35.test.ts:12:2)
+
+  ● recorre 5001 registros con total, sin frontera ficticia
+
+    expect(received).resolves.toHaveLength()
+
+    Received promise rejected instead of resolved
+    Rejected to value: [ListTooLargeError: El listado supera los 5000 registros que la aplicación puede mostrar.]
+
+       9 |     data: Array.from({ length: Math.max(0, Math.min(config.params.limite,total-config.params.desde)) }, (_, i) => ({ id: config.params.desde+i+1 })),
+      10 |   });
+    > 11 |   await expect(getAllMs2Pages('/ordenes')).resolves.toHaveLength(total);
+         |         ^
+      12 | });
+      13 | it('rechaza una página intermedia incompatible', async () => {
+      14 |   apiClient.defaults.adapter = async (config) => ({ status: 200, statusText: '', config, headers: {},
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at expect (__tests__/order-pagination-phase35.test.ts:11:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/order-pagination-phase35.test.ts:12:2)
+
+  ● rechaza una página intermedia incompatible
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"id": 1}, {"id": 2}, {"id": 3}, {"id": 4}, {"id": 5}, {"id": 6}, {"id": 7}, {"id": 8}, {"id": 9}, {"id": 10}, …]
+
+      15 |     data: config.params.desde === 0 ? Array.from({ length: 100 }, (_, i) => ({ id: i+1 })) : { items: [] },
+      16 |   });
+    > 17 |   await expect(getAllMs2Pages('/ordenes')).rejects.toThrow();
+         |         ^
+      18 | });
+      19 | it('deduplica IDs sin usar el número de únicos como offset', async () => {
+      20 |   const offsets: number[] = [];
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/order-pagination-phase35.test.ts:17:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● deduplica IDs sin usar el número de únicos como offset
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 101
+    Received length: 102
+    Received array:  [{"id": 1}, {"id": 2}, {"id": 3}, {"id": 4}, {"id": 5}, {"id": 6}, {"id": 7}, {"id": 8}, {"id": 9}, {"id": 10}, …]
+
+      25 |   };
+      26 |   const all = await getAllMs2Pages<{ id: number }>('/ordenes');
+    > 27 |   expect(all).toHaveLength(101);
+         |               ^
+      28 |   expect(offsets).toEqual([0,100]);
+      29 | });
+      30 | it('alcanza al mecánico posterior al usuario 2000', async () => {
+
+      at Object.toHaveLength (__tests__/order-pagination-phase35.test.ts:27:15)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● alcanza al mecánico posterior al usuario 2000
+
+    expect(received).resolves.toMatchObject(expected)
+
+    - Expected  - 5
+    + Received  + 1
+
+    - Array [
+    -   Object {
+    -     "id": "2001",
+    -   },
+    - ]
+    + Array []
+
+      32 |     Array.from({ length: Math.min(100,2001-config.params.desde) },(_,i) => ({ id: config.params.desde+i+1, full_name: 'QA', email: 'qa@example.invalid', is_active: true, roles: config.params.desde+i+1===2001 ? ['mecanico'] : ['cliente'] })),
+      33 |   });
+    > 34 |   await expect(orderLifecycleService.listMechanics()).resolves.toMatchObject([{ id: '2001' }]);
+         |                                                                ^
+      35 | });
+      36 | it('alcanza la cancelación 101', async () => {
+      37 |   apiClient.defaults.adapter = async (config) => ({ status: 200, statusText: '', config, headers: { 'x-total-count': '101' }, data:
+
+      at Object.toMatchObject (node_modules/expect/build/index.js:2140:20)
+      at Object.toMatchObject (__tests__/order-pagination-phase35.test.ts:34:64)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● alcanza la cancelación 101
+
+    expect(received).resolves.toHaveLength(expected)
+
+    Expected length: 101
+    Received length: 100
+    Received array:  [{"clientUserId": "1", "id": "1", "orderId": "1", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, {"clientUserId": "1", "id": "2", "orderId": "2", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, {"clientUserId": "1", "id": "3", "orderId": "3", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, {"clientUserId": "1", "id": "4", "orderId": "4", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, {"clientUserId": "1", "id": "5", "orderId": "5", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, {"clientUserId": "1", "id": "6", "orderId": "6", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, {"clientUserId": "1", "id": "7", "orderId": "7", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, {"clientUserId": "1", "id": "8", "orderId": "8", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, {"clientUserId": "1", "id": "9", "orderId": "9", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, {"clientUserId": "1", "id": "10", "orderId": "10", "reason": "QA", "requestedAt": "2026-11-20T00:00:00Z", "state": "pendiente", "statusWhenRequested": "recibido"}, …]
+
+      38 |     Array.from({ length: Math.min(100,101-config.params.desde) },(_,i) => ({ solicitud_id: config.params.desde+i+1,orden_id: config.params.desde+i+1,cliente_usuario_id: 1,estado_al_solicitar: 1,motivo: 'QA',estado: 'pendiente',solicitada_en: '2026-11-20T00:00:00Z' })),
+      39 |   });
+    > 40 |   await expect(orderLifecycleService.getPendingCancellations()).resolves.toHaveLength(101);
+         |                                                                          ^
+      41 | });
+      42 |
+
+      at Object.toHaveLength (node_modules/expect/build/index.js:2140:20)
+      at Object.toHaveLength (__tests__/order-pagination-phase35.test.ts:40:74)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 9 passed, 15 total
+Snapshots:   0 total
+Time:        0.74 s
+Ran all test suites within paths "__tests__/order-pagination-phase35.test.ts".

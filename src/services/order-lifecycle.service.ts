@@ -9,6 +9,7 @@ import type { AvailabilityResult } from '@/models/inventory.model';
 import type { WorkOrder } from '@/models/order.model';
 import { apiClient } from '@/services/api/client';
 import { normalizeApiError } from '@/services/api/interceptors';
+import { getAllMs2Pages, readArrayPage } from './api/pagination';
 import { ordersService } from '@/services/orders.service';
 import { z } from 'zod';
 import { OperationOutcomeError, operationResponse } from './operation-outcome';
@@ -81,11 +82,6 @@ interface UserDto {
   roles: string[];
   is_active: boolean;
 }
-
-/** `limite` máximo de los listados de MS1/MS2 (`GET /auth/usuarios`, `/ordenes/...`). */
-const PAGE_LIMIT = 100;
-/** Tope defensivo de páginas al listar usuarios. */
-const MAX_PAGES = 20;
 
 export const ORDER_REASON_MAX_LENGTH = 1000;
 
@@ -200,16 +196,11 @@ export const orderLifecycleService = {
   },
 
   /** GET /ordenes/cancelaciones/pendientes (solo Administrador). */
-  async getPendingCancellations(): Promise<CancellationRequest[]> {
+  async getPendingCancellations(offset?: number, signal?: AbortSignal): Promise<CancellationRequest[]> {
     requireMocksOff();
     try {
-      const response = await apiClient.get<CancellationRequestDto[]>('/ordenes/cancelaciones/pendientes', {
-        params: { limite: PAGE_LIMIT, desde: 0 },
-      });
-      if (!Array.isArray(response.data)) {
-        throw new Error('La respuesta de cancelaciones pendientes no tiene el formato esperado.');
-      }
-      return response.data.map(mapCancellation);
+      const rows = offset === undefined ? await getAllMs2Pages<CancellationRequestDto>('/ordenes/cancelaciones/pendientes', { signal }) : (await readArrayPage<CancellationRequestDto>('/ordenes/cancelaciones/pendientes', offset, 100, signal)).items;
+      return rows.map(mapCancellation);
     } catch (error: unknown) {
       fail(error, 'No fue posible cargar las cancelaciones pendientes.');
     }
@@ -276,19 +267,10 @@ export const orderLifecycleService = {
     requireMocksOff();
     const mechanics: Mechanic[] = [];
     try {
-      for (let page = 0; page < MAX_PAGES; page += 1) {
-        const response = await apiClient.get<UserDto[]>('/auth/usuarios', {
-          params: { limite: PAGE_LIMIT, desde: page * PAGE_LIMIT },
-        });
-        if (!Array.isArray(response.data)) {
-          throw new Error('La respuesta de usuarios no tiene el formato esperado.');
-        }
-        for (const user of response.data) {
-          if (user.is_active && Array.isArray(user.roles) && user.roles.includes('mecanico')) {
-            mechanics.push({ id: String(user.id), name: user.full_name, email: user.email });
-          }
-        }
-        if (response.data.length < PAGE_LIMIT) break;
+      const users = await getAllMs2Pages<UserDto>('/auth/usuarios');
+      for (const user of users) {
+        if (!Array.isArray(user.roles) || typeof user.is_active !== 'boolean' || typeof user.full_name !== 'string') throw new Error('Respuesta de usuario incompatible.');
+        if (user.is_active && user.roles.includes('mecanico')) mechanics.push({ id: String(user.id), name: user.full_name, email: user.email });
       }
       return mechanics;
     } catch (error: unknown) {

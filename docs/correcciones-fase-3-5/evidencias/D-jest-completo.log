@@ -1,0 +1,8 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --watch=false
+
+Test Suites: 109 passed, 109 total
+Tests:       1651 passed, 1651 total
+Snapshots:   0 total
+Time:        27.315 s, estimated 30 s
+Ran all test suites.

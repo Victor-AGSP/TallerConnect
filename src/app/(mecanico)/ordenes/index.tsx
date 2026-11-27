@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -11,10 +11,11 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
+import { useOffsetList } from '@/hooks/useOffsetList';
+import { Button } from '@/components/common';
 import { AppScreen } from '@/components/layout/AppScreen';
 import { ordersService } from '@/services/orders.service';
 import { useAuthStore } from '@/stores/authStore';
-import type { WorkOrder } from '@/models/order.model';
 import {
   ORDER_STATUS_LABELS,
 } from '@/constants/orderStatus';
@@ -35,36 +36,10 @@ export default function AssignedOrdersScreen() {
   const router = useRouter();
   const userId = useAuthStore((state) => state.user?.id);
 
-  const [orders, setOrders] = useState<WorkOrder[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadOrders = useCallback(() => ordersService.getOrders()
-    .then(setOrders)
-    .catch((err: unknown) => {
-      setError(err instanceof Error ? err.message : 'No fue posible cargar las órdenes asignadas.');
-    })
-    .finally(() => {
-      setLoading(false);
-      setRefreshing(false);
-    }), []);
-
-  const reload = (isRefresh = false) => {
-    if (isRefresh) {
-      setRefreshing(true);
-    } else {
-      setLoading(true);
-    }
-
-    setError(null);
-
-    void loadOrders();
-  };
-
-  useEffect(() => {
-    void loadOrders();
-  }, [loadOrders]);
+  const loadPage = useCallback((skip: number, signal: AbortSignal) => ordersService.getOrders({ skip, limit: 100, signal }), []);
+  const { items: orders, loading, error, hasMore, refresh, loadMore } = useOffsetList(loadPage);
+  const refreshing = loading && orders.length > 0;
+  const reload = (_refresh = false) => refresh();
 
   const assignedOrders = useMemo(() => {
     if (!userId) {
@@ -230,6 +205,8 @@ export default function AssignedOrdersScreen() {
           Desliza hacia abajo para actualizar el listado.
         </Text>
       </ScrollView>
+      <Text>Órdenes cargadas; actualiza para incorporar reasignaciones.</Text>
+      {hasMore ? <Button title="Cargar más órdenes" loading={loading} onPress={() => { void loadMore(); }} /> : null}
     </AppScreen>
   );
 }

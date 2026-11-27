@@ -17,3 +17,24 @@ CODEX-10: al montar presupuesto enviado consulta GET envio-inicial y estado MS2;
 CODEX-11 parcial: consulta antes de crear, recupera borrador existente, comprueba versión esperada y consulta otra vez tras timeout/409. Un borrador compatible no prueba la autoría ni identidad global del intento. Se presenta como borrador disponible para revisar. D-2 no cambia.
 
 C-rojo.log: salida 1, cuatro contraejemplos antes del cambio. C-verde.log: salida 0, cinco suites/63 casos; C-tipos.log salida 0. Los fixtures de 503 se corrigen al DTO acreditado; un detail suelto ahora es incertidumbre, no persistencia. Los bloqueos de reserva diferida y conciliación del backend siguen abiertos.
+
+## Regresión del bloque A detectada en la recuperación
+
+fd18e2a dejó 12 pruebas fallando en order-functional y order-role-access (bisección: 6d2e0cc 33/33, fd18e2a 21/33). A-verde solo ejecutó cinco suites. Causa: el interceptor exige, correctamente, perfil MS2 listo para /ordenes y /vehiculos del Cliente; los fixtures respondían 404 a POST /clientes/perfil o usaban un Cliente con id `usr-001`, que nunca coincide con `usuario_id` entero. Corrección solo de fixtures: sesión inicial con `profileStatus: 'ready'`, Cliente con id `1` y ClientePerfilRespuesta válida. El código de A no cambia ni se relaja la validación de identidad.
+
+## D — Paginación
+
+CODEX-05/07/12/13 y parte de CODEX-06. Contrato: MS1/MS2 `limite` 1–100 y `desde`, arreglo y `X-Total-Count` (expuesto por CORS en el gateway); MS3 repuestos/proveedores/movimientos con total en el objeto.
+
+- `readArrayPage`: valida offset/límite, arreglo, tamaño, identificador de cada fila y `X-Total-Count` entero; una página vacía con offset < total es error. Con total, `hasMore = nextOffset < total` (una página corta no trunca); sin total, página llena.
+- `getAllMs2Pages`: sin tope arbitrario de páginas (antes 5.000 registros en MS2 y 2.000 usuarios en MS1); presupuesto de tiempo de 30 s que, al agotarse, se informa como `ListTooLargeError` y no como cancelación; cancelación externa; deduplicación por id; avance por filas recibidas; total que cambia entre páginas o página repetida sin avance son errores ("no hay snapshot"). Errores de formato usan el error de dominio de cada servicio (ORDER_INVALID_RESPONSE, "Respuesta de vehículos inválida.").
+- Bajo demanda: `useOffsetList` (órdenes admin/mecánico, vehículos por rol) pide 100 filas por página, una solicitud a la vez, actualización que cancela la página pendiente, cambio de consulta que cancela y descarta filas anteriores, error intermedio que conserva lo cargado y reintenta el mismo offset, cancelación al desmontar. Los servicios rechazan combinar filtros locales con `limit` para que el offset sea siempre de filas del servidor. Las vistas indican que cifras y filtros se calculan sobre lo cargado.
+- `useLoadMore` (repuestos/proveedores) y movimientos: offset por filas recibidas, deduplicación solo de presentación, validación de página y página vacía con total pendiente como error.
+- Cancelaciones pendientes: barrido completo o página bajo demanda (solicitud 101 accesible). Mecánicos: barrido completo de /auth/usuarios (mecánico 2.001 accesible) con validación de cada usuario.
+- `useDataQuery` entrega `AbortSignal` y aborta la consulta reemplazada o desmontada.
+
+D-rojo.log: salida 1, seis contraejemplos antes del cambio. En la recuperación, la prueba de repuestos que exigía `offset: 3` (filas únicas) contradecía el contrato; se cambió a `offset: 4` (filas recibidas) con total anunciado 5, se añadió `toHaveBeenCalledTimes(3)` y no se quitó ninguna aserción. Su respuesta encolada sin consumir arrastraba otros cuatro fallos. Las aserciones exactas de configuración HTTP ahora exigen `signal: expect.any(AbortSignal)`.
+
+Pruebas nuevas discriminantes (verificadas con mutaciones que las hacen fallar): página corta con total pendiente, filtros locales con paginación, presupuesto agotado, avance por filas recibidas, concurrencia, actualización con respuesta tardía, error intermedio, página incompatible, cambio de consulta y desmontaje. D-verde.log, D-tipos.log, D-lint.log, D-jest-completo.log y D-regresion.log: salida 0. La regresión incluye ahora todas las suites `*-phase35` y use-offset-list.
+
+Límites: el offset de MS1/MS2 no da snapshot; una inserción o borrado concurrente puede omitir filas que no se recuperan y solo se indica que el listado puede cambiar. Los conteos de las vistas son de lo cargado. Sin dispositivo Android ni integración autenticada real: la compatibilidad web/Android se basa en `AbortController`/axios del runtime existente y en pruebas Jest.

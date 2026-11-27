@@ -1,6 +1,6 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
-import { getAllMs2Pages } from '@/services/api/pagination';
+import { assertServerPageParams, getAllMs2Pages, readArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
 import { HTTP_STATUS } from '@/services/api/types';
 import { WorkOrder, WorkOrderStatus } from '@/models/order.model';
 import {
@@ -25,6 +25,8 @@ import {
   ServiceError,
   normalizeOrderServiceError,
 } from '@/services/service-error';
+
+const invalidPage: InvalidPageFactory = (message) => new InvalidOrderResponseError(message);
 
 export { ServiceError, normalizeOrderServiceError };
 
@@ -373,8 +375,13 @@ export class MockOrderAdapter implements OrderServiceAdapter {
  */
 export class RealOrderAdapter implements OrderServiceAdapter {
   async getOrders(params?: OrderQueryParamsDto): Promise<WorkOrder[]> {
-    const mapped = mapOrdersResponseList((await getAllMs2Pages<OrderResponseDto>('/ordenes')) as OrderResponseDto[]);
-    return params ? filterOrdersByParams(mapped, params) : mapped;
+    if (params?.limit) {
+      assertServerPageParams(params);
+      return mapOrdersResponseList((await readArrayPage<OrderResponseDto>('/ordenes', params.skip ?? 0, params.limit, params.signal, invalidPage)).items);
+    }
+    const rows = await getAllMs2Pages<OrderResponseDto>('/ordenes', { signal: params?.signal, invalid: invalidPage });
+    const mapped = mapOrdersResponseList(rows);
+    return params ? filterOrdersByParams(mapped, { ...params, signal: undefined }) : mapped;
   }
 
   async getOrderById(

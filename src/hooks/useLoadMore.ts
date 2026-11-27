@@ -23,6 +23,7 @@ export interface LoadMoreResult<T> {
 interface ExtraPages<T> {
   source: PagedList<T> | null;
   extra: T[];
+  received: number;
   latestTotal: number | null;
   exhausted: boolean;
   isLoadingMore: boolean;
@@ -33,6 +34,7 @@ function emptyPages<T>(source: PagedList<T> | null): ExtraPages<T> {
   return {
     source,
     extra: [],
+    received: 0,
     latestTotal: null,
     exhausted: false,
     isLoadingMore: false,
@@ -46,7 +48,7 @@ function emptyPages<T>(source: PagedList<T> | null): ExtraPages<T> {
  * `firstPage` es la página que entrega `useDataQuery`: cuando cambia (carga
  * inicial, actualización o reintento) se descartan las páginas posteriores,
  * incluida una respuesta que llegue tarde. La siguiente página se pide desde
- * la cantidad de registros ya mostrados, y los repetidos (el inventario puede
+ * la cantidad de filas recibidas (incluidos duplicados), y los repetidos (el inventario puede
  * cambiar entre consultas) se descartan por `id`.
  */
 export function useLoadMore<T extends { id: string }>(
@@ -63,7 +65,7 @@ export function useLoadMore<T extends { id: string }>(
   const items = firstPage ? mergeById(firstPage.items, pages.extra) : [];
   const total = pages.latestTotal ?? firstPage?.total ?? 0;
   const hasMore =
-    Boolean(firstPage && loadPage) && !pages.exhausted && items.length < total;
+    Boolean(firstPage && loadPage) && !pages.exhausted && (firstPage?.items.length ?? 0) + pages.received < total;
 
   const loadMore = useCallback(async () => {
     if (!loadPage || !firstPage || inFlightFor.current === firstPage) return;
@@ -78,16 +80,19 @@ export function useLoadMore<T extends { id: string }>(
       setStored((current) => (current.source === source ? change(current) : current));
 
     try {
-      const page = await loadPage(known.length);
+      const page = await loadPage(source.items.length + pages.received);
+      if (!Array.isArray(page.items) || !Number.isSafeInteger(page.total) || page.total < 0) throw new Error('Página incompatible.');
+      if (!page.items.length && page.total > source.items.length + pages.received) throw new Error('Página incompleta. Actualiza el listado.');
       const knownIds = new Set(known.map((item) => item.id));
       const fresh = page.items.filter((item) => !knownIds.has(item.id));
 
       update((current) => ({
         ...current,
         extra: [...current.extra, ...fresh],
+        received: current.received + page.items.length,
         latestTotal: page.total,
-        // Una página sin registros nuevos indica que no hay más que mostrar.
-        exhausted: fresh.length === 0,
+        // Solo una página vacía agota la consulta; duplicados no alteran offset.
+        exhausted: page.items.length === 0,
         isLoadingMore: false,
       }));
     } catch (error: unknown) {
@@ -113,6 +118,6 @@ export function useLoadMore<T extends { id: string }>(
 }
 
 function mergeById<T extends { id: string }>(first: T[], extra: T[]): T[] {
-  const seen = new Set(first.map((item) => item.id));
-  return [...first, ...extra.filter((item) => !seen.has(item.id))];
+  const seen = new Set<string>();
+  return [...first,...extra].filter((item) => { if (seen.has(item.id)) return false; seen.add(item.id); return true; });
 }

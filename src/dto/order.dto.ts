@@ -53,6 +53,7 @@ export interface OrderDetailQueryParamsDto {
  * Parámetros de consulta tipados para filtrar o paginar listados de órdenes de trabajo.
  */
 export interface OrderQueryParamsDto {
+  signal?: AbortSignal;
   vehiculo_id?: number | string;
   vehicleId?: string;
   cliente_id?: number | string;

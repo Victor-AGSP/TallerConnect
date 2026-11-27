@@ -1,6 +1,6 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
-import { getAllMs2Pages } from '@/services/api/pagination';
+import { assertServerPageParams, getAllMs2Pages, readArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
 import { HTTP_STATUS } from '@/services/api/types';
 import {
   ServiceError,
@@ -20,6 +20,8 @@ import {
 } from '@/mappers/vehicle.mapper';
 import { mockVehicles } from '@/mocks/vehicles.mock';
 import { mockUserByRole } from '@/mocks/users.mock';
+
+const invalidPage: InvalidPageFactory = () => new Error('Respuesta de vehículos inválida.');
 
 export { ServiceError, normalizeVehicleServiceError };
 
@@ -288,18 +290,33 @@ export class MockVehicleAdapter implements VehicleServiceAdapter {
  */
 export class RealVehicleAdapter implements VehicleServiceAdapter {
   async getVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]> {
-    const mapped = mapVehiclesResponseList((await getAllMs2Pages<VehicleResponseDto>('/vehiculos')) as VehicleResponseDto[]);
-    return params ? filterVehiclesByParams(mapped, params) : mapped;
+    if (params?.limit) {
+      assertServerPageParams(params);
+      return mapVehiclesResponseList((await readArrayPage<VehicleResponseDto>('/vehiculos', params.skip ?? 0, params.limit, params.signal, invalidPage)).items);
+    }
+    const rows = await getAllMs2Pages<VehicleResponseDto>('/vehiculos', { signal: params?.signal, invalid: invalidPage });
+    const mapped = mapVehiclesResponseList(rows);
+    return params ? filterVehiclesByParams(mapped, { ...params, signal: undefined }) : mapped;
   }
 
   async getMyVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]> {
-    const mapped = mapVehiclesResponseList((await getAllMs2Pages<VehicleResponseDto>('/vehiculos')) as VehicleResponseDto[]);
-    return params ? filterVehiclesByParams(mapped, params) : mapped;
+    if (params?.limit) {
+      assertServerPageParams(params);
+      return mapVehiclesResponseList((await readArrayPage<VehicleResponseDto>('/vehiculos', params.skip ?? 0, params.limit, params.signal, invalidPage)).items);
+    }
+    const rows = await getAllMs2Pages<VehicleResponseDto>('/vehiculos', { signal: params?.signal, invalid: invalidPage });
+    const mapped = mapVehiclesResponseList(rows);
+    return params ? filterVehiclesByParams(mapped, { ...params, signal: undefined }) : mapped;
   }
 
   async getAssignedVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]> {
-    const mapped = mapVehiclesResponseList((await getAllMs2Pages<VehicleResponseDto>('/vehiculos/asignados')) as VehicleResponseDto[]);
-    return params ? filterVehiclesByParams(mapped, params) : mapped;
+    if (params?.limit) {
+      assertServerPageParams(params);
+      return mapVehiclesResponseList((await readArrayPage<VehicleResponseDto>('/vehiculos/asignados', params.skip ?? 0, params.limit, params.signal, invalidPage)).items);
+    }
+    const rows = await getAllMs2Pages<VehicleResponseDto>('/vehiculos/asignados', { signal: params?.signal, invalid: invalidPage });
+    const mapped = mapVehiclesResponseList(rows);
+    return params ? filterVehiclesByParams(mapped, { ...params, signal: undefined }) : mapped;
   }
 
   async getVehicleById(id: string | number): Promise<Vehicle> {

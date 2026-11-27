@@ -277,7 +277,8 @@ describe('Repuestos: carga incremental (desde/limite)', () => {
     mockedService.getSpareParts
       .mockResolvedValueOnce({ items: parts, total: 4 })
       // El inventario cambió: la página siguiente repite el último registro.
-      .mockResolvedValueOnce({ items: [parts[1], partWithId('9', 'Correa')], total: 4 })
+      // El total anunciado crece: aún hay filas tras las 4 recibidas.
+      .mockResolvedValueOnce({ items: [parts[1], partWithId('9', 'Correa')], total: 5 })
       .mockResolvedValueOnce({ items: [], total: 4 });
 
     await renderAs('administrador', '/repuestos');
@@ -285,7 +286,7 @@ describe('Repuestos: carga incremental (desde/limite)', () => {
 
     await fireEvent.press(screen.getByTestId('spare-part-list-load-more'));
     await waitFor(() =>
-      expect(screen.getByText('Mostrando 3 de 4 repuestos')).toBeTruthy(),
+      expect(screen.getByText('Mostrando 3 de 5 repuestos')).toBeTruthy(),
     );
     expect(screen.getAllByTestId('spare-part-card-8')).toHaveLength(1);
 
@@ -293,7 +294,9 @@ describe('Repuestos: carga incremental (desde/limite)', () => {
     await waitFor(() =>
       expect(screen.queryByTestId('spare-part-list-load-more')).toBeNull(),
     );
-    expect(mockedService.getSpareParts).toHaveBeenNthCalledWith(3, { offset: 3 });
+    // El offset avanza por filas recibidas (2 + 2), no por filas únicas (3).
+    expect(mockedService.getSpareParts).toHaveBeenNthCalledWith(3, { offset: 4 });
+    expect(mockedService.getSpareParts).toHaveBeenCalledTimes(3);
     expect(screen.getByText('Mostrando 3 de 4 repuestos')).toBeTruthy();
   });
 

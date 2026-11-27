@@ -64,7 +64,7 @@ describe('paginación de MS2 (limite/desde)', () => {
 
   it(`informa un error en vez de truncar más allá de ${MS2_MAX_PAGES} páginas`, async () => {
     serve(Number.MAX_SAFE_INTEGER, vehicle);
-    await expect(getAllMs2Pages('/vehiculos')).rejects.toBeInstanceOf(ListTooLargeError);
+    await expect(getAllMs2Pages('/vehiculos', { maxPages: MS2_MAX_PAGES })).rejects.toBeInstanceOf(ListTooLargeError);
     expect(requests).toHaveLength(MS2_MAX_PAGES);
   });
 

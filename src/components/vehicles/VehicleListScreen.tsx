@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { useRouter } from 'expo-router';
 import {
   RefreshControl,
@@ -20,20 +20,22 @@ import { AppScreen } from '@/components/layout/AppScreen';
 import { colors, radius, spacing } from '@/constants/theme';
 import type { UserRole } from '@/constants/roles';
 import type { Vehicle } from '@/models/vehicle.model';
+import { useOffsetList } from '@/hooks/useOffsetList';
 import { vehiclesService } from '@/services/vehicles.service';
 
 interface VehicleListScreenProps {
   role: UserRole;
 }
 
-function getVehiclesByRole(role: UserRole): Promise<Vehicle[]> {
+function getVehiclesByRole(role: UserRole, offset: number, signal: AbortSignal): Promise<Vehicle[]> {
+  const params = { skip: offset, limit: 100, signal };
   switch (role) {
     case 'cliente':
-      return vehiclesService.getMyVehicles();
+      return vehiclesService.getMyVehicles(params);
     case 'mecanico':
-      return vehiclesService.getAssignedVehicles();
+      return vehiclesService.getAssignedVehicles(params);
     case 'administrador':
-      return vehiclesService.getVehicles();
+      return vehiclesService.getVehicles(params);
     default:
       return Promise.resolve([]);
   }
@@ -54,40 +56,11 @@ function getRoleSubtitle(role: UserRole): string {
 
 export function VehicleListScreen({ role }: VehicleListScreenProps) {
   const router = useRouter();
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const loadVehicles = useCallback(async (refresh = false) => {
-    if (refresh) {
-      setIsRefreshing(true);
-    } else {
-      setIsLoading(true);
-    }
-
-    setErrorMessage(null);
-
-    try {
-      const result = await getVehiclesByRole(role);
-      setVehicles(result);
-    } catch (error: unknown) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : 'No fue posible cargar los vehículos.';
-
-      setErrorMessage(message);
-    } finally {
-      setIsLoading(false);
-      setIsRefreshing(false);
-    }
-  }, [role]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- El listado inicia una carga asíncrona controlada.
-    void loadVehicles();
-  }, [loadVehicles]);
+  const loadPage = useCallback((offset: number, signal: AbortSignal) => getVehiclesByRole(role, offset, signal),[role]);
+  const { items: vehicles, loading, error: errorMessage, hasMore, refresh, loadMore } = useOffsetList(loadPage);
+  const isLoading = loading && vehicles.length === 0;
+  const isRefreshing = loading && vehicles.length > 0;
+  const loadVehicles = () => refresh();
 
   const openVehicleDetail = (vehicleId: string) => {
     switch (role) {
@@ -109,6 +82,7 @@ export function VehicleListScreen({ role }: VehicleListScreenProps) {
       title={role === 'administrador' ? 'Vehículos registrados' : 'Mis vehículos'}
       subtitle={getRoleSubtitle(role)}
     >
+      <Text>Listado por páginas; actualiza para incorporar cambios del taller.</Text>
       {isLoading ? (
         <Loading
           message="Cargando vehículos..."
@@ -138,7 +112,7 @@ export function VehicleListScreen({ role }: VehicleListScreenProps) {
             <RefreshControl
               refreshing={isRefreshing}
               onRefresh={() => {
-                void loadVehicles(true);
+                void loadVehicles();
               }}
             />
           }
@@ -153,6 +127,7 @@ export function VehicleListScreen({ role }: VehicleListScreenProps) {
           ))}
         </ScrollView>
       )}
+      {hasMore ? <Button testID="vehicles-load-more" title="Cargar más vehículos" loading={loading} onPress={() => { void loadMore(); }} /> : null}
     </AppScreen>
   );
 }

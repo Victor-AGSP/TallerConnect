@@ -1,0 +1,8 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/order-pagination-phase35.test.ts __tests__/use-offset-list.test.ts __tests__/ms2-pagination.test.ts __tests__/order-lifecycle-service.test.ts __tests__/order-lifecycle-panel.test.tsx __tests__/use-data-query.test.ts __tests__/vehicle-form.test.tsx __tests__/parts-views-integration.test.tsx --watch=false
+
+Test Suites: 8 passed, 8 total
+Tests:       120 passed, 120 total
+Snapshots:   0 total
+Time:        5.634 s, estimated 8 s
+Ran all test suites within paths "__tests__/order-pagination-phase35.test.ts", "__tests__/use-offset-list.test.ts", "__tests__/ms2-pagination.test.ts", "__tests__/order-lifecycle-service.test.ts", "__tests__/order-lifecycle-panel.test.tsx", "__tests__/use-data-query.test.ts", "__tests__/vehicle-form.test.tsx", "__tests__/parts-views-integration.test.tsx".

@@ -424,6 +424,7 @@ export function MovementForm({
 function MovementsList({ partId, reloadKey }: { partId: string; reloadKey: number }) {
   const [items, setItems] = useState<StockMovement[] | null>(null);
   const [total, setTotal] = useState(0);
+  const [nextOffset, setNextOffset] = useState(0);
   const { busy, error, run } = useGuard();
   const [loadedKey, setLoadedKey] = useState(reloadKey);
 
@@ -437,6 +438,7 @@ function MovementsList({ partId, reloadKey }: { partId: string; reloadKey: numbe
     run(async () => {
       const page = await stockService.getMovements({ partId, offset });
       setTotal(page.total);
+      setNextOffset(page.nextOffset);
       setItems((current) => {
         const base = offset === 0 || !current ? [] : current;
         const known = new Set(base.map((m) => m.id));
@@ -460,8 +462,8 @@ function MovementsList({ partId, reloadKey }: { partId: string; reloadKey: numbe
           </Text>
         </View>
       ))}
-      {items && items.length < total ? (
-        <Button testID="movements-more" title="Cargar más movimientos" variant="outline" loading={busy} onPress={() => load(items.length)} />
+      {items && nextOffset < total ? (
+        <Button testID="movements-more" title="Cargar más movimientos" variant="outline" loading={busy} onPress={() => load(nextOffset)} />
       ) : null}
     </View>
   );

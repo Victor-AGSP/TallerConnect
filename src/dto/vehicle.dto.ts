@@ -61,6 +61,7 @@ export interface UpdateVehicleRequestDto {
  * Parámetros de consulta tipados para filtrar o paginar listados de vehículos.
  */
 export interface VehicleQueryParamsDto {
+  signal?: AbortSignal;
   cliente_id?: number | string;
   ownerId?: string;
   patente?: string;

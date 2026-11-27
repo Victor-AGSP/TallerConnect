@@ -87,7 +87,7 @@ describe('vistas de vehículos con VehiclesService real', () => {
       );
 
       // MS2 pagina con limite/desde (contrato 3.1.0): se recorren todas las páginas.
-      expect(mockedApiClient.get).toHaveBeenCalledWith(endpoint, { params: { limite: 100, desde: 0 } });
+      expect(mockedApiClient.get).toHaveBeenCalledWith(endpoint, { params: { limite: 100, desde: 0 }, signal: expect.any(AbortSignal) });
     },
   );
 

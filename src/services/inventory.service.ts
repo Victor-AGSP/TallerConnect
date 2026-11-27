@@ -153,6 +153,7 @@ export interface StockMovement {
 }
 
 export interface MovementPage {
+  nextOffset: number;
   items: StockMovement[];
   total: number;
 }
@@ -244,6 +245,7 @@ export const stockService = {
     if (!Array.isArray(dto?.movimientos)) invalid();
     return {
       total: typeof dto.total === 'number' ? dto.total : dto.movimientos.length,
+      nextOffset: (params.offset ?? 0) + dto.movimientos.length,
       items: dto.movimientos.map((m) => ({
         id: String(m.movimiento_id), partId: String(m.repuesto_id), type: m.tipo, quantity: m.cantidad,
         orderId: m.orden_id != null ? String(m.orden_id) : null,

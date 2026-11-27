@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
 import {
   Pressable,
@@ -20,8 +20,7 @@ import { PendingCancellationsSection } from '@/components/orders/OrderAdminTools
 import { StatusPill } from '@/components/ui/StatusPill';
 import { ORDER_STATUS_LABELS } from '@/constants/orderStatus';
 import { colors, radius, spacing } from '@/constants/theme';
-import type { WorkOrder } from '@/models/order.model';
-import type { Vehicle } from '@/models/vehicle.model';
+import { useOffsetList } from '@/hooks/useOffsetList';
 import { ordersService } from '@/services/orders.service';
 import { vehiclesService } from '@/services/vehicles.service';
 
@@ -30,54 +29,19 @@ type OrderFilter = 'todas' | 'activas' | 'finalizadas';
 export default function AdminOrdersScreen() {
   const router = useRouter();
 
-  const [orders, setOrders] = useState<WorkOrder[]>([]);
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
-  const [ordersError, setOrdersError] = useState<string | null>(null);
-  const [vehiclesError, setVehiclesError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isRefreshing, setIsRefreshing] = useState(false);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<OrderFilter>('todas');
-
-  const loadData = useCallback(() => Promise.allSettled([
-    ordersService.getOrders(),
-    vehiclesService.getVehicles(),
-  ]).then(([ordersResult, vehiclesResult]) => {
-    if (ordersResult.status === 'fulfilled') {
-      setOrders(ordersResult.value);
-    } else {
-      setOrdersError(
-        ordersResult.reason instanceof Error
-          ? ordersResult.reason.message
-          : 'No fue posible cargar las órdenes.',
-      );
-    }
-
-    if (vehiclesResult.status === 'fulfilled') {
-      setVehicles(vehiclesResult.value);
-    } else {
-      setVehiclesError(
-        vehiclesResult.reason instanceof Error
-          ? vehiclesResult.reason.message
-          : 'No fue posible cargar los vehículos.',
-      );
-    }
-  }).finally(() => {
-    setIsLoading(false);
-    setIsRefreshing(false);
-  }), []);
-
-  const reload = (refresh = false) => {
-    if (refresh) setIsRefreshing(true);
-    else setIsLoading(true);
-    setOrdersError(null);
-    setVehiclesError(null);
-    void loadData();
-  };
-
-  useEffect(() => {
-    void loadData();
-  }, [loadData]);
+  const loadOrders = useCallback((skip: number, signal: AbortSignal) => ordersService.getOrders({ skip, limit: 100, signal }), []);
+  const loadVehicles = useCallback((skip: number, signal: AbortSignal) => vehiclesService.getVehicles({ skip, limit: 100, signal }), []);
+  const orderPages = useOffsetList(loadOrders);
+  const vehiclePages = useOffsetList(loadVehicles);
+  const orders = orderPages.items;
+  const vehicles = vehiclePages.items;
+  const ordersError = orderPages.error;
+  const vehiclesError = vehiclePages.error;
+  const isLoading = (orderPages.loading || vehiclePages.loading) && orders.length === 0 && vehicles.length === 0;
+  const isRefreshing = orderPages.loading || vehiclePages.loading;
+  const reload = (_refresh = false) => { void orderPages.refresh(); void vehiclePages.refresh(); };
 
   const vehicleById = useMemo(
     () => new Map(vehicles.map((vehicle) => [vehicle.id, vehicle])),
@@ -341,6 +305,9 @@ export default function AdminOrdersScreen() {
       />
 
       <PendingCancellationsSection />
+      <Text>Filtros y cifras sobre registros cargados; el listado puede cambiar entre páginas.</Text>
+      {orderPages.hasMore ? <Button title="Cargar más órdenes" loading={orderPages.loading} onPress={() => { void orderPages.loadMore(); }} /> : null}
+      {vehiclePages.hasMore ? <Button title="Cargar más vehículos" loading={vehiclePages.loading} onPress={() => { void vehiclePages.loadMore(); }} /> : null}
     </AppScreen>
   );
 }

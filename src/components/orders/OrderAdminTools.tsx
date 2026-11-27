@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'expo-router';
 
 import { StyleSheet, Text, View } from 'react-native';
@@ -32,14 +32,23 @@ export function PendingCancellationsSection({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const inFlight = useRef(false);
+  const nextOffset = useRef(0);
+  const controller = useRef<AbortController | null>(null);
+  const [hasMore, setHasMore] = useState(false);
+  useEffect(() => () => { controller.current?.abort(); }, []);
 
-  const load = async () => {
+  const load = async (more = false) => {
     if (inFlight.current) return;
     inFlight.current = true;
     setLoading(true);
     setError(null);
     try {
-      setItems(await actions.getPendingCancellations());
+      controller.current = new AbortController();
+      const rows = await actions.getPendingCancellations(more ? nextOffset.current : 0, controller.current.signal);
+      if (controller.current.signal.aborted) return;
+      nextOffset.current = (more ? nextOffset.current : 0) + rows.length;
+      setHasMore(rows.length === 100);
+      setItems((current) => Array.from(new Map([...(more ? current ?? [] : []),...rows].map((item) => [item.id,item])).values()));
     } catch (caught: unknown) {
       setError(messageOf(caught, 'No fue posible cargar las cancelaciones pendientes.'));
     } finally {
@@ -57,7 +66,8 @@ export function PendingCancellationsSection({
       await actions.confirmCancellation(request.orderId);
       setNotice(`Orden ${request.orderId} cancelada.`);
       setConfirming(null);
-      setItems(await actions.getPendingCancellations());
+      const rows = await actions.getPendingCancellations(0);
+      nextOffset.current = rows.length; setHasMore(rows.length === 100); setItems(rows);
     } catch (caught: unknown) {
       setError(messageOf(caught, 'No fue posible confirmar la cancelación.'));
     } finally {
@@ -77,7 +87,7 @@ export function PendingCancellationsSection({
         variant="outline"
         loading={loading && !confirming}
         disabled={loading}
-        onPress={load}
+        onPress={() => { void load(); }}
       />
       {error ? (
         <Text testID="pending-cancellations-error" accessibilityRole="alert" style={styles.error}>
@@ -121,6 +131,7 @@ export function PendingCancellationsSection({
           )}
         </View>
       ))}
+      {hasMore ? <Button title="Cargar más solicitudes" loading={loading} onPress={() => { void load(true); }} /> : null}
     </Card>
   );
 }

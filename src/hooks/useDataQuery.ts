@@ -29,7 +29,7 @@ export interface DataQueryResult<T> {
  * @param fallbackErrorMessage Mensaje a mostrar si el error no aporta uno.
  */
 export function useDataQuery<T>(
-  query: (() => Promise<T>) | null,
+  query: ((signal?: AbortSignal) => Promise<T>) | null,
   fallbackErrorMessage: string,
 ): DataQueryResult<T> {
   const [data, setData] = useState<T | null>(null);
@@ -38,7 +38,7 @@ export function useDataQuery<T>(
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const isMountedRef = useRef(true);
-  const requestRef = useRef<{ query: () => Promise<T> } | null>(null);
+  const requestRef = useRef<{ query: (signal?: AbortSignal) => Promise<T>; controller: AbortController } | null>(null);
   const [dataQuery, setDataQuery] = useState(() => query);
 
   // Se reafirma el montaje en cada ciclo del efecto: si React desmonta y
@@ -58,7 +58,8 @@ export function useDataQuery<T>(
 
       // Evita peticiones duplicadas mientras una consulta sigue en curso.
       if (requestRef.current?.query === query) return;
-      const request = { query };
+      requestRef.current?.controller.abort();
+      const request = { query, controller: new AbortController() };
       requestRef.current = request;
 
       if (mode === 'refresh') {
@@ -73,7 +74,7 @@ export function useDataQuery<T>(
       setErrorMessage(null);
 
       try {
-        const result = await query();
+        const result = await query(request.controller.signal);
 
         if (!isMountedRef.current || requestRef.current !== request) return;
 
@@ -105,6 +106,7 @@ export function useDataQuery<T>(
     void run('initial');
     return () => {
       // Una respuesta de otra ruta o de un montaje anterior ya no es vigente.
+      requestRef.current?.controller.abort();
       requestRef.current = null;
     };
   }, [run]);

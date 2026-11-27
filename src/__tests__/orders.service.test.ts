@@ -47,7 +47,7 @@ describe('ordersService (Capa de Servicios de Órdenes)', () => {
 
       const result = await ordersService.getOrders();
 
-      expect(mockedApiClient.get).toHaveBeenCalledWith('/ordenes', { params: { limite: 100, desde: 0 } });
+      expect(mockedApiClient.get).toHaveBeenCalledWith('/ordenes', { params: { limite: 100, desde: 0 }, signal: expect.any(AbortSignal) });
       expect(result).toHaveLength(1);
       expect(result[0]).toEqual({
         id: '101',
@@ -94,7 +94,7 @@ describe('ordersService (Capa de Servicios de Órdenes)', () => {
         estado_codigo: 5,
       });
 
-      expect(mockedApiClient.get).toHaveBeenCalledWith('/ordenes', { params: { limite: 100, desde: 0 } });
+      expect(mockedApiClient.get).toHaveBeenCalledWith('/ordenes', { params: { limite: 100, desde: 0 }, signal: expect.any(AbortSignal) });
       expect(result).toHaveLength(1);
       expect(result[0].id).toBe('31');
       expect(result[0].status).toBe('en_reparacion');
