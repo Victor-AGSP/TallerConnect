@@ -73,6 +73,7 @@ function makeActions(withSend = true): jest.Mocked<Required<BudgetEditActions>> 
     replaceItems: jest.fn().mockResolvedValue({}),
     createVersion: jest.fn().mockResolvedValue({}),
     sendVersion: withSend ? jest.fn().mockResolvedValue({}) : (undefined as never),
+    retrySendApplication: withSend ? jest.fn().mockResolvedValue(undefined) : (undefined as never),
   };
 }
 
@@ -267,6 +268,29 @@ describe('versiones y envío', () => {
     await fireEvent.press(screen.getByTestId('budget-send-confirm'));
 
     await waitFor(() => expect(actions.sendVersion).toHaveBeenCalledWith('5', 1));
+  });
+
+  it('si MS2 no aplica el envío (503), ofrece reintentar la aplicación sin reenviar', async () => {
+    const actions = makeActions();
+    const { SendApplicationPendingError } = jest.requireActual('@/components/budgets/budget-edit-actions');
+    actions.sendVersion.mockRejectedValueOnce(new SendApplicationPendingError());
+    actions.retrySendApplication
+      .mockRejectedValueOnce(new SendApplicationPendingError())
+      .mockResolvedValueOnce(undefined);
+    await renderView(jest.fn().mockResolvedValue(budgetWith(version())), actions);
+    await waitFor(() => expect(screen.getByTestId('budget-send')).toBeTruthy());
+    await fireEvent.press(screen.getByTestId('budget-send'));
+    await fireEvent.press(screen.getByTestId('budget-send-confirm'));
+
+    await waitFor(() => expect(screen.getByTestId('budget-send-pending')).toBeTruthy());
+    await fireEvent.press(screen.getByTestId('budget-send-retry'));
+    await waitFor(() => expect(actions.retrySendApplication).toHaveBeenCalledTimes(1));
+    expect(screen.getByTestId('budget-send-pending')).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId('budget-send-retry'));
+    await waitFor(() => expect(screen.getByTestId('order-budget-notice')).toHaveTextContent('Envío aplicado', { exact: false }));
+    expect(actions.sendVersion).toHaveBeenCalledTimes(1);
+    expect(actions.retrySendApplication).toHaveBeenCalledWith('5');
   });
 
   it('el mecánico no tiene la acción de enviar', async () => {

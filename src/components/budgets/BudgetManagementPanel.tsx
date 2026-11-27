@@ -37,6 +37,8 @@ export interface BudgetEditActions {
   ) => Promise<unknown>;
   createVersion: (budgetId: string) => Promise<unknown>;
   sendVersion?: (budgetId: string, versionNumber: number) => Promise<unknown>;
+  /** Reintenta aplicar en la orden un envío ya guardado (503 de coordinación). */
+  retrySendApplication?: (budgetId: string) => Promise<void>;
 }
 
 interface BudgetManagementPanelProps {
@@ -67,6 +69,7 @@ export function BudgetManagementPanel({
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmSend, setConfirmSend] = useState(false);
+  const [sendPending, setSendPending] = useState<string | null>(null);
   // Bloqueo síncrono: dos pulsaciones antes del siguiente render no deben
   // generar dos escrituras (presupuestos o versiones duplicadas).
   const inFlight = useRef(false);
@@ -193,7 +196,16 @@ export function BudgetManagementPanel({
                 run(
                   'send',
                   async () => {
-                    await actions.sendVersion?.(budget.id, version.number);
+                    try {
+                      await actions.sendVersion?.(budget.id, version.number);
+                    } catch (caught: unknown) {
+                      if (caught instanceof Error && caught.name === 'SendApplicationPendingError') {
+                        setConfirmSend(false);
+                        setSendPending(caught.message);
+                        return;
+                      }
+                      throw caught;
+                    }
                     setConfirmSend(false);
                     onChanged('Presupuesto enviado al cliente.');
                   },
@@ -216,6 +228,37 @@ export function BudgetManagementPanel({
             onPress={() => setConfirmSend(true)}
           />
         )
+      ) : null}
+
+      {sendPending && actions.retrySendApplication ? (
+        <View testID="budget-send-pending" style={styles.confirm}>
+          <Text style={styles.strong}>{sendPending}</Text>
+          <Button
+            testID="budget-send-retry"
+            title="Reintentar aplicación"
+            variant="outline"
+            loading={busy === 'send'}
+            onPress={() =>
+              run(
+                'send',
+                async () => {
+                  try {
+                    await actions.retrySendApplication?.(budget.id);
+                  } catch (caught: unknown) {
+                    if (caught instanceof Error && caught.name === 'SendApplicationPendingError') {
+                      setSendPending(caught.message);
+                      return;
+                    }
+                    throw caught;
+                  }
+                  setSendPending(null);
+                  onChanged('Envío aplicado: la orden espera la aprobación del cliente.');
+                },
+                'No fue posible aplicar el envío en la orden.',
+              )
+            }
+          />
+        </View>
       ) : null}
 
       {error ? (

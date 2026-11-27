@@ -1,9 +1,30 @@
 import { ROLE_CAPABILITIES } from '@/constants/permissions';
+import { apiClient } from '@/services/api/client';
+import { normalizeApiError } from '@/services/api/interceptors';
 import { budgetsService } from '@/services/budgets.service';
 import { inventoryService } from '@/services/inventory.service';
 import { partsService } from '@/services/parts.service';
 
 import type { BudgetEditActions } from './BudgetManagementPanel';
+
+/**
+ * El envío quedó guardado en MS3 pero MS2 aún no aplicó el cambio de estado
+ * de la orden (503 de coordinación). Se reintenta con
+ * POST /presupuestos/{id}/envio-inicial/aplicacion, idempotente.
+ */
+export class SendApplicationPendingError extends Error {
+  constructor() {
+    super('El presupuesto quedó enviado, pero la orden aún no refleja el cambio. Reintenta la aplicación.');
+    this.name = 'SendApplicationPendingError';
+  }
+}
+
+/** 503 del microservicio (no de la Gateway saturada, que trae `error`). */
+function isPendingApplication(error: unknown): boolean {
+  const source = (error as { originalError?: unknown })?.originalError ?? error;
+  const response = (source as { response?: { status?: number; data?: Record<string, unknown> } })?.response;
+  return response?.status === 503 && !(response.data && 'error' in response.data);
+}
 
 /** Resultados de búsqueda que se muestran a la vez. */
 const PART_SEARCH_LIMIT = 20;
@@ -29,8 +50,24 @@ export function createBudgetEditActions({ canSend }: { canSend: boolean }): Budg
     createVersion: (budgetId) => budgetsService.createBudgetVersion(budgetId),
     ...(canSend
       ? {
-          sendVersion: (budgetId: string, versionNumber: number) =>
-            budgetsService.sendBudgetVersion(budgetId, versionNumber),
+          sendVersion: async (budgetId: string, versionNumber: number) => {
+            try {
+              return await budgetsService.sendBudgetVersion(budgetId, versionNumber);
+            } catch (error: unknown) {
+              if (isPendingApplication(error)) throw new SendApplicationPendingError();
+              throw error;
+            }
+          },
+          retrySendApplication: async (budgetId: string) => {
+            if (!/^[1-9]\d*$/.test(budgetId)) throw new Error('El presupuesto no es válido.');
+            try {
+              await apiClient.post(`/presupuestos/${budgetId}/envio-inicial/aplicacion`);
+            } catch (error: unknown) {
+              if (isPendingApplication(error)) throw new SendApplicationPendingError();
+              const normalized = normalizeApiError(error);
+              throw new Error(normalized.message || 'No fue posible aplicar el envío en la orden.');
+            }
+          },
         }
       : {}),
   };

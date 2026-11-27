@@ -66,6 +66,23 @@ describe('acciones de gestión del presupuesto (MS3)', () => {
     expect(last()).toMatchObject({ method: 'post', url: '/presupuestos/5/versiones/2/envio' });
   });
 
+  it('distingue el 503 de coordinación (envío guardado) del 503 de la Gateway', async () => {
+    const respond = (data: unknown) => {
+      apiClient.defaults.adapter = (config) => {
+        requests.push(config);
+        const response = { data, status: 503, statusText: '', headers: {}, config };
+        return Promise.reject(new AxiosError('503', 'ERR_BAD_RESPONSE', config, null, response));
+      };
+    };
+    respond({ detail: 'Coordinación pendiente', presupuesto_id: 5 });
+    await expect(admin.sendVersion?.('5', 2)).rejects.toMatchObject({ name: 'SendApplicationPendingError' });
+    await expect(admin.retrySendApplication?.('5')).rejects.toMatchObject({ name: 'SendApplicationPendingError' });
+    expect(last()).toMatchObject({ method: 'post', url: '/presupuestos/5/envio-inicial/aplicacion' });
+
+    respond({ detail: 'Saturada', error: { codigo: 'GATEWAY_SATURADA' } });
+    await expect(admin.retrySendApplication?.('5')).rejects.not.toMatchObject({ name: 'SendApplicationPendingError' });
+  });
+
   it('el mecánico no recibe la acción de envío', () => {
     expect(createBudgetEditActions({ canSend: false }).sendVersion).toBeUndefined();
   });
