@@ -13,9 +13,13 @@ afterEach(cleanup);
 const load = () => Promise.resolve(null);
 
 describe('capacidad del mecánico sobre el presupuesto', () => {
-  it('el valor vigente habilita la edición sin envío', () => {
-    expect(ROLE_CAPABILITIES.MECHANIC_EDITS_BUDGET).toBe(true);
-    const actions = mechanicBudgetEditActions();
+  it('el valor vigente la deja deshabilitada hasta que se confirme D-1', () => {
+    expect(ROLE_CAPABILITIES.MECHANIC_EDITS_BUDGET).toBe(false);
+    expect(mechanicBudgetEditActions()).toBeUndefined();
+  });
+
+  it('al habilitarla, el mecánico edita pero no envía', () => {
+    const actions = mechanicBudgetEditActions(true);
     expect(actions).toBeDefined();
     expect(actions?.sendVersion).toBeUndefined();
   });

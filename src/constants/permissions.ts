@@ -12,6 +12,10 @@ export const ROLE_CAPABILITIES = {
    * versiones y reemplazan ítems (MS3 exige orden asignada al mecánico).
    * Antes de AUD-03 la app solo lo ofrecía al Administrador por decisión de
    * interfaz, no por contrato (docs/integracion-ms3.md).
+   *
+   * Deshabilitado (2026-11-26, Fase 2.5) hasta que el equipo confirme
+   * formalmente el cambio de requisito (decisión D-1): el mecánico ve el
+   * presupuesto de sus órdenes en solo lectura.
    */
-  MECHANIC_EDITS_BUDGET: true,
+  MECHANIC_EDITS_BUDGET: false,
 } as const;
