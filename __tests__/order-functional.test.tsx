@@ -128,6 +128,9 @@ const CONTRACT_ORDER = {
   actualizado_en: '2026-09-28T11:00:00-03:00',
 };
 
+/** ClientePerfilRespuesta (MS2) del Cliente con id 1 que inicia sesión en estas pruebas. */
+const CLIENT_PROFILE = { cliente_id: 1, usuario_id: 1, telefono: null };
+
 function ok(config: InternalAxiosRequestConfig, data: unknown) {
   return Promise.resolve({
     data,
@@ -152,7 +155,9 @@ const adapter = jest.fn<ReturnType<AxiosAdapter>, Parameters<AxiosAdapter>>();
 const originalAdapter = apiClient.defaults.adapter;
 
 async function loginAs(role: (typeof roleCases)[number][0]) {
-  const response = mockAuthResponses[role];
+  // MS1 identifica usuarios con enteros; el perfil MS2 se valida contra ese id.
+  const fixture = mockAuthResponses[role];
+  const response = role === 'cliente' ? { ...fixture, user: { ...fixture.user, id: '1' } } : fixture;
   login.mockResolvedValueOnce(response);
 
   await fireEvent.changeText(
@@ -206,6 +211,7 @@ describe('caso de uso: consultar una orden de trabajo', () => {
       let detailRequests = 0;
       adapter.mockImplementation((config) => {
         const key = `${config.method} ${config.url}`;
+        if (key === 'post /clientes/perfil') return ok(config, CLIENT_PROFILE);
         if (key === 'get /ordenes') return ok(config, [CONTRACT_ORDER]);
         if (key === 'get /vehiculos') return ok(config, [CONTRACT_VEHICLE]);
         if (key === 'get /ordenes/31') {
@@ -454,6 +460,7 @@ function backend({
 
   adapter.mockImplementation((config) => {
     const key = `${config.method} ${config.url}`;
+    if (key === 'post /clientes/perfil') return ok(config, CLIENT_PROFILE);
 
     if (key === 'get /ordenes/31') {
       return ok(config, {
@@ -922,6 +929,7 @@ const CONTRACT_PART = {
 function catalogBackend() {
   adapter.mockImplementation((config) => {
     const key = `${config.method} ${config.url}`;
+    if (key === 'post /clientes/perfil') return ok(config, CLIENT_PROFILE);
 
     if (key === 'get /ordenes') return ok(config, [CONTRACT_ORDER]);
     if (key === 'get /vehiculos' || key === 'get /vehiculos/asignados') {

@@ -90,6 +90,8 @@ function sessionForRole(role: UserRole) {
     isAuthenticated: true,
     isLoading: false,
     isHydrated: true,
+    // Sesión ya establecida: el perfil MS2 del Cliente quedó preparado (fase 3.5, bloque A).
+    profileStatus: role === 'cliente' ? ('ready' as const) : ('not_required' as const),
   };
 }
 
