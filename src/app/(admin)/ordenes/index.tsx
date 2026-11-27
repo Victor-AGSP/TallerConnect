@@ -16,6 +16,7 @@ import {
   Loading,
 } from '@/components/common';
 import { AppScreen } from '@/components/layout/AppScreen';
+import { PendingCancellationsSection } from '@/components/orders/OrderAdminTools';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { ORDER_STATUS_LABELS } from '@/constants/orderStatus';
 import { colors, radius, spacing } from '@/constants/theme';
@@ -338,6 +339,8 @@ export default function AdminOrdersScreen() {
         variant="outline"
         disabled={isRefreshing}
       />
+
+      <PendingCancellationsSection />
     </AppScreen>
   );
 }

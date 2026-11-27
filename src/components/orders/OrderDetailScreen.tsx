@@ -1,6 +1,7 @@
 import { EvidenceCapturePanel } from '@/components/evidence/EvidenceCapturePanel';
 import { OrderEvidenceList } from '@/components/evidence/OrderEvidenceList';
 import { MechanicUpdatePanel, acceptsEvidence } from '@/components/orders/MechanicUpdatePanel';
+import { OrderLifecyclePanel } from '@/components/orders/OrderLifecyclePanel';
 
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
@@ -285,6 +286,14 @@ function OrderDetailScreenContent({
             params: { id: order.id },
           })}
         />
+        {role !== 'administrador' ? (
+          <OrderLifecyclePanel
+            key={`lifecycle-${order.id}`}
+            order={order}
+            role={role}
+            onChanged={() => reload(true)}
+          />
+        ) : null}
         {role === 'mecanico' ? (
           <>
             <MechanicUpdatePanel key={`update-${order.id}`} order={order} />

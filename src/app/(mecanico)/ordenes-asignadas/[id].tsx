@@ -8,6 +8,7 @@ import {
   acceptsEvidence,
 } from '@/components/orders/MechanicUpdatePanel';
 import { OrderDetailView } from '@/components/orders/OrderDetailView';
+import { OrderLifecyclePanel } from '@/components/orders/OrderLifecyclePanel';
 import type { WorkOrder } from '@/models/order.model';
 import { ordersService } from '@/services/orders.service';
 
@@ -31,8 +32,9 @@ export default function OrdenAsignadaScreen() {
 
   // `key` reinicia formularios, selección y envíos al cambiar de orden.
   const renderSections = useCallback(
-    (order: WorkOrder) => (
+    (order: WorkOrder, { refresh }: { refresh: () => Promise<void> }) => (
       <Fragment key={order.id}>
+        <OrderLifecyclePanel order={order} role="mecanico" onChanged={() => void refresh()} />
         <MechanicUpdatePanel order={order} />
         {acceptsEvidence(order.status) ? <EvidenceCapturePanel orderId={order.id} /> : null}
         <OrderEvidenceList orderId={order.id} role="mecanico" />

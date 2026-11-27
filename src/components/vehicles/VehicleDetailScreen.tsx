@@ -11,6 +11,7 @@ import {
   Loading,
 } from '@/components/common';
 import { AppScreen } from '@/components/layout/AppScreen';
+import { CreateOrderForVehicle } from '@/components/orders/OrderAdminTools';
 import { colors, radius, spacing } from '@/constants/theme';
 import type { UserRole } from '@/constants/roles';
 import type { Vehicle } from '@/models/vehicle.model';
@@ -258,6 +259,8 @@ function VehicleDetailScreenContent({
             <InfoItem label="Identificador" value={vehicle.id} />
           </View>
         </Card>
+
+        {role === 'administrador' ? <CreateOrderForVehicle vehicleId={vehicle.id} /> : null}
 
         <Button
           title={isRefreshing ? 'Actualizando...' : 'Actualizar datos'}

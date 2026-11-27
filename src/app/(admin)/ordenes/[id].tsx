@@ -1,8 +1,9 @@
-import { useCallback } from 'react';
+import { Fragment, useCallback } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import { OrderEvidenceList } from '@/components/evidence/OrderEvidenceList';
 import { OrderDetailView } from '@/components/orders/OrderDetailView';
+import { OrderLifecyclePanel } from '@/components/orders/OrderLifecyclePanel';
 import type { WorkOrder } from '@/models/order.model';
 import { ordersService } from '@/services/orders.service';
 
@@ -26,8 +27,11 @@ export default function OrdenScreen() {
 
   // Evidencias visibles según el alcance que MS4 aplica a este rol.
   const renderSections = useCallback(
-    (order: WorkOrder) => (
-      <OrderEvidenceList key={order.id} orderId={order.id} role="administrador" />
+    (order: WorkOrder, { refresh }: { refresh: () => Promise<void> }) => (
+      <Fragment key={order.id}>
+        <OrderLifecyclePanel order={order} role="administrador" onChanged={() => void refresh()} />
+        <OrderEvidenceList orderId={order.id} role="administrador" />
+      </Fragment>
     ),
     [],
   );

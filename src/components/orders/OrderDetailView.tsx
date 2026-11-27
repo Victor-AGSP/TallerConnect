@@ -44,7 +44,10 @@ export interface OrderDetailViewProps {
    * se muestran cuando la orden cargada es la de la ruta, para no asociar
    * acciones a una orden anterior mientras se carga la nueva.
    */
-  renderSections?: (order: WorkOrder) => ReactNode;
+  renderSections?: (
+    order: WorkOrder,
+    controls: { refresh: () => Promise<void> },
+  ) => ReactNode;
 }
 
 const FALLBACK_ERROR = 'No fue posible cargar la orden de trabajo.';
@@ -133,7 +136,7 @@ export function OrderDetailView({
             />
           ) : null}
 
-          {renderSections && order.id === orderId ? renderSections(order) : null}
+          {renderSections && order.id === orderId ? renderSections(order, { refresh }) : null}
         </>
       ) : null}
     </AppScreen>
