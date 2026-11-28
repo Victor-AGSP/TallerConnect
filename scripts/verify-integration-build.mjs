@@ -57,8 +57,20 @@ function main() {
     { label: '10.0.2.2', value: '10.0.2.2' },
     { label: '127.0.0.1', value: '127.0.0.1' },
   ];
+  // Literales exactos del runtime de Expo que no son configuración de la app:
+  // `expo/build/utils/getDevServer.native.js` usa `http://localhost:8081/` como
+  // respaldo del servidor Metro (solo en desarrollo). Se descuentan solo estas
+  // ocurrencias exactas; cualquier otra referencia local sigue fallando.
+  const allowedRuntimeLiterals = ['http://localhost:8081'];
   const found = new Set();
   let officialGatewayFound = false;
+  let allowedRuntimeHits = 0;
+
+  const countOccurrences = (haystack, needle) => {
+    let count = 0;
+    for (let at = haystack.indexOf(needle); at !== -1; at = haystack.indexOf(needle, at + 1)) count++;
+    return count;
+  };
 
   // Buffer permite inspeccionar también archivos binarios Hermes (.hbc)
   // sin depender de que su contenido sea UTF-8 válido.
@@ -68,7 +80,16 @@ function main() {
       officialGatewayFound = true;
     }
     for (const item of forbidden) {
-      if (content.includes(Buffer.from(item.value, 'utf8'))) {
+      const needle = Buffer.from(item.value, 'utf8');
+      let hits = countOccurrences(content, needle);
+      for (const literal of allowedRuntimeLiterals) {
+        if (literal.includes(item.value)) {
+          const allowed = countOccurrences(content, Buffer.from(literal, 'utf8'));
+          hits -= allowed;
+          allowedRuntimeHits += allowed;
+        }
+      }
+      if (hits > 0) {
         found.add(item.label);
       }
     }
@@ -89,6 +110,7 @@ function main() {
   console.log('Archivos inspeccionados (incluidos binarios): ' + files.length);
   console.log('Gateway oficial presente: sí.');
   console.log('Referencias locales (localhost / 10.0.2.2 / 127.0.0.1): ninguna.');
+  console.log('Respaldo Metro del runtime Expo descontado (http://localhost:8081): ' + allowedRuntimeHits + ' ocurrencia(s).');
   console.log('Valores de variables y secretos: no mostrados.');
 }
 
