@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/pagination-phase36.test.tsx",
+    "__tests__/use-offset-list.test.ts",
+    "__tests__/order-pagination-phase35.test.ts"
+  ],
+  "exit_code": 1,
+  "seconds": 2.71,
+  "utc": "2026-11-28T00:23:52.871601+00:00"
+}

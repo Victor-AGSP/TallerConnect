@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/notifications-safety-phase36.test.ts",
+    "__tests__/notifications-phase35.test.ts",
+    "src/__tests__/notifications.service.test.ts"
+  ],
+  "exit_code": 1,
+  "seconds": 1.64,
+  "utc": "2026-11-28T00:26:53.737344+00:00"
+}

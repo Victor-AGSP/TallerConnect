@@ -1,0 +1,7 @@
+{
+  "tested_commit": "c675873",
+  "unchanged_in_candidate": true,
+  "expected_exit": 1,
+  "exit_code": 1,
+  "scope": "Dos contraejemplos anteriores a fase 3.5, sin cambios autorizados en esta revisi\u00f3n"
+}

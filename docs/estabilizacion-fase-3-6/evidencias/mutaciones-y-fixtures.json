@@ -1,0 +1,160 @@
+{
+  "temp": "/tmp/phase36-mutants-xtsi72hq",
+  "results": [
+    {
+      "name": "fixtures-6d2e0cc",
+      "exit_code": 0,
+      "suites": 2,
+      "passed": 33,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "name": "fixtures-fd18e2a",
+      "exit_code": 1,
+      "suites": 2,
+      "passed": 21,
+      "failed": 12,
+      "failures": [
+        "caso de uso: consultar una orden de trabajo el rol cliente inicia sesi\u00f3n, consulta y actualiza una orden, vuelve al panel y cierra la sesi\u00f3n",
+        "caso de uso: consultar una orden de trabajo el cliente recupera la orden reintentando tras agotarse los reintentos autom\u00e1ticos",
+        "caso de uso: decidir el presupuesto de una orden el cliente aprueba el presupuesto tras confirmar y la orden refleja la decisi\u00f3n",
+        "caso de uso: decidir el presupuesto de una orden el rechazo exige motivo, advierte la cancelaci\u00f3n y puede deshacerse antes de confirmar",
+        "caso de uso: decidir el presupuesto de una orden un error del MS3 no se reintenta autom\u00e1ticamente y el cliente puede volver a intentarlo",
+        "caso de uso: decidir el presupuesto de una orden una aplicaci\u00f3n pendiente se reintenta sin duplicar la decisi\u00f3n",
+        "caso de uso: decidir el presupuesto de una orden una decisi\u00f3n registrada no puede volver a enviarse",
+        "caso de uso: decidir el presupuesto de una orden una doble pulsaci\u00f3n de confirmar con la decisi\u00f3n en curso env\u00eda una sola decisi\u00f3n",
+        "caso de uso: decidir el presupuesto de una orden una doble pulsaci\u00f3n de reintentar la aplicaci\u00f3n env\u00eda un solo reintento",
+        "caso de uso: decidir el presupuesto de una orden el presupuesto se recupera con el reintento manual tras agotarse los reintentos autom\u00e1ticos",
+        "caso de uso: consultar veh\u00edculos, repuestos y proveedores el rol cliente consulta sus veh\u00edculos desde el panel",
+        "vistas de \u00f3rdenes: acceso autorizado el rol cliente consulta su detalle con el token de la sesi\u00f3n"
+      ]
+    },
+    {
+      "name": "fixtures-708030c",
+      "exit_code": 0,
+      "suites": 2,
+      "passed": 33,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "name": "rutas-control",
+      "exit_code": 0,
+      "suites": 1,
+      "passed": 4,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "name": "mutacion-admin-lifecycle",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "rutas: el panel de ciclo de vida y las evidencias est\u00e1n conectados administrador: /ordenes/31 carga, muestra la asignaci\u00f3n y consulta los mec\u00e1nicos de MS1"
+      ]
+    },
+    {
+      "name": "mutacion-mecanico-lifecycle",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "rutas: el panel de ciclo de vida y las evidencias est\u00e1n conectados mec\u00e1nico asignado: /ordenes-asignadas/31 en reparaci\u00f3n ofrece \u00ablista para entrega\u00bb y la captura de evidencias"
+      ]
+    },
+    {
+      "name": "mutacion-cliente-lifecycle",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "rutas: el panel de ciclo de vida y las evidencias est\u00e1n conectados cliente: /mis-ordenes/31 recibida permite solicitar la cancelaci\u00f3n sin herramientas del personal"
+      ]
+    },
+    {
+      "name": "mutacion-admin-evidencias",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "rutas: el panel de ciclo de vida y las evidencias est\u00e1n conectados administrador: /ordenes/31 carga, muestra la asignaci\u00f3n y consulta los mec\u00e1nicos de MS1"
+      ]
+    },
+    {
+      "name": "mutacion-cliente-evidencias",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "rutas: el panel de ciclo de vida y las evidencias est\u00e1n conectados cliente: /mis-ordenes/31 recibida permite solicitar la cancelaci\u00f3n sin herramientas del personal"
+      ]
+    },
+    {
+      "name": "mutacion-mecanico-captura",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 0,
+      "failed": 0,
+      "failures": []
+    },
+    {
+      "name": "mutacion-mecanico-captura",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "rutas: el panel de ciclo de vida y las evidencias est\u00e1n conectados mec\u00e1nico asignado: /ordenes-asignadas/31 en reparaci\u00f3n ofrece \u00ablista para entrega\u00bb y la captura de evidencias"
+      ]
+    },
+    {
+      "name": "mutacion-admin-cancelaciones",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "rutas: listado administrativo de \u00f3rdenes /ordenes carga la p\u00e1gina de \u00f3rdenes y la secci\u00f3n de cancelaciones pendientes"
+      ]
+    },
+    {
+      "name": "mutacion-recurso-ajeno",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 15,
+      "failed": 13,
+      "failures": [
+        "Visualizaci\u00f3n de evidencias por rol abrir la orden como cliente no consulta evidencias hasta que se piden",
+        "Visualizaci\u00f3n de evidencias por rol cliente propietario: ve solo las visibles y sin datos internos",
+        "Visualizaci\u00f3n de evidencias por rol cliente ajeno: el 404 de MS4 se informa",
+        "Visualizaci\u00f3n de evidencias por rol sesi\u00f3n expirada: el 401 cierra la sesi\u00f3n",
+        "Visualizaci\u00f3n de evidencias por rol un 403 se informa sin cerrar la sesi\u00f3n",
+        "Visualizaci\u00f3n de evidencias por rol una lista vac\u00eda se muestra como tal",
+        "Visualizaci\u00f3n de evidencias por rol actualiza la lista a petici\u00f3n",
+        "Fotograf\u00edas con URL prefirmada pide la URL al ver la fotograf\u00eda y la muestra sin cach\u00e9",
+        "Fotograf\u00edas con URL prefirmada no muestra en l\u00ednea archivos que no son fotograf\u00edas",
+        "Fotograf\u00edas con URL prefirmada reutiliza la URL vigente y pide otra cuando caduc\u00f3",
+        "Fotograf\u00edas con URL prefirmada una imagen inaccesible se informa y puede reintentarse con una URL nueva",
+        "Fotograf\u00edas con URL prefirmada una URL caducada que falla al mostrarse se renueva autom\u00e1ticamente una vez",
+        "Fotograf\u00edas con URL prefirmada una evidencia fuera de alcance (404) en la descarga se informa"
+      ]
+    },
+    {
+      "name": "mutacion-recurso-ajeno-focal",
+      "exit_code": 1,
+      "suites": 1,
+      "passed": 1,
+      "failed": 1,
+      "failures": [
+        "Visualizaci\u00f3n de evidencias por rol cliente en /(admin)/ordenes/32 ajena: detalle denegado, sin evidencias, sin MS4 y sin herramientas"
+      ]
+    }
+  ]
+}

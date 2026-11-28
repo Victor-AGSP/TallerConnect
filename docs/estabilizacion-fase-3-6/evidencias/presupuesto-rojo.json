@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/budget-recovery-phase36.test.tsx"
+  ],
+  "exit_code": 1,
+  "seconds": 3.6,
+  "utc": "2026-11-28T00:18:24.194196+00:00"
+}

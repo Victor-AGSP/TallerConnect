@@ -1,0 +1,10 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "exit_code": 0,
+  "seconds": 4.35,
+  "utc": "2026-11-28T00:38:47.304446+00:00"
+}

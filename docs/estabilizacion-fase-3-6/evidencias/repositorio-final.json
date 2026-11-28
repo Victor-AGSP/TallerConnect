@@ -1,0 +1,29 @@
+{
+  "branch": "Victor",
+  "code_candidate": "36701dc8729dc57a22a84aecfc22dbd405c4cb56",
+  "initial_head": "c6758739cf76ac631c8225765f10c6c9d03b4498",
+  "new_code_commits": [
+    "65ffc956f3b6c8800e2099e36a6241a3a8c1e9b0 fix(presupuestos): aislar y cancelar la recuperaci\u00f3n del env\u00edo; resolver avisos nuevos",
+    "ae4f913110a78b586180db56038125315d54c2cc fix(paginaci\u00f3n): conservar metadatos y acotar recorridos por sesi\u00f3n y recursos",
+    "50779266ab1f856816b3972b6a23e7ad4e1acbab fix(notificaciones): limitar el recorrido y descartar resultados de sesiones anteriores",
+    "d9a48efd7a71aa7de09ca6c8970c5b9eace57996 fix(red): contar el transporte dentro del presupuesto de reintentos",
+    "32cd4770478e27a1e3b73a615efca3c106b9ec1e fix(paginaci\u00f3n): informar repetici\u00f3n y l\u00edmite operacional en listados MS3",
+    "36701dc8729dc57a22a84aecfc22dbd405c4cb56 fix(presupuestos): validar IDs exactos al recuperar aplicaciones pendientes"
+  ],
+  "new_documentation_commit": "Resolve with: git log -1 --format=%H -- docs/estabilizacion-fase-3-6/",
+  "fsck_exit": 0,
+  "fsck_output": "",
+  "protected_diff_empty": true,
+  "protected_diff_exit": 0,
+  "diff_check_exit": 0,
+  "pre_documentation_commit_status": [
+    "?? docs/estabilizacion-fase-3-6/",
+    "?? scripts/phase36-check.py",
+    "?? scripts/phase36-mutations.py",
+    "?? scripts/qa-phase36-browser.mjs",
+    "?? scripts/qa-phase36-server.py"
+  ],
+  "expo_ref_unchanged": "7c002ae4b6acd575ff02dbf55cb91bd57375edc9",
+  "no_push_merge_rebase": true,
+  "utc": "2026-11-28T01:17:05.395217+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "scope": "cliente en /(admin)/ordenes/32 ajena",
+  "mutation": "Renderizar OrderEvidenceList en rama de detalle denegado de OrderDetailScreen",
+  "path": "/tmp/phase36-mutants-xtsi72hq/c675873"
+}

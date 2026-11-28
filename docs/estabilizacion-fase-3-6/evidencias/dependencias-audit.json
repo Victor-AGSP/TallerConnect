@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "audit",
+    "--json",
+    "--cache",
+    "/tmp/phase36-npm-cache",
+    "--fetch-retries=0",
+    "--fetch-timeout=20000"
+  ],
+  "exit_code": 1,
+  "seconds": 0.44,
+  "utc": "2026-11-28T00:19:53.541099+00:00"
+}

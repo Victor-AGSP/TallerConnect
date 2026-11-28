@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/verification-phase36.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 1.54,
+  "utc": "2026-11-28T00:36:12.274635+00:00"
+}

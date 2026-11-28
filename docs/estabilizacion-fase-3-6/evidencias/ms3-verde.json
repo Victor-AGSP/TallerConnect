@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/ms3-pagination-phase36.test.ts",
+    "__tests__/parts-views-integration.test.tsx"
+  ],
+  "exit_code": 0,
+  "seconds": 2.73,
+  "utc": "2026-11-28T00:38:42.233560+00:00"
+}

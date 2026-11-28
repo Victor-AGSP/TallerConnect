@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/retry-budget-phase36.test.ts",
+    "__tests__/retry-ids-phase35.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 1.27,
+  "utc": "2026-11-28T00:33:02.303352+00:00"
+}

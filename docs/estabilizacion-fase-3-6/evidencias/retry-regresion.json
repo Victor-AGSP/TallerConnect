@@ -1,0 +1,10 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "test:regression"
+  ],
+  "exit_code": 0,
+  "seconds": 22.51,
+  "utc": "2026-11-28T00:32:25.762508+00:00"
+}

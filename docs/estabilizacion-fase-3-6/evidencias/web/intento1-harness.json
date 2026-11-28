@@ -1,0 +1,184 @@
+{
+  "started": "2026-11-28T00:30:08.144Z",
+  "kind": "REAL_FIREFOX_WITH_LOCAL_HTTP_FIXTURES",
+  "app": "http://127.0.0.1:8099",
+  "remote_integration": false,
+  "cases": [
+    {
+      "name": "administrador-login",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-ordenes",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-detalle",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-asignacion-conectada",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-presupuesto",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-repuestos",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-inventario",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-proveedores",
+      "state": "PASS"
+    },
+    {
+      "name": "administrador-recarga-enlace-directo",
+      "state": "PASS"
+    },
+    {
+      "name": "administrador-error-simulado",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-login",
+      "state": "FAIL",
+      "reason": "{\"columnNumber\":82,\"exception\":{\"type\":\"error\"},\"lineNumber\":3,\"stackTrace\":{\"callFrames\":[{\"columnNumber\":82,\"functionName\":\"\",\"lineNumber\":3,\"url\":\"http://127.0.0.1:8099/login\"},{\"columnNumber\":8,\"functionName\":\"\",\"lineNumber\":6,\"url\":\"http://127.0.0.1:8099/login\"}]},\"text\":\"TypeError: 'set value' called on an object that does not implement interface HTMLInputElement.\"}"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehiculos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/usuarios"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/repuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/repuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/proveedores"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    }
+  ],
+  "blocked_external": [],
+  "errors": [
+    "no such request: Blocked request with id 71-18b4f6b7-31ae-4bbc-bd56-21331cb49195 not found",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+  ],
+  "browser": "firefox",
+  "version": "160.0.1",
+  "fatal": "{\"columnNumber\":82,\"exception\":{\"type\":\"error\"},\"lineNumber\":3,\"stackTrace\":{\"callFrames\":[{\"columnNumber\":82,\"functionName\":\"\",\"lineNumber\":3,\"url\":\"http://127.0.0.1:8099/login\"},{\"columnNumber\":8,\"functionName\":\"\",\"lineNumber\":6,\"url\":\"http://127.0.0.1:8099/login\"}]},\"text\":\"TypeError: 'set value' called on an object that does not implement interface HTMLInputElement.\"}",
+  "ended": "2026-11-28T00:30:17.550Z"
+}

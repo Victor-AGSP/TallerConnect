@@ -1,0 +1,23 @@
+{
+  "command": [
+    "env",
+    "CI=1",
+    "EXPO_NO_DOTENV=1",
+    "EXPO_PUBLIC_APP_ENV=development",
+    "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+    "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+    "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+    "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+    "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+    "node",
+    "node_modules/expo/bin/cli",
+    "export",
+    "--platform",
+    "android",
+    "--output-dir",
+    "/tmp/phase36-android"
+  ],
+  "exit_code": 0,
+  "seconds": 12.56,
+  "utc": "2026-11-28T00:41:00.623209+00:00"
+}

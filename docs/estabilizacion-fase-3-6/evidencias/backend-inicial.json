@@ -1,0 +1,11 @@
+{
+  "records": 1027,
+  "mismatches": [],
+  "added": [],
+  "removed": [],
+  "writable": [],
+  "manifest_sha256": "d26c8a4fde525271a3e4febb305e85785aa59fd628a0cb5f7aa86218cfa28278",
+  "source": "Repositorio: https://github.com/Vncmk78/Taller_mecanico_sistematizado.git\nCommit: 9e4df5428d171be4b5c1ed507f2620ae7438e461\nEtiqueta observada en Kubero: sha-9e4df54\nFecha de extraccion: 2026-11-27T13:00:24-03:00\nUso autorizado: auditoria de solo lectura\n",
+  "utc": "2026-11-28T00:17:13.093188+00:00",
+  "exit_code": 0
+}

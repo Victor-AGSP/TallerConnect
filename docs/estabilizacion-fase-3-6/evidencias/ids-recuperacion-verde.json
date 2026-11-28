@@ -1,0 +1,14 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/verification-phase36.test.ts",
+    "__tests__/budget-edit-actions.test.ts",
+    "__tests__/budget-phase35.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 1.68,
+  "utc": "2026-11-28T00:39:51.786733+00:00"
+}

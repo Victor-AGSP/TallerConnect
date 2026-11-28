@@ -1,0 +1,122 @@
+{
+  "code_sha": "36701dc8729dc57a22a84aecfc22dbd405c4cb56",
+  "checks": {
+    "jest": {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 29.03,
+      "utc": "2026-11-28T00:41:17.103471+00:00"
+    },
+    "regresion": {
+      "command": [
+        "npm",
+        "run",
+        "test:regression"
+      ],
+      "exit_code": 0,
+      "seconds": 24.76,
+      "utc": "2026-11-28T00:41:12.829494+00:00"
+    },
+    "tipos": {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 6.57,
+      "utc": "2026-11-28T00:40:54.634489+00:00"
+    },
+    "lint": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "seconds": 1.74,
+      "utc": "2026-11-28T00:40:49.815430+00:00"
+    },
+    "doctor": {
+      "command": [
+        "env",
+        "CI=1",
+        "EXPO_NO_DOTENV=1",
+        "node",
+        "/home/victor/.npm/_npx/c15e4b19a90d9797/node_modules/expo-doctor/build/index.js",
+        "--verbose"
+      ],
+      "exit_code": 1,
+      "seconds": 1.73,
+      "utc": "2026-11-28T00:52:31.273310+00:00"
+    },
+    "web": {
+      "command": [
+        "env",
+        "CI=1",
+        "EXPO_NO_DOTENV=1",
+        "EXPO_PUBLIC_APP_ENV=development",
+        "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+        "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+        "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+        "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+        "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+        "node",
+        "node_modules/expo/bin/cli",
+        "export",
+        "--platform",
+        "web",
+        "--output-dir",
+        "/tmp/phase36-web-local"
+      ],
+      "exit_code": 0,
+      "seconds": 5.24,
+      "utc": "2026-11-28T00:40:53.309065+00:00"
+    },
+    "android": {
+      "command": [
+        "env",
+        "CI=1",
+        "EXPO_NO_DOTENV=1",
+        "EXPO_PUBLIC_APP_ENV=development",
+        "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+        "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+        "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+        "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+        "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+        "node",
+        "node_modules/expo/bin/cli",
+        "export",
+        "--platform",
+        "android",
+        "--output-dir",
+        "/tmp/phase36-android"
+      ],
+      "exit_code": 0,
+      "seconds": 12.56,
+      "utc": "2026-11-28T00:41:00.623209+00:00"
+    },
+    "firefox": {
+      "passed": 23,
+      "blocked": 1,
+      "failed": 0,
+      "console_errors": 0,
+      "external_requests": [],
+      "evidence": "web/result.json"
+    },
+    "backend": {
+      "records": 1027,
+      "mismatches": [],
+      "added": [],
+      "removed": [],
+      "writable": [],
+      "manifest_sha256": "d26c8a4fde525271a3e4febb305e85785aa59fd628a0cb5f7aa86218cfa28278",
+      "source": "Repositorio: https://github.com/Vncmk78/Taller_mecanico_sistematizado.git\nCommit: 9e4df5428d171be4b5c1ed507f2620ae7438e461\nEtiqueta observada en Kubero: sha-9e4df54\nFecha de extraccion: 2026-11-27T13:00:24-03:00\nUso autorizado: auditoria de solo lectura\n",
+      "utc": "2026-11-28T01:16:16.681329+00:00",
+      "exit_code": 0
+    }
+  }
+}

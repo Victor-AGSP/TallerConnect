@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/pagination-phase36.test.tsx"
+  ],
+  "exit_code": 1,
+  "seconds": 2.11,
+  "utc": "2026-11-28T00:22:28.447335+00:00"
+}
