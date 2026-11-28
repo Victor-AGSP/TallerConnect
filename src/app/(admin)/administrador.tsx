@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -436,7 +437,7 @@ export default function AdministradorScreen() {
           />
         ) : recentOrders.length === 0 ? (
           <EmptyState
-            title="Sin órdenes registradas"
+            title={EMPTY_STATE_COPY.orders.title}
             message="Cuando existan órdenes de trabajo, aparecerán en esta sección."
           />
         ) : (

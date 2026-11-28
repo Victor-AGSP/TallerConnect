@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 
@@ -20,7 +21,7 @@ export default function VehiculosAsignadosScreen() {
       eyebrow="Área de trabajo"
       title="Vehículos asignados"
       subtitle="Vehículos sobre los que tienes trabajo asignado."
-      emptyMessage="No tienes vehículos asignados en este momento."
+      emptyMessage={EMPTY_STATE_COPY.vehicles.mechanicMessage}
       onOpenVehicle={(id) => router.push(`/(mecanico)/vehiculos/${id}` as never)}
       loadVehicles={loadVehicles}
     />

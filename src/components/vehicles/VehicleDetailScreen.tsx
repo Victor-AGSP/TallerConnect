@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -361,8 +362,8 @@ function VehicleDetailScreenContent({
           />
         ) : orders.length === 0 ? (
           <EmptyState
-            title="Sin órdenes de trabajo"
-            message="Este vehículo no tiene órdenes visibles para tu cuenta."
+            title={EMPTY_STATE_COPY.orders.vehicleOrdersTitle}
+            message={EMPTY_STATE_COPY.orders.vehicleOrdersMessage}
             testID="vehicle-detail-orders-empty"
           />
         ) : (

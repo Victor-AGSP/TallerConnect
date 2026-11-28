@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useCallback, useMemo, useRef, useState } from 'react';
 
 import { StyleSheet, Text, View } from 'react-native';
@@ -169,8 +170,8 @@ function OrderBudgetViewContent({
           ) : null}
           <EmptyState
             testID="order-budget-empty"
-            title="Sin presupuesto"
-            message="La orden todavía no tiene un presupuesto disponible."
+            title={EMPTY_STATE_COPY.budgets.title}
+            message={EMPTY_STATE_COPY.budgets.orderMessage}
             actionLabel="Actualizar"
             onAction={refresh}
           />

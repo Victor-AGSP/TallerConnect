@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 
 import { useCallback } from 'react';
 import { useRouter } from 'expo-router';
@@ -101,8 +102,8 @@ export function VehicleListScreen({ role }: VehicleListScreenProps) {
         />
       ) : vehicles.length === 0 ? (
         <EmptyState
-          title="No hay vehículos"
-          message="No encontramos vehículos disponibles para tu cuenta en este momento."
+          title={EMPTY_STATE_COPY.vehicles.title}
+          message={{ cliente: EMPTY_STATE_COPY.vehicles.clientMessage, mecanico: EMPTY_STATE_COPY.vehicles.mechanicMessage, administrador: EMPTY_STATE_COPY.vehicles.adminMessage }[role]}
           testID="vehicles-empty"
         />
       ) : (

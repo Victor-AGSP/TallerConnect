@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
@@ -96,8 +97,8 @@ export function OrderEvidenceList({ orderId, role }: OrderEvidenceListProps) {
           {evidence.length === 0 ? (
             <EmptyState
               testID="order-evidence-empty"
-              title="Sin evidencias"
-              message="Esta orden aún no tiene evidencias disponibles."
+              title={EMPTY_STATE_COPY.evidences.title}
+              message={EMPTY_STATE_COPY.evidences.message}
             />
           ) : (
             evidence.map((item) => (

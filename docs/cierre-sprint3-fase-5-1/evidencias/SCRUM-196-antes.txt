@@ -1,0 +1,449 @@
+FAIL __tests__/empty-state-catalog.test.tsx (7.462 s)
+  ● ruta de cliente consume título/mensaje compartidos y su propio servicio
+
+    Unable to find an element with text: Vehículos vacíos — catálogo de prueba
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mPortal del cliente[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mMis vehículos[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mVehículos registrados a tu nombre en el taller.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Registrar vehículo"[39m
+                  [33maccessibilityRole[39m=[32m"button"[39m
+                  [33maccessibilityState[39m=[32m{
+                    {
+                      "busy": false,
+                      "disabled": false,
+                    }
+                  }[39m
+                  [33maccessible[39m=[32m{true}[39m
+                  [33mtestID[39m=[32m"vehicle-register-start"[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mRegistrar vehículo[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"text"[39m
+                  [33mtestID[39m=[32m"vehicle-list-empty"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                    [33maccessible[39m=[32m{false}[39m
+                    [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0m○[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<Text>[39m
+                    [0mSin vehículos[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mTodavía no tienes vehículos registrados en el taller.[0m
+                  [36m</Text>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Actualizar"[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "busy": false,
+                        "disabled": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mActualizar[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      31 |   const query = jest.spyOn(vehiclesService, method).mockResolvedValue([]);
+      32 |   await renderWithProviders(<Screen />);
+    > 33 |   expect(await screen.findByText(EMPTY_STATE_COPY.vehicles.title)).toBeTruthy();
+         |                       ^
+      34 |   expect(screen.getByText(EMPTY_STATE_COPY.vehicles[message])).toBeTruthy();
+      35 |   expect(query).toHaveBeenCalledTimes(1);
+      36 |   expect(screen.queryByTestId('vehicle-list-error')).toBeNull();
+
+      at findByText (__tests__/empty-state-catalog.test.tsx:33:23)
+      at asyncGeneratorStep (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● ruta de mecanico consume título/mensaje compartidos y su propio servicio
+
+    Unable to find an element with text: Vehículos vacíos — catálogo de prueba
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mÁrea de trabajo[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mVehículos asignados[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mVehículos sobre los que tienes trabajo asignado.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"text"[39m
+                  [33mtestID[39m=[32m"vehicle-list-empty"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                    [33maccessible[39m=[32m{false}[39m
+                    [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0m○[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<Text>[39m
+                    [0mSin vehículos[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mNo tienes vehículos asignados en este momento.[0m
+                  [36m</Text>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Actualizar"[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "busy": false,
+                        "disabled": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mActualizar[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      31 |   const query = jest.spyOn(vehiclesService, method).mockResolvedValue([]);
+      32 |   await renderWithProviders(<Screen />);
+    > 33 |   expect(await screen.findByText(EMPTY_STATE_COPY.vehicles.title)).toBeTruthy();
+         |                       ^
+      34 |   expect(screen.getByText(EMPTY_STATE_COPY.vehicles[message])).toBeTruthy();
+      35 |   expect(query).toHaveBeenCalledTimes(1);
+      36 |   expect(screen.queryByTestId('vehicle-list-error')).toBeNull();
+
+      at findByText (__tests__/empty-state-catalog.test.tsx:33:23)
+      at asyncGeneratorStep (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● ruta de administrador consume título/mensaje compartidos y su propio servicio
+
+    Unable to find an element with text: Vehículos vacíos — catálogo de prueba
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mAdministración[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mVehículos registrados[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mCatálogo completo de vehículos del taller.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"text"[39m
+                  [33mtestID[39m=[32m"vehicle-list-empty"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                    [33maccessible[39m=[32m{false}[39m
+                    [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0m○[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<Text>[39m
+                    [0mSin vehículos[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mTodavía no hay vehículos registrados en el sistema.[0m
+                  [36m</Text>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Actualizar"[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "busy": false,
+                        "disabled": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mActualizar[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      31 |   const query = jest.spyOn(vehiclesService, method).mockResolvedValue([]);
+      32 |   await renderWithProviders(<Screen />);
+    > 33 |   expect(await screen.findByText(EMPTY_STATE_COPY.vehicles.title)).toBeTruthy();
+         |                       ^
+      34 |   expect(screen.getByText(EMPTY_STATE_COPY.vehicles[message])).toBeTruthy();
+      35 |   expect(query).toHaveBeenCalledTimes(1);
+      36 |   expect(screen.queryByTestId('vehicle-list-error')).toBeNull();
+
+      at findByText (__tests__/empty-state-catalog.test.tsx:33:23)
+      at asyncGeneratorStep (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● lista paginada de cliente usa el mismo catálogo y conserva su alcance
+
+    Unable to find an element with text: Vehículos vacíos — catálogo de prueba
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mVehículos[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mMis vehículos[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mVehículos asociados a tu cuenta.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mListado por páginas; actualiza para incorporar cambios del taller.[0m
+                [36m</Text>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"text"[39m
+                  [33mtestID[39m=[32m"vehicles-empty"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                    [33maccessible[39m=[32m{false}[39m
+                    [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0m○[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<Text>[39m
+                    [0mNo hay vehículos[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mNo encontramos vehículos disponibles para tu cuenta en este momento.[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      42 |   });
+      43 |   await renderWithProviders(<VehicleListScreen role={role} />);
+    > 44 |   expect(await screen.findByText(EMPTY_STATE_COPY.vehicles.title)).toBeTruthy();
+         |                       ^
+      45 |   expect(screen.getByText(EMPTY_STATE_COPY.vehicles[message])).toBeTruthy();
+      46 |   const expected = expect.objectContaining({ skip: 0, limit: 100 });
+      47 |   if (scope) expect(query).toHaveBeenCalledWith(expected, scope);
+
+      at findByText (__tests__/empty-state-catalog.test.tsx:44:23)
+      at asyncGeneratorStep (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● lista paginada de mecanico usa el mismo catálogo y conserva su alcance
+
+    Unable to find an element with text: Vehículos vacíos — catálogo de prueba
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mVehículos[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mMis vehículos[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mVehículos relacionados con tus órdenes asignadas.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mListado por páginas; actualiza para incorporar cambios del taller.[0m
+                [36m</Text>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"text"[39m
+                  [33mtestID[39m=[32m"vehicles-empty"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                    [33maccessible[39m=[32m{false}[39m
+                    [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0m○[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<Text>[39m
+                    [0mNo hay vehículos[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mNo encontramos vehículos disponibles para tu cuenta en este momento.[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      42 |   });
+      43 |   await renderWithProviders(<VehicleListScreen role={role} />);
+    > 44 |   expect(await screen.findByText(EMPTY_STATE_COPY.vehicles.title)).toBeTruthy();
+         |                       ^
+      45 |   expect(screen.getByText(EMPTY_STATE_COPY.vehicles[message])).toBeTruthy();
+      46 |   const expected = expect.objectContaining({ skip: 0, limit: 100 });
+      47 |   if (scope) expect(query).toHaveBeenCalledWith(expected, scope);
+
+      at findByText (__tests__/empty-state-catalog.test.tsx:44:23)
+      at asyncGeneratorStep (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● lista paginada de administrador usa el mismo catálogo y conserva su alcance
+
+    Unable to find an element with text: Vehículos vacíos — catálogo de prueba
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mVehículos[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mVehículos registrados[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mVehículos registrados en el taller.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mListado por páginas; actualiza para incorporar cambios del taller.[0m
+                [36m</Text>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"text"[39m
+                  [33mtestID[39m=[32m"vehicles-empty"[39m
+                [36m>[39m
+                  [36m<View[39m
+                    [33maccessibilityElementsHidden[39m=[32m{true}[39m
+                    [33maccessible[39m=[32m{false}[39m
+                    [33mimportantForAccessibility[39m=[32m"no-hide-descendants"[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0m○[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<Text>[39m
+                    [0mNo hay vehículos[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0mNo encontramos vehículos disponibles para tu cuenta en este momento.[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      42 |   });
+      43 |   await renderWithProviders(<VehicleListScreen role={role} />);
+    > 44 |   expect(await screen.findByText(EMPTY_STATE_COPY.vehicles.title)).toBeTruthy();
+         |                       ^
+      45 |   expect(screen.getByText(EMPTY_STATE_COPY.vehicles[message])).toBeTruthy();
+      46 |   const expected = expect.objectContaining({ skip: 0, limit: 100 });
+      47 |   if (scope) expect(query).toHaveBeenCalledWith(expected, scope);
+
+      at findByText (__tests__/empty-state-catalog.test.tsx:44:23)
+      at asyncGeneratorStep (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 1 passed, 7 total
+Snapshots:   0 total
+Time:        7.554 s
+Ran all test suites within paths "__tests__/empty-state-catalog.test.tsx".
+Test results written to: docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-196-antes-jest.json

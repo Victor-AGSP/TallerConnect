@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useMemo, type ReactNode } from 'react';
 
 import { StyleSheet, Text } from 'react-native';
@@ -95,7 +96,7 @@ export function SupplierDetailView({
           {supplier.parts.length === 0 ? (
             <EmptyState
               testID="supplier-detail-no-parts"
-              title="Sin repuestos"
+              title={EMPTY_STATE_COPY.parts.title}
               message="Este proveedor no tiene repuestos registrados."
             />
           ) : (

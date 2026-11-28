@@ -1,0 +1,33 @@
+{
+  "nombre": "SCRUM-196-despues",
+  "comando": [
+    "node",
+    "node_modules/jest/bin/jest.js",
+    "--runInBand",
+    "--watchman=false",
+    "--runTestsByPath",
+    "__tests__/empty-state-catalog.test.tsx",
+    "__tests__/vehicle-list-integration.test.tsx",
+    "__tests__/sprint3-semana1-juan.test.tsx",
+    "__tests__/sprint3-semana4-juan.test.tsx",
+    "__tests__/list-error-empty-regression.test.tsx",
+    "__tests__/role-access-restrictions.test.tsx",
+    "__tests__/budget-views-integration.test.tsx",
+    "__tests__/parts-views-integration.test.tsx",
+    "__tests__/evidence-role-visibility.test.tsx",
+    "__tests__/inventory-management.test.tsx",
+    "--json",
+    "--outputFile=docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-196-despues-jest.json",
+    "--cacheDirectory=/tmp/tc51-jest-cache"
+  ],
+  "exit_code": 0,
+  "segundos": 7.15,
+  "inicio_utc": "2026-11-28T17:27:11.284351+00:00",
+  "head": "5110f70689179cde2241ab4610b24abf26935fd1",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

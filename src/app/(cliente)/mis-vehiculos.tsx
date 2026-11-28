@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 
@@ -25,7 +26,7 @@ export default function MisVehiculosScreen() {
       eyebrow="Portal del cliente"
       title="Mis vehículos"
       subtitle="Vehículos registrados a tu nombre en el taller."
-      emptyMessage="Todavía no tienes vehículos registrados en el taller."
+      emptyMessage={EMPTY_STATE_COPY.vehicles.clientMessage}
       onOpenVehicle={(id) => router.push(`/(cliente)/vehiculos/${id}` as never)}
       loadVehicles={loadVehicles}
       renderHeader={({ refresh }) =>

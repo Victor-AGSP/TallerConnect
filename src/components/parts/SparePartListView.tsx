@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import type { ReactNode } from 'react';
 
 import { StyleSheet, Text, View } from 'react-native';
@@ -80,7 +81,7 @@ export function SparePartListView({
       ) : parts.length === 0 ? (
         <EmptyState
           testID="spare-part-list-empty"
-          title="Sin repuestos"
+          title={EMPTY_STATE_COPY.parts.title}
           message={emptyMessage}
           actionLabel="Actualizar"
           onAction={refresh}

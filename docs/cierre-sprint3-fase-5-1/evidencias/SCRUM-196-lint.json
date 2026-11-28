@@ -1,0 +1,20 @@
+{
+  "nombre": "SCRUM-196-lint",
+  "comando": [
+    "npm",
+    "run",
+    "lint",
+    "--",
+    "--no-cache"
+  ],
+  "exit_code": 0,
+  "segundos": 7.93,
+  "inicio_utc": "2026-11-28T17:27:12.394634+00:00",
+  "head": "5110f70689179cde2241ab4610b24abf26935fd1",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

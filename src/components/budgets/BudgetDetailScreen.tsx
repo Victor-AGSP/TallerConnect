@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useCallback } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ENV } from '@/config/env';
@@ -116,8 +117,8 @@ function LatestClientBudgetScreen() {
       ) : !data || !budget || !version ? (
         <EmptyState
           testID="budget-detail-empty"
-          title="Sin presupuesto"
-          message="Todavía no tienes un presupuesto disponible en tus órdenes."
+          title={EMPTY_STATE_COPY.budgets.title}
+          message={EMPTY_STATE_COPY.budgets.clientMessage}
           actionLabel="Actualizar"
           onAction={refresh}
         />

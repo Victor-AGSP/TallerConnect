@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
@@ -75,7 +76,7 @@ export function SupplierListView({
       ) : suppliers.length === 0 ? (
         <EmptyState
           testID="supplier-list-empty"
-          title="Sin proveedores"
+          title={EMPTY_STATE_COPY.suppliers.title}
           message="Todavía no hay proveedores registrados."
           actionLabel="Actualizar"
           onAction={refresh}

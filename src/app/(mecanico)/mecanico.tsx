@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useCallback, useMemo } from 'react';
 import { useRouter } from 'expo-router';
 import { ENV } from '@/config/env';
@@ -121,8 +122,8 @@ function RealMecanicoScreen() {
 
             {assigned.length === 0 ? (
               <EmptyState
-                title="Sin órdenes asignadas"
-                message="No existen órdenes asociadas a tu usuario."
+                title={EMPTY_STATE_COPY.orders.mechanicTitle}
+                message={EMPTY_STATE_COPY.orders.mechanicMessage}
               />
             ) : (
               assigned.slice(0, 5).map((order) => (

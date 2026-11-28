@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 
 import { useRouter } from 'expo-router';
 import { ENV } from '@/config/env';
@@ -44,8 +45,8 @@ function DemoBudgetDetailScreenContent() {
       >
         <EmptyState
           testID="demo-budget-empty"
-          title="Sin presupuesto"
-          message="La orden todavía no tiene un presupuesto disponible."
+          title={EMPTY_STATE_COPY.budgets.title}
+          message={EMPTY_STATE_COPY.budgets.orderMessage}
           actionLabel="Volver al inicio"
           onAction={() => router.replace('/(cliente)/cliente')}
         />

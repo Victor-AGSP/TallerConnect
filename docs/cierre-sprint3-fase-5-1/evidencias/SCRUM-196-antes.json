@@ -1,0 +1,24 @@
+{
+  "nombre": "SCRUM-196-antes",
+  "comando": [
+    "node",
+    "node_modules/jest/bin/jest.js",
+    "--runInBand",
+    "--watchman=false",
+    "--runTestsByPath",
+    "__tests__/empty-state-catalog.test.tsx",
+    "--json",
+    "--outputFile=docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-196-antes-jest.json",
+    "--cacheDirectory=/tmp/tc51-jest-cache"
+  ],
+  "exit_code": 1,
+  "segundos": 7.89,
+  "inicio_utc": "2026-11-28T17:26:31.987141+00:00",
+  "head": "5110f70689179cde2241ab4610b24abf26935fd1",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

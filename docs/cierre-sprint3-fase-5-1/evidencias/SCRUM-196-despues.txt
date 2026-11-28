@@ -1,0 +1,7 @@
+
+Test Suites: 10 passed, 10 total
+Tests:       197 passed, 197 total
+Snapshots:   0 total
+Time:        6.814 s, estimated 8 s
+Ran all test suites within paths "__tests__/empty-state-catalog.test.tsx", "__tests__/vehicle-list-integration.test.tsx", "__tests__/sprint3-semana1-juan.test.tsx", "__tests__/sprint3-semana4-juan.test.tsx", "__tests__/list-error-empty-regression.test.tsx", "__tests__/role-access-restrictions.test.tsx", "__tests__/budget-views-integration.test.tsx", "__tests__/parts-views-integration.test.tsx", "__tests__/evidence-role-visibility.test.tsx", "__tests__/inventory-management.test.tsx".
+Test results written to: docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-196-despues-jest.json

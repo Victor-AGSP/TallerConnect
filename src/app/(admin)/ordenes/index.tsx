@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 
 import { useCallback, useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
@@ -203,7 +204,7 @@ export default function AdminOrdersScreen() {
             <EmptyState
               title={
                 orders.length === 0
-                  ? 'Sin órdenes registradas'
+                  ? EMPTY_STATE_COPY.orders.title
                   : 'No se encontraron órdenes'
               }
               message={

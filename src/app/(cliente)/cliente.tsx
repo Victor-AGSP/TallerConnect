@@ -1,3 +1,4 @@
+import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useCallback, useMemo } from 'react';
 import { useRouter } from 'expo-router';
 import { ENV } from '@/config/env';
@@ -426,8 +427,8 @@ function RealClienteScreen() {
             {orders.length === 0 ? (
               <EmptyState
                 testID="cliente-orders-empty"
-                title="Sin órdenes registradas"
-                message="No existen órdenes de trabajo asociadas a tu cuenta."
+                title={EMPTY_STATE_COPY.orders.title}
+                message={EMPTY_STATE_COPY.orders.clientMessage}
               />
             ) : (
               orders.slice(0, 5).map((order) => {
