@@ -24,10 +24,10 @@ Con la cuenta del cliente, las consultas devolvieron 3 evidencias, todas con `vi
 
 - El contrato declara los once campos como `required`: ninguno es opcional. Un campo ausente significa una respuesta fuera de contrato.
 - Solo `presupuesto_id` admite `null`. En las respuestas revisadas, el único valor entero corresponde a la evidencia de contexto `presupuesto`; las demás llegan con `null`.
-- El contrato declara `contexto`, `tipo_archivo` y `estado` como texto, sin publicar sus valores posibles. `evidenceResponseDtoSchema` los acepta como texto no vacío. Los valores de `contexto` observados están entre los cuatro que admite la subida (`diagnostico`, `presupuesto`, `reparacion` y `resultado_final`).
+- El contrato declara `contexto`, `tipo_archivo` y `estado` como texto, sin `enum`, y enumera sus valores en la descripción de cada campo: `contexto` es `diagnostico`, `presupuesto`, `reparacion` o `resultado_final`; `tipo_archivo`, `foto` o `video`, y `estado`, `pendiente`, `confirmada` o `anulada`. `evidenceResponseDtoSchema` los acepta como texto no vacío. Los valores observados están entre los publicados.
 - `creada_en` llega con microsegundos (`2026-03-01T10:00:00.000000Z`), formato que acepta el esquema de la app.
 - Las evidencias comprobadas de los tres roles coinciden con el contrato y con `EvidenceResponseDto`: cada una trae los once campos y ninguno adicional.
-- La Gateway llama al esquema `EvidenciaRespuesta`. El comentario de `EvidenceResponseDto` cita `EvidenciaLeida`, el nombre que usaba el contrato de MS4 consultado antes; los campos son los mismos.
+- La Gateway llama al esquema `EvidenciaRespuesta`. Los comentarios del código citan `EvidenciaLeida`, el nombre del contrato de MS4 consultado antes (ver [Nombres de los esquemas](#nombres-de-los-esquemas)).
 
 ### Ejemplo anonimizado
 
@@ -80,3 +80,101 @@ Respuesta de `GET /api/evidencias?orden_id={orden_id}` con la cuenta del rol mec
 La fixture usa la respuesta del mecánico para una orden con tres evidencias porque reúne `presupuesto_id` con valor y con `null`, y `visible_cliente` en `true` y en `false`.
 
 La prueba `__tests__/evidence-gateway-response.test.ts` comprueba que el ejemplo trae exactamente los campos del contrato, que cumple el esquema `evidenceListResponseDtoSchema` y que cada evidencia tiene un identificador distinto.
+
+## Detalle de una evidencia
+
+`GET /api/evidencias/{evidencia_id}` devuelve una `EvidenciaRespuesta` y aplica la misma visibilidad que el listado. Se consultó el detalle de las 5 evidencias existentes al momento de esta revisión (una más que en la del listado), con los tres roles:
+
+- Cada respuesta 200 trae los once campos y es idéntica al elemento correspondiente del listado.
+- Según el contrato, una evidencia inexistente, eliminada o fuera del alcance del usuario responde el mismo `404 {"detail": "Evidencia no encontrada"}`, sin revelar si existe. Se comprobó con un UUID inexistente y con la evidencia privada consultada por el cliente.
+- Un identificador que no es UUID responde 422 con el formato de validación de FastAPI (`detail` como lista, tipo `uuid_parsing`).
+
+## Enlace de descarga
+
+`GET /api/evidencias/{evidencia_id}/descarga` devuelve `UrlDescargaRespuesta`:
+
+| Campo | Tipo en el contrato | Obligatorio | Respuesta real |
+|---|---|---|---|
+| `url` | `string` | Sí | URL `https` del almacenamiento |
+| `expira_en` | `integer` | Sí | `300` en todas las respuestas |
+
+- Según el contrato, `url` es una URL prefirmada del almacenamiento que vence a los `expira_en` segundos (5 minutos por defecto) y fuerza el tipo de archivo validado y la descarga como adjunto. Quien la recibe la abre directamente, sin pasar por la Gateway, y pide una nueva cuando vence.
+- En las respuestas reales, el host de la URL es el del almacenamiento, distinto del de la Gateway. La ruta sigue el formato `/evidencias/ordenes/{orden_id}/{clave}.{extensión}`, y sus parámetros son `response-content-type`, `response-content-disposition` y los de la firma (`X-Amz-Algorithm`, `X-Amz-Credential`, `X-Amz-Date`, `X-Amz-Expires`, `X-Amz-SignedHeaders` y `X-Amz-Signature`).
+- Al abrir una de las URL se obtuvo el archivo: respuesta 200, tipo `image/png` y 70 bytes, igual al `tamano_bytes` de la evidencia.
+- El contrato indica que la respuesta lleva `Cache-Control: no-store` y `X-Content-Type-Options: nosniff`. Esas cabeceras no se revisaron.
+- La descarga aplica la misma visibilidad que el detalle y responde el mismo 404.
+- El contrato declara `url` como texto y `expira_en` como entero, sin formato ni mínimo. `evidenceDownloadResponseDtoSchema` es más estricto: exige una URL `http` o `https` y un `expira_en` positivo. Las respuestas reales cumplen ambas condiciones.
+
+## Permisos por rol
+
+Según el contrato, MS4 comprueba primero que la orden sea visible para el usuario y después aplica este alcance:
+
+| Rol | Evidencias que recibe |
+|---|---|
+| Cliente | Solo las visibles para él (`visible_cliente: true`), confirmadas y no eliminadas |
+| Mecánico | Todas las no eliminadas de las órdenes que atiende |
+| Administrador | Todas, incluidas las eliminadas |
+
+Un usuario con varios roles recibe el alcance más amplio.
+
+Resultados con las cuentas de prueba:
+
+| Caso | Cliente | Mecánico | Administrador |
+|---|---|---|---|
+| Listado de una orden con una evidencia privada | 200, sin la evidencia privada | 200, con todas | 200, con todas |
+| Detalle y descarga de la evidencia privada | 404 `Evidencia no encontrada` | 200 | 200 |
+| Detalle y descarga de una evidencia visible | 200 | 200 | 200 |
+| Listado de una orden ajena | 404 `Orden no encontrada` | No se probó | No aplica |
+
+- El contrato no declara 403 para las consultas, solo para la subida (`POST /api/evidencias`). La falta de permiso en una consulta se presenta como 404, igual que un recurso inexistente.
+- Todas las evidencias que ve el administrador están en estado `confirmada`, así que su alcance sobre evidencias eliminadas no se pudo comprobar.
+
+## Códigos HTTP y origen de los errores
+
+Los errores llegan en dos formatos:
+
+- **`detail`**: `{"detail": ...}`, el formato con que responde MS4. `detail` es un texto, o una lista en los errores de validación (422).
+- **`ErrorRespuesta`**: `detail` como texto y un objeto `error` con `codigo`, `estado`, `ruta` y `request_id`. Según el contrato, es el formato de los errores que construye la Gateway.
+
+El formato indica quién construyó la respuesta, no necesariamente dónde se originó la falla. Por ejemplo, `ERROR_MICROSERVICIO` es la Gateway informando un error de un microservicio.
+
+| Código | Formato | Cuerpo | Comprobado con |
+|---|---|---|---|
+| 401 | `detail` | `{"detail": "No autenticado"}` | Respuesta real (sin token y con token inválido) |
+| 404 | `detail` | `{"detail": "Orden no encontrada"}` o `{"detail": "Evidencia no encontrada"}` | Respuesta real |
+| 404 | `ErrorRespuesta` | `error.codigo: RUTA_NO_ENCONTRADA` | Respuesta real, en una ruta que la Gateway no enruta |
+| 422 | `detail` | Lista de errores de validación | Respuesta real |
+| 500 | `detail` | Error del microservicio | Contrato |
+| 500 | `ErrorRespuesta` | `error.codigo: ERROR_INTERNO` o `ERROR_MICROSERVICIO` | Contrato |
+| 502 | `ErrorRespuesta` | `error.codigo: MICROSERVICIO_INALCANZABLE` | Contrato |
+| 503 | `detail` | `{"detail": "El almacenamiento de evidencias no está disponible"}` | Contrato |
+| 503 | `detail` | `{"detail": "El servicio de órdenes no está disponible"}` | Contrato |
+| 503 | `ErrorRespuesta` | `error.codigo: GATEWAY_SATURADA` | Contrato |
+| 504 | — | Declarado como `TiempoAgotado`; su cuerpo no se revisó | Contrato |
+
+- Un 503 de MS4 llega en formato `detail`, y su texto indica si falló el almacenamiento o el servicio de órdenes. Un 503 con `error.codigo: GATEWAY_SATURADA` corresponde a la saturación de la Gateway, no al almacenamiento.
+- Solicitar la URL de descarga y abrirla son operaciones distintas. Un error al solicitarla lo responde la Gateway o MS4; un error al abrirla lo responde el almacenamiento, porque esa solicitud no pasa por la Gateway.
+- Durante la revisión, MS4 informaba su proceso, su base de datos y su almacenamiento como operativos (`GET /api/health/servicios/ms4_evidencias`). No se forzaron fallos, así que los códigos 500, 502, 503 y 504 solo están contrastados con el contrato.
+
+## Paginación del listado
+
+El contrato publica dos parámetros opcionales para `GET /api/evidencias`, y el listado viene ordenado por fecha de creación ascendente:
+
+| Parámetro | Por defecto | Rango |
+|---|---|---|
+| `limite` | 50 | 1 a 100 |
+| `desde` | 0 | 0 o más |
+
+- Con respuestas reales, `limite=1` devolvió 1 de las 3 evidencias de la orden, y `limite=0`, `limite=100000` y `desde=-1` respondieron 422.
+- La app no envía `limite` ni `desde`: `listEvidence` y `getEvidencesByOrder`, en `src/services/evidence.service.ts`, solo envían `orden_id`. En una orden con más de 50 evidencias, la app recibiría solo las 50 más antiguas, sin aviso.
+- `findUploadedEvidence` usa ese listado para comprobar si una subida incierta ya quedó guardada antes de reenviarla. En una orden con más de 50 evidencias, la recién subida quedaría fuera de la primera página y podría reenviarse.
+- Las órdenes del entorno de pruebas tienen como máximo 3 evidencias, así que hoy no ocurre.
+
+## Nombres de los esquemas
+
+El contrato vigente de la Gateway usa nombres distintos de los del contrato de MS4 consultado antes, que son los que citan los comentarios del código. Los campos son los mismos:
+
+| Contrato vigente de la Gateway | Nombre citado en el código |
+|---|---|
+| `EvidenciaRespuesta` | `EvidenciaLeida` |
+| `UrlDescargaRespuesta` | `UrlDescarga` |
