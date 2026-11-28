@@ -23,7 +23,11 @@ backups
 .codex
 .claude
 .aws
+.npmrc
+.netrc
+.yarnrc*
 .cache
+pulir_tallerconnect.js
 *.pem
 *.key
 *.p12

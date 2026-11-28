@@ -49,4 +49,10 @@ jobs:
         run: node scripts/check-workflows.mjs
 
       - name: Generar bundle Android
+        env:
+          EXPO_PUBLIC_APP_ENV: integration
+          EXPO_PUBLIC_API_URL: https://frontend-movil.inf.uct.cl/api
+          EXPO_PUBLIC_USE_MOCK_AUTH: 'false'
+          EXPO_PUBLIC_USE_MOCK_SERVICES: 'false'
+          EXPO_PUBLIC_DEMO_WORKFLOW: 'false'
         run: npm run export:android

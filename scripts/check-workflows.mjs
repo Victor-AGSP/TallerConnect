@@ -49,4 +49,6 @@ for (const [key, value] of Object.entries(args)) {
   assert.ok(dockerfile.includes(`ENV ${key}=\u0024{${key}}`));
 }
 assert.ok(workflows['ci.yml'].on.push.branches.includes('main'));
+const ciExport = workflows['ci.yml'].jobs.verify.steps.find((step) => step.run === 'npm run export:android');
+assert.deepEqual(ciExport.env, args);
 console.log(`PASS: ${Object.keys(workflows).length} YAML válidos; eventos, permisos, exclusión de forks/PR, SHA, concurrencia, promoción por digest y cinco variables comprobados.`);
