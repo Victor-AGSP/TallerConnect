@@ -2,6 +2,7 @@
 // contribuciones de Develop, sobre el mismo servidor de fixtures en loopback
 // (scripts/qa-phase37-server.py). Infraestructura BiDi copiada de qa-phase37-browser.mjs.
 // No contacta servicios remotos: cualquier destino externo se bloquea y se informa.
+import { Buffer } from 'node:buffer';
 import { mkdir, writeFile } from 'node:fs/promises';
 const origin = 'http://127.0.0.1:8099';
 const output = new URL('../docs/integracion-final-20261128/evidencias/' + (process.env.TC_QA_LABEL ?? 'firefox-develop') + '/', import.meta.url);
@@ -71,17 +72,6 @@ async function shot(name) {
 async function check(name, fn) {
   try { await fn(); report.cases.push({ name, state: 'PASS' }); }
   catch (error) { report.cases.push({ name, state: 'FAIL', reason: error.message }); throw error; }
-}
-async function visit(path, condition, name, back = true) {
-  await check(name, async () => {
-    await navigate(path); await until(condition); await shot(name);
-    if (back) {
-      const before = await evaluate('location.pathname');
-      const hasBack = await evaluate(`Boolean(${exists('screen-back')})`);
-      if (!hasBack) throw new Error('No hay retorno visible');
-      await click('screen-back'); await until(`location.pathname !== ${JSON.stringify(before)}`);
-    }
-  });
 }
 const text = (fragment) => `document.body.innerText.includes(${JSON.stringify(fragment)})`;
 const noDemo = `!document.body.innerText.includes('OT-00124') && !document.body.innerText.includes('$125.000') && !/demostraci[oó]n/i.test(document.body.innerText)`;
