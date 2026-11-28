@@ -1,4 +1,5 @@
 import { ENV, isMockModeEnabled } from '@/config/env';
+import { CanceledError } from 'axios';
 import { NotificationQueryParamsDto } from '@/dto/notification.dto';
 import {
   deriveWorkshopNotificationsFromDomain,
@@ -10,7 +11,8 @@ import {
   WorkshopNotification,
 } from '@/models/notification.model';
 import { apiClient } from '@/services/api/client';
-import { headerCount } from '@/services/api/pagination';
+import { headerCount, LIST_MAX_ITEMS, LIST_MAX_PAGES, ListTooLargeError } from '@/services/api/pagination';
+import { isCurrentSession, sessionGeneration } from '@/services/api/session-identity';
 import { HTTP_STATUS, type ApiRequestConfig } from '@/services/api/types';
 import { budgetsService } from '@/services/budgets.service';
 import { ordersService } from '@/services/orders.service';
@@ -250,18 +252,25 @@ export class RealNotificationAdapter implements NotificationServiceAdapter {
     query: () => Promise<T>,
     fallback: () => Promise<T>
   ): Promise<T> {
-    if (!this.contractEnabled) return fallback();
+    const generation = sessionGeneration();
+    const checked = async (operation: () => Promise<T>) => {
+      const result = await operation();
+      if (!isCurrentSession(generation)) throw new CanceledError('La sesión cambió durante la consulta.');
+      return result;
+    };
+    if (!this.contractEnabled) return checked(fallback);
     try {
-      const result = await query();
+      const result = await checked(query);
       this.contractStatus = 'available';
       return result;
     } catch (error: unknown) {
-      if (this.isContractUnavailableStatus(this.statusOf(error))) return fallback();
+      if (!isCurrentSession(generation)) throw new CanceledError('La sesión cambió durante la consulta.');
+      if (this.isContractUnavailableStatus(this.statusOf(error))) return checked(fallback);
       throw error;
     }
   }
 
-  private requestPage(offset: number, limit: number, unreadOnly: boolean) {
+  private requestPage(offset: number, limit: number, unreadOnly: boolean, signal?: AbortSignal, generation = sessionGeneration()) {
     return apiClient.get<unknown>(ENV.ROUTES.NOTIFICATIONS, {
       params: {
         limite: limit,
@@ -269,6 +278,8 @@ export class RealNotificationAdapter implements NotificationServiceAdapter {
         ...(unreadOnly ? { solo_no_leidas: true } : {}),
       },
       skipSessionLogoutOn403: true,
+      signal,
+      __sessionGeneration: generation,
     } as ApiRequestConfig);
   }
 
@@ -283,33 +294,53 @@ export class RealNotificationAdapter implements NotificationServiceAdapter {
     const seen = new Set<string>();
     let offset = 0;
     let total: number | null | undefined;
+    const generation = sessionGeneration();
+    const started = Date.now();
+    const controller = new AbortController();
+    let exhausted = false;
+    const timer = setTimeout(() => { exhausted = true; controller.abort(); }, 30_000);
+    const check = () => {
+      if (!isCurrentSession(generation)) throw new CanceledError('La sesión cambió durante la consulta.');
+      if (exhausted || Date.now() - started >= 30_000) throw new ListTooLargeError();
+    };
+    try {
+      for (let page = 0; page < LIST_MAX_PAGES; page++) {
+        check();
+        const response = await this.requestPage(offset, NOTIFICATIONS_PAGE_LIMIT, unreadOnly, controller.signal, generation);
+        check();
+        const rows: unknown = response.data;
+        if (!Array.isArray(rows) || rows.length > NOTIFICATIONS_PAGE_LIMIT) {
+          throw new Error('El servidor devolvió una lista de notificaciones inválida.');
+        }
+        const pageTotal = headerCount(response.headers, 'X-Notificaciones-Total');
+        if (pageTotal !== null && offset + rows.length > pageTotal) throw new Error('Total de notificaciones incompatible.');
+        if (offset + rows.length > LIST_MAX_ITEMS) throw new ListTooLargeError();
+        if (total === undefined) total = pageTotal;
+        else if (pageTotal !== total) {
+          throw new Error('Las notificaciones cambiaron mientras se cargaban. Actualiza la bandeja.');
+        }
 
-    for (;;) {
-      const response = await this.requestPage(offset, NOTIFICATIONS_PAGE_LIMIT, unreadOnly);
-      const rows: unknown = response.data;
-      if (!Array.isArray(rows) || rows.length > NOTIFICATIONS_PAGE_LIMIT) {
-        throw new Error('El servidor devolvió una lista de notificaciones inválida.');
-      }
-      const pageTotal = headerCount(response.headers, 'X-Notificaciones-Total');
-      if (total === undefined) total = pageTotal;
-      else if (pageTotal !== total) {
-        throw new Error('Las notificaciones cambiaron mientras se cargaban. Actualiza la bandeja.');
-      }
+        let fresh = 0;
+        for (const item of rows.map(mapContractNotification)) {
+          if (seen.has(item.id)) continue;
+          seen.add(item.id);
+          items.push(item);
+          fresh += 1;
+        }
 
-      let fresh = 0;
-      for (const item of rows.map(mapContractNotification)) {
-        if (seen.has(item.id)) continue;
-        seen.add(item.id);
-        items.push(item);
-        fresh += 1;
+        offset += rows.length;
+        const hasMore = total !== null ? offset < total : rows.length === NOTIFICATIONS_PAGE_LIMIT;
+        if ((hasMore && rows.length === 0) || (rows.length > 0 && fresh === 0)) {
+          throw new Error('La bandeja de notificaciones llegó incompleta. Actualiza la bandeja.');
+        }
+        if (!hasMore) return items;
       }
-
-      offset += rows.length;
-      const hasMore = total !== null ? offset < total : rows.length === NOTIFICATIONS_PAGE_LIMIT;
-      if (!hasMore) return items;
-      if (rows.length === 0 || fresh === 0) {
-        throw new Error('La bandeja de notificaciones llegó incompleta. Actualiza la bandeja.');
-      }
+      throw new ListTooLargeError();
+    } catch (error) {
+      check();
+      throw error;
+    } finally {
+      clearTimeout(timer);
     }
   }
 

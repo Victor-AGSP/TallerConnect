@@ -186,6 +186,8 @@ describe('NotificationsService & Notification Adapters', () => {
       expect(mockedApiClient.get).toHaveBeenCalledWith('/notificaciones', {
         params: { limite: 100, offset: 0 },
         skipSessionLogoutOn403: true,
+        signal: expect.any(AbortSignal),
+        __sessionGeneration: expect.any(Number),
       });
       expect(service.getContractStatus()).toBe('available');
       expect(list).toHaveLength(1);
