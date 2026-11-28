@@ -1,0 +1,76 @@
+npm notice run tallerconnect@1.0.0 lint
+npm notice run expo lint
+npm notice run tallerconnect@1.0.0 npx
+npm notice run 'eslint' TallerConnect-fase-5-3/src --fix=false --cache=true --cache-location=TallerConnect-fase-5-3/.expo/cache/eslint/
+
+TallerConnect-fase-5-3/src/__tests__/interceptors.test.ts
+  183:22  warning  Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead  import/no-named-as-default-member
+  195:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  198:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  202:22  warning  Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead  import/no-named-as-default-member
+  211:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  214:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  218:22  warning  Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead  import/no-named-as-default-member
+  227:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  231:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  235:22  warning  Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead  import/no-named-as-default-member
+  247:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  251:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  255:22  warning  Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead  import/no-named-as-default-member
+  268:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  272:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  276:22  warning  Caution: `axios` also has a named export `AxiosHeaders`. Check if you meant to write `import {AxiosHeaders} from 'axios'` instead  import/no-named-as-default-member
+  288:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  292:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  303:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  307:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  325:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  329:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  346:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  350:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  367:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  371:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  386:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  390:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  405:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  409:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  424:22  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead              import/no-named-as-default-member
+  428:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+
+TallerConnect-fase-5-3/src/components/orders/MechanicUpdatePanel.tsx
+  77:5  warning  'watch' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+TallerConnect-fase-5-3/src/dto/notification.dto.ts
+  4:3  warning  'NotificationPriority' is defined but never used  @typescript-eslint/no-unused-vars
+
+TallerConnect-fase-5-3/src/dto/part.dto.ts
+  5:1  warning  Import in body of module; reorder to top  import/first
+
+TallerConnect-fase-5-3/src/mappers/evidence.mapper.ts
+  23:10  warning  'normalizeContext' is defined but never used  @typescript-eslint/no-unused-vars
+
+TallerConnect-fase-5-3/src/services/api/client.ts
+  39:20  warning  Caution: `axios` also has a named export `create`. Check if you meant to write `import {create} from 'axios'` instead  import/no-named-as-default-member
+
+TallerConnect-fase-5-3/src/services/api/interceptors.ts
+  138:7   warning  Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead  import/no-named-as-default-member
+  334:15  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-var-requires')
+  335:40  warning  A `require()` style import is forbidden                                                                                            @typescript-eslint/no-require-imports
+
+TallerConnect-fase-5-3/src/services/api/types.ts
+  14:9  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type
+
+TallerConnect-fase-5-3/src/services/auth.service.ts
+   50:19  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                                        @typescript-eslint/array-type
+  209:10  warning  Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead  import/no-named-as-default-member
+  222:9   warning  Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead  import/no-named-as-default-member
+
+TallerConnect-fase-5-3/src/services/budgets.service.ts
+  1121:8  warning  Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead  import/no-named-as-default-member
+
+TallerConnect-fase-5-3/src/stores/connectivityStore.ts
+  169:11  warning  Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead  import/no-named-as-default-member
+  187:9   warning  Caution: `axios` also has a named export `isAxiosError`. Check if you meant to write `import {isAxiosError} from 'axios'` instead  import/no-named-as-default-member
+
+✖ 47 problems (0 errors, 47 warnings)
+  0 errors and 17 warnings potentially fixable with the `--fix` option.

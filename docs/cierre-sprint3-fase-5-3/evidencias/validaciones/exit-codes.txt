@@ -1,0 +1,8 @@
+jest exit=0 seg=32
+regresion exit=0 seg=23
+tsc exit=0 seg=3
+lint exit=0 seg=2
+doctor exit=0 seg=2
+export-android exit=0 seg=10
+export-web exit=0 seg=1
+DONE

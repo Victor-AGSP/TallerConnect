@@ -1,0 +1,1208 @@
+{
+  "jest": {
+    "suites": 145,
+    "suites_ok": 145,
+    "pruebas": 2119,
+    "pass": 2119,
+    "fail": 0,
+    "pendientes": 0,
+    "archivadas": {
+      "suites": 2,
+      "pruebas": 32
+    },
+    "suites_detalle": [
+      {
+        "suite": "Entrega-S3-TallerConnect/files/__tests__/env-config.test.ts",
+        "pruebas": 18,
+        "estado": "passed"
+      },
+      {
+        "suite": "Entrega-S3-TallerConnect/files/__tests__/retry-policy.test.ts",
+        "pruebas": 14,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/admin-notice-validation.test.ts",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/admin-query-states.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-client-profile.test.ts",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-contract.test.ts",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-flow.test.tsx",
+        "pruebas": 1,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-full-flow.test.tsx",
+        "pruebas": 9,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-logout.test.ts",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-mapper.test.ts",
+        "pruebas": 14,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-me-gateway-response.test.ts",
+        "pruebas": 12,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-phase35.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-role.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-schema.test.ts",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-service.test.ts",
+        "pruebas": 13,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-session.test.tsx",
+        "pruebas": 11,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-storage.test.ts",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/back-navigation-unified.test.tsx",
+        "pruebas": 54,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-amounts.test.ts",
+        "pruebas": 46,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-demo-empty.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-draft.test.ts",
+        "pruebas": 13,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-edit-actions.test.ts",
+        "pruebas": 7,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-flow-integration.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-mapper.test.ts",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-order-transition.test.tsx",
+        "pruebas": 2,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-parts-management.test.tsx",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-phase35.test.ts",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-read-refresh.test.tsx",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-recovery-phase36.test.tsx",
+        "pruebas": 3,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-schema.test.ts",
+        "pruebas": 73,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-service.test.ts",
+        "pruebas": 47,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-views-integration.test.tsx",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/client-notifications-entry-phase37.test.tsx",
+        "pruebas": 1,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/client-notifications-route-phase37.test.tsx",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/cliente-navigation-flow.test.tsx",
+        "pruebas": 12,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/cliente-portal-figures.test.tsx",
+        "pruebas": 7,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/cliente-real.test.tsx",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/common-components.test.tsx",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/connectivity-banner.test.tsx",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/connectivity-store.test.ts",
+        "pruebas": 11,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/demo-mode-banner.test.tsx",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/deploy-config.test.ts",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/empty-state-catalog.test.tsx",
+        "pruebas": 7,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/env-config.test.ts",
+        "pruebas": 19,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/environment.test.tsx",
+        "pruebas": 1,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-capture.test.tsx",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-file-validation.test.ts",
+        "pruebas": 42,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-functional.test.tsx",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-mechanic-updates.test.tsx",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-ms4-revalidation.test.tsx",
+        "pruebas": 27,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-permissions.test.tsx",
+        "pruebas": 20,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-request-serialization.test.ts",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-role-visibility.test.tsx",
+        "pruebas": 28,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-service.test.ts",
+        "pruebas": 19,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-upload-states.test.tsx",
+        "pruebas": 24,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/forms-contract-phase35.test.tsx",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/gateway-contract-contrast.test.ts",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/gateway-missing-fields.test.ts",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/gateway-schema-conformity.test.ts",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/hardcoded-figures-detection.test.tsx",
+        "pruebas": 12,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/hardcoded-threshold.test.ts",
+        "pruebas": 1,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/http-500-client-states.test.tsx",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/inventory-availability.test.ts",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/inventory-management.test.tsx",
+        "pruebas": 20,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/inventory-phase35.test.tsx",
+        "pruebas": 2,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/legacy-ids-phase37.test.ts",
+        "pruebas": 27,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/list-error-empty-regression.test.tsx",
+        "pruebas": 51,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/manual-refresh-retry.test.tsx",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/mapper-ids-dates-nulls.test.ts",
+        "pruebas": 20,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/mapper-regression.test.ts",
+        "pruebas": 35,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/mecanico-real.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/microservices-audit.test.ts",
+        "pruebas": 7,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/ms2-pagination.test.ts",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/ms3-gateway-response.test.ts",
+        "pruebas": 14,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/ms3-pagination-phase36.test.ts",
+        "pruebas": 1,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/navigation-deep-links.test.tsx",
+        "pruebas": 23,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/notice-schema.test.ts",
+        "pruebas": 75,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/notifications-phase35.test.ts",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/notifications-safety-phase36.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-client-scope.test.tsx",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-contract-compatibility.test.tsx",
+        "pruebas": 28,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-date-display.test.tsx",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-detail-integration.test.tsx",
+        "pruebas": 12,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-flow-regression.test.tsx",
+        "pruebas": 32,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-functional.test.tsx",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-lifecycle-panel.test.tsx",
+        "pruebas": 19,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-lifecycle-service.test.ts",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-pagination-phase35.test.ts",
+        "pruebas": 21,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-query-isolation.test.tsx",
+        "pruebas": 3,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-request-serialization.test.ts",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-role-access.test.tsx",
+        "pruebas": 18,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-schema.test.ts",
+        "pruebas": 40,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-status-equivalence.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-view-states.test.tsx",
+        "pruebas": 27,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/pagination-phase36.test.tsx",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/part-provider-mapper.test.ts",
+        "pruebas": 18,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/part-provider-schema.test.ts",
+        "pruebas": 43,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/parts-service.test.ts",
+        "pruebas": 40,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/parts-views-integration.test.tsx",
+        "pruebas": 29,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/plate-normalization.test.ts",
+        "pruebas": 14,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/protected-routes.test.tsx",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/retry-budget-phase36.test.ts",
+        "pruebas": 2,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/retry-ids-phase35.test.ts",
+        "pruebas": 41,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/retry-policy.test.ts",
+        "pruebas": 14,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/role-access-restrictions.test.tsx",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/role-capabilities.test.tsx",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/route-composition-phase35.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/route-registry.test.ts",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/services-mock-adapter-integration.test.ts",
+        "pruebas": 3,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/services-public-exports.test.ts",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/services-response-scenarios.test.ts",
+        "pruebas": 30,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/services-session-navigation.test.tsx",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/shared-inventory-contract.test.ts",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/sprint3-semana1-juan.test.tsx",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/sprint3-semana2-juan.test.tsx",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/sprint3-semana3-juan.test.tsx",
+        "pruebas": 3,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/sprint3-semana4-juan.test.tsx",
+        "pruebas": 3,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/test-utils.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/use-data-query.test.ts",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/use-offset-list.test.ts",
+        "pruebas": 7,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/vehicle-form.test.tsx",
+        "pruebas": 13,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/vehicle-gateway-response.test.ts",
+        "pruebas": 2,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/vehicle-list-integration.test.tsx",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/vehicle-schema.test.ts",
+        "pruebas": 25,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/verification-phase36.test.ts",
+        "pruebas": 25,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/views-accessibility.test.tsx",
+        "pruebas": 18,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/views-services-integration.test.tsx",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/admin-services-integration.test.tsx",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/auth.service.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/authStore.test.ts",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/budgets.service.test.ts",
+        "pruebas": 11,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/diagnostic-logging.test.tsx",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/evidence.service.test.ts",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/http-client.test.ts",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/http-trace.test.ts",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/interceptors.test.ts",
+        "pruebas": 20,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/login.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/notifications.service.test.ts",
+        "pruebas": 13,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/orders.service.test.ts",
+        "pruebas": 13,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/parts.service.test.ts",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/providers.service.test.ts",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/routes.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/runtime-adapters.test.ts",
+        "pruebas": 14,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/services-contract-coverage.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "src/__tests__/vehicles.service.test.ts",
+        "pruebas": 18,
+        "estado": "passed"
+      }
+    ],
+    "vigentes": {
+      "suites": 143,
+      "pruebas": 2087
+    }
+  },
+  "regresion": {
+    "suites": 89,
+    "suites_ok": 89,
+    "pruebas": 1412,
+    "pass": 1412,
+    "fail": 0,
+    "pendientes": 0,
+    "archivadas": {
+      "suites": 0,
+      "pruebas": 0
+    },
+    "suites_detalle": [
+      {
+        "suite": "__tests__/auth-client-profile.test.ts",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-contract.test.ts",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-flow.test.tsx",
+        "pruebas": 1,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-full-flow.test.tsx",
+        "pruebas": 9,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-logout.test.ts",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-mapper.test.ts",
+        "pruebas": 14,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-me-gateway-response.test.ts",
+        "pruebas": 12,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-phase35.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-role.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-schema.test.ts",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-service.test.ts",
+        "pruebas": 13,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-session.test.tsx",
+        "pruebas": 11,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/auth-storage.test.ts",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-amounts.test.ts",
+        "pruebas": 46,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-demo-empty.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-draft.test.ts",
+        "pruebas": 13,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-edit-actions.test.ts",
+        "pruebas": 7,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-flow-integration.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-mapper.test.ts",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-order-transition.test.tsx",
+        "pruebas": 2,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-parts-management.test.tsx",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-phase35.test.ts",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-read-refresh.test.tsx",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-recovery-phase36.test.tsx",
+        "pruebas": 3,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-schema.test.ts",
+        "pruebas": 73,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-service.test.ts",
+        "pruebas": 47,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/budget-views-integration.test.tsx",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/client-notifications-entry-phase37.test.tsx",
+        "pruebas": 1,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/client-notifications-route-phase37.test.tsx",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/cliente-navigation-flow.test.tsx",
+        "pruebas": 12,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/cliente-portal-figures.test.tsx",
+        "pruebas": 7,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/common-components.test.tsx",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/demo-mode-banner.test.tsx",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-capture.test.tsx",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-file-validation.test.ts",
+        "pruebas": 42,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-functional.test.tsx",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-mechanic-updates.test.tsx",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-ms4-revalidation.test.tsx",
+        "pruebas": 27,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-permissions.test.tsx",
+        "pruebas": 20,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-request-serialization.test.ts",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-role-visibility.test.tsx",
+        "pruebas": 28,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-service.test.ts",
+        "pruebas": 19,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/evidence-upload-states.test.tsx",
+        "pruebas": 24,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/forms-contract-phase35.test.tsx",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/hardcoded-figures-detection.test.tsx",
+        "pruebas": 12,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/hardcoded-threshold.test.ts",
+        "pruebas": 1,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/http-500-client-states.test.tsx",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/inventory-availability.test.ts",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/inventory-management.test.tsx",
+        "pruebas": 20,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/inventory-phase35.test.tsx",
+        "pruebas": 2,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/legacy-ids-phase37.test.ts",
+        "pruebas": 27,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/list-error-empty-regression.test.tsx",
+        "pruebas": 51,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/manual-refresh-retry.test.tsx",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/ms2-pagination.test.ts",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/ms3-pagination-phase36.test.ts",
+        "pruebas": 1,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/navigation-deep-links.test.tsx",
+        "pruebas": 23,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/notifications-phase35.test.ts",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/notifications-safety-phase36.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-client-scope.test.tsx",
+        "pruebas": 8,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-contract-compatibility.test.tsx",
+        "pruebas": 28,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-date-display.test.tsx",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-detail-integration.test.tsx",
+        "pruebas": 12,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-flow-regression.test.tsx",
+        "pruebas": 32,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-functional.test.tsx",
+        "pruebas": 15,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-lifecycle-panel.test.tsx",
+        "pruebas": 19,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-lifecycle-service.test.ts",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-pagination-phase35.test.ts",
+        "pruebas": 21,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-query-isolation.test.tsx",
+        "pruebas": 3,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-request-serialization.test.ts",
+        "pruebas": 22,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-role-access.test.tsx",
+        "pruebas": 18,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-schema.test.ts",
+        "pruebas": 40,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-status-equivalence.test.ts",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/order-view-states.test.tsx",
+        "pruebas": 27,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/pagination-phase36.test.tsx",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/parts-service.test.ts",
+        "pruebas": 40,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/parts-views-integration.test.tsx",
+        "pruebas": 29,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/protected-routes.test.tsx",
+        "pruebas": 16,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/retry-budget-phase36.test.ts",
+        "pruebas": 2,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/retry-ids-phase35.test.ts",
+        "pruebas": 41,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/role-capabilities.test.tsx",
+        "pruebas": 5,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/route-composition-phase35.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/route-registry.test.ts",
+        "pruebas": 6,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/services-response-scenarios.test.ts",
+        "pruebas": 30,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/test-utils.test.tsx",
+        "pruebas": 4,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/use-data-query.test.ts",
+        "pruebas": 10,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/use-offset-list.test.ts",
+        "pruebas": 7,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/vehicle-form.test.tsx",
+        "pruebas": 13,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/verification-phase36.test.ts",
+        "pruebas": 25,
+        "estado": "passed"
+      },
+      {
+        "suite": "__tests__/views-services-integration.test.tsx",
+        "pruebas": 16,
+        "estado": "passed"
+      }
+    ],
+    "vigentes": {
+      "suites": 89,
+      "pruebas": 1412
+    }
+  }
+}

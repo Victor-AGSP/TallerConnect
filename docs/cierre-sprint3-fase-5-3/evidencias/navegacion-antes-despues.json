@@ -1,0 +1,286 @@
+{
+  "suite": "__tests__/back-navigation-unified.test.tsx",
+  "antes": {
+    "codigo": "origin/main 5a64b61 + solo la suite nueva",
+    "pasan": 17,
+    "fallan": 37,
+    "exit_jest": 1
+  },
+  "despues": {
+    "codigo": "rama fix/sprint3-qa-navegacion-fase-5-3 (árbol validado)",
+    "pasan": 54,
+    "fallan": 0
+  },
+  "casos": [
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /ordenes/105 (contenido cargado)",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie mecanico en /ordenes/105 (contenido cargado)",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /vehiculos/1 (contenido cargado)",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie mecanico en /vehiculos/1 (contenido cargado)",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /vehiculos/1 (contenido cargado)",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /mis-ordenes/105 (contenido cargado)",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie mecanico en /ordenes-asignadas/105 (contenido cargado)",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /ordenes/105 (contenido cargado)",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /mis-vehiculos",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /vehiculos",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /presupuesto",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /mis-ordenes/105/presupuesto",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /notificaciones",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie mecanico en /vehiculos-asignados",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie mecanico en /vehiculos",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie mecanico en /ordenes",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie mecanico en /ordenes/105/presupuesto",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie mecanico en /inventario",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /vehiculos",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /ordenes",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /ordenes/105/presupuesto",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /inventario",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /repuestos",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /repuestos/4",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /proveedores",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /proveedores/4",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /ordenes/105 con error conserva «‹ Atrás» y «Reintentar»",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie mecanico en /ordenes/105 con error conserva «‹ Atrás» y «Reintentar»",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie cliente en /vehiculos/999 con error conserva «‹ Atrás» y «Reintentar»",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas secundarias: un único «‹ Atrás» superior, sin «Volver» al pie administrador en /vehiculos/999 con error conserva «‹ Atrás» y «Reintentar»",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas principales y autenticación sin retroceso artificial inicio del cliente",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas principales y autenticación sin retroceso artificial inicio del mecanico",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas principales y autenticación sin retroceso artificial inicio del administrador",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "pantallas principales y autenticación sin retroceso artificial login",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) cliente en /vehiculos/1 vuelve a vehicle-detail",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) mecanico en /vehiculos/1 vuelve a vehicle-detail",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) administrador en /vehiculos/1 vuelve a vehicle-detail",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) cliente en /ordenes/105 vuelve a order-detail",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) mecanico en /ordenes/105 vuelve a order-detail",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) cliente en /mis-ordenes/105 vuelve a order-evidence-list",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) mecanico en /ordenes-asignadas/105 vuelve a order-evidence-list",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) administrador en /ordenes/105 vuelve a order-evidence-list",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) cliente en /presupuesto vuelve a /cliente",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) cliente en /mis-ordenes/105/presupuesto vuelve a /mis-ordenes/105",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) mecanico en /inventario vuelve a /mecanico",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) mecanico en /ordenes/105/presupuesto vuelve a /ordenes/105",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) administrador en /inventario vuelve a /administrador",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) administrador en /proveedores/4 vuelve a /proveedores",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "destino de «‹ Atrás» sin historial (enlace directo o arranque en frío) administrador en /repuestos/4 vuelve a /repuestos",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "«‹ Atrás» con historial Cliente: vehículos → vehículo → orden → presupuesto, y regresa paso a paso con el botón",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "«‹ Atrás» con historial Mecánico: el botón y el retroceso nativo (router.back, como el botón físico de Android) llegan al mismo destino",
+      "antes": "failed",
+      "despues": "passed"
+    },
+    {
+      "caso": "«‹ Atrás» con historial Administrador: inventario → repuestos → repuesto regresa por la misma ruta",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "protección de sesión y de rol tras iniciar sesión no queda historial hacia el login",
+      "antes": "passed",
+      "despues": "passed"
+    },
+    {
+      "caso": "protección de sesión y de rol un fallback de otro grupo de rol se ignora y se usa el destino del propio rol",
+      "antes": "passed",
+      "despues": "passed"
+    }
+  ]
+}

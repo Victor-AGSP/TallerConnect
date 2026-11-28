@@ -1,0 +1,5 @@
+id,ticket,rol,metodo,ruta,http,ms,esperado,obtenido,resultado,evidencia,fecha,commit
+"AUTH-CLI-01","SCRUM-158","cliente","POST","/auth/login","200","972","200 con access_token y user","token emitido (no registrado)","PASS","token_type=bearer; claims=exp,roles,sub; ttl≈3600s; exp=2026-11-28T20:18:51.000Z; user.roles=[""cliente""]","2026-11-28T19:18:51.601Z","5a64b61b8bcfd69bf0cdd6a1fe96b13dcb7cd8ab"
+"SES-07a","SCRUM-144","cliente","GET","/auth/me","200","48","200 antes de exp","HTTP 200","PASS","","2026-11-28T19:18:52.051Z","5a64b61b8bcfd69bf0cdd6a1fe96b13dcb7cd8ab"
+"SES-07b","SCRUM-144","cliente","GET","/auth/me","401","622","401 tras caducidad natural (exp + 60 s)","HTTP 401","PASS","","2026-11-28T20:19:52.587Z","5a64b61b8bcfd69bf0cdd6a1fe96b13dcb7cd8ab"
+"SES-07c","SCRUM-144","cliente","GET","/ordenes?limite=1&desde=0","401","105","401 tras caducidad natural en MS2","HTTP 401","PASS","","2026-11-28T20:19:53.093Z","5a64b61b8bcfd69bf0cdd6a1fe96b13dcb7cd8ab"

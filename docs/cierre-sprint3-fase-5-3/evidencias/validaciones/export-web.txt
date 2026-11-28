@@ -1,0 +1,70 @@
+npm notice run tallerconnect@1.0.0 npx
+npm notice run 'expo' export --platform web --output-dir TallerConnect-qa-tmp/exp-web-5-3
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+Web Bundled 387ms ../TallerConnect-qa-sprint3/node_modules/expo-router/entry.js (1094 modules)
+
+› Assets (18):
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png (364B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)
+../TallerConnect-qa-sprint3/node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)
+
+› web bundles (40):
+_expo/static/js/web/__common-132ad753cad98b68dedf910c3430fd9f.js (1.2MB)
+_expo/static/js/web/__expo-metro-runtime-ed4c1cfa6193d76fc294130e42bd1916.js (3.5KB)
+_expo/static/js/web/_layout-2ce713f1e0876223795b56e9a0e317a9.js (476B)
+_expo/static/js/web/_layout-ad24437c419c038050ce149362522e91.js (481B)
+_expo/static/js/web/_layout-b7ab961c05d7fd9528243515009ab417.js (475B)
+_expo/static/js/web/_layout-bca04193c4c92f531ee07064fc5bfbde.js (1.2KB)
+_expo/static/js/web/_layout-cecf029a1987a0d4aa1cbe85a40ffdbc.js (400B)
+_expo/static/js/web/[id]-23ca5c14dda1e16151b2b7e3e32a5ed4.js (412B)
+_expo/static/js/web/[id]-36f5ec93f3a8b9a730bb1eed74de2d73.js (435B)
+_expo/static/js/web/[id]-5e70879a07ef1d0e2da9311577b8356f.js (780B)
+_expo/static/js/web/[id]-711b69f6c85dce8afffc8997405f0531.js (413B)
+_expo/static/js/web/[id]-86577a2bdb3f5aa737f31c1129ab673c.js (391B)
+_expo/static/js/web/[id]-87c701e91ee97a2ee227194170e0d04e.js (979B)
+_expo/static/js/web/[id]-aeeabed131f7792420bfa67fd34c8477.js (1.1KB)
+_expo/static/js/web/[id]-e33874940301b3af84206152a4436811.js (418B)
+_expo/static/js/web/[id]-e39afbf26791984f5663d3fc559df5be.js (434B)
+_expo/static/js/web/[id]-f254349d50997e8e8db854d46a0991d9.js (986B)
+_expo/static/js/web/administrador-d784c502d250dd14a26c61dca997c749.js (18KB)
+_expo/static/js/web/cliente-ec2e00c91c82dd157a0172a73a93642d.js (29KB)
+_expo/static/js/web/entry-df011ca24a30a40f9174c0a48be12fa5.js (1.1MB)
+_expo/static/js/web/index-18590680bb35885986eed7eeb06eedc0.js (9.3KB)
+_expo/static/js/web/index-1fa4229da9740896714de5e63f05c9a4.js (1.8KB)
+_expo/static/js/web/index-736e0883d27aae13a4a365bf64ecaf32.js (12KB)
+_expo/static/js/web/index-a70e7cdd984996d278555b68cd359551.js (864B)
+_expo/static/js/web/index-b635a61f8755bf2c7547ecaffd3fcc39.js (45KB)
+_expo/static/js/web/inventario-9070f21b0fddf1c13b7892755a24e955.js (363B)
+_expo/static/js/web/inventario-b2bd5319bc1b99bea459b74bf9fd0f4e.js (363B)
+_expo/static/js/web/login-d0d0cd9d514f80e6716053c0e42f86d9.js (8.5KB)
+_expo/static/js/web/mecanico-694acae073da270a44f5f72f7b451f10.js (22KB)
+_expo/static/js/web/mis-vehiculos-ca4653fd74d406fecda7303a497832f9.js (1.1KB)
+_expo/static/js/web/notificaciones-47e8cc5d6508a3087a2404deb491943d.js (5.3KB)
+_expo/static/js/web/presupuesto-002cbd2abf8be58a516eebc5adf7eb0b.js (604B)
+_expo/static/js/web/presupuesto-853491c032991126091ef1c88d8695ac.js (702B)
+_expo/static/js/web/presupuesto-eb99f2f74d9435d868f12cad5c6e3d6c.js (595B)
+_expo/static/js/web/presupuesto-f12649a89d450b84d566c7fe4db26d89.js (12KB)
+_expo/static/js/web/repuestos-72155833d88de92979ddff66123c8371.js (2.6KB)
+_expo/static/js/web/vehiculos-9ad248f82a3b342116a433106ff86503.js (705B)
+_expo/static/js/web/vehiculos-asignados-a4fc22a0f3ac2e9c1544cd3bde2d9474.js (721B)
+_expo/static/js/web/vehiculos-b8a90f0ed12c4ce3fb481707ec988f63.js (379B)
+_expo/static/js/web/vehiculos-c9ef11732c55052383b3fb2c48b14988.js (380B)
+
+› Files (3):
+favicon.ico (15KB)
+index.html (1.4KB)
+metadata.json (49B)
+
+Exported: TallerConnect-qa-tmp/exp-web-5-3

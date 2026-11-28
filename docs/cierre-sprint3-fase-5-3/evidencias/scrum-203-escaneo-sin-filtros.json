@@ -1,0 +1,29 @@
+{
+  "android": {
+    "archivos": 29,
+    "gateway_oficial_ocurrencias": 1,
+    "literales_locales": [
+      {
+        "archivo": "_expo/static/js/android/entry-68d0dbe9b8f2bb8dac0f0c3e757a213a.hbc",
+        "offset": 461759,
+        "contexto": "lientHeighttp://hostname/bitacora_idget getTabBarHeighttp://localhost:8081/cancelacion/confirmacion"
+      }
+    ]
+  },
+  "web": {
+    "archivos": 61,
+    "gateway_oficial_ocurrencias": 3,
+    "literales_locales": [
+      {
+        "archivo": "_expo/static/js/web/__common-132ad753cad98b68dedf910c3430fd9f.js",
+        "offset": 338389,
+        "contexto": "ypeof self.importScripts,f=t&&window.location.href||'http://localhost'},904,[]);\n__d(function(g,r,_"
+      },
+      {
+        "archivo": "_expo/static/js/web/entry-df011ca24a30a40f9174c0a48be12fa5.js",
+        "offset": 617208,
+        "contexto": "hostname:null,path:n,queryParams:{},scheme:null}:{hostname:'localhost',path:n,queryParams:{},scheme"
+      }
+    ]
+  }
+}
