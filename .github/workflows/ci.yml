@@ -40,5 +40,13 @@ jobs:
       - name: Verificar tipos
         run: npm run typecheck
 
+      - name: Verificar QA y politica de publicacion sin red
+        run: |
+          node scripts/tests/qa-runners.mjs
+          node scripts/tests/main-publication.mjs
+
+      - name: Validar workflows
+        run: node scripts/check-workflows.mjs
+
       - name: Generar bundle Android
         run: npm run export:android
