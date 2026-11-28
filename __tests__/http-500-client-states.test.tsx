@@ -54,7 +54,8 @@ function callsTo(url: string) {
 }
 
 async function pressRetry() {
-  await fireEvent.press(screen.getByRole('button', { name: 'Reintentar' }));
+  // Juan (8996b85) etiqueta el reintento de órdenes del vehículo como «Reintentar órdenes».
+  await fireEvent.press(screen.getByRole('button', { name: /^Reintentar( órdenes)?$/ }));
 }
 
 beforeEach(() => {
@@ -99,8 +100,8 @@ describe('HTTP 500 en las órdenes del detalle de vehículo', () => {
     await renderWithProviders(<ClienteVehicleDetailScreen />);
 
     await waitFor(() => expect(screen.getByTestId('vehicle-detail-orders-error')).toBeTruthy());
-    expect(screen.getByText('No se pudieron consultar las órdenes.')).toBeTruthy();
-    expect(screen.queryByText('No hay órdenes asociadas.')).toBeNull();
+    expect(screen.getByText('No se pudieron consultar las órdenes asociadas a este vehículo.')).toBeTruthy();
+    expect(screen.queryByText('Este vehículo no registra órdenes de trabajo asociadas.')).toBeNull();
     expect(screen.queryByTestId('vehicle-detail-orders-empty')).toBeNull();
     // El vehículo sigue visible: el fallo es parcial.
     expect(screen.getAllByText(/ABCD/).length).toBeGreaterThan(0);
@@ -108,7 +109,7 @@ describe('HTTP 500 en las órdenes del detalle de vehículo', () => {
     await pressRetry();
 
     await waitFor(() => expect(screen.getByTestId('vehicle-detail-orders-empty')).toBeTruthy());
-    expect(screen.getByText('No hay órdenes asociadas.')).toBeTruthy();
+    expect(screen.getByText('Este vehículo no registra órdenes de trabajo asociadas.')).toBeTruthy();
     expect(callsTo('/ordenes')).toBe(2);
   });
 });

@@ -1,5 +1,5 @@
 import { requireContractId } from '@/services/api/ids';
-import { isMockModeEnabled } from '@/config/env';
+import { ENV } from '@/config/env';
 import { apiClient } from '@/services/api/client';
 import { HTTP_STATUS } from '@/services/api/types';
 import {
@@ -28,7 +28,7 @@ import { mockProviderDetails } from '@/mocks/providers.mock';
 
 export { ServiceError, normalizeProviderServiceError };
 
-const USE_MOCKS = isMockModeEnabled();
+const USE_MOCKS = ENV.USE_MOCK_SERVICES;
 
 /**
  * Normaliza un texto eliminando diacríticos para búsquedas insensibles a tildes y mayúsculas (`q` en MS3).

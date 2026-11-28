@@ -1,5 +1,5 @@
 import { requireContractId } from '@/services/api/ids';
-import { isMockModeEnabled } from '@/config/env';
+import { ENV } from '@/config/env';
 import { apiClient } from '@/services/api/client';
 import { assertServerPageParams, getAllMs2Pages, readArrayPage, type ArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
 import { HTTP_STATUS } from '@/services/api/types';
@@ -26,7 +26,7 @@ const invalidPage: InvalidPageFactory = () => new Error('Respuesta de vehículos
 
 export { ServiceError, normalizeVehicleServiceError };
 
-const USE_MOCKS = isMockModeEnabled();
+const USE_MOCKS = ENV.USE_MOCK_SERVICES;
 
 /** `maxLength` de `marca` y `modelo` en `VehiculoCrear` (MS2). */
 const VEHICLE_TEXT_MAX_LENGTH = 60;

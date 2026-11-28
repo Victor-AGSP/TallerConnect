@@ -9,8 +9,6 @@
     "@expo/ui": "~58.0.29",
     "@hookform/resolvers": "^5.9.1",
     "axios": "^1.20.0",
-    "eslint": "~9.39.5",
-    "eslint-config-expo": "~58.0.4",
     "expo": "~58.0.26",
     "expo-camera": "~58.0.14",
     "expo-constants": "~58.0.14",
@@ -45,6 +43,8 @@
     "@testing-library/react-native": "^14.0.1",
     "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
+    "eslint": "~9.39.5",
+    "eslint-config-expo": "~58.0.4",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.15",
     "typescript": "~6.0.3"
@@ -60,7 +60,9 @@
     "test:ci": "npm test",
     "test:regression": "jest --runInBand --config jest.regression.config.cjs",
     "typecheck": "tsc --noEmit",
-    "export:android": "expo export --platform android"
+    "export:android": "expo export --platform android",
+    "smoke:api": "node ./scripts/smoke-api.mjs",
+    "verify:integration-build": "node ./scripts/verify-integration-build.mjs"
   },
   "jest": {
     "preset": "jest-expo"

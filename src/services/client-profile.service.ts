@@ -1,4 +1,4 @@
-import { isMockModeEnabled } from '@/config/env';
+import { ENV } from '@/config/env';
 import { apiClient } from '@/services/api/client';
 import { z } from 'zod';
 
@@ -8,7 +8,7 @@ const profileSchema = z.object({
   telefono: z.string().nullable(),
 });
 
-const USE_MOCKS = isMockModeEnabled();
+const USE_MOCKS = ENV.USE_MOCK_SERVICES;
 
 /** `PerfilClienteRespuesta` (MS2). */
 export interface ClientProfileResponseDto {

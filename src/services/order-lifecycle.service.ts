@@ -1,6 +1,6 @@
 import { isAxiosError } from 'axios';
 
-import { isMockModeEnabled } from '@/config/env';
+import { ENV } from '@/config/env';
 import { ORDER_STATUS_BY_CODE, type WorkOrderStatus } from '@/constants/orderStatus';
 import type { OrderHistoryEntryDto } from '@/dto/order.dto';
 import { mapAvailabilityResponse } from '@/mappers/inventory.mapper';
@@ -15,7 +15,7 @@ import { ordersService } from '@/services/orders.service';
 import { z } from 'zod';
 import { OperationOutcomeError, operationResponse } from './operation-outcome';
 
-const USE_MOCKS = isMockModeEnabled();
+const USE_MOCKS = ENV.USE_MOCK_SERVICES;
 
 /**
  * Ciclo de vida de la orden de trabajo según el contrato del gateway 3.1.0.

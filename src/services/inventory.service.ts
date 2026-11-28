@@ -1,4 +1,4 @@
-import { isMockModeEnabled } from '@/config/env';
+import { ENV } from '@/config/env';
 import type { AvailabilityRequestDto, AvailabilityResponseDto } from '@/dto/inventory.dto';
 import {
   INVALID_AVAILABILITY_RESPONSE,
@@ -10,7 +10,7 @@ import { apiClient } from '@/services/api/client';
 import { requireContractId } from '@/services/api/ids';
 import { normalizeApiError } from '@/services/api/interceptors';
 
-const USE_MOCKS = isMockModeEnabled();
+const USE_MOCKS = ENV.USE_MOCK_SERVICES;
 
 /** Límites de `ConsultaDisponibilidad` / `ItemRequerido` (MS3). */
 export const AVAILABILITY_MAX_ITEMS = 100;

@@ -63,7 +63,7 @@ it.each([401, 403, 503])('HTTP %s de órdenes muestra error recuperable, sin dec
   await open();
   expect(screen.getByTestId('vehicle-detail-orders-error')).toBeTruthy();
   expect(screen.queryByTestId('vehicle-detail-orders-empty')).toBeNull();
-  await fireEvent.press(screen.getByRole('button', { name: 'Reintentar' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Reintentar órdenes' }));
   await waitFor(() => expect(screen.getByTestId('vehicle-order-31')).toBeTruthy());
   expect(orders.getOrders).toHaveBeenCalledTimes(2);
 });

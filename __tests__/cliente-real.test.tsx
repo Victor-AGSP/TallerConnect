@@ -2,6 +2,7 @@ import { fireEvent, renderWithProviders, screen } from '../test-utils';
 import ClienteScreen from '@/app/(cliente)/cliente';
 import { BudgetDetailScreen } from '@/components/budgets/BudgetDetailScreen';
 import { budgetsService } from '@/services/budgets.service';
+import { ordersService } from '@/services/orders.service';
 
 const mockPush = jest.fn();
 const mockParams = jest.fn((): { id?: string } => ({}));
@@ -28,12 +29,29 @@ describe('Consulta del cliente sin demostración', () => {
     expect(mockPush).toHaveBeenCalledWith('/(cliente)/mis-vehiculos');
   });
 
+  // Integración final: sin `id`, la ruta muestra el presupuesto más reciente de las
+  // órdenes propias del cliente (Juan, aff1fc4). Se conserva el requisito de Victor:
+  // nunca se consulta ni se muestra una orden fija o inventada.
   it('no consulta ni selecciona una orden fija si falta su identificador', async () => {
+    const orders = jest.spyOn(ordersService, 'getOrders').mockResolvedValue([]);
     const load = jest.spyOn(budgetsService, 'getBudgetForOrder');
     await renderWithProviders(<BudgetDetailScreen />);
-    expect(screen.getByTestId('order-budget-missing-id')).toBeTruthy();
+    await screen.findByTestId('budget-detail-empty');
+    expect(orders).toHaveBeenCalledTimes(1);
     expect(load).not.toHaveBeenCalled();
     expect(screen.queryByText('OT-00124')).toBeNull();
+  });
+
+  it('sin identificador consulta solo las órdenes devueltas para el cliente', async () => {
+    jest.spyOn(ordersService, 'getOrders').mockResolvedValue([
+      { id: '41', updatedAt: '2026-11-02T10:00:00Z' },
+    ] as never);
+    const load = jest.spyOn(budgetsService, 'getBudgetForOrder').mockResolvedValue(null);
+    await renderWithProviders(<BudgetDetailScreen />);
+    await screen.findByTestId('budget-detail-empty');
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(load).toHaveBeenCalledWith('41');
+    expect(load).not.toHaveBeenCalledWith('OT-00124');
   });
 
   it('consulta el servicio para la orden solicitada y conserva el resultado vacío', async () => {

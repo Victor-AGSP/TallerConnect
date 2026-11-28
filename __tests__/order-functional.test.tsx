@@ -236,14 +236,29 @@ describe('caso de uso: consultar una orden de trabajo', () => {
       if (role === 'administrador') {
         await screen.findByRole('button', { name: 'Ver vehículos registrados' });
       }
-      // El Cliente prepara su perfil de MS2 tras el login (AUD-05, contrato 3.1.0).
-      const loginRequests = role === 'cliente' ? ['post /clientes/perfil'] : [];
-      const dashboardRequests = role === 'administrador' ? 5 : loginRequests.length;
-      expect(adapter.mock.calls.map(([config]) => `${config.method} ${config.url}`)).toEqual(
+      const expectedDashboardCalls =
         role === 'administrador'
-          ? ['get /ordenes', 'get /vehiculos', 'get /ordenes', 'get /presupuestos', 'get /repuestos']
-          : loginRequests,
+          ? [
+              'get /ordenes',
+              'get /vehiculos',
+              'get /ordenes',
+              'get /presupuestos',
+              'get /repuestos',
+            ]
+          : role === 'mecanico'
+            ? ['get /ordenes']
+            // AUD-05: el Cliente prepara su perfil MS2 antes de consultar su panel.
+            : ['post /clientes/perfil', 'get /ordenes', 'get /vehiculos'];
+
+      await waitFor(() =>
+        expect(
+          adapter.mock.calls.map(
+            ([config]) => `${config.method} ${config.url}`
+          )
+        ).toEqual(expectedDashboardCalls),
       );
+
+      const dashboardRequests = expectedDashboardCalls.length;
 
       await openOrder(orderPath);
 
@@ -294,14 +309,20 @@ describe('caso de uso: consultar una orden de trabajo', () => {
 
   it('el cliente recupera la orden reintentando tras agotarse los reintentos automáticos', async () => {
     jest.spyOn(console, 'warn').mockImplementation(() => {});
-    // Perfil Cliente tras el login (AUD-05); luego la petición inicial y los
-    // dos reintentos automáticos de GET (retry.ts).
-    adapter
-      .mockImplementationOnce((config) => ok(config, { cliente_id: 1, usuario_id: 1, telefono: null }))
-      .mockImplementationOnce(timeout)
-      .mockImplementationOnce(timeout)
-      .mockImplementationOnce(timeout)
-      .mockImplementationOnce((config) => ok(config, CONTRACT_ORDER));
+    // Petición inicial y los dos reintentos automáticos de GET (retry.ts).
+    let detailTimeouts = 3;
+    adapter.mockImplementation((config) => {
+      if (config.url === '/ordenes/31') {
+        return detailTimeouts-- > 0
+          ? timeout(config)
+          : ok(config, CONTRACT_ORDER);
+      }
+      // Perfil Cliente tras el login (AUD-05, contrato 3.1.0).
+      if (config.url === '/clientes/perfil') return ok(config, { cliente_id: 1, usuario_id: 1, telefono: null });
+      if (config.url === '/ordenes') return ok(config, [CONTRACT_ORDER]);
+      if (config.url === '/vehiculos') return ok(config, [CONTRACT_VEHICLE]);
+      return fail(config, 404, { detail: `No simulado: ${config.method} ${config.url}` });
+    });
 
     const router = renderRouterWithProviders(routes, {
       initialUrl: '/login',
@@ -327,8 +348,7 @@ describe('caso de uso: consultar una orden de trabajo', () => {
         ),
       ).toBeTruthy(),
     );
-    // 1 perfil Cliente + petición inicial + 2 reintentos automáticos.
-    expect(adapter).toHaveBeenCalledTimes(4);
+    expect(requestsTo('get', '/ordenes/31')).toHaveLength(3);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Reintentar' }));
 
@@ -336,7 +356,7 @@ describe('caso de uso: consultar una orden de trabajo', () => {
       expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
     );
     expect(screen.queryByTestId('order-detail-error')).toBeNull();
-    expect(adapter).toHaveBeenCalledTimes(5);
+    expect(requestsTo('get', '/ordenes/31')).toHaveLength(4);
     expect(useAuthStore.getState().isAuthenticated).toBe(true);
   });
 });
@@ -462,6 +482,8 @@ function backend({
     const key = `${config.method} ${config.url}`;
     if (key === 'post /clientes/perfil') return ok(config, CLIENT_PROFILE);
 
+    if (key === 'get /ordenes') return ok(config, [CONTRACT_ORDER]);
+    if (key === 'get /vehiculos') return ok(config, [CONTRACT_VEHICLE]);
     if (key === 'get /ordenes/31') {
       return ok(config, {
         ...CONTRACT_ORDER,
@@ -1038,9 +1060,16 @@ describe('caso de uso: consultar vehículos, repuestos y proveedores', () => {
       await fireEvent.press(screen.getByRole('button', { name: button }));
       await waitFor(() => expect(screen.getByTestId('vehicle-card-12')).toBeTruthy());
       expect(screen).toHavePathname(path);
-      expect(adapter.mock.calls.map(([config]) => `${config.method} ${config.url}`)).toEqual(
-        role === 'cliente' ? ['post /clientes/perfil', request] : [request],
-      );
+      const expectedCalls =
+        role === 'mecanico'
+          ? ['get /ordenes', request]
+          : ['post /clientes/perfil', 'get /ordenes', 'get /vehiculos', request];
+
+      expect(
+        adapter.mock.calls.map(
+          ([config]) => `${config.method} ${config.url}`
+        )
+      ).toEqual(expectedCalls);
 
       await goBack();
       await waitFor(() => expect(screen).toHavePathname(home));

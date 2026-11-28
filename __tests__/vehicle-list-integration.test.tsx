@@ -300,7 +300,9 @@ describe('listado de vehículos: acceso desde cada panel', () => {
     );
     await waitFor(() => expect(screen).toHavePathname('/vehiculos'));
     expect(mockedService.getVehicles).toHaveBeenCalledTimes(2);
-    expect(ordersService.getOrders).toHaveBeenCalledTimes(1);
+    // Paneles reales: Cliente (1) + Mecánico (1) + Administrador (1). Los avisos
+    // derivados (otra consulta de órdenes en Develop) están simulados en esta prueba.
+    expect(ordersService.getOrders).toHaveBeenCalledTimes(3);
     notices.mockRestore();
   });
 });

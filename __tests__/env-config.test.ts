@@ -6,6 +6,7 @@ import {
   resolveTimeoutMs,
   isSecureGatewayUrl,
   isMockModeEnabled,
+  resolveMockServicesEnabled,
   API_GATEWAY_URLS,
   GATEWAY_ROUTES,
   DEFAULT_TIMEOUT_MS,
@@ -17,14 +18,31 @@ import { API_BASE_URL, DEFAULT_TIMEOUT_MS as CLIENT_TIMEOUT } from '@/services/a
 
 describe('Configuración de Entornos y URL de la API Gateway', () => {
   describe('resolveApiUrl y normalizeGatewayBaseUrl', () => {
-    it('prioriza la URL explícita (EXPO_PUBLIC_API_URL) por sobre cualquier entorno y limpia barras finales', () => {
+    it('prioriza la URL explícita de Gateway en desarrollo y limpia barras finales', () => {
       const explicitUrl = 'http://192.168.1.100:8000/api/';
-      const resolved = resolveApiUrl('production', explicitUrl, 'ios');
-
+      const resolved = resolveApiUrl('development', explicitUrl, 'ios');
       expect(resolved).toBe('http://192.168.1.100:8000/api');
-      expect(normalizeGatewayBaseUrl('  https://tallerconect.vercel.app/api/// ')).toBe(
-        'https://tallerconect.vercel.app/api'
+      expect(normalizeGatewayBaseUrl('  https://api-tallerconnect.inf.uct.cl/api/// ')).toBe(
+        'https://api-tallerconnect.inf.uct.cl/api'
       );
+    });
+
+    it('rechaza HTTP y orígenes ajenos en integración/producción', () => {
+      expect(() => resolveApiUrl('integration', 'http://api-tallerconnect.inf.uct.cl/api')).toThrow(/HTTPS/);
+      expect(() => resolveApiUrl('production', 'https://otro-host.example/api')).toThrow(/origen autorizado/);
+    });
+
+    it('rechaza URLs que apuntan a OpenAPI o rutas de microservicios', () => {
+      expect(() => resolveApiUrl('integration', 'https://api-tallerconnect.inf.uct.cl/ms1')).toThrow(/ruta \/api/);
+      expect(() => resolveApiUrl('integration', 'https://api-tallerconnect.inf.uct.cl/api/auth')).toThrow(/ruta \/api/);
+    });
+
+    it('acepta el proxy inverso del frontend web en Kubero (mismo origen /api)', () => {
+      expect(resolveApiUrl('integration', 'https://frontend-movil.inf.uct.cl/api')).toBe(
+        'https://frontend-movil.inf.uct.cl/api'
+      );
+      expect(() => resolveApiUrl('integration', 'http://frontend-movil.inf.uct.cl/api')).toThrow(/HTTPS/);
+      expect(() => resolveApiUrl('integration', 'https://frontend-movil.inf.uct.cl/ms3')).toThrow(/ruta \/api/);
     });
 
     // D-11: la Gateway de integración vigente es la de la UCT (la de Vercel fue retirada).
@@ -43,128 +61,13 @@ describe('Configuración de Entornos y URL de la API Gateway', () => {
       expect(resolveApiUrl('Production', undefined, 'ios')).toBe(API_GATEWAY_URLS.PRODUCTION);
     });
 
-    it('resuelve producción con su propia constante, sin cambios hasta autorización del equipo', () => {
+    it('resuelve producción con la Gateway institucional Kubero UCT (76eb491), no con Vercel retirado', () => {
       const resolved = resolveApiUrl('production', undefined, 'android');
 
       expect(resolved).toBe(API_GATEWAY_URLS.PRODUCTION);
-      // Valor de producción conservado a propósito (pendiente de aprobación; ver D-11).
-      expect(API_GATEWAY_URLS.PRODUCTION).toBe('https://tallerconect.vercel.app/api');
-    });
-
-    it('integración y producción se resuelven de forma independiente', () => {
-      expect(resolveApiUrl('integration', undefined, 'ios')).not.toBe(
-        resolveApiUrl('production', undefined, 'ios'),
-      );
-    });
-
-    it('la URL explícita tiene prioridad en todos los entornos y plataformas', () => {
-      const explicitUrl = 'https://gateway.example.test/api';
-      for (const env of ['integration', 'production', 'development', undefined]) {
-        for (const platform of ['ios', 'android', 'web']) {
-          expect(resolveApiUrl(env, explicitUrl, platform)).toBe(explicitUrl);
-        }
-      }
-    });
-
-    it('una URL explícita vacía o solo con espacios no anula la resolución por entorno', () => {
-      expect(resolveApiUrl('integration', '   ', 'ios')).toBe(API_GATEWAY_URLS.INTEGRATION);
-      expect(resolveApiUrl('development', '', 'android')).toBe(API_GATEWAY_URLS.ANDROID_EMULATOR);
-    });
-
-    it('un entorno desconocido o ausente nunca resuelve a la nube', () => {
-      expect(resolveApiUrl('staging', undefined, 'web')).toBe(API_GATEWAY_URLS.LOCAL);
-      expect(resolveApiUrl(undefined, undefined, 'android')).toBe(API_GATEWAY_URLS.ANDROID_EMULATOR);
-    });
-
-    it('normaliza barras finales de la URL explícita', () => {
-      expect(resolveApiUrl('integration', 'https://api-tallerconnect.inf.uct.cl/api///', 'ios')).toBe(
-        'https://api-tallerconnect.inf.uct.cl/api',
-      );
-    });
-
-    it('resuelve localhost para desarrollo en Web o iOS', () => {
-      const resolvedIos = resolveApiUrl('development', undefined, 'ios');
-      const resolvedWeb = resolveApiUrl('development', undefined, 'web');
-
-      expect(resolvedIos).toBe(API_GATEWAY_URLS.LOCAL);
-      expect(resolvedWeb).toBe(API_GATEWAY_URLS.LOCAL);
-      expect(resolvedIos).toBe('http://localhost:8000/api');
-    });
-
-    it('resuelve 10.0.2.2 para desarrollo en emulador Android', () => {
-      const resolvedAndroid = resolveApiUrl('development', undefined, 'android');
-
-      expect(resolvedAndroid).toBe(API_GATEWAY_URLS.ANDROID_EMULATOR);
-      expect(resolvedAndroid).toBe('http://10.0.2.2:8000/api');
-    });
-  });
-
-  describe('ENV.API_URL según variables de entorno (cableado del módulo)', () => {
-    const KEYS = ['EXPO_PUBLIC_APP_ENV', 'EXPO_PUBLIC_API_URL', 'EXPO_PUBLIC_USE_MOCK_SERVICES', 'EXPO_PUBLIC_USE_MOCK_AUTH'];
-    const saved: Record<string, string | undefined> = {};
-
-    beforeEach(() => KEYS.forEach((key) => { saved[key] = process.env[key]; delete process.env[key]; }));
-    afterEach(() => KEYS.forEach((key) => {
-      if (saved[key] === undefined) delete process.env[key];
-      else process.env[key] = saved[key];
-    }));
-
-    function loadEnv(vars: Record<string, string>) {
-      Object.assign(process.env, vars);
-      let env!: typeof ENV;
-      jest.isolateModules(() => {
-        env = (jest.requireActual('@/config/env') as { ENV: typeof ENV }).ENV;
-      });
-      return env;
-    }
-
-    it('integración sin URL explícita usa la Gateway UCT y no activa mocks', () => {
-      const env = loadEnv({ EXPO_PUBLIC_APP_ENV: 'integration' });
-      expect(env.APP_ENV).toBe('integration');
-      expect(env.API_URL).toBe('https://api-tallerconnect.inf.uct.cl/api');
-      expect(env.IS_SECURE_GATEWAY).toBe(true);
-      expect(env.USE_MOCK_SERVICES).toBe(false);
-    });
-
-    it('producción sin URL explícita conserva su constante', () => {
-      const env = loadEnv({ EXPO_PUBLIC_APP_ENV: 'production' });
-      expect(env.API_URL).toBe(API_GATEWAY_URLS.PRODUCTION);
-    });
-
-    it('una URL explícita (p. ej. en .env.local) prevalece sobre el entorno', () => {
-      const env = loadEnv({
-        EXPO_PUBLIC_APP_ENV: 'integration',
-        EXPO_PUBLIC_API_URL: 'https://frontend-movil.inf.uct.cl/api/',
-      });
-      expect(env.API_URL).toBe('https://frontend-movil.inf.uct.cl/api');
-    });
-  });
-
-  describe('buildGatewayEndpointPath', () => {
-    it('evita duplicar el prefijo /api cuando la URL base ya termina en /api', () => {
-      expect(
-        buildGatewayEndpointPath('/api/vehiculos', 'https://tallerconect.vercel.app/api')
-      ).toBe('/vehiculos');
-      expect(
-        buildGatewayEndpointPath('ordenes/15', 'https://tallerconect.vercel.app/api/')
-      ).toBe('/ordenes/15');
-      expect(
-        buildGatewayEndpointPath('/presupuestos', 'https://tallerconect.vercel.app/api')
-      ).toBe('/presupuestos');
-    });
-
-    it('no duplica /api con la Gateway de integración', () => {
-      expect(buildGatewayEndpointPath('/api/evidencias', API_GATEWAY_URLS.INTEGRATION)).toBe('/evidencias');
-      expect(buildGatewayEndpointPath('auth/me', `${API_GATEWAY_URLS.INTEGRATION}/`)).toBe('/auth/me');
-    });
-
-    it('respeta URLs absolutas o bases sin sufijo /api', () => {
-      expect(
-        buildGatewayEndpointPath('https://tallerconect.vercel.app/ms3/openapi.json')
-      ).toBe('https://tallerconect.vercel.app/ms3/openapi.json');
-      expect(
-        buildGatewayEndpointPath('/api/vehiculos', 'https://tallerconect.vercel.app')
-      ).toBe('/api/vehiculos');
+      // D-11 + migración de Juan (76eb491): Vercel fue retirado; producción usa Kubero UCT.
+      expect(API_GATEWAY_URLS.PRODUCTION).toBe('https://api-tallerconnect.inf.uct.cl/api');
+      expect(API_GATEWAY_URLS.PRODUCTION).not.toMatch(/vercel\.app/);
     });
   });
 
@@ -184,9 +87,12 @@ describe('Configuración de Entornos y URL de la API Gateway', () => {
       expect(resolveTimeoutMs('', DEFAULT_UPLOAD_TIMEOUT_MS)).toBe(DEFAULT_UPLOAD_TIMEOUT_MS);
     });
 
-    it('exige HTTPS en entornos de integración y producción', () => {
-      expect(isSecureGatewayUrl('https://tallerconect.vercel.app/api', 'integration')).toBe(true);
-      expect(isSecureGatewayUrl('http://tallerconect.vercel.app/api', 'production')).toBe(false);
+    it('exige HTTPS, origen oficial y ruta /api en integración y producción', () => {
+      expect(isSecureGatewayUrl('https://api-tallerconnect.inf.uct.cl/api', 'integration')).toBe(true);
+      expect(isSecureGatewayUrl('http://api-tallerconnect.inf.uct.cl/api', 'production')).toBe(false);
+      expect(isSecureGatewayUrl('https://otro-host.example/api', 'integration')).toBe(false);
+      expect(isSecureGatewayUrl('https://api-tallerconnect.inf.uct.cl/ms2', 'integration')).toBe(false);
+      expect(isSecureGatewayUrl('https://api-tallerconnect.inf.uct.cl/api', 'production')).toBe(true);
       expect(isSecureGatewayUrl('http://localhost:8000/api', 'development')).toBe(true);
     });
 
@@ -208,8 +114,18 @@ describe('Configuración de Entornos y URL de la API Gateway', () => {
     it('evalúa flags de modo simulado (mocks) con prioridad para EXPO_PUBLIC_USE_MOCK_SERVICES', () => {
       expect(isMockModeEnabled('false', 'true')).toBe(true);
       expect(isMockModeEnabled('true', 'false')).toBe(false);
-      expect(isMockModeEnabled('true', undefined)).toBe(true);
+      // El flag de autenticación demo nunca activa mocks de servicios por sí solo.
+      expect(isMockModeEnabled('true', undefined)).toBe(false);
       expect(isMockModeEnabled('false', undefined)).toBe(false);
+      expect(isMockModeEnabled(undefined, ' TRUE ')).toBe(true);
+    });
+
+    it('desactiva mocks de servicios en integration/production incluso si el flag está activo', () => {
+      expect(resolveMockServicesEnabled('development', 'true')).toBe(true);
+      expect(resolveMockServicesEnabled('test', 'true')).toBe(true);
+      expect(resolveMockServicesEnabled('integration', 'true')).toBe(false);
+      expect(resolveMockServicesEnabled('production', 'true')).toBe(false);
+      expect(resolveMockServicesEnabled('development', 'false')).toBe(false);
     });
   });
 

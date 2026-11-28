@@ -41,15 +41,18 @@ it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('mappers de inventario rechazan ID
   expect(() => mapSupplierResponse({ proveedor_id: id, nombre: 'QA', contacto: 'QA', cantidad_repuestos: 0 })).toThrow();
 });
 it.each(['veh-001', '1e3', '01', ' 1 ', Number.MAX_SAFE_INTEGER + 1, -1, 0])('el mapper de vehículos rechaza %p', (id) => {
-  expect(() => mapVehicleResponse({ id, license_plate: 'QA12', brand: 'QA', model: 'QA', ownerId: '1' })).toThrow();
+  expect(() => mapVehicleResponse({ id, license_plate: 'QA12', brand: 'QA', model: 'QA', year: null, mileage: null, ownerId: 1 } as never)).toThrow();
 });
 it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
   expect(() => mapUserResponse({ id, email: 'qa@example.invalid', full_name: 'QA', roles: ['cliente'], is_active: true })).toThrow();
   expect(() => mapOrderResponse({ ...order, orden_id: id })).toThrow();
 });
-it('conserva aliases de campos con IDs decimales exactos, sin extraer prefijos', () => {
-  expect(mapVehicleResponse({ id: '12', license_plate: 'QA12', brand: 'QA', model: 'QA', ownerId: '4' })).toMatchObject({ id: '12', ownerId: '4' });
+// Integración final: el formato anterior exige IDs numéricos y año/kilometraje
+// presentes (Leo e33c215, contrato MS2); un ID en texto ya no se acepta.
+it('conserva aliases de campos con IDs enteros exactos, sin extraer prefijos', () => {
+  expect(mapVehicleResponse({ id: 12, license_plate: 'QA12', brand: 'QA', model: 'QA', year: null, mileage: null, ownerId: 4 })).toMatchObject({ id: '12', ownerId: '4' });
+  expect(() => mapVehicleResponse({ id: '12', license_plate: 'QA12', brand: 'QA', model: 'QA', year: null, mileage: null, ownerId: 4 } as never)).toThrow();
   expect(mapSparePartResponse({ ...part, repuesto_id: Number.MAX_SAFE_INTEGER }).id).toBe(String(Number.MAX_SAFE_INTEGER));
 });
 it('el resumen no asocia un presupuesto prefijado a una orden numérica distinta', () => {
@@ -65,6 +68,6 @@ it('presupuesto y proveedor validan también sus límites de lectura', async () 
   expect(() => mapProviderResponse({ proveedor_id: Number.MAX_SAFE_INTEGER + 1, nombre: 'QA', contacto: 'QA', cantidad_repuestos: 0 })).toThrow();
 });
 it('rechaza aliases de ID contradictorios en la misma respuesta', () => {
-  expect(() => mapVehicleResponse({ ...vehicle, id: '999' })).toThrow();
-  expect(() => mapVehicleResponse({ ...vehicle, ownerId: '999' })).toThrow();
+  expect(() => mapVehicleResponse({ ...vehicle, id: 999 })).toThrow();
+  expect(() => mapVehicleResponse({ ...vehicle, ownerId: 999 })).toThrow();
 });

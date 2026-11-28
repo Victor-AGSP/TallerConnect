@@ -6,7 +6,7 @@ import { clientProfileService } from '@/services/client-profile.service';
 import { authResponseSchema } from '@/schemas/auth.schema';
 import { storage, STORAGE_KEYS, StorageError } from '@/utils/storage';
 import { advanceSession } from '@/services/api/session-identity';
-import { isMockModeEnabled } from '@/config/env';
+import { resolveAppEnvironment, resolveMockServicesEnabled } from '@/config/env';
 
 export const AUTH_SESSION_STORAGE_KEY = 'tallerconnect.auth.session';
 
@@ -20,7 +20,7 @@ const emptySession = {
   profileError: null,
 } as const;
 
-type SessionIssue = { kind: 'restore' | 'logout'; message: string };
+type SessionIssue = { kind: 'restore' | 'logout' | 'expired'; message: string };
 
 export interface AuthState {
   user: User | null;
@@ -37,6 +37,7 @@ export interface AuthState {
   login: (credentials: LoginCredentials) => Promise<void>;
   setAuth: (user: User, token: string, refreshToken?: string) => Promise<void>;
   logout: () => Promise<void>;
+  expireSession: () => Promise<void>;
   hydrateSession: () => Promise<void>;
   restoreSession: () => Promise<void>;
   setLoading: (loading: boolean) => void;
@@ -69,7 +70,7 @@ export const useAuthStore = create<AuthState>((set, get) => {
   function ensureClientProfile(): Promise<void> {
     const state = get();
     if (!state.isAuthenticated) return Promise.reject(new Error('Inicia sesión para preparar tu perfil.'));
-    if (state.role !== 'cliente' || isMockModeEnabled() || state.profileStatus === 'ready') return Promise.resolve();
+    if (state.role !== 'cliente' || resolveMockServicesEnabled(resolveAppEnvironment()) || state.profileStatus === 'ready') return Promise.resolve();
     if (profileFlight?.revision === revision) return profileFlight.promise;
     const operation = revision;
     const userId = state.user?.id;
@@ -237,6 +238,28 @@ export const useAuthStore = create<AuthState>((set, get) => {
         if (operation === revision) set({ sessionIssue: {
           kind: 'logout',
           message: 'La sesión se cerró en memoria, pero no se pudieron borrar todos los datos guardados. Reintenta la limpieza antes de cerrar la app.',
+        } });
+      }
+    },
+    expireSession: async () => {
+      // Igual que logout: invalida las respuestas en vuelo de la sesión expirada.
+      advanceSession();
+      const operation = ++revision;
+      set({
+        ...emptySession,
+        isLoading: false,
+        isHydrated: true,
+        sessionIssue: {
+          kind: 'expired',
+          message: 'Tu sesión expiró o dejó de ser válida. Inicia sesión nuevamente para continuar.',
+        },
+      });
+      try {
+        await mutateStorage(clearPersistedSession);
+      } catch {
+        if (operation === revision) set({ sessionIssue: {
+          kind: 'logout',
+          message: 'Tu sesión expiró y se cerró en memoria, pero no se pudieron borrar todos los datos guardados. Reintenta la limpieza antes de volver a iniciar sesión.',
         } });
       }
     },

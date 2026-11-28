@@ -36,8 +36,10 @@ function sessionForRole(role: UserRole) {
     isAuthenticated: true,
     isLoading: false,
     isHydrated: true,
-    // Evita que el layout raíz rehidrate desde el almacenamiento vacío.
+    // Evita que el layout raíz rehidrate desde el almacenamiento vacío. Desde
+    // 0d375de (Javier) el arranque usa restoreSession (valida con /auth/me).
     hydrateSession: async () => {},
+    restoreSession: async () => {},
   };
 }
 

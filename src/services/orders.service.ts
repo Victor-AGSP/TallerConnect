@@ -1,4 +1,4 @@
-import { isMockModeEnabled } from '@/config/env';
+import { ENV } from '@/config/env';
 import { apiClient } from '@/services/api/client';
 import { requireContractId } from '@/services/api/ids';
 import { assertServerPageParams, getAllMs2Pages, readArrayPage, type ArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
@@ -31,7 +31,7 @@ const invalidPage: InvalidPageFactory = (message) => new InvalidOrderResponseErr
 
 export { ServiceError, normalizeOrderServiceError };
 
-const USE_MOCKS = isMockModeEnabled();
+const USE_MOCKS = ENV.USE_MOCK_SERVICES;
 
 export type UpdateOrderStatusOptions = Pick<UpdateOrderStatusRequestDto, 'observacion'>;
 export type UpdateOrderStatusArgument = UpdateOrderStatusOptions | string | null;

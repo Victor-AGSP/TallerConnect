@@ -23,8 +23,8 @@ describe('Consultas del mecánico sin demostración', () => {
     expect(screen.queryByText(/demostración/)).toBeNull();
     for (const [label, path] of [
       ['Ver vehículos asignados', '/(mecanico)/vehiculos-asignados'],
-      ['Ver órdenes asignadas', '/(mecanico)/ordenes'],
-      ['Inventario', '/(mecanico)/inventario'],
+      ['Ver mis órdenes asignadas', '/(mecanico)/ordenes'],
+      ['Ver repuestos y proveedores', '/(mecanico)/inventario'],
     ]) {
       await fireEvent.press(screen.getByRole('button', { name: label }));
       expect(mockPush).toHaveBeenLastCalledWith(path);

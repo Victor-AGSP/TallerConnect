@@ -1,4 +1,4 @@
-import { isMockModeEnabled } from '@/config/env';
+import { ENV } from '@/config/env';
 import { apiClient } from '@/services/api/client';
 import { requireContractId } from '@/services/api/ids';
 import { HTTP_STATUS } from '@/services/api/types';
@@ -36,7 +36,7 @@ import { INVALID_BUDGET_RESPONSE, mapBudgetDetailResponse as mapLegacyBudgetDeta
 
 export { ServiceError, normalizeBudgetServiceError };
 
-const USE_MOCKS = isMockModeEnabled();
+const USE_MOCKS = ENV.USE_MOCK_SERVICES;
 
 /**
  * Construye el objeto de query params oficiales de MS3 para `GET /presupuestos`.

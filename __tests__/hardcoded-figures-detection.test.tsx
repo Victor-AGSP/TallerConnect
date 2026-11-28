@@ -140,7 +140,13 @@ describe('Detección estática en pantallas y componentes', () => {
       })
       .map((file) => path.relative(ROOT, file));
     expect(gatedWithFigures).toEqual(
-      expect.arrayContaining(['src/app/(cliente)/cliente.tsx', 'src/app/(mecanico)/mecanico.tsx']),
+      // Integración final: los paneles demo se extrajeron de cliente.tsx/mecanico.tsx a
+      // componentes propios (los paneles reales provienen de Develop, Juan 8996b85).
+      expect.arrayContaining([
+        'src/components/demo/DemoClienteScreen.tsx',
+        'src/components/demo/DemoMecanicoScreen.tsx',
+        'src/components/budgets/DemoBudgetDetailScreen.tsx',
+      ]),
     );
   });
 
