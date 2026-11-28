@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 
 import type { PagedList } from '@/models/parts.model';
+import { LIST_MAX_ITEMS } from '@/services/api/pagination';
 
 export interface LoadMoreResult<T> {
   /** Primera página seguida de las páginas posteriores, sin duplicados. */
@@ -68,7 +69,7 @@ export function useLoadMore<T extends { id: string }>(
     Boolean(firstPage && loadPage) && !pages.exhausted && (firstPage?.items.length ?? 0) + pages.received < total;
 
   const loadMore = useCallback(async () => {
-    if (!loadPage || !firstPage || inFlightFor.current === firstPage) return;
+    if (!loadPage || !firstPage || !hasMore || inFlightFor.current === firstPage) return;
     const source = firstPage;
     inFlightFor.current = source;
 
@@ -85,6 +86,10 @@ export function useLoadMore<T extends { id: string }>(
       if (!page.items.length && page.total > source.items.length + pages.received) throw new Error('Página incompleta. Actualiza el listado.');
       const knownIds = new Set(known.map((item) => item.id));
       const fresh = page.items.filter((item) => !knownIds.has(item.id));
+      if ((page.items.length > 0 && fresh.length === 0) || source.items.length + pages.received + page.items.length > LIST_MAX_ITEMS) {
+        update((current) => ({ ...current, exhausted: true }));
+        throw new Error(fresh.length === 0 ? 'El servidor repitió una página sin avance. Actualiza el listado.' : 'Se alcanzó el límite operacional. La carga está incompleta.');
+      }
 
       update((current) => ({
         ...current,
@@ -105,7 +110,7 @@ export function useLoadMore<T extends { id: string }>(
     } finally {
       if (inFlightFor.current === source) inFlightFor.current = null;
     }
-  }, [fallbackErrorMessage, firstPage, loadPage, pages]);
+  }, [fallbackErrorMessage, firstPage, hasMore, loadPage, pages]);
 
   return {
     items,
