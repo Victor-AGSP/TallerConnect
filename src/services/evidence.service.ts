@@ -41,6 +41,7 @@ import {
   pickMediaFromLibrary,
   type MediaPickerOptions,
 } from '@/utils/media-picker';
+import { evidenceResponseDtoSchema } from '@/schemas/evidence-dto.schema';
 
 export { ServiceError, normalizeEvidenceServiceError };
 
@@ -707,7 +708,9 @@ export interface LegacyEvidenceDownloadUrl {
   expiresAt: number;
 }
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** Mismo criterio que `evidencia_id` en `evidenceResponseDtoSchema` (UUID según `z.uuid()`). */
+const isValidEvidenceId = (id: string): boolean =>
+  evidenceResponseDtoSchema.shape.evidencia_id.safeParse(id).success;
 
 /** Margen ante relojes desfasados entre el dispositivo y el servidor. */
 const CLOCK_SKEW_MS = 5 * 60_000;
@@ -814,7 +817,7 @@ class LegacyEvidenceService {
    * Ruta Gateway: GET /api/evidencias/{evidencia_id}/descarga
    */
   async getDownloadUrl(evidenceId: string): Promise<LegacyEvidenceDownloadUrl> {
-    if (!UUID_PATTERN.test(evidenceId)) {
+    if (!isValidEvidenceId(evidenceId)) {
       throw new EvidenceServiceError(
         'El identificador de la evidencia no es válido.',
         'EVIDENCE_INVALID_ID',
