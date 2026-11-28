@@ -1,0 +1,1573 @@
+{
+  "jest-completo": {
+    "numTotalTestSuites": 147,
+    "numPassedTestSuites": 147,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 2126,
+    "numPassedTests": 2126,
+    "numFailedTests": 0,
+    "success": true,
+    "suites": [
+      {
+        "name": "order-functional.test.tsx",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "evidence-functional.test.tsx",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "order-flow-regression.test.tsx",
+        "status": "passed",
+        "cases": 32
+      },
+      {
+        "name": "evidence-role-visibility.test.tsx",
+        "status": "passed",
+        "cases": 28
+      },
+      {
+        "name": "parts-views-integration.test.tsx",
+        "status": "passed",
+        "cases": 29
+      },
+      {
+        "name": "evidence-mechanic-updates.test.tsx",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "evidence-upload-states.test.tsx",
+        "status": "passed",
+        "cases": 24
+      },
+      {
+        "name": "budget-views-integration.test.tsx",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "interceptors.test.ts",
+        "status": "passed",
+        "cases": 20
+      },
+      {
+        "name": "budget-service.test.ts",
+        "status": "passed",
+        "cases": 47
+      },
+      {
+        "name": "evidence-capture.test.tsx",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "evidence-permissions.test.tsx",
+        "status": "passed",
+        "cases": 20
+      },
+      {
+        "name": "evidence.service.test.ts",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "budget-parts-management.test.tsx",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "inventory-management.test.tsx",
+        "status": "passed",
+        "cases": 20
+      },
+      {
+        "name": "views-accessibility.test.tsx",
+        "status": "passed",
+        "cases": 18
+      },
+      {
+        "name": "order-view-states.test.tsx",
+        "status": "passed",
+        "cases": 27
+      },
+      {
+        "name": "vehicles.service.test.ts",
+        "status": "passed",
+        "cases": 18
+      },
+      {
+        "name": "budgets.service.test.ts",
+        "status": "passed",
+        "cases": 11
+      },
+      {
+        "name": "parts-service.test.ts",
+        "status": "passed",
+        "cases": 40
+      },
+      {
+        "name": "ms3-gateway-response.test.ts",
+        "status": "passed",
+        "cases": 14
+      },
+      {
+        "name": "evidence-file-validation.test.ts",
+        "status": "passed",
+        "cases": 42
+      },
+      {
+        "name": "services-response-scenarios.test.ts",
+        "status": "passed",
+        "cases": 30
+      },
+      {
+        "name": "notifications.service.test.ts",
+        "status": "passed",
+        "cases": 13
+      },
+      {
+        "name": "orders.service.test.ts",
+        "status": "passed",
+        "cases": 13
+      },
+      {
+        "name": "views-services-integration.test.tsx",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "order-role-access.test.tsx",
+        "status": "passed",
+        "cases": 18
+      },
+      {
+        "name": "order-lifecycle-panel.test.tsx",
+        "status": "passed",
+        "cases": 19
+      },
+      {
+        "name": "cliente-navigation-flow.test.tsx",
+        "status": "passed",
+        "cases": 12
+      },
+      {
+        "name": "hardcoded-figures-detection.test.tsx",
+        "status": "passed",
+        "cases": 12
+      },
+      {
+        "name": "vehicle-list-integration.test.tsx",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "notice-schema.test.ts",
+        "status": "passed",
+        "cases": 75
+      },
+      {
+        "name": "manual-refresh-retry.test.tsx",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "verification-phase36.test.ts",
+        "status": "passed",
+        "cases": 25
+      },
+      {
+        "name": "retry-policy.test.ts",
+        "status": "passed",
+        "cases": 14
+      },
+      {
+        "name": "retry-policy.test.ts",
+        "status": "passed",
+        "cases": 14
+      },
+      {
+        "name": "sprint3-semana1-juan.test.tsx",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "client-notifications-route-phase37.test.tsx",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "common-components.test.tsx",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "budget-flow-integration.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "services-session-navigation.test.tsx",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "retry-ids-phase35.test.ts",
+        "status": "passed",
+        "cases": 41
+      },
+      {
+        "name": "evidence-service.test.ts",
+        "status": "passed",
+        "cases": 19
+      },
+      {
+        "name": "services-mock-adapter-integration.test.ts",
+        "status": "passed",
+        "cases": 3
+      },
+      {
+        "name": "env-config.test.ts",
+        "status": "passed",
+        "cases": 19
+      },
+      {
+        "name": "budget-schema.test.ts",
+        "status": "passed",
+        "cases": 73
+      },
+      {
+        "name": "auth-session.test.tsx",
+        "status": "passed",
+        "cases": 11
+      },
+      {
+        "name": "sprint3-semana2-juan.test.tsx",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "env-config.test.ts",
+        "status": "passed",
+        "cases": 18
+      },
+      {
+        "name": "order-lifecycle-service.test.ts",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "route-composition-phase35.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "list-error-empty-regression.test.tsx",
+        "status": "passed",
+        "cases": 51
+      },
+      {
+        "name": "order-detail-integration.test.tsx",
+        "status": "passed",
+        "cases": 12
+      },
+      {
+        "name": "order-contract-compatibility.test.tsx",
+        "status": "passed",
+        "cases": 28
+      },
+      {
+        "name": "budget-mapper.test.ts",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "diagnostic-logging.test.tsx",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "services-contract-coverage.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "providers.service.test.ts",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "connectivity-store.test.ts",
+        "status": "passed",
+        "cases": 11
+      },
+      {
+        "name": "http-500-client-states.test.tsx",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "use-data-query.test.ts",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "vehicle-form.test.tsx",
+        "status": "passed",
+        "cases": 13
+      },
+      {
+        "name": "notifications-phase35.test.ts",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "evidence-request-serialization.test.ts",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "parts.service.test.ts",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "auth-full-flow.test.tsx",
+        "status": "passed",
+        "cases": 9
+      },
+      {
+        "name": "forms-contract-phase35.test.tsx",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "sprint3-semana3-juan.test.tsx",
+        "status": "passed",
+        "cases": 3
+      },
+      {
+        "name": "role-access-restrictions.test.tsx",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "admin-services-integration.test.tsx",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "order-pagination-phase35.test.ts",
+        "status": "passed",
+        "cases": 21
+      },
+      {
+        "name": "use-offset-list.test.ts",
+        "status": "passed",
+        "cases": 7
+      },
+      {
+        "name": "evidence-ms4-revalidation.test.tsx",
+        "status": "passed",
+        "cases": 27
+      },
+      {
+        "name": "part-provider-schema.test.ts",
+        "status": "passed",
+        "cases": 43
+      },
+      {
+        "name": "legacy-ids-phase37.test.ts",
+        "status": "passed",
+        "cases": 27
+      },
+      {
+        "name": "mapper-ids-dates-nulls.test.ts",
+        "status": "passed",
+        "cases": 20
+      },
+      {
+        "name": "authStore.test.ts",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "navigation-deep-links.test.tsx",
+        "status": "passed",
+        "cases": 23
+      },
+      {
+        "name": "part-provider-mapper.test.ts",
+        "status": "passed",
+        "cases": 18
+      },
+      {
+        "name": "microservices-audit.test.ts",
+        "status": "passed",
+        "cases": 7
+      },
+      {
+        "name": "protected-routes.test.tsx",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "auth-phase35.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "order-client-scope.test.tsx",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "http-client.test.ts",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "auth-logout.test.ts",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "gateway-schema-conformity.test.ts",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "admin-notice-validation.test.ts",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "login.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "gateway-missing-fields.test.ts",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "budget-amounts.test.ts",
+        "status": "passed",
+        "cases": 46
+      },
+      {
+        "name": "cliente-portal-figures.test.tsx",
+        "status": "passed",
+        "cases": 7
+      },
+      {
+        "name": "order-schema.test.ts",
+        "status": "passed",
+        "cases": 40
+      },
+      {
+        "name": "budget-edit-actions.test.ts",
+        "status": "passed",
+        "cases": 7
+      },
+      {
+        "name": "auth-contract.test.ts",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "order-date-display.test.tsx",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "inventory-availability.test.ts",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "ms2-pagination.test.ts",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "budget-read-refresh.test.tsx",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "order-request-serialization.test.ts",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "gateway-contract-contrast.test.ts",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "cliente-real.test.tsx",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "budget-recovery-phase36.test.tsx",
+        "status": "passed",
+        "cases": 3
+      },
+      {
+        "name": "pagination-phase36.test.tsx",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "budget-draft.test.ts",
+        "status": "passed",
+        "cases": 13
+      },
+      {
+        "name": "budget-demo-empty.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "budget-phase35.test.ts",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "mecanico-real.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "auth-storage.test.ts",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "empty-state-catalog.test.tsx",
+        "status": "passed",
+        "cases": 7
+      },
+      {
+        "name": "demo-mode-banner.test.tsx",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "auth-schema.test.ts",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "inventory-phase35.test.tsx",
+        "status": "passed",
+        "cases": 2
+      },
+      {
+        "name": "auth-flow.test.tsx",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "auth.service.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "route-registry.test.ts",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "deploy-config.test.ts",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "auth-mapper.test.ts",
+        "status": "passed",
+        "cases": 14
+      },
+      {
+        "name": "auth-service.test.ts",
+        "status": "passed",
+        "cases": 13
+      },
+      {
+        "name": "budget-order-transition.test.tsx",
+        "status": "passed",
+        "cases": 2
+      },
+      {
+        "name": "admin-query-states.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "connectivity-banner.test.tsx",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "vehicle-schema.test.ts",
+        "status": "passed",
+        "cases": 25
+      },
+      {
+        "name": "order-query-isolation.test.tsx",
+        "status": "passed",
+        "cases": 3
+      },
+      {
+        "name": "test-utils.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "notifications-safety-phase36.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "auth-client-profile.test.ts",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "runtime-adapters.test.ts",
+        "status": "passed",
+        "cases": 14
+      },
+      {
+        "name": "role-capabilities.test.tsx",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "plate-normalization.test.ts",
+        "status": "passed",
+        "cases": 14
+      },
+      {
+        "name": "shared-inventory-contract.test.ts",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "sprint3-semana4-juan.test.tsx",
+        "status": "passed",
+        "cases": 3
+      },
+      {
+        "name": "http-trace.test.ts",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "retry-budget-phase36.test.ts",
+        "status": "passed",
+        "cases": 2
+      },
+      {
+        "name": "order-status-equivalence.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "auth-me-gateway-response.test.ts",
+        "status": "passed",
+        "cases": 12
+      },
+      {
+        "name": "client-notifications-entry-phase37.test.tsx",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "hardcoded-threshold.test.ts",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "auth-role.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "vehicle-gateway-response.test.ts",
+        "status": "passed",
+        "cases": 2
+      },
+      {
+        "name": "services-public-exports.test.ts",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "routes.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "ms3-pagination-phase36.test.ts",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "environment.test.tsx",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "back-navigation-unified.test.tsx",
+        "status": "passed",
+        "cases": 54
+      },
+      {
+        "name": "inventory-safe-area.test.tsx",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "mapper-regression.test.ts",
+        "status": "passed",
+        "cases": 38
+      },
+      {
+        "name": "evidence-gateway-response.test.ts",
+        "status": "passed",
+        "cases": 3
+      }
+    ]
+  },
+  "regresion": {
+    "numTotalTestSuites": 92,
+    "numPassedTestSuites": 92,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 1470,
+    "numPassedTests": 1470,
+    "numFailedTests": 0,
+    "success": true,
+    "suites": [
+      {
+        "name": "order-functional.test.tsx",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "evidence-functional.test.tsx",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "order-flow-regression.test.tsx",
+        "status": "passed",
+        "cases": 32
+      },
+      {
+        "name": "evidence-role-visibility.test.tsx",
+        "status": "passed",
+        "cases": 28
+      },
+      {
+        "name": "parts-views-integration.test.tsx",
+        "status": "passed",
+        "cases": 29
+      },
+      {
+        "name": "evidence-mechanic-updates.test.tsx",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "evidence-upload-states.test.tsx",
+        "status": "passed",
+        "cases": 24
+      },
+      {
+        "name": "budget-views-integration.test.tsx",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "budget-service.test.ts",
+        "status": "passed",
+        "cases": 47
+      },
+      {
+        "name": "back-navigation-unified.test.tsx",
+        "status": "passed",
+        "cases": 54
+      },
+      {
+        "name": "evidence-capture.test.tsx",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "evidence-permissions.test.tsx",
+        "status": "passed",
+        "cases": 20
+      },
+      {
+        "name": "budget-parts-management.test.tsx",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "inventory-management.test.tsx",
+        "status": "passed",
+        "cases": 20
+      },
+      {
+        "name": "order-view-states.test.tsx",
+        "status": "passed",
+        "cases": 27
+      },
+      {
+        "name": "parts-service.test.ts",
+        "status": "passed",
+        "cases": 40
+      },
+      {
+        "name": "evidence-file-validation.test.ts",
+        "status": "passed",
+        "cases": 42
+      },
+      {
+        "name": "services-response-scenarios.test.ts",
+        "status": "passed",
+        "cases": 30
+      },
+      {
+        "name": "views-services-integration.test.tsx",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "order-role-access.test.tsx",
+        "status": "passed",
+        "cases": 18
+      },
+      {
+        "name": "order-lifecycle-panel.test.tsx",
+        "status": "passed",
+        "cases": 19
+      },
+      {
+        "name": "cliente-navigation-flow.test.tsx",
+        "status": "passed",
+        "cases": 12
+      },
+      {
+        "name": "hardcoded-figures-detection.test.tsx",
+        "status": "passed",
+        "cases": 12
+      },
+      {
+        "name": "manual-refresh-retry.test.tsx",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "verification-phase36.test.ts",
+        "status": "passed",
+        "cases": 25
+      },
+      {
+        "name": "client-notifications-route-phase37.test.tsx",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "common-components.test.tsx",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "budget-flow-integration.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "retry-ids-phase35.test.ts",
+        "status": "passed",
+        "cases": 41
+      },
+      {
+        "name": "evidence-service.test.ts",
+        "status": "passed",
+        "cases": 19
+      },
+      {
+        "name": "budget-schema.test.ts",
+        "status": "passed",
+        "cases": 73
+      },
+      {
+        "name": "auth-session.test.tsx",
+        "status": "passed",
+        "cases": 11
+      },
+      {
+        "name": "order-lifecycle-service.test.ts",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "route-composition-phase35.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "list-error-empty-regression.test.tsx",
+        "status": "passed",
+        "cases": 51
+      },
+      {
+        "name": "order-detail-integration.test.tsx",
+        "status": "passed",
+        "cases": 12
+      },
+      {
+        "name": "order-contract-compatibility.test.tsx",
+        "status": "passed",
+        "cases": 28
+      },
+      {
+        "name": "budget-mapper.test.ts",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "http-500-client-states.test.tsx",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "use-data-query.test.ts",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "vehicle-form.test.tsx",
+        "status": "passed",
+        "cases": 13
+      },
+      {
+        "name": "notifications-phase35.test.ts",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "evidence-request-serialization.test.ts",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "auth-full-flow.test.tsx",
+        "status": "passed",
+        "cases": 9
+      },
+      {
+        "name": "forms-contract-phase35.test.tsx",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "order-pagination-phase35.test.ts",
+        "status": "passed",
+        "cases": 21
+      },
+      {
+        "name": "use-offset-list.test.ts",
+        "status": "passed",
+        "cases": 7
+      },
+      {
+        "name": "evidence-ms4-revalidation.test.tsx",
+        "status": "passed",
+        "cases": 27
+      },
+      {
+        "name": "legacy-ids-phase37.test.ts",
+        "status": "passed",
+        "cases": 27
+      },
+      {
+        "name": "navigation-deep-links.test.tsx",
+        "status": "passed",
+        "cases": 23
+      },
+      {
+        "name": "protected-routes.test.tsx",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "auth-phase35.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "order-client-scope.test.tsx",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "auth-logout.test.ts",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "budget-amounts.test.ts",
+        "status": "passed",
+        "cases": 46
+      },
+      {
+        "name": "cliente-portal-figures.test.tsx",
+        "status": "passed",
+        "cases": 7
+      },
+      {
+        "name": "order-schema.test.ts",
+        "status": "passed",
+        "cases": 40
+      },
+      {
+        "name": "budget-edit-actions.test.ts",
+        "status": "passed",
+        "cases": 7
+      },
+      {
+        "name": "auth-contract.test.ts",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "order-date-display.test.tsx",
+        "status": "passed",
+        "cases": 15
+      },
+      {
+        "name": "inventory-availability.test.ts",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "ms2-pagination.test.ts",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "budget-read-refresh.test.tsx",
+        "status": "passed",
+        "cases": 8
+      },
+      {
+        "name": "order-request-serialization.test.ts",
+        "status": "passed",
+        "cases": 22
+      },
+      {
+        "name": "budget-recovery-phase36.test.tsx",
+        "status": "passed",
+        "cases": 3
+      },
+      {
+        "name": "pagination-phase36.test.tsx",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "budget-draft.test.ts",
+        "status": "passed",
+        "cases": 13
+      },
+      {
+        "name": "budget-demo-empty.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "budget-phase35.test.ts",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "auth-storage.test.ts",
+        "status": "passed",
+        "cases": 10
+      },
+      {
+        "name": "demo-mode-banner.test.tsx",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "auth-schema.test.ts",
+        "status": "passed",
+        "cases": 16
+      },
+      {
+        "name": "inventory-phase35.test.tsx",
+        "status": "passed",
+        "cases": 2
+      },
+      {
+        "name": "auth-flow.test.tsx",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "route-registry.test.ts",
+        "status": "passed",
+        "cases": 6
+      },
+      {
+        "name": "auth-mapper.test.ts",
+        "status": "passed",
+        "cases": 14
+      },
+      {
+        "name": "auth-service.test.ts",
+        "status": "passed",
+        "cases": 13
+      },
+      {
+        "name": "budget-order-transition.test.tsx",
+        "status": "passed",
+        "cases": 2
+      },
+      {
+        "name": "inventory-safe-area.test.tsx",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "order-query-isolation.test.tsx",
+        "status": "passed",
+        "cases": 3
+      },
+      {
+        "name": "test-utils.test.tsx",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "notifications-safety-phase36.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "auth-client-profile.test.ts",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "role-capabilities.test.tsx",
+        "status": "passed",
+        "cases": 5
+      },
+      {
+        "name": "retry-budget-phase36.test.ts",
+        "status": "passed",
+        "cases": 2
+      },
+      {
+        "name": "order-status-equivalence.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "evidence-gateway-response.test.ts",
+        "status": "passed",
+        "cases": 3
+      },
+      {
+        "name": "auth-me-gateway-response.test.ts",
+        "status": "passed",
+        "cases": 12
+      },
+      {
+        "name": "client-notifications-entry-phase37.test.tsx",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "hardcoded-threshold.test.ts",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "auth-role.test.ts",
+        "status": "passed",
+        "cases": 4
+      },
+      {
+        "name": "ms3-pagination-phase36.test.ts",
+        "status": "passed",
+        "cases": 1
+      }
+    ]
+  },
+  "navegacion": {
+    "numTotalTestSuites": 6,
+    "numPassedTestSuites": 6,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 105,
+    "numPassedTests": 105,
+    "numFailedTests": 0,
+    "success": true,
+    "suites": [
+      {
+        "name": "back-navigation-unified.test.tsx",
+        "status": "passed",
+        "cases": 54
+      },
+      {
+        "name": "navigation-deep-links.test.tsx",
+        "status": "passed",
+        "cases": 23
+      },
+      {
+        "name": "cliente-navigation-flow.test.tsx",
+        "status": "passed",
+        "cases": 12
+      },
+      {
+        "name": "auth-session.test.tsx",
+        "status": "passed",
+        "cases": 11
+      },
+      {
+        "name": "inventory-safe-area.test.tsx",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "auth-phase35.test.ts",
+        "status": "passed",
+        "cases": 4
+      }
+    ]
+  },
+  "focalizadas-iniciales": {
+    "numTotalTestSuites": 4,
+    "numPassedTestSuites": 4,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 96,
+    "numPassedTests": 96,
+    "numFailedTests": 0,
+    "success": true,
+    "suites": [
+      {
+        "name": "inventory-safe-area.test.tsx",
+        "status": "passed",
+        "cases": 1
+      },
+      {
+        "name": "mapper-regression.test.ts",
+        "status": "passed",
+        "cases": 38
+      },
+      {
+        "name": "back-navigation-unified.test.tsx",
+        "status": "passed",
+        "cases": 54
+      },
+      {
+        "name": "evidence-gateway-response.test.ts",
+        "status": "passed",
+        "cases": 3
+      }
+    ]
+  },
+  "source": {
+    "full_jest_and_exports_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01",
+    "frozen_code_sha": "e7ac009058e15083511e140ec7945324f1590164",
+    "runtime_files_changed_since_full_tests": [],
+    "notes": "Ronda completa inicial; después solo cambios de QA/pipeline/orquestación. Últimos controles afectados repetidos. No se suman suites superpuestas.",
+    "initial_sha_marker_limitation": "El primer orquestador estampó el HEAD inicial 6fb43a7 para toda la ronda; CI/exclusiones Docker cambiaron a e0d0253 durante ella. No se atribuye ese marcador al HEAD exacto de cada paso. src/assets/app.json/dependencias y parámetros del export permanecieron iguales; los controles afectados posteriores sí capturan SHA por paso."
+  },
+  "first_round": [
+    {
+      "name": "jest-completo",
+      "command": [
+        "node",
+        "node_modules/jest/bin/jest.js",
+        "--runInBand",
+        "--cacheDirectory=/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/cache/jest",
+        "--json",
+        "--outputFile=/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/jest-completo.json"
+      ],
+      "exit": 0,
+      "seconds": 34.29,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "regresion",
+      "command": [
+        "node",
+        "node_modules/jest/bin/jest.js",
+        "--runInBand",
+        "--cacheDirectory=/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/cache/jest",
+        "--config",
+        "jest.regression.config.cjs",
+        "--json",
+        "--outputFile=/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/regresion.json"
+      ],
+      "exit": 0,
+      "seconds": 40.66,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "navegacion",
+      "command": [
+        "node",
+        "node_modules/jest/bin/jest.js",
+        "--runInBand",
+        "--cacheDirectory=/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/cache/jest",
+        "--runTestsByPath",
+        "__tests__/back-navigation-unified.test.tsx",
+        "__tests__/inventory-safe-area.test.tsx",
+        "__tests__/navigation-deep-links.test.tsx",
+        "__tests__/cliente-navigation-flow.test.tsx",
+        "__tests__/auth-session.test.tsx",
+        "__tests__/auth-phase35.test.ts",
+        "--json",
+        "--outputFile=/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/navegacion.json"
+      ],
+      "exit": 0,
+      "seconds": 5.13,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "exit": 0,
+      "seconds": 3.52,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "eslint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        ".",
+        "--format",
+        "json",
+        "--output-file",
+        "/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/eslint.json"
+      ],
+      "exit": 1,
+      "seconds": 9.49,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "qa-runner-local",
+      "command": [
+        "node",
+        "scripts/tests/qa-runners.mjs"
+      ],
+      "exit": 0,
+      "seconds": 0.09,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "publicacion-local",
+      "command": [
+        "node",
+        "scripts/tests/main-publication.mjs"
+      ],
+      "exit": 0,
+      "seconds": 0.05,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "workflows",
+      "command": [
+        "node",
+        "scripts/check-workflows.mjs"
+      ],
+      "exit": 0,
+      "seconds": 0.06,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "expo-doctor",
+      "command": [
+        "node",
+        "/home/victor/.npm/_npx/c15e4b19a90d9797/node_modules/expo-doctor/bin/expo-doctor.js"
+      ],
+      "exit": 0,
+      "seconds": 2.13,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "export-android",
+      "command": [
+        "node",
+        "node_modules/expo/bin/cli",
+        "export",
+        "--platform",
+        "android",
+        "--output-dir",
+        "/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/export-android"
+      ],
+      "exit": 0,
+      "seconds": 14.54,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "export-web",
+      "command": [
+        "node",
+        "node_modules/expo/bin/cli",
+        "export",
+        "--platform",
+        "web",
+        "--output-dir",
+        "/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/export-web"
+      ],
+      "exit": 0,
+      "seconds": 8.82,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "export-web-fixture",
+      "command": [
+        "node",
+        "node_modules/expo/bin/cli",
+        "export",
+        "--platform",
+        "web",
+        "--output-dir",
+        "/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/export-web-fixture"
+      ],
+      "exit": 0,
+      "seconds": 1.49,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "5599e9d..HEAD"
+      ],
+      "exit": 0,
+      "seconds": 0.0,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "evidencias-fase53",
+      "command": [
+        "sha256sum",
+        "--check",
+        "SHA256SUMS.txt",
+        "--quiet"
+      ],
+      "exit": 0,
+      "seconds": 0.0,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    },
+    {
+      "name": "backend-integridad",
+      "command": [
+        "sha256sum",
+        "--check",
+        "AUDIT_SHA256SUMS.txt",
+        "--quiet"
+      ],
+      "exit": 0,
+      "seconds": 0.13,
+      "source_sha": "6fb43a7330a0d07013dbdc541b7b2eb80d2dce01"
+    }
+  ],
+  "final_affected_checks": [
+    {
+      "name": "eslint-cambios",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "scripts/qa-autenticado.mjs",
+        "scripts/qa-validation.mjs",
+        "scripts/main-publication.mjs",
+        "scripts/check-workflows.mjs",
+        "scripts/qa-navegacion-browser.mjs",
+        "scripts/tests/qa-runners.mjs",
+        "scripts/tests/main-publication.mjs",
+        "__tests__/inventory-safe-area.test.tsx"
+      ],
+      "exit": 0,
+      "seconds": 0.83,
+      "source_sha": "e7ac009058e15083511e140ec7945324f1590164"
+    },
+    {
+      "name": "qa-runner-local",
+      "command": [
+        "node",
+        "scripts/tests/qa-runners.mjs"
+      ],
+      "exit": 0,
+      "seconds": 0.08,
+      "source_sha": "e7ac009058e15083511e140ec7945324f1590164"
+    },
+    {
+      "name": "publicacion-local",
+      "command": [
+        "node",
+        "scripts/tests/main-publication.mjs"
+      ],
+      "exit": 0,
+      "seconds": 0.06,
+      "source_sha": "e7ac009058e15083511e140ec7945324f1590164"
+    },
+    {
+      "name": "workflows",
+      "command": [
+        "node",
+        "scripts/check-workflows.mjs"
+      ],
+      "exit": 0,
+      "seconds": 0.06,
+      "source_sha": "e7ac009058e15083511e140ec7945324f1590164"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "5599e9d..HEAD"
+      ],
+      "exit": 0,
+      "seconds": 0.01,
+      "source_sha": "e7ac009058e15083511e140ec7945324f1590164"
+    }
+  ],
+  "extra_eslint_scan": {
+    "scope": "eslint . adicional, no comando oficial Expo",
+    "errors": 7,
+    "warnings": 80,
+    "retained_at": "/home/victor/Documents/Proyectos/TallerConnect-release-sprint3-validacion/eslint.json",
+    "existing_paths": [
+      "Entrega-S3-TallerConnect/files/src/services/api/retry.ts",
+      "scripts/qa-phase36-browser.mjs",
+      "scripts/qa-phase37-browser.mjs",
+      "scripts/qa-web-login-form.mjs",
+      "scripts/verify-integration-build.mjs"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+Preparar la release final desde main con procedencia verificable de la imagen
+
+Integra la fixture y regresión MS4 pendiente de Leonardo mediante cherry-pick con autoría, corrige falsos positivos del runner QA y capturas prematuras de Firefox, y elimina el doble inset superior reproducido del inventario. El workflow publica exclusivamente el SHA de main aprobado por CI push y revalida main/CI antes de actualizar latest por digest; mantiene GHCR, dominios y versiones de Actions.
+
+Validación: Jest 147/2126, regresión 92/1470, navegación 105, QA local 20, política de publicación 21, Firefox local 20/20, TypeScript, lint oficial sin errores, Doctor 20/20 y exports Android/web. No se repitió QA institucional ni se publicaron imágenes. Docker no pudo arrancarse por permisos del socket; Android físico sigue pendiente. Matriz conservada en 98/112.
+
+GO condicionado al smoke Android, validación del contenedor y retiro operativo de la publicación histórica de deploy/kubero-frontend. Consultar docs/release-sprint3-fase-5-4/00-resumen-candidato.md y 01-operacion-main.md. No presentar los 58 PASS históricos como ejecución del runner corregido.

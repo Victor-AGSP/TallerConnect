@@ -1,0 +1,10 @@
+{
+  "cli": "/usr/bin/docker",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "permission denied while trying to connect to the docker API at unix:///var/run/docker.sock\n",
+  "sudo_attempt": "sudo -n docker info: a password is required (no se solicitaron credenciales)",
+  "image_built": false,
+  "container_started": false,
+  "published": false
+}

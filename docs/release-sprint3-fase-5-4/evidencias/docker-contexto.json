@@ -1,0 +1,1068 @@
+{
+  "method": "Evaluación local de los patrones simples sin negaciones presentes en .dockerignore; no motor Docker.",
+  "files": 265,
+  "bytes": 3161423,
+  "included": [
+    {
+      "path": "package.json",
+      "bytes": 2125
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 2565
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 1017
+    },
+    {
+      "path": ".dockerignore",
+      "bytes": 413
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 886
+    },
+    {
+      "path": "README.md",
+      "bytes": 1858
+    },
+    {
+      "path": "nginx.conf",
+      "bytes": 1010
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 739860
+    },
+    {
+      "path": ".nvmrc",
+      "bytes": 3
+    },
+    {
+      "path": "jest.regression.config.cjs",
+      "bytes": 2510
+    },
+    {
+      "path": "app.json",
+      "bytes": 1835
+    },
+    {
+      "path": "eslint.config.js",
+      "bytes": 236
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1106
+    },
+    {
+      "path": "src/utils/formatters.ts",
+      "bytes": 951
+    },
+    {
+      "path": "src/utils/evidence-file.ts",
+      "bytes": 10168
+    },
+    {
+      "path": "src/utils/index.ts",
+      "bytes": 158
+    },
+    {
+      "path": "src/utils/auth-routing.ts",
+      "bytes": 455
+    },
+    {
+      "path": "src/utils/media-permissions.ts",
+      "bytes": 5715
+    },
+    {
+      "path": "src/utils/storage.ts",
+      "bytes": 1782
+    },
+    {
+      "path": "src/utils/media-picker.ts",
+      "bytes": 4959
+    },
+    {
+      "path": "src/constants/index.ts",
+      "bytes": 108
+    },
+    {
+      "path": "src/constants/permissions.ts",
+      "bytes": 956
+    },
+    {
+      "path": "src/constants/theme.ts",
+      "bytes": 665
+    },
+    {
+      "path": "src/constants/roles.ts",
+      "bytes": 357
+    },
+    {
+      "path": "src/constants/emptyStates.ts",
+      "bytes": 1432
+    },
+    {
+      "path": "src/constants/evidence.ts",
+      "bytes": 2043
+    },
+    {
+      "path": "src/constants/orderStatus.ts",
+      "bytes": 2466
+    },
+    {
+      "path": "src/constants/routes.ts",
+      "bytes": 489
+    },
+    {
+      "path": "src/constants/route-registry.ts",
+      "bytes": 3759
+    },
+    {
+      "path": "src/constants/distributor.ts",
+      "bytes": 218
+    },
+    {
+      "path": "src/components/ui/AppButton.tsx",
+      "bytes": 345
+    },
+    {
+      "path": "src/components/ui/InfoCard.tsx",
+      "bytes": 290
+    },
+    {
+      "path": "src/components/ui/StatusPill.tsx",
+      "bytes": 1327
+    },
+    {
+      "path": "src/components/budgets/budget-draft.ts",
+      "bytes": 4827
+    },
+    {
+      "path": "src/components/budgets/DemoBudgetDetailScreen.tsx",
+      "bytes": 6176
+    },
+    {
+      "path": "src/components/budgets/BudgetDetailScreen.tsx",
+      "bytes": 8503
+    },
+    {
+      "path": "src/components/budgets/BudgetManagementPanel.tsx",
+      "bytes": 23488
+    },
+    {
+      "path": "src/components/budgets/budget-edit-actions.ts",
+      "bytes": 7265
+    },
+    {
+      "path": "src/components/demo/DemoClienteScreen.tsx",
+      "bytes": 19397
+    },
+    {
+      "path": "src/components/demo/DemoMecanicoScreen.tsx",
+      "bytes": 20717
+    },
+    {
+      "path": "src/components/orders/OrderAdminTools.tsx",
+      "bytes": 7938
+    },
+    {
+      "path": "src/components/orders/OrderDetailScreen.tsx",
+      "bytes": 10331
+    },
+    {
+      "path": "src/components/orders/OrderDetailView.tsx",
+      "bytes": 6638
+    },
+    {
+      "path": "src/components/orders/OrderBudgetView.tsx",
+      "bytes": 19784
+    },
+    {
+      "path": "src/components/orders/MechanicUpdatePanel.tsx",
+      "bytes": 15624
+    },
+    {
+      "path": "src/components/orders/OrderLifecyclePanel.tsx",
+      "bytes": 16140
+    },
+    {
+      "path": "src/components/notifications/ClientNotificationsScreen.tsx",
+      "bytes": 7557
+    },
+    {
+      "path": "src/components/layout/AppScreen.tsx",
+      "bytes": 3385
+    },
+    {
+      "path": "src/components/layout/RoleStack.tsx",
+      "bytes": 2020
+    },
+    {
+      "path": "src/components/layout/ClientProfileNotice.tsx",
+      "bytes": 713
+    },
+    {
+      "path": "src/components/layout/BackButton.tsx",
+      "bytes": 2919
+    },
+    {
+      "path": "src/components/vehicles/VehicleListScreen.tsx",
+      "bytes": 7849
+    },
+    {
+      "path": "src/components/vehicles/VehicleDetailScreen.tsx",
+      "bytes": 15231
+    },
+    {
+      "path": "src/components/vehicles/VehicleForm.tsx",
+      "bytes": 7328
+    },
+    {
+      "path": "src/components/vehicles/VehicleListView.tsx",
+      "bytes": 4959
+    },
+    {
+      "path": "src/components/auth/RoleGuard.tsx",
+      "bytes": 1609
+    },
+    {
+      "path": "src/components/auth/ProtectedRoute.tsx",
+      "bytes": 397
+    },
+    {
+      "path": "src/components/inventory/InventoryScreen.tsx",
+      "bytes": 16283
+    },
+    {
+      "path": "src/components/inventory/PartManagement.tsx",
+      "bytes": 30050
+    },
+    {
+      "path": "src/components/evidence/EvidencePhotoPicker.tsx",
+      "bytes": 5335
+    },
+    {
+      "path": "src/components/evidence/OrderEvidenceList.tsx",
+      "bytes": 8731
+    },
+    {
+      "path": "src/components/evidence/EvidenceCapturePanel.tsx",
+      "bytes": 2889
+    },
+    {
+      "path": "src/components/evidence/EvidenceUploadStatus.tsx",
+      "bytes": 3685
+    },
+    {
+      "path": "src/components/common/Loading.tsx",
+      "bytes": 1289
+    },
+    {
+      "path": "src/components/common/DemoModeBanner.tsx",
+      "bytes": 1093
+    },
+    {
+      "path": "src/components/common/Card.tsx",
+      "bytes": 1491
+    },
+    {
+      "path": "src/components/common/index.ts",
+      "bytes": 774
+    },
+    {
+      "path": "src/components/common/ConnectivityBanner.tsx",
+      "bytes": 3756
+    },
+    {
+      "path": "src/components/common/Button.tsx",
+      "bytes": 2539
+    },
+    {
+      "path": "src/components/common/EmptyState.tsx",
+      "bytes": 2099
+    },
+    {
+      "path": "src/components/common/Input.tsx",
+      "bytes": 2828
+    },
+    {
+      "path": "src/components/common/ErrorMessage.tsx",
+      "bytes": 1620
+    },
+    {
+      "path": "src/components/parts/SupplierDetailView.tsx",
+      "bytes": 4008
+    },
+    {
+      "path": "src/components/parts/SparePartListView.tsx",
+      "bytes": 4746
+    },
+    {
+      "path": "src/components/parts/SupplierListView.tsx",
+      "bytes": 5198
+    },
+    {
+      "path": "src/components/parts/SparePartCard.tsx",
+      "bytes": 2287
+    },
+    {
+      "path": "src/dto/order-log.dto.ts",
+      "bytes": 910
+    },
+    {
+      "path": "src/dto/order.dto.ts",
+      "bytes": 2507
+    },
+    {
+      "path": "src/dto/budget.dto.ts",
+      "bytes": 4560
+    },
+    {
+      "path": "src/dto/notification.dto.ts",
+      "bytes": 1706
+    },
+    {
+      "path": "src/dto/notice.dto.ts",
+      "bytes": 2263
+    },
+    {
+      "path": "src/dto/vehicle.dto.ts",
+      "bytes": 1948
+    },
+    {
+      "path": "src/dto/evidence.dto.ts",
+      "bytes": 1569
+    },
+    {
+      "path": "src/dto/provider.dto.ts",
+      "bytes": 1928
+    },
+    {
+      "path": "src/dto/part.dto.ts",
+      "bytes": 2051
+    },
+    {
+      "path": "src/dto/auth.dto.ts",
+      "bytes": 1070
+    },
+    {
+      "path": "src/dto/parts.dto.ts",
+      "bytes": 477
+    },
+    {
+      "path": "src/dto/inventory.dto.ts",
+      "bytes": 1022
+    },
+    {
+      "path": "src/services/evidence.service.ts",
+      "bytes": 28906
+    },
+    {
+      "path": "src/services/operation-outcome.ts",
+      "bytes": 670
+    },
+    {
+      "path": "src/services/parts.service.ts",
+      "bytes": 24729
+    },
+    {
+      "path": "src/services/service-error.ts",
+      "bytes": 14971
+    },
+    {
+      "path": "src/services/client-profile.service.ts",
+      "bytes": 1129
+    },
+    {
+      "path": "src/services/auth.service.ts",
+      "bytes": 5931
+    },
+    {
+      "path": "src/services/admin-dashboard.service.ts",
+      "bytes": 12700
+    },
+    {
+      "path": "src/services/inventory.service.ts",
+      "bytes": 12225
+    },
+    {
+      "path": "src/services/order-log.service.ts",
+      "bytes": 3752
+    },
+    {
+      "path": "src/services/order-lifecycle.service.ts",
+      "bytes": 11972
+    },
+    {
+      "path": "src/services/index.ts",
+      "bytes": 2890
+    },
+    {
+      "path": "src/services/movement-journal.ts",
+      "bytes": 3248
+    },
+    {
+      "path": "src/services/notifications.service.ts",
+      "bytes": 21398
+    },
+    {
+      "path": "src/services/providers.service.ts",
+      "bytes": 16650
+    },
+    {
+      "path": "src/services/orders.service.ts",
+      "bytes": 20239
+    },
+    {
+      "path": "src/services/vehicles.service.ts",
+      "bytes": 18248
+    },
+    {
+      "path": "src/services/budgets.service.ts",
+      "bytes": 39507
+    },
+    {
+      "path": "src/services/api/client.ts",
+      "bytes": 3874
+    },
+    {
+      "path": "src/services/api/index.ts",
+      "bytes": 108
+    },
+    {
+      "path": "src/services/api/interceptors.ts",
+      "bytes": 13306
+    },
+    {
+      "path": "src/services/api/ids.ts",
+      "bytes": 773
+    },
+    {
+      "path": "src/services/api/retry.ts",
+      "bytes": 8437
+    },
+    {
+      "path": "src/services/api/trace.ts",
+      "bytes": 752
+    },
+    {
+      "path": "src/services/api/diagnostics.ts",
+      "bytes": 3657
+    },
+    {
+      "path": "src/services/api/session-identity.ts",
+      "bytes": 313
+    },
+    {
+      "path": "src/services/api/pagination.ts",
+      "bytes": 6704
+    },
+    {
+      "path": "src/services/api/types.ts",
+      "bytes": 3987
+    },
+    {
+      "path": "src/schemas/provider-dto.schema.ts",
+      "bytes": 1338
+    },
+    {
+      "path": "src/schemas/part-dto.schema.ts",
+      "bytes": 1122
+    },
+    {
+      "path": "src/schemas/notice-dto.schema.ts",
+      "bytes": 3227
+    },
+    {
+      "path": "src/schemas/auth-dto.schema.ts",
+      "bytes": 801
+    },
+    {
+      "path": "src/schemas/vehicle-dto.schema.ts",
+      "bytes": 738
+    },
+    {
+      "path": "src/schemas/distributor.schema.ts",
+      "bytes": 223
+    },
+    {
+      "path": "src/schemas/order-dto.schema.ts",
+      "bytes": 1107
+    },
+    {
+      "path": "src/schemas/auth.schema.ts",
+      "bytes": 835
+    },
+    {
+      "path": "src/schemas/notification-dto.schema.ts",
+      "bytes": 2621
+    },
+    {
+      "path": "src/schemas/index.ts",
+      "bytes": 74
+    },
+    {
+      "path": "src/schemas/evidence.schema.ts",
+      "bytes": 952
+    },
+    {
+      "path": "src/schemas/order-log-dto.schema.ts",
+      "bytes": 591
+    },
+    {
+      "path": "src/schemas/evidence-dto.schema.ts",
+      "bytes": 1063
+    },
+    {
+      "path": "src/schemas/budget-dto.schema.ts",
+      "bytes": 3327
+    },
+    {
+      "path": "src/schemas/mechanic-update.schema.ts",
+      "bytes": 286
+    },
+    {
+      "path": "src/stores/connectivityStore.ts",
+      "bytes": 5930
+    },
+    {
+      "path": "src/stores/evidenceUploadStore.ts",
+      "bytes": 3434
+    },
+    {
+      "path": "src/stores/index.ts",
+      "bytes": 105
+    },
+    {
+      "path": "src/stores/authStore.ts",
+      "bytes": 10576
+    },
+    {
+      "path": "src/config/env.ts",
+      "bytes": 9940
+    },
+    {
+      "path": "src/models/notice.model.ts",
+      "bytes": 2222
+    },
+    {
+      "path": "src/models/parts.model.ts",
+      "bytes": 889
+    },
+    {
+      "path": "src/models/order-log.model.ts",
+      "bytes": 579
+    },
+    {
+      "path": "src/models/provider.model.ts",
+      "bytes": 317
+    },
+    {
+      "path": "src/models/evidence.model.ts",
+      "bytes": 2381
+    },
+    {
+      "path": "src/models/vehicle.model.ts",
+      "bytes": 289
+    },
+    {
+      "path": "src/models/pagination.model.ts",
+      "bytes": 264
+    },
+    {
+      "path": "src/models/part.model.ts",
+      "bytes": 343
+    },
+    {
+      "path": "src/models/inventory.model.ts",
+      "bytes": 616
+    },
+    {
+      "path": "src/models/index.ts",
+      "bytes": 457
+    },
+    {
+      "path": "src/models/order.model.ts",
+      "bytes": 1100
+    },
+    {
+      "path": "src/models/budget.model.ts",
+      "bytes": 2703
+    },
+    {
+      "path": "src/models/budget-management.model.ts",
+      "bytes": 848
+    },
+    {
+      "path": "src/models/admin.model.ts",
+      "bytes": 3623
+    },
+    {
+      "path": "src/models/notification.model.ts",
+      "bytes": 932
+    },
+    {
+      "path": "src/models/auth.model.ts",
+      "bytes": 203
+    },
+    {
+      "path": "src/models/user.model.ts",
+      "bytes": 324
+    },
+    {
+      "path": "src/mocks/budgets.mock.ts",
+      "bytes": 2118
+    },
+    {
+      "path": "src/mocks/auth.mock.ts",
+      "bytes": 535
+    },
+    {
+      "path": "src/mocks/evidences.mock.ts",
+      "bytes": 388
+    },
+    {
+      "path": "src/mocks/index.ts",
+      "bytes": 439
+    },
+    {
+      "path": "src/mocks/evidence-uploads.mock.ts",
+      "bytes": 4885
+    },
+    {
+      "path": "src/mocks/users.mock.ts",
+      "bytes": 660
+    },
+    {
+      "path": "src/mocks/notifications.mock.ts",
+      "bytes": 1786
+    },
+    {
+      "path": "src/mocks/notices.mock.ts",
+      "bytes": 922
+    },
+    {
+      "path": "src/mocks/parts.mock.ts",
+      "bytes": 1644
+    },
+    {
+      "path": "src/mocks/vehicles.mock.ts",
+      "bytes": 739
+    },
+    {
+      "path": "src/mocks/admin.mock.ts",
+      "bytes": 2037
+    },
+    {
+      "path": "src/mocks/order-status-updates.mock.ts",
+      "bytes": 1111
+    },
+    {
+      "path": "src/mocks/providers.mock.ts",
+      "bytes": 662
+    },
+    {
+      "path": "src/mocks/orders.mock.ts",
+      "bytes": 2418
+    },
+    {
+      "path": "src/mocks/payloads/provider.payload.ts",
+      "bytes": 1451
+    },
+    {
+      "path": "src/mocks/payloads/budget.payload.ts",
+      "bytes": 9102
+    },
+    {
+      "path": "src/mocks/payloads/part.payload.ts",
+      "bytes": 1669
+    },
+    {
+      "path": "src/mocks/payloads/order.payload.ts",
+      "bytes": 2850
+    },
+    {
+      "path": "src/mocks/payloads/order-status-update.payload.ts",
+      "bytes": 856
+    },
+    {
+      "path": "src/mocks/payloads/auth.payload.ts",
+      "bytes": 2214
+    },
+    {
+      "path": "src/mocks/payloads/notice.payload.ts",
+      "bytes": 5839
+    },
+    {
+      "path": "src/mocks/payloads/evidence.payload.ts",
+      "bytes": 2546
+    },
+    {
+      "path": "src/mocks/payloads/vehicle.payload.ts",
+      "bytes": 852
+    },
+    {
+      "path": "src/mocks/payloads/evidence-upload.payload.ts",
+      "bytes": 1422
+    },
+    {
+      "path": "src/mocks/payloads/budget-amount.payload.ts",
+      "bytes": 931
+    },
+    {
+      "path": "src/mocks/gateway/budgets.gateway.ts",
+      "bytes": 8246
+    },
+    {
+      "path": "src/mocks/gateway/parts.gateway.ts",
+      "bytes": 835
+    },
+    {
+      "path": "src/mocks/gateway/evidences.gateway.ts",
+      "bytes": 1736
+    },
+    {
+      "path": "src/mocks/gateway/orders.gateway.ts",
+      "bytes": 1960
+    },
+    {
+      "path": "src/mocks/gateway/vehicles.gateway.ts",
+      "bytes": 1022
+    },
+    {
+      "path": "src/mocks/gateway/providers.gateway.ts",
+      "bytes": 1412
+    },
+    {
+      "path": "src/mocks/gateway/auth-me.gateway.ts",
+      "bytes": 1106
+    },
+    {
+      "path": "src/types/index.ts",
+      "bytes": 150
+    },
+    {
+      "path": "src/types/api.types.ts",
+      "bytes": 232
+    },
+    {
+      "path": "src/hooks/useEvidencePicker.ts",
+      "bytes": 7591
+    },
+    {
+      "path": "src/hooks/useOffsetList.ts",
+      "bytes": 5907
+    },
+    {
+      "path": "src/hooks/useLoadMore.ts",
+      "bytes": 4953
+    },
+    {
+      "path": "src/hooks/useDataQuery.ts",
+      "bytes": 4252
+    },
+    {
+      "path": "src/hooks/useEvidenceUpload.ts",
+      "bytes": 7448
+    },
+    {
+      "path": "src/mappers/admin.mapper.ts",
+      "bytes": 6058
+    },
+    {
+      "path": "src/mappers/vehicle.mapper.ts",
+      "bytes": 3793
+    },
+    {
+      "path": "src/mappers/evidence.mapper.ts",
+      "bytes": 5397
+    },
+    {
+      "path": "src/mappers/order-log.mapper.ts",
+      "bytes": 1633
+    },
+    {
+      "path": "src/mappers/notification.mapper.ts",
+      "bytes": 7965
+    },
+    {
+      "path": "src/mappers/budget.mapper.ts",
+      "bytes": 7648
+    },
+    {
+      "path": "src/mappers/order.mapper.ts",
+      "bytes": 4113
+    },
+    {
+      "path": "src/mappers/budget-management.mapper.ts",
+      "bytes": 3748
+    },
+    {
+      "path": "src/mappers/parts.mapper.ts",
+      "bytes": 4083
+    },
+    {
+      "path": "src/mappers/evidence-upload.mapper.ts",
+      "bytes": 2060
+    },
+    {
+      "path": "src/mappers/inventory.mapper.ts",
+      "bytes": 1714
+    },
+    {
+      "path": "src/mappers/part.mapper.ts",
+      "bytes": 1175
+    },
+    {
+      "path": "src/mappers/auth.mapper.ts",
+      "bytes": 1774
+    },
+    {
+      "path": "src/mappers/provider.mapper.ts",
+      "bytes": 1342
+    },
+    {
+      "path": "src/mappers/notice.mapper.ts",
+      "bytes": 3397
+    },
+    {
+      "path": "src/app/_layout.tsx",
+      "bytes": 1043
+    },
+    {
+      "path": "src/app/index.tsx",
+      "bytes": 444
+    },
+    {
+      "path": "src/app/(admin)/vehiculos.tsx",
+      "bytes": 905
+    },
+    {
+      "path": "src/app/(admin)/administrador.tsx",
+      "bytes": 23120
+    },
+    {
+      "path": "src/app/(admin)/_layout.tsx",
+      "bytes": 336
+    },
+    {
+      "path": "src/app/(admin)/repuestos.tsx",
+      "bytes": 3626
+    },
+    {
+      "path": "src/app/(admin)/inventario.tsx",
+      "bytes": 156
+    },
+    {
+      "path": "src/app/(admin)/vehiculos/[id].tsx",
+      "bytes": 333
+    },
+    {
+      "path": "src/app/(admin)/proveedores/[id].tsx",
+      "bytes": 1132
+    },
+    {
+      "path": "src/app/(admin)/proveedores/index.tsx",
+      "bytes": 2583
+    },
+    {
+      "path": "src/app/(admin)/ordenes/[id].tsx",
+      "bytes": 1662
+    },
+    {
+      "path": "src/app/(admin)/ordenes/index.tsx",
+      "bytes": 14819
+    },
+    {
+      "path": "src/app/(admin)/ordenes/[id]/presupuesto.tsx",
+      "bytes": 1055
+    },
+    {
+      "path": "src/app/(admin)/repuestos/[id].tsx",
+      "bytes": 374
+    },
+    {
+      "path": "src/app/(auth)/_layout.tsx",
+      "bytes": 200
+    },
+    {
+      "path": "src/app/(auth)/login.tsx",
+      "bytes": 11613
+    },
+    {
+      "path": "src/app/(cliente)/vehiculos.tsx",
+      "bytes": 187
+    },
+    {
+      "path": "src/app/(cliente)/presupuesto.tsx",
+      "bytes": 167
+    },
+    {
+      "path": "src/app/(cliente)/_layout.tsx",
+      "bytes": 332
+    },
+    {
+      "path": "src/app/(cliente)/mis-vehiculos.tsx",
+      "bytes": 1777
+    },
+    {
+      "path": "src/app/(cliente)/cliente.tsx",
+      "bytes": 24023
+    },
+    {
+      "path": "src/app/(cliente)/notificaciones.tsx",
+      "bytes": 194
+    },
+    {
+      "path": "src/app/(cliente)/vehiculos/[id].tsx",
+      "bytes": 321
+    },
+    {
+      "path": "src/app/(cliente)/ordenes/[id].tsx",
+      "bytes": 365
+    },
+    {
+      "path": "src/app/(cliente)/mis-ordenes/[id].tsx",
+      "bytes": 1652
+    },
+    {
+      "path": "src/app/(cliente)/mis-ordenes/[id]/presupuesto.tsx",
+      "bytes": 1070
+    },
+    {
+      "path": "src/app/(mecanico)/vehiculos-asignados.tsx",
+      "bytes": 954
+    },
+    {
+      "path": "src/app/(mecanico)/vehiculos.tsx",
+      "bytes": 189
+    },
+    {
+      "path": "src/app/(mecanico)/_layout.tsx",
+      "bytes": 334
+    },
+    {
+      "path": "src/app/(mecanico)/mecanico.tsx",
+      "bytes": 7961
+    },
+    {
+      "path": "src/app/(mecanico)/inventario.tsx",
+      "bytes": 154
+    },
+    {
+      "path": "src/app/(mecanico)/vehiculos/[id].tsx",
+      "bytes": 323
+    },
+    {
+      "path": "src/app/(mecanico)/ordenes/[id].tsx",
+      "bytes": 367
+    },
+    {
+      "path": "src/app/(mecanico)/ordenes/index.tsx",
+      "bytes": 11665
+    },
+    {
+      "path": "src/app/(mecanico)/ordenes/[id]/presupuesto.tsx",
+      "bytes": 995
+    },
+    {
+      "path": "src/app/(mecanico)/ordenes-asignadas/[id].tsx",
+      "bytes": 2042
+    },
+    {
+      "path": "assets/expo.icon/icon.json",
+      "bytes": 780
+    },
+    {
+      "path": "assets/expo.icon/Assets/expo-symbol 2.svg",
+      "bytes": 608
+    },
+    {
+      "path": "assets/expo.icon/Assets/grid.png",
+      "bytes": 53681
+    },
+    {
+      "path": "assets/images/splash-icon.png",
+      "bytes": 3317
+    },
+    {
+      "path": "assets/images/favicon.png",
+      "bytes": 1129
+    },
+    {
+      "path": "assets/images/android-icon-monochrome.png",
+      "bytes": 4140
+    },
+    {
+      "path": "assets/images/android-icon-foreground.png",
+      "bytes": 78796
+    },
+    {
+      "path": "assets/images/expo-logo.png",
+      "bytes": 3317
+    },
+    {
+      "path": "assets/images/react-logo@2x.png",
+      "bytes": 14225
+    },
+    {
+      "path": "assets/images/android-icon-background.png",
+      "bytes": 17549
+    },
+    {
+      "path": "assets/images/logo-glow.png",
+      "bytes": 331624
+    },
+    {
+      "path": "assets/images/expo-badge-white.png",
+      "bytes": 4129
+    },
+    {
+      "path": "assets/images/react-logo@3x.png",
+      "bytes": 21252
+    },
+    {
+      "path": "assets/images/react-logo.png",
+      "bytes": 6341
+    },
+    {
+      "path": "assets/images/icon.png",
+      "bytes": 799005
+    },
+    {
+      "path": "assets/images/expo-badge.png",
+      "bytes": 4137
+    },
+    {
+      "path": "assets/images/tutorial-web.png",
+      "bytes": 58959
+    },
+    {
+      "path": "assets/images/tabIcons/home@2x.png",
+      "bytes": 343
+    },
+    {
+      "path": "assets/images/tabIcons/explore@3x.png",
+      "bytes": 468
+    },
+    {
+      "path": "assets/images/tabIcons/explore@2x.png",
+      "bytes": 347
+    },
+    {
+      "path": "assets/images/tabIcons/home.png",
+      "bytes": 253
+    },
+    {
+      "path": "assets/images/tabIcons/home@3x.png",
+      "bytes": 479
+    },
+    {
+      "path": "assets/images/tabIcons/explore.png",
+      "bytes": 215
+    }
+  ],
+  "final_stage": "Solo nginx.conf y dist; nunca dependencias, credenciales o capturas locales."
+}

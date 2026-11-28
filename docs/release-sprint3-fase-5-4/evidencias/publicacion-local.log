@@ -1,0 +1,29 @@
+✔ autoriza exactamente el SHA vigente y CI push de main (1.710668ms)
+✔ rechaza evento PR exitoso antes de leer API (0.507318ms)
+✔ rechaza evento fork antes de leer API (0.203259ms)
+✔ rechaza evento otra rama antes de leer API (0.166589ms)
+✔ rechaza evento CI fallido antes de leer API (0.162156ms)
+✔ rechaza evento otro SHA antes de leer API (0.14655ms)
+✔ rechaza evento SHA abreviado antes de leer API (0.156764ms)
+✔ rechaza evento inyección en SHA antes de leer API (0.143324ms)
+✔ rechaza evento repositorio ajeno antes de leer API (0.140361ms)
+✔ rechaza main avanzó antes del build (0.252724ms)
+✔ rechaza main avanzó antes de latest (0.186301ms)
+✔ rechaza CI pendiente (0.213534ms)
+✔ rechaza reintento posterior fallido (0.11587ms)
+✔ rechaza evento de intento anterior (0.087973ms)
+✔ rechaza CI de PR en API (0.062479ms)
+✔ rechaza fork en API (0.077381ms)
+✔ rechaza otro workflow (0.064912ms)
+✔ rechaza sin CI para el SHA (0.063056ms)
+✔ rechaza workflow deshabilitado (0.055874ms)
+✔ manual requiere main y CI del SHA; no acepta rama alternativa (0.160418ms)
+✔ no usa una ejecución success anterior si la más nueva falla (0.111136ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16.886215

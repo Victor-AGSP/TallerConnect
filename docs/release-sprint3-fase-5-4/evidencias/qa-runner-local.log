@@ -1,0 +1,32 @@
+(node:543193) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/victor/Documents/Proyectos/TallerConnect-release-sprint3/src/mocks/gateway/evidences.gateway.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/victor/Documents/Proyectos/TallerConnect-release-sprint3/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ presupuesto aprobado y decimal coherente pasan; rechazado con igual total falla (0.986008ms)
+✔ presupuesto: rechaza subtotal incoherente (0.154115ms)
+✔ presupuesto: rechaza otra orden (0.098674ms)
+✔ presupuesto: rechaza sin decisión (0.095854ms)
+✔ presupuesto: rechaza versión no vigente (0.098878ms)
+✔ lista MS4 contractual de Leonardo pasa para personal y dos visibles para Cliente (0.393822ms)
+✔ MS4 rechaza vacía (0.119232ms)
+✔ MS4 rechaza contador incoherente (0.065724ms)
+✔ MS4 rechaza campo ausente (0.075735ms)
+✔ MS4 rechaza UUID duplicado (0.136495ms)
+✔ SES-05 exige tres roles, identidades correctas y respuestas 200 (0.272862ms)
+✔ TTL valida una hora con tolerancia de reloj, no cualquier valor positivo (0.095145ms)
+✔ URL MS4 exige firma real, host autorizado y no-store (0.263916ms)
+✔ 206 valida MIME, firma PNG completa y Content-Range del prefijo (16.938599ms)
+✔ exit no es cero con FAIL (0.131634ms)
+✔ exit no es cero con BLOCKED (0.054798ms)
+✔ exit no es cero con NOT_RUN (0.519973ms)
+✔ no se ocultan casos condicionales ausentes ni IDs repetidos (0.18827ms)
+✔ redacta marcadores sintéticos de JWT, Bearer, firma y contraseña (0.447419ms)
+✔ las funciones reales del runner rechazan los tres contraejemplos de la auditoría sin red (3.400835ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34.371837

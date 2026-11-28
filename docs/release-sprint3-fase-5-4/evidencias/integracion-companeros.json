@@ -1,0 +1,40 @@
+[
+  {
+    "ref": "origin/main",
+    "sha": "5a64b61b8bcfd69bf0cdd6a1fe96b13dcb7cd8ab",
+    "pending_since_phase53": [],
+    "decision": "No reincorporar: ya es ancestro de fase5.3"
+  },
+  {
+    "ref": "origin/Leo",
+    "sha": "1d6749f35d7117553a0531a9909fc320f517392a",
+    "pending_since_phase53": [
+      "1d6749f35d7117553a0531a9909fc320f517392a Registrar estructura de lista de evidencias MS4"
+    ],
+    "decision": "cherry-pick -x; autoría conservada; commit local 87b070c"
+  },
+  {
+    "ref": "origin/Juan",
+    "sha": "128abcbf785fe1994352ea05ace79d9e9a20a7a6",
+    "pending_since_phase53": [],
+    "decision": "No reincorporar: ya es ancestro de fase5.3"
+  },
+  {
+    "ref": "origin/Javier",
+    "sha": "834ed7b98b3410eb401e8596a1dbdd6673b6dcda",
+    "pending_since_phase53": [],
+    "decision": "No reincorporar: ya es ancestro de fase5.3"
+  },
+  {
+    "ref": "origin/Develop",
+    "sha": "db83b0a03656ccb88e00afa1ecd090870c641268",
+    "pending_since_phase53": [],
+    "decision": "No reincorporar: ya es ancestro de fase5.3"
+  },
+  {
+    "ref": "origin/deploy/kubero-frontend",
+    "sha": "73948df7e79e35eb48e0bb134c075c77817939df",
+    "pending_since_phase53": [],
+    "decision": "No reincorporar: ya es ancestro de fase5.3"
+  }
+]

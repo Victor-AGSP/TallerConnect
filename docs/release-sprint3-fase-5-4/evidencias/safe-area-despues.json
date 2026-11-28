@@ -1,0 +1,28 @@
+[
+  {
+    "assertionResults": [
+      {
+        "ancestorTitles": [],
+        "duration": 35,
+        "failing": false,
+        "failureDetails": [],
+        "failureMessages": [],
+        "fullName": "inventario aplica el inset superior de 24 px una sola vez, también al cambiar de pestaña",
+        "invocations": 1,
+        "location": null,
+        "numPassingAsserts": 3,
+        "retryMessages": [],
+        "retryReasons": [],
+        "status": "passed",
+        "title": "inventario aplica el inset superior de 24 px una sola vez, también al cambiar de pestaña",
+        "startAt": 1795902315407
+      }
+    ],
+    "endTime": 1795902315443,
+    "message": "",
+    "name": "/home/victor/Documents/Proyectos/TallerConnect-release-sprint3/__tests__/inventory-safe-area.test.tsx",
+    "startTime": 1795902314025,
+    "status": "passed",
+    "summary": ""
+  }
+]

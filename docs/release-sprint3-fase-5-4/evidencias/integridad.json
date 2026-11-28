@@ -1,0 +1,30 @@
+{
+  "frozen_code_sha": "e7ac009058e15083511e140ec7945324f1590164",
+  "branch": "integracion/release-sprint3-final",
+  "base_phase53": "5599e9d811fe472b2fa6a5af2b04ec8994bafb28",
+  "official_base": "5a64b61b8bcfd69bf0cdd6a1fe96b13dcb7cd8ab",
+  "refs_remote": {
+    "origin/main": "5a64b61b8bcfd69bf0cdd6a1fe96b13dcb7cd8ab",
+    "origin/Leo": "1d6749f35d7117553a0531a9909fc320f517392a",
+    "origin/Juan": "128abcbf785fe1994352ea05ace79d9e9a20a7a6",
+    "origin/Javier": "834ed7b98b3410eb401e8596a1dbdd6673b6dcda",
+    "origin/Develop": "db83b0a03656ccb88e00afa1ecd090870c641268",
+    "origin/deploy/kubero-frontend": "73948df7e79e35eb48e0bb134c075c77817939df"
+  },
+  "original_heads": {
+    "main": "6bf6fd1aefd9560cdd04c7f1cdf989aae5bcd6a1",
+    "Victor": "ec3ad0b2f78c2b4e673f5800eb173d6d997e8b98",
+    "Develop": "be66199784dcd800ad6c86ffd8e998cf9d394442",
+    "fix/sprint3-qa-navegacion-fase-5-3": "5599e9d811fe472b2fa6a5af2b04ec8994bafb28"
+  },
+  "backend_verified": 1027,
+  "old_evidence_manifest_exit": 0,
+  "matrix_identical": true,
+  "matrix_unique": 112,
+  "matrix_completed": 98,
+  "matrix_pending": 14,
+  "dependencies_expo_nginx_unchanged": true,
+  "node_modules_link": "../TallerConnect-qa-sprint3/node_modules",
+  "no_push_no_merge_no_institutional_writes": true,
+  "date_utc": "2026-11-28T22:01:43.359864+00:00"
+}

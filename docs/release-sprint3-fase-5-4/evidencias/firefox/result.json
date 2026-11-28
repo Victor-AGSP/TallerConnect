@@ -1,0 +1,390 @@
+{
+  "started": "2026-11-28T21:52:37.895Z",
+  "kind": "REAL_FIREFOX_MOBILE_VIEWPORT_WITH_LOCAL_HTTP_FIXTURES",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "remote_integration": false,
+  "cases": [
+    {
+      "name": "cliente-login-e-inicio-sin-atras",
+      "state": "PASS",
+      "home": "/cliente"
+    },
+    {
+      "name": "cliente-mis-vehiculos",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 0
+    },
+    {
+      "name": "cliente-detalle-vehiculo",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 40
+    },
+    {
+      "name": "cliente-detalle-orden",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 494
+    },
+    {
+      "name": "cliente-mis-ordenes-detalle",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 228
+    },
+    {
+      "name": "cliente-presupuesto",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 0
+    },
+    {
+      "name": "cliente-presupuesto-reciente",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 0
+    },
+    {
+      "name": "cliente-historial-vehiculo-orden-presupuesto",
+      "state": "PASS",
+      "visited": [
+        "/mis-vehiculos",
+        "/vehiculos/12",
+        "/ordenes/31",
+        "/mis-ordenes/31/presupuesto",
+        "/ordenes/31",
+        "/vehiculos/12",
+        "/mis-vehiculos"
+      ]
+    },
+    {
+      "name": "mecanico-login-e-inicio-sin-atras",
+      "state": "PASS",
+      "home": "/mecanico"
+    },
+    {
+      "name": "mecanico-vehiculos-asignados",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 0
+    },
+    {
+      "name": "mecanico-detalle-vehiculo",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 0
+    },
+    {
+      "name": "mecanico-ordenes",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 10
+    },
+    {
+      "name": "mecanico-detalle-orden",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 1364
+    },
+    {
+      "name": "mecanico-orden-asignada",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 986
+    },
+    {
+      "name": "mecanico-inventario",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 0
+    },
+    {
+      "name": "administrador-login-e-inicio-sin-atras",
+      "state": "PASS",
+      "home": "/administrador"
+    },
+    {
+      "name": "admin-detalle-vehiculo",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 52
+    },
+    {
+      "name": "admin-detalle-orden",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 228
+    },
+    {
+      "name": "admin-repuestos",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 128
+    },
+    {
+      "name": "admin-proveedor",
+      "state": "PASS",
+      "atEntry": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "afterScroll": {
+        "count": 1,
+        "text": "‹ Atrás",
+        "label": "Atrás",
+        "top": 12,
+        "left": 16,
+        "redundant": 0
+      },
+      "scrolledPx": 0
+    }
+  ],
+  "blocked_external": [],
+  "errors": [],
+  "request_aborts": [
+    {
+      "request": "16-1902b2ef-0ea3-486e-b6c6-43e2d19d221f",
+      "reason": "no such request: Blocked request with id 16-1902b2ef-0ea3-486e-b6c6-43e2d19d221f not found"
+    }
+  ],
+  "browser": "firefox",
+  "version": "160.0.1",
+  "ended": "2026-11-28T21:53:03.910Z",
+  "summary": {
+    "passed": 20,
+    "failed": 0
+  }
+}

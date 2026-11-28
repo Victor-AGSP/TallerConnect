@@ -1,0 +1,93 @@
+diff --git a/.github/workflows/kubero-frontend.yml b/.github/workflows/kubero-frontend.yml
+index 58dd3bd..75213f3 100644
+--- a/.github/workflows/kubero-frontend.yml
++++ b/.github/workflows/kubero-frontend.yml
+@@ -4,3 +4,4 @@ on:
+-  push:
+-    branches:
+-      - deploy/kubero-frontend
++  workflow_run:
++    workflows: [CI]
++    types: [completed]
++    branches: [main]
+@@ -7,0 +9,5 @@ on:
++    inputs:
++      sha:
++        description: SHA completo del HEAD de main con CI push satisfactorio
++        required: true
++        type: string
+@@ -11 +17,5 @@ permissions:
+-  packages: write
++  actions: read
++
++concurrency:
++  group: tallerconnect-frontend-main-publication
++  cancel-in-progress: false
+@@ -14,0 +25,7 @@ jobs:
++    if: >-
++      (github.event_name == 'workflow_run' &&
++       github.event.workflow_run.conclusion == 'success' &&
++       github.event.workflow_run.event == 'push' &&
++       github.event.workflow_run.head_branch == 'main' &&
++       github.event.workflow_run.head_repository.full_name == github.repository) ||
++      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+@@ -15,0 +33,7 @@ jobs:
++    permissions:
++      contents: read
++      actions: read
++      packages: write
++    env:
++      IMAGE: ghcr.io/victor-agsp/tallerconnect-frontend
++      TARGET_SHA: ${{ github.event.workflow_run.head_sha || inputs.sha }}
+@@ -18 +42,14 @@ jobs:
+-      - name: Obtener codigo
++      # La politica se carga de main, nunca de una rama/artefacto de PR.
++      - name: Obtener politica oficial
++        uses: actions/checkout@v4
++        with:
++          ref: main
++          persist-credentials: false
++
++      - name: Autorizar SHA y CI de main
++        id: approved
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: node scripts/main-publication.mjs
++
++      - name: Obtener exactamente el SHA validado
+@@ -19,0 +57,10 @@ jobs:
++        with:
++          ref: ${{ steps.approved.outputs.sha }}
++          persist-credentials: false
++
++      - name: Comprobar checkout y procedencia antes de construir
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
++          node scripts/main-publication.mjs
+@@ -28 +75,2 @@ jobs:
+-      - name: Construir y publicar imagen
++      - name: Construir y publicar etiqueta SHA aprobada
++        id: image
+@@ -33,3 +81 @@ jobs:
+-          tags: |
+-            ghcr.io/victor-agsp/tallerconnect-frontend:latest
+-            ghcr.io/victor-agsp/tallerconnect-frontend:${{ github.sha }}
++          tags: ${{ env.IMAGE }}:${{ steps.approved.outputs.sha }}
+@@ -37,0 +84 @@ jobs:
++            org.opencontainers.image.revision=${{ steps.approved.outputs.sha }}
+@@ -42,0 +90,13 @@ jobs:
++            EXPO_PUBLIC_DEMO_WORKFLOW=false
++
++      - name: Promover a latest solo si main y CI siguen aprobados
++        env:
++          GH_TOKEN: ${{ github.token }}
++          IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
++        shell: bash
++        run: |
++          set -euo pipefail
++          [[ "$IMAGE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
++          node scripts/main-publication.mjs
++          docker buildx imagetools create --prefer-index=false --tag "$IMAGE:latest" "$IMAGE@$IMAGE_DIGEST"
++          echo "Publicado main $TARGET_SHA como $IMAGE@$IMAGE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
