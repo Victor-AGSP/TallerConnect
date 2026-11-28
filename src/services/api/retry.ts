@@ -78,7 +78,7 @@ export function calculateBackoffDelay(
 /** Mayor espera individual que la app acepta; si el servidor pide más, se informa el error. */
 export const MAX_RETRY_AFTER_MS = 30_000;
 
-/** Suma máxima de esperas en la cadena de reintentos de una solicitud. */
+/** Plazo de la cadena segura, incluyendo transporte y esperas. */
 export const RETRY_BUDGET_MS = 30_000;
 
 /**
@@ -141,6 +141,15 @@ export function attachRetryInterceptor(
   client: AxiosInstance,
   defaultOptions?: RetryConfig
 ): void {
+  client.interceptors.request.use((request) => {
+    const config = request as InternalAxiosRequestConfig & ApiRequestConfig;
+    if (!isSafeAndIdempotentMethod(config.method) || config.retryConfig?.disableRetry) return config;
+    config.__retryStartedAt ??= Date.now();
+    const remaining = RETRY_BUDGET_MS - (Date.now() - config.__retryStartedAt);
+    if (remaining <= 0) throw new AxiosError('Presupuesto temporal de consulta agotado.', 'ETIMEDOUT', config);
+    config.timeout = Math.min(config.timeout || RETRY_BUDGET_MS, remaining);
+    return config;
+  });
   client.interceptors.response.use(
     (response) => response,
     async (error: AxiosError) => {
@@ -189,7 +198,8 @@ export function attachRetryInterceptor(
         retryAfter ?? 0
       );
       const waited = config.__retryWaitedMs ?? 0;
-      if (waited + delay > RETRY_BUDGET_MS) {
+      const elapsed = config.__retryStartedAt === undefined ? 0 : Date.now() - config.__retryStartedAt;
+      if (waited + delay > RETRY_BUDGET_MS || elapsed + delay >= RETRY_BUDGET_MS) {
         return Promise.reject(error);
       }
 
