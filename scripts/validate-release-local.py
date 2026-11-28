@@ -10,6 +10,7 @@ import time
 parser = argparse.ArgumentParser()
 parser.add_argument('--out', required=True)
 parser.add_argument('--doctor-cli', required=True, help='CLI Expo Doctor ya instalada; no instala dependencias.')
+parser.add_argument('--only', nargs='*', help='Repetir solo comprobaciones afectadas, conservando la ronda completa.')
 args = parser.parse_args()
 root = pathlib.Path(__file__).resolve().parent.parent
 out = pathlib.Path(args.out).resolve()
@@ -25,12 +26,16 @@ results = []
 
 
 def step(name, command, extra=None, cwd=None):
+    if args.only and name not in args.only:
+        return
     started = time.monotonic()
+    source_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
     with (out / (name + '.log')).open('w') as log:
         process = subprocess.run(command, cwd=cwd or root, env={**env, **(extra or {})}, stdout=log, stderr=subprocess.STDOUT)
-    result = dict(name=name, command=command, exit=process.returncode, seconds=round(time.monotonic() - started, 2), source_sha=sha)
+    result = dict(name=name, command=command, exit=process.returncode, seconds=round(time.monotonic() - started, 2), source_sha=source_sha)
     results.append(result)
-    (out / 'validaciones.json').write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n')
+    result_file = 'validaciones-parcial.json' if args.only else 'validaciones.json'
+    (out / result_file).write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n')
     print(name, process.returncode, result['seconds'], flush=True)
 
 
@@ -39,7 +44,8 @@ step('jest-completo', [*jest, '--json', '--outputFile=' + str(out / 'jest-comple
 step('regresion', [*jest, '--config', 'jest.regression.config.cjs', '--json', '--outputFile=' + str(out / 'regresion.json')])
 step('navegacion', [*jest, '--runTestsByPath', '__tests__/back-navigation-unified.test.tsx', '__tests__/inventory-safe-area.test.tsx', '__tests__/navigation-deep-links.test.tsx', '__tests__/cliente-navigation-flow.test.tsx', '__tests__/auth-session.test.tsx', '__tests__/auth-phase35.test.ts', '--json', '--outputFile=' + str(out / 'navegacion.json')])
 step('typecheck', ['node', 'node_modules/typescript/bin/tsc', '--noEmit'])
-step('eslint', ['node', 'node_modules/eslint/bin/eslint.js', '.', '--format', 'json', '--output-file', str(out / 'eslint.json')])
+step('eslint-oficial', ['npm', 'run', 'lint', '--', '--no-cache'])
+step('eslint-cambios', ['node', 'node_modules/eslint/bin/eslint.js', 'scripts/qa-autenticado.mjs', 'scripts/qa-validation.mjs', 'scripts/main-publication.mjs', 'scripts/check-workflows.mjs', 'scripts/qa-navegacion-browser.mjs', 'scripts/tests/qa-runners.mjs', 'scripts/tests/main-publication.mjs', '__tests__/inventory-safe-area.test.tsx'])
 step('qa-runner-local', ['node', 'scripts/tests/qa-runners.mjs'])
 step('publicacion-local', ['node', 'scripts/tests/main-publication.mjs'])
 step('workflows', ['node', 'scripts/check-workflows.mjs'])
@@ -52,5 +58,6 @@ step('export-web-fixture', [*expo, '--platform', 'web', '--output-dir', str(out 
 step('diff-check', ['git', 'diff', '--check', '5599e9d..HEAD'])
 step('evidencias-fase53', ['sha256sum', '--check', 'SHA256SUMS.txt', '--quiet'], cwd=root / 'docs/cierre-sprint3-fase-5-3/evidencias')
 step('backend-integridad', ['sha256sum', '--check', 'AUDIT_SHA256SUMS.txt', '--quiet'], cwd=root.parent / 'TallerConnect-backend-readonly')
-(out / 'entorno.json').write_text(json.dumps(dict(sha=sha, date_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), out=str(out), app_env=integration, node=subprocess.check_output(['node', '--version'], text=True).strip()), ensure_ascii=False, indent=2) + '\n')
+env_file = 'entorno-parcial.json' if args.only else 'entorno.json'
+(out / env_file).write_text(json.dumps(dict(sha=sha, date_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), out=str(out), app_env=integration, node=subprocess.check_output(['node', '--version'], text=True).strip()), ensure_ascii=False, indent=2) + '\n')
 raise SystemExit(1 if any(result['exit'] != 0 for result in results) else 0)
