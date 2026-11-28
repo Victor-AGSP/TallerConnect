@@ -1,0 +1,28 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/pagination-phase36.test.tsx __tests__/use-offset-list.test.ts __tests__/order-pagination-phase35.test.ts
+FAIL __tests__/use-offset-list.test.ts
+  ● rechaza una página incompatible sin presentarla como listado
+
+    TypeError: expect(received).toMatch(expected)
+
+    Matcher error: received value must be a string
+
+    Received has value: null
+
+      101 |   const { result } = await renderHook(() => useOffsetList(load, 2));
+      102 |   await waitFor(() => expect(result.current.loading).toBe(false));
+    > 103 |   expect(result.current.error).toMatch(/incompatible/);
+          |                                ^
+      104 |   expect(result.current.items).toEqual([]);
+      105 |   expect(result.current.hasMore).toBe(false);
+      106 | });
+
+      at Object.toMatch (__tests__/use-offset-list.test.ts:103:32)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       1 failed, 33 passed, 34 total
+Snapshots:   0 total
+Time:        1.934 s, estimated 2 s
+Ran all test suites within paths "__tests__/pagination-phase36.test.tsx", "__tests__/use-offset-list.test.ts", "__tests__/order-pagination-phase35.test.ts".

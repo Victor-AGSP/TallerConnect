@@ -1,0 +1,786 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand
+FAIL __tests__/use-offset-list.test.ts
+  ● rechaza una página incompatible sin presentarla como listado
+
+    TypeError: expect(received).toMatch(expected)
+
+    Matcher error: received value must be a string
+
+    Received has value: null
+
+      101 |   const { result } = await renderHook(() => useOffsetList(load, 2));
+      102 |   await waitFor(() => expect(result.current.loading).toBe(false));
+    > 103 |   expect(result.current.error).toMatch(/incompatible/);
+          |                                ^
+      104 |   expect(result.current.items).toEqual([]);
+      105 |   expect(result.current.hasMore).toBe(false);
+      106 | });
+
+      at Object.toMatch (__tests__/use-offset-list.test.ts:103:32)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+FAIL __tests__/admin-query-states.test.tsx
+  ● [Function AdminOrdersScreen] espera la respuesta antes de mostrar un resultado vacío
+
+    Unable to find an element with text: /Cargando/
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mAdministración[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mÓrdenes de trabajo[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mConsulta y seguimiento de las órdenes registradas en el taller.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m0[0m
+                    [36m</Text>[39m
+                    [36m<Text>[39m
+                      [0mTotal de órdenes[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m0[0m
+                    [36m</Text>[39m
+                    [36m<Text>[39m
+                      [0mEn proceso[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mBuscar órdenes[0m
+                  [36m</Text>[39m
+                  [36m<TextInput[39m
+                    [33maccessibilityLabel[39m=[32m"Buscar órdenes"[39m
+                    [33mplaceholder[39m=[32m"ID, patente, vehículo o estado..."[39m
+                    [33mtestID[39m=[32m"admin-orders-search"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": true,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mTodas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mActivas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mFinalizadas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"alert"[39m
+                  [33mtestID[39m=[32m"admin-orders-error"[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mNo se pudieron cargar las órdenes[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0m_orders.ordersService.getOrdersPage is not a function[0m
+                  [36m</Text>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "busy": false,
+                        "disabled": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mReintentar[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Actualizar información"[39m
+                  [33maccessibilityRole[39m=[32m"button"[39m
+                  [33maccessibilityState[39m=[32m{
+                    {
+                      "busy": false,
+                      "disabled": false,
+                    }
+                  }[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mActualizar información[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"pending-cancellations"[39m
+                [36m>[39m
+                  [36m<View>[39m
+                    [36m<Text[39m
+                      [33maccessibilityRole[39m=[32m"header"[39m
+                    [36m>[39m
+                      [0mSolicitudes de cancelación[0m
+                    [36m</Text>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Ver solicitudes pendientes"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "busy": false,
+                          "disabled": false,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                      [33mtestID[39m=[32m"pending-cancellations-load"[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mVer solicitudes pendientes[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<Text>[39m
+                  [0mFiltros y cifras sobre registros cargados; el listado puede cambiar entre páginas.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      31 |     getOrders.mockReturnValueOnce(new Promise((resolve) => { resolveOrders = resolve; }));
+      32 |     await renderWithProviders(<Screen />);
+    > 33 |     expect(screen.getByText(/Cargando/)).toBeTruthy();
+         |                   ^
+      34 |     await act(async () => resolveOrders([]));
+      35 |     await waitFor(() => expect(screen.queryByText(/Cargando/)).toBeNull());
+      36 |     expect(screen.queryByText('No se pudieron cargar las órdenes')).toBeNull();
+
+      at getByText (__tests__/admin-query-states.test.tsx:33:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● [Function AdminOrdersScreen] permite reintentar una consulta fallida sin error de estado
+
+    Unable to find an element with text: Fallo de consulta QA
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mAdministración[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mÓrdenes de trabajo[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mConsulta y seguimiento de las órdenes registradas en el taller.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m0[0m
+                    [36m</Text>[39m
+                    [36m<Text>[39m
+                      [0mTotal de órdenes[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m0[0m
+                    [36m</Text>[39m
+                    [36m<Text>[39m
+                      [0mEn proceso[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mBuscar órdenes[0m
+                  [36m</Text>[39m
+                  [36m<TextInput[39m
+                    [33maccessibilityLabel[39m=[32m"Buscar órdenes"[39m
+                    [33mplaceholder[39m=[32m"ID, patente, vehículo o estado..."[39m
+                    [33mtestID[39m=[32m"admin-orders-search"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": true,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mTodas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mActivas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mFinalizadas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"alert"[39m
+                  [33mtestID[39m=[32m"admin-orders-error"[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mNo se pudieron cargar las órdenes[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0m_orders.ordersService.getOrdersPage is not a function[0m
+                  [36m</Text>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "busy": false,
+                        "disabled": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mReintentar[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Actualizar información"[39m
+                  [33maccessibilityRole[39m=[32m"button"[39m
+                  [33maccessibilityState[39m=[32m{
+                    {
+                      "busy": false,
+                      "disabled": false,
+                    }
+                  }[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mActualizar información[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"pending-cancellations"[39m
+                [36m>[39m
+                  [36m<View>[39m
+                    [36m<Text[39m
+                      [33maccessibilityRole[39m=[32m"header"[39m
+                    [36m>[39m
+                      [0mSolicitudes de cancelación[0m
+                    [36m</Text>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Ver solicitudes pendientes"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "busy": false,
+                          "disabled": false,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                      [33mtestID[39m=[32m"pending-cancellations-load"[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mVer solicitudes pendientes[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<Text>[39m
+                  [0mFiltros y cifras sobre registros cargados; el listado puede cambiar entre páginas.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      44 |     getOrders.mockRejectedValueOnce(new Error('Fallo de consulta QA'));
+      45 |     await renderWithProviders(<Screen />);
+    > 46 |     expect(await screen.findByText('Fallo de consulta QA')).toBeTruthy();
+         |                         ^
+      47 |     await fireEvent.press(screen.getByRole('button', { name: 'Reintentar' }));
+      48 |     await waitFor(() => expect(screen.queryByText('Fallo de consulta QA')).toBeNull());
+      49 |     expect(getOrders).toHaveBeenCalledTimes(2);
+
+      at findByText (__tests__/admin-query-states.test.tsx:46:25)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+
+Summary of all failing tests
+FAIL __tests__/use-offset-list.test.ts
+  ● rechaza una página incompatible sin presentarla como listado
+
+    TypeError: expect(received).toMatch(expected)
+
+    Matcher error: received value must be a string
+
+    Received has value: null
+
+      101 |   const { result } = await renderHook(() => useOffsetList(load, 2));
+      102 |   await waitFor(() => expect(result.current.loading).toBe(false));
+    > 103 |   expect(result.current.error).toMatch(/incompatible/);
+          |                                ^
+      104 |   expect(result.current.items).toEqual([]);
+      105 |   expect(result.current.hasMore).toBe(false);
+      106 | });
+
+      at Object.toMatch (__tests__/use-offset-list.test.ts:103:32)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+FAIL __tests__/admin-query-states.test.tsx
+  ● [Function AdminOrdersScreen] espera la respuesta antes de mostrar un resultado vacío
+
+    Unable to find an element with text: /Cargando/
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mAdministración[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mÓrdenes de trabajo[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mConsulta y seguimiento de las órdenes registradas en el taller.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m0[0m
+                    [36m</Text>[39m
+                    [36m<Text>[39m
+                      [0mTotal de órdenes[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m0[0m
+                    [36m</Text>[39m
+                    [36m<Text>[39m
+                      [0mEn proceso[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mBuscar órdenes[0m
+                  [36m</Text>[39m
+                  [36m<TextInput[39m
+                    [33maccessibilityLabel[39m=[32m"Buscar órdenes"[39m
+                    [33mplaceholder[39m=[32m"ID, patente, vehículo o estado..."[39m
+                    [33mtestID[39m=[32m"admin-orders-search"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": true,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mTodas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mActivas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mFinalizadas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"alert"[39m
+                  [33mtestID[39m=[32m"admin-orders-error"[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mNo se pudieron cargar las órdenes[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0m_orders.ordersService.getOrdersPage is not a function[0m
+                  [36m</Text>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "busy": false,
+                        "disabled": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mReintentar[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Actualizar información"[39m
+                  [33maccessibilityRole[39m=[32m"button"[39m
+                  [33maccessibilityState[39m=[32m{
+                    {
+                      "busy": false,
+                      "disabled": false,
+                    }
+                  }[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mActualizar información[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"pending-cancellations"[39m
+                [36m>[39m
+                  [36m<View>[39m
+                    [36m<Text[39m
+                      [33maccessibilityRole[39m=[32m"header"[39m
+                    [36m>[39m
+                      [0mSolicitudes de cancelación[0m
+                    [36m</Text>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Ver solicitudes pendientes"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "busy": false,
+                          "disabled": false,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                      [33mtestID[39m=[32m"pending-cancellations-load"[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mVer solicitudes pendientes[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<Text>[39m
+                  [0mFiltros y cifras sobre registros cargados; el listado puede cambiar entre páginas.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      31 |     getOrders.mockReturnValueOnce(new Promise((resolve) => { resolveOrders = resolve; }));
+      32 |     await renderWithProviders(<Screen />);
+    > 33 |     expect(screen.getByText(/Cargando/)).toBeTruthy();
+         |                   ^
+      34 |     await act(async () => resolveOrders([]));
+      35 |     await waitFor(() => expect(screen.queryByText(/Cargando/)).toBeNull());
+      36 |     expect(screen.queryByText('No se pudieron cargar las órdenes')).toBeNull();
+
+      at getByText (__tests__/admin-query-states.test.tsx:33:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● [Function AdminOrdersScreen] permite reintentar una consulta fallida sin error de estado
+
+    Unable to find an element with text: Fallo de consulta QA
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mAdministración[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mÓrdenes de trabajo[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mConsulta y seguimiento de las órdenes registradas en el taller.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m0[0m
+                    [36m</Text>[39m
+                    [36m<Text>[39m
+                      [0mTotal de órdenes[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View>[39m
+                    [36m<Text>[39m
+                      [0m0[0m
+                    [36m</Text>[39m
+                    [36m<Text>[39m
+                      [0mEn proceso[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<Text>[39m
+                    [0mBuscar órdenes[0m
+                  [36m</Text>[39m
+                  [36m<TextInput[39m
+                    [33maccessibilityLabel[39m=[32m"Buscar órdenes"[39m
+                    [33mplaceholder[39m=[32m"ID, patente, vehículo o estado..."[39m
+                    [33mtestID[39m=[32m"admin-orders-search"[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m/>[39m
+                [36m</View>[39m
+                [36m<View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": true,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mTodas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mActivas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                  [36m<View[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "selected": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mFinalizadas[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityRole[39m=[32m"alert"[39m
+                  [33mtestID[39m=[32m"admin-orders-error"[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mNo se pudieron cargar las órdenes[0m
+                  [36m</Text>[39m
+                  [36m<Text>[39m
+                    [0m_orders.ordersService.getOrdersPage is not a function[0m
+                  [36m</Text>[39m
+                  [36m<View[39m
+                    [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                    [33maccessibilityRole[39m=[32m"button"[39m
+                    [33maccessibilityState[39m=[32m{
+                      {
+                        "busy": false,
+                        "disabled": false,
+                      }
+                    }[39m
+                    [33maccessible[39m=[32m{true}[39m
+                  [36m>[39m
+                    [36m<Text>[39m
+                      [0mReintentar[0m
+                    [36m</Text>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33maccessibilityLabel[39m=[32m"Actualizar información"[39m
+                  [33maccessibilityRole[39m=[32m"button"[39m
+                  [33maccessibilityState[39m=[32m{
+                    {
+                      "busy": false,
+                      "disabled": false,
+                    }
+                  }[39m
+                  [33maccessible[39m=[32m{true}[39m
+                [36m>[39m
+                  [36m<Text>[39m
+                    [0mActualizar información[0m
+                  [36m</Text>[39m
+                [36m</View>[39m
+                [36m<View[39m
+                  [33mtestID[39m=[32m"pending-cancellations"[39m
+                [36m>[39m
+                  [36m<View>[39m
+                    [36m<Text[39m
+                      [33maccessibilityRole[39m=[32m"header"[39m
+                    [36m>[39m
+                      [0mSolicitudes de cancelación[0m
+                    [36m</Text>[39m
+                    [36m<View[39m
+                      [33maccessibilityLabel[39m=[32m"Ver solicitudes pendientes"[39m
+                      [33maccessibilityRole[39m=[32m"button"[39m
+                      [33maccessibilityState[39m=[32m{
+                        {
+                          "busy": false,
+                          "disabled": false,
+                        }
+                      }[39m
+                      [33maccessible[39m=[32m{true}[39m
+                      [33mtestID[39m=[32m"pending-cancellations-load"[39m
+                    [36m>[39m
+                      [36m<Text>[39m
+                        [0mVer solicitudes pendientes[0m
+                      [36m</Text>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</View>[39m
+                [36m<Text>[39m
+                  [0mFiltros y cifras sobre registros cargados; el listado puede cambiar entre páginas.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      44 |     getOrders.mockRejectedValueOnce(new Error('Fallo de consulta QA'));
+      45 |     await renderWithProviders(<Screen />);
+    > 46 |     expect(await screen.findByText('Fallo de consulta QA')).toBeTruthy();
+         |                         ^
+      47 |     await fireEvent.press(screen.getByRole('button', { name: 'Reintentar' }));
+      48 |     await waitFor(() => expect(screen.queryByText('Fallo de consulta QA')).toBeNull());
+      49 |     expect(getOrders).toHaveBeenCalledTimes(2);
+
+      at findByText (__tests__/admin-query-states.test.tsx:46:25)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+
+Test Suites: 2 failed, 113 passed, 115 total
+Tests:       3 failed, 1728 passed, 1731 total
+Snapshots:   0 total
+Time:        25.758 s, estimated 27 s
+Ran all test suites.

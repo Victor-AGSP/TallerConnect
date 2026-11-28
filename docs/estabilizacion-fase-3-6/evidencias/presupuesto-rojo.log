@@ -1,0 +1,96 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/budget-recovery-phase36.test.tsx
+FAIL __tests__/budget-recovery-phase36.test.tsx
+  ● descarta el pendiente y el error al abrir otro presupuesto; ignora la respuesta anterior
+
+    expect(received).toBeNull()
+
+    Received: <View style={{"gap": 8}} testID="budget-send-pending"><Text style={{"color": "#0F172A", "fontSize": 14, "fontWeight": "700"}}>El envío está registrado. Falta aplicar el estado de la orden.</Text><View accessibilityLabel="Reintentar aplicación" accessibilityRole="button" accessibilityState={{"busy": false, "checked": undefined, "disabled": false, "expanded": undefined, "selected": undefined}} accessibilityValue={{"max": undefined, "min": undefined, "now": undefined, "text": undefined}} accessible={true} collapsable={false} focusable={true} onBlur={[Function onBlur]} onClick={[Function onClick]} onFocus={[Function onFocus]} onResponderGrant={[Function onResponderGrant]} onResponderMove={[Function onResponderMove]} onResponderRelease={[Function onResponderRelease]} onResponderTerminate={[Function onResponderTerminate]} onResponderTerminationRequest={[Function onResponderTerminationRequest]} onStartShouldSetResponder={[Function onStartShouldSetResponder]} style={[{"alignItems": "center", "borderColor": "transparent", "borderRadius": 16, "borderWidth": 1, "justifyContent": "center", "minHeight": 52, "paddingHorizontal": 16}, {"backgroundColor": "#FFFFFF", "borderColor": "#94A3B8"}, false, false, undefined]} testID="budget-send-retry"><Text style={[{"color": "#FFFFFF", "fontSize": 16, "fontWeight": "700"}, {"color": "#0F172A"}, undefined]}>Reintentar aplicación</Text></View></View>
+
+      25 |   await waitFor(() => expect(screen.getByTestId('budget-send-pending')).toBeTruthy());
+      26 |   await view.rerender(panel({ ...budget, id: '6', orderId: '32' }));
+    > 27 |   expect(screen.queryByTestId('budget-send-pending')).toBeNull();
+         |                                                       ^
+      28 |   await view.rerender(panel({ ...budget, id: '7', orderId: '33' }));
+      29 |   await act(async () => finish('pending'));
+      30 |   expect(screen.queryByTestId('budget-send-pending')).toBeNull();
+
+      at Object.toBeNull (__tests__/budget-recovery-phase36.test.tsx:27:55)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● cancela el transporte al desmontar y no publica errores tardíos
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      39 |   await view.unmount();
+      40 |   const signal = status.mock.calls[0][2] as AbortSignal;
+    > 41 |   expect(signal?.aborted).toBe(true);
+         |                           ^
+      42 |   await act(async () => fail(new Error('tardío')));
+      43 |   expect(changed).not.toHaveBeenCalled();
+      44 | });
+
+      at Object.toBe (__tests__/budget-recovery-phase36.test.tsx:41:27)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● un contenedor actions nuevo no repite consultas; una recarga de presupuesto recupera el error
+
+    Unable to find an element with testID: budget-send-pending
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<View[39m
+        [33mtestID[39m=[32m"budget-management"[39m
+      [36m>[39m
+        [36m<Text>[39m
+          [0mGESTIÓN DEL PRESUPUESTO[0m
+        [36m</Text>[39m
+        [36m<Text>[39m
+          [0mLas versiones enviadas no se modifican: se crea una nueva versión con sus ítems.[0m
+        [36m</Text>[39m
+        [36m<View[39m
+          [33maccessibilityLabel[39m=[32m"Crear nueva versión"[39m
+          [33maccessibilityRole[39m=[32m"button"[39m
+          [33maccessibilityState[39m=[32m{
+            {
+              "busy": false,
+              "disabled": false,
+            }
+          }[39m
+          [33maccessible[39m=[32m{true}[39m
+          [33mtestID[39m=[32m"budget-new-version"[39m
+        [36m>[39m
+          [36m<Text>[39m
+            [0mCrear nueva versión[0m
+          [36m</Text>[39m
+        [36m</View>[39m
+        [36m<Text[39m
+          [33maccessibilityRole[39m=[32m"alert"[39m
+          [33mtestID[39m=[32m"budget-management-error"[39m
+        [36m>[39m
+          [0mNo pudimos confirmar la aplicación del envío. Actualiza para consultar su estado.[0m
+        [36m</Text>[39m
+      [36m</View>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      53 |   expect(status).toHaveBeenCalledTimes(1);
+      54 |   await view.rerender(panel({ ...budget }));
+    > 55 |   await waitFor(() => expect(screen.getByTestId('budget-send-pending')).toBeTruthy());
+         |                ^
+      56 |   expect(screen.queryByTestId('budget-management-error')).toBeNull();
+      57 |   expect(status).toHaveBeenCalledTimes(2);
+      58 | });
+
+      at Object.<anonymous> (__tests__/budget-recovery-phase36.test.tsx:55:16)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 total
+Snapshots:   0 total
+Time:        2.458 s
+Ran all test suites within paths "__tests__/budget-recovery-phase36.test.tsx".

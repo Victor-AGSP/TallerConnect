@@ -1,0 +1,91 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/verification-phase36.test.ts --testNamePattern=las acciones
+FAIL __tests__/verification-phase36.test.ts
+  ● las acciones de recuperación estado rechazan ids 9007199254740992/31 antes del transporte
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/presupuestos/9007199254740992/envio-inicial", {"signal": undefined}
+
+      148 |   const actions = createBudgetEditActions({ canSend: true });
+      149 |   await expect(kind === 'estado' ? actions.getSendStatus!(budgetId, orderId) : actions.retrySendApplication!(budgetId)).rejects.toThrow();
+    > 150 |   expect(get).not.toHaveBeenCalled();
+          |                   ^
+      151 |   expect(post).not.toHaveBeenCalled();
+      152 | });
+      153 |
+
+      at toHaveBeenCalled (__tests__/verification-phase36.test.ts:150:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● las acciones de recuperación estado rechazan ids 5/9007199254740992 antes del transporte
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/presupuestos/5/envio-inicial", {"signal": undefined}
+
+      148 |   const actions = createBudgetEditActions({ canSend: true });
+      149 |   await expect(kind === 'estado' ? actions.getSendStatus!(budgetId, orderId) : actions.retrySendApplication!(budgetId)).rejects.toThrow();
+    > 150 |   expect(get).not.toHaveBeenCalled();
+          |                   ^
+      151 |   expect(post).not.toHaveBeenCalled();
+      152 | });
+      153 |
+
+      at toHaveBeenCalled (__tests__/verification-phase36.test.ts:150:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● las acciones de recuperación estado rechazan ids 1e3/31 antes del transporte
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/presupuestos/1e3/envio-inicial", {"signal": undefined}
+
+      148 |   const actions = createBudgetEditActions({ canSend: true });
+      149 |   await expect(kind === 'estado' ? actions.getSendStatus!(budgetId, orderId) : actions.retrySendApplication!(budgetId)).rejects.toThrow();
+    > 150 |   expect(get).not.toHaveBeenCalled();
+          |                   ^
+      151 |   expect(post).not.toHaveBeenCalled();
+      152 | });
+      153 |
+
+      at toHaveBeenCalled (__tests__/verification-phase36.test.ts:150:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● las acciones de recuperación reintento rechazan ids 9007199254740992/31 antes del transporte
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/presupuestos/9007199254740992/envio-inicial/aplicacion"
+
+      149 |   await expect(kind === 'estado' ? actions.getSendStatus!(budgetId, orderId) : actions.retrySendApplication!(budgetId)).rejects.toThrow();
+      150 |   expect(get).not.toHaveBeenCalled();
+    > 151 |   expect(post).not.toHaveBeenCalled();
+          |                    ^
+      152 | });
+      153 |
+
+      at toHaveBeenCalled (__tests__/verification-phase36.test.ts:151:20)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 21 skipped, 25 total
+Snapshots:   0 total
+Time:        0.833 s, estimated 1 s
+Ran all test suites within paths "__tests__/verification-phase36.test.ts", "acciones".

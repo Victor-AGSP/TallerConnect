@@ -1,0 +1,43 @@
+FAIL __tests__/residual-ids-phase36.test.ts
+  ● rechaza notación científica al crear orden
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"assignedMechanicId": null, "createdAt": "2026-11-20T00:00:00Z", "createdById": "99", "id": "31", "intakeId": "18", "status": "recibido", "updatedAt": "2026-11-20T00:00:00Z", "vehicleId": "1000"}
+
+       8 |     return { config, status:200, statusText:'', headers:{}, data:{ orden_id:31, vehiculo_id:1000, ingreso_id:18, estado_codigo:1, mecanico_actual_id:null, creado_por_id:99, creado_en:'2026-11-20T00:00:00Z', actualizado_en:'2026-11-20T00:00:00Z' } };
+       9 |   };
+    > 10 |   await expect(new RealOrderAdapter().createOrder({vehiculo_id:'1e3'})).rejects.toThrow();
+         |         ^
+      11 |   expect(posts).toHaveLength(0);
+      12 | });
+      13 | it('rechaza un ID inseguro en mapper de repuestos', () => {
+
+      at expect (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/residual-ids-phase36.test.ts:10:9)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● rechaza un ID inseguro en mapper de repuestos
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      12 | });
+      13 | it('rechaza un ID inseguro en mapper de repuestos', () => {
+    > 14 |   expect(() => mapSparePartResponse({repuesto_id:9007199254740992,nombre:'QA',proveedor_id:2,proveedor_nombre:'QA',stock:1,umbral_particular:null,umbral_efectivo:1,bajo_umbral:false})).toThrow();
+         |                                                                                                                                                                                          ^
+      15 | });
+      16 |
+
+      at Object.toThrow (__tests__/residual-ids-phase36.test.ts:14:186)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        3.177 s
+Ran all test suites within paths "/tmp/phase36-mutants-xtsi72hq/c675873/__tests__/residual-ids-phase36.test.ts".

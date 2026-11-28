@@ -1,0 +1,13 @@
+f25ae44 (Victor Sepulveda 2026-10-28 12:52:49 -0300 406)     const vehicleId = Number(data.vehiculo_id ?? data.vehicle_id);
+5f395e2 (Juan             2026-10-23 20:23:28 -0300 407) 
+f25ae44 (Victor Sepulveda 2026-10-28 12:52:49 -0300 408)     if (!Number.isSafeInteger(vehicleId) || vehicleId <= 0) {
+f25ae44 (Victor Sepulveda 2026-10-28 12:52:49 -0300 409)       throw new Error('Identificador de vehículo inválido.');
+f25ae44 (Victor Sepulveda 2026-10-28 12:52:49 -0300 410)     }
+2247ca0 (Juan             2026-09-29 14:04:55 -0300 411) 
+f25ae44 (Victor Sepulveda 2026-10-28 12:52:49 -0300 412)     const response = await apiClient.post<OrderResponseDto>(
+5c8a9fd (Victor Sepulveda 2026-10-14 17:45:57 -0300 28) function requireId(value: unknown): string {
+5c8a9fd (Victor Sepulveda 2026-10-14 17:45:57 -0300 29)   if (typeof value !== 'number' || !Number.isInteger(value)) {
+5c8a9fd (Victor Sepulveda 2026-10-14 17:45:57 -0300 30)     throw new Error(INVALID_INVENTORY_RESPONSE);
+5c8a9fd (Victor Sepulveda 2026-10-14 17:45:57 -0300 31)   }
+5c8a9fd (Victor Sepulveda 2026-10-14 17:45:57 -0300 32)   return String(value);
+5c8a9fd (Victor Sepulveda 2026-10-14 17:45:57 -0300 33) }

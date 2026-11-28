@@ -1,0 +1,52 @@
+expo-doctor: v1.21.9
+Running 20 checks on your project...
+✔ Check that local environment files are not committed
+✔ Check package.json for common issues
+✔ Check Expo config for common issues
+✔ Check for overridden dependencies
+✔ Check if the project meets version requirements for submission to app stores
+✔ Check for lock file
+✔ Check dependencies for packages that should not be installed directly
+✔ Check for app config fields that may not be synced in a non-CNG project
+✔ Check for issues with Metro config
+✔ Check npm/yarn versions
+✔ Check native tooling versions
+✔ Check for common project setup issues
+✔ Check Expo config (app.json/ app.config.js) schema
+✔ Check that required peer dependencies are installed
+✔ Check that native modules do not use incompatible support packages
+✔ Check that @expo/vector-icons package is not installed together with other potentially conflicting icon packages.
+✔ Check that no duplicate dependencies are installed
+✖ Check that packages match versions required by installed Expo SDK
+✔ Check for legacy global CLI installed locally
+✔ Validate packages against React Native Directory package metadata
+
+19/20 checks passed. 1 checks failed. Possible issues detected:
+
+✖ Check that packages match versions required by installed Expo SDK
+
+⚠️ Minor version mismatches
+package             expected  found    
+expo                ~58.1.0   58.0.26  
+
+🔧 Patch version mismatches
+package             expected  found    
+@expo/ui            ~58.0.30  58.0.29  
+expo-glass-effect   ~58.0.6   58.0.5   
+expo-image          ~58.0.19  58.0.18  
+expo-router         ~58.0.33  58.0.32  
+expo-splash-screen  ~58.0.15  58.0.14  
+jest-expo           ~58.0.16  58.0.15  
+
+Changelogs:
+- expo-glass-effect → https://github.com/expo/expo/blob/sdk-58/packages/expo-glass-effect/CHANGELOG.md
+- expo-image → https://github.com/expo/expo/blob/sdk-58/packages/expo-image/CHANGELOG.md
+- expo-router → https://github.com/expo/expo/blob/sdk-58/packages/expo-router/CHANGELOG.md
+- expo-splash-screen → https://github.com/expo/expo/blob/sdk-58/packages/expo-splash-screen/CHANGELOG.md
+
+7 packages out of date.
+Advice:
+Use 'npx expo install --check' to review and upgrade your dependencies.
+To ignore specific packages, add them to "expo.install.exclude" in package.json. Learn more: https://expo.fyi/dependency-validation
+
+1 check failed, indicating possible issues with the project.

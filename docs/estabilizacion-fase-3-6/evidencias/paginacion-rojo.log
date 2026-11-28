@@ -1,0 +1,239 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/pagination-phase36.test.tsx
+FAIL __tests__/pagination-phase36.test.tsx
+  ● la pantalla de vehículos conserva hasMore del servidor en una página corta
+
+    Unable to find an element with testID: vehicles-load-more
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaView>[39m
+        [36m<View>[39m
+          [36m<RCTScrollView>[39m
+            [36m<View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mVehículos[0m
+                [36m</Text>[39m
+                [36m<Text[39m
+                  [33maccessibilityRole[39m=[32m"header"[39m
+                [36m>[39m
+                  [0mVehículos registrados[0m
+                [36m</Text>[39m
+                [36m<Text>[39m
+                  [0mVehículos registrados en el taller.[0m
+                [36m</Text>[39m
+              [36m</View>[39m
+              [36m<View>[39m
+                [36m<Text>[39m
+                  [0mListado por páginas; actualiza para incorporar cambios del taller.[0m
+                [36m</Text>[39m
+                [36m<RCTScrollView[39m
+                  [33mtestID[39m=[32m"vehicles-list"[39m
+                [36m>[39m
+                  [36m<RCTRefreshControl />[39m
+                  [36m<View>[39m
+                    [36m<View>[39m
+                      [36m<View>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<Text>[39m
+                              [0mPATENTE[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mQA12[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<Text>[39m
+                              [0mVEHÍCULO[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                        [36m<View />[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<Text>[39m
+                              [0mMarca[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mToyota[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<Text>[39m
+                              [0mModelo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mQA[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<Text>[39m
+                              [0mAño[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0m2020[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<Text>[39m
+                              [0mKilometraje[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0m10 km[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                        [36m<View>[39m
+                          [36m<View[39m
+                            [33maccessibilityLabel[39m=[32m"Ver detalle"[39m
+                            [33maccessibilityRole[39m=[32m"button"[39m
+                            [33maccessibilityState[39m=[32m{
+                              {
+                                "busy": false,
+                                "disabled": false,
+                              }
+                            }[39m
+                            [33maccessible[39m=[32m{true}[39m
+                            [33mtestID[39m=[32m"vehicle-detail-12"[39m
+                          [36m>[39m
+                            [36m<Text>[39m
+                              [0mVer detalle[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</View>[39m
+                    [36m</View>[39m
+                  [36m</View>[39m
+                [36m</RCTScrollView>[39m
+              [36m</View>[39m
+            [36m</View>[39m
+          [36m</RCTScrollView>[39m
+        [36m</View>[39m
+      [36m</RNCSafeAreaView>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      17 |   await renderWithProviders(<VehicleListScreen role="administrador" />);
+      18 |   await waitFor(() => expect(screen.getByText('QA12')).toBeTruthy());
+    > 19 |   expect(screen.getByTestId('vehicles-load-more')).toBeTruthy();
+         |                 ^
+      20 | });
+      21 |
+      22 | it('un servidor que ignora offset no permite cargar indefinidamente la misma página', async () => {
+
+      at Object.getByTestId (__tests__/pagination-phase36.test.tsx:19:17)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● un servidor que ignora offset no permite cargar indefinidamente la misma página
+
+    TypeError: expect(received).toMatch(expected)
+
+    Matcher error: received value must be a string
+
+    Received has value: null
+
+      25 |   await waitFor(() => expect(result.current.hasMore).toBe(true));
+      26 |   await act(() => result.current.loadMore());
+    > 27 |   expect(result.current.error).toMatch(/sin avance|repitió/);
+         |                                ^
+      28 |   expect(result.current.hasMore).toBe(false);
+      29 |   await act(() => result.current.loadMore());
+      30 |   expect(load).toHaveBeenCalledTimes(2);
+
+      at Object.toMatch (__tests__/pagination-phase36.test.tsx:27:32)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● el barrido no acepta como éxito una última página repetida
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"id": "1"}, {"id": "2"}, {"id": "3"}, {"id": "4"}, {"id": "5"}, {"id": "6"}, {"id": "7"}, {"id": "8"}, {"id": "9"}, {"id": "10"}, …]
+
+      35 |   apiClient.defaults.adapter = async (config) => ({ config, status: 200, statusText: '',
+      36 |     headers: { 'x-total-count': '200' }, data: rows(0, 100) });
+    > 37 |   await expect(getAllMs2Pages('/ordenes')).rejects.toThrow(/sin avance|repitió/);
+         |         ^
+      38 | });
+      39 |
+      40 | it('el barrido no mezcla páginas de dos sesiones', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/pagination-phase36.test.tsx:37:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● el barrido no mezcla páginas de dos sesiones
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"id": "1"}, {"id": "2"}, {"id": "3"}, {"id": "4"}, {"id": "5"}, {"id": "6"}, {"id": "7"}, {"id": "8"}, {"id": "9"}, {"id": "10"}, …]
+
+      45 |     return { config, status: 200, statusText: '', headers: { 'x-total-count': '200' }, data: rows(config.params.desde, 100) };
+      46 |   };
+    > 47 |   await expect(getAllMs2Pages('/ordenes')).rejects.toThrow();
+         |         ^
+      48 |   expect(calls).toBe(1);
+      49 | });
+      50 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/pagination-phase36.test.tsx:47:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● el presupuesto vence aunque las promesas inmediatas no cedan al temporizador
+
+    expect(received).rejects.toMatchObject()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"id": "1"}, {"id": "2"}, {"id": "3"}, {"id": "4"}, {"id": "5"}, {"id": "6"}, {"id": "7"}, {"id": "8"}, {"id": "9"}, {"id": "10"}, …]
+
+      56 |     return { config, status: 200, statusText: '', headers: { 'x-total-count': '1000' }, data: rows(config.params.desde, 100) };
+      57 |   };
+    > 58 |   await expect(getAllMs2Pages('/ordenes', { budgetMs: 30 })).rejects.toMatchObject({ name: 'ListTooLargeError' });
+         |         ^
+      59 | });
+      60 |
+      61 | it('un total inferior a las filas recibidas se informa como incompatible', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/pagination-phase36.test.tsx:58:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● un total inferior a las filas recibidas se informa como incompatible
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"id": "1"}, {"id": "2"}]
+
+      62 |   apiClient.defaults.adapter = async (config) => ({ config, status: 200, statusText: '',
+      63 |     headers: { 'x-total-count': '1' }, data: rows(0, 2) });
+    > 64 |   await expect(getAllMs2Pages('/ordenes')).rejects.toThrow(/total|incompatible/);
+         |         ^
+      65 | });
+      66 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/pagination-phase36.test.tsx:64:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 6 total
+Snapshots:   0 total
+Time:        1.355 s
+Ran all test suites within paths "__tests__/pagination-phase36.test.tsx".

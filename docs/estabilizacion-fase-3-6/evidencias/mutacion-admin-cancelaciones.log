@@ -1,0 +1,229 @@
+FAIL __tests__/route-composition-phase35.test.tsx (13.653 s)
+  ● rutas: listado administrativo de órdenes › /ordenes carga la página de órdenes y la sección de cancelaciones pendientes
+
+    Unable to find an element with testID: pending-cancellations
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mAdministración[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mÓrdenes de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta y seguimiento de las órdenes registradas en el taller.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View>[39m
+                              [36m<View>[39m
+                                [36m<Text>[39m
+                                  [0m1[0m
+                                [36m</Text>[39m
+                                [36m<Text>[39m
+                                  [0mTotal de órdenes[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                              [36m<View>[39m
+                                [36m<Text>[39m
+                                  [0m1[0m
+                                [36m</Text>[39m
+                                [36m<Text>[39m
+                                  [0mEn proceso[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View>[39m
+                              [36m<Text>[39m
+                                [0mBuscar órdenes[0m
+                              [36m</Text>[39m
+                              [36m<TextInput[39m
+                                [33maccessibilityLabel[39m=[32m"Buscar órdenes"[39m
+                                [33mplaceholder[39m=[32m"ID, patente, vehículo o estado..."[39m
+                                [33mtestID[39m=[32m"admin-orders-search"[39m
+                                [33mvalue[39m=[32m""[39m
+                              [36m/>[39m
+                            [36m</View>[39m
+                            [36m<View>[39m
+                              [36m<View[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "selected": true,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mTodas[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                              [36m<View[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "selected": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mActivas[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                              [36m<View[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "selected": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mFinalizadas[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View>[39m
+                              [36m<Text>[39m
+                                [0mResultados[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0m1[0m
+                                [0m órdenes[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Ver orden 31"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessible[39m=[32m{true}[39m
+                                [33mtestID[39m=[32m"admin-order-31"[39m
+                              [36m>[39m
+                                [36m<View>[39m
+                                  [36m<View>[39m
+                                    [36m<Text>[39m
+                                      [0mORDEN DE TRABAJO[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m31[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<Text>[39m
+                                    [0m›[0m
+                                  [36m</Text>[39m
+                                [36m</View>[39m
+                                [36m<View />[39m
+                                [36m<Text>[39m
+                                  [0mVehículo 12[0m
+                                [36m</Text>[39m
+                                [36m<Text>[39m
+                                  [0mPatente no disponible[0m
+                                [36m</Text>[39m
+                                [36m<View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Esperando diagnóstico"[39m
+                                    [33maccessibilityRole[39m=[32m"text"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mEsperando diagnóstico[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<Text>[39m
+                                    [0m28-09-2026[0m
+                                  [36m</Text>[39m
+                                [36m</View>[39m
+                                [36m<View>[39m
+                                  [36m<Text>[39m
+                                    [0mResponsable:[0m
+                                  [36m</Text>[39m
+                                  [36m<Text>[39m
+                                    [0mSin mecánico asignado[0m
+                                  [36m</Text>[39m
+                                [36m</View>[39m
+                                [36m<Text>[39m
+                                  [0mVer detalle de la orden →[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Actualizar información"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mActualizar información[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mFiltros y cifras sobre registros cargados; el listado puede cambiar entre páginas.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"ordenes/index"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      174 |
+      175 |     await waitFor(() => expect(screen.getByTestId('admin-order-31')).toBeTruthy());
+    > 176 |     await waitFor(() => expect(screen.getByTestId('pending-cancellations')).toBeTruthy());
+          |                  ^
+      177 |     await fireEvent.press(screen.getByTestId('pending-cancellations-load'));
+      178 |     await waitFor(() => expect(screen.getByTestId('pending-cancellation-7')).toBeTruthy());
+      179 |     expect(requested('get /ordenes/cancelaciones/pendientes')).toBe(true);
+
+      at Object.<anonymous> (__tests__/route-composition-phase35.test.tsx:176:18)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 3 passed, 4 total
+Snapshots:   0 total
+Time:        13.743 s
+Ran all test suites within paths "__tests__/route-composition-phase35.test.tsx".
+Test results written to: ../mutacion-admin-cancelaciones.json

@@ -1,0 +1,95 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/notifications-safety-phase36.test.ts
+FAIL __tests__/notifications-safety-phase36.test.ts
+  ● no mezcla destinatarios después de cambiar de sesión durante la primera página
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "1", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "2", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "3", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "4", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "5", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "6", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "7", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "8", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "9", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "10", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, …]
+
+      15 |       data: Array.from({ length: config.params.offset === 0 ? 100 : 1 }, (_, i) => notification(config.params.offset + i + 1)) };
+      16 |   };
+    > 17 |   await expect(new RealNotificationAdapter({ contractEnabled: true }).getNotifications()).rejects.toThrow();
+         |         ^
+      18 |   expect(calls).toBe(1);
+      19 | });
+      20 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/notifications-safety-phase36.test.ts:17:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● no devuelve conteos de una sesión reemplazada
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: 9
+
+      24 |     return { config, status: 200, statusText: '', headers: { 'x-notificaciones-no-leidas': '9' }, data: [] };
+      25 |   };
+    > 26 |   await expect(new RealNotificationAdapter({ contractEnabled: true }).getUnreadCount()).rejects.toThrow();
+         |         ^
+      27 | });
+      28 |
+      29 | it('un servidor rápido con páginas nuevas no evade el presupuesto temporal', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/notifications-safety-phase36.test.ts:26:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● un servidor rápido con páginas nuevas no evade el presupuesto temporal
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "1", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "2", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "3", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "4", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "5", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "6", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "7", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "8", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "9", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "10", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, …]
+
+      35 |       data: Array.from({ length: 100 }, (_, i) => notification(config.params.offset + i + 1)) };
+      36 |   };
+    > 37 |   await expect(new RealNotificationAdapter({ contractEnabled: true }).getNotifications()).rejects.toThrow(/presupuesto/);
+         |         ^
+      38 | });
+      39 |
+      40 | it('la última página repetida tampoco acredita una bandeja completa', async () => {
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/notifications-safety-phase36.test.ts:37:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● la última página repetida tampoco acredita una bandeja completa
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "1", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "2", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "3", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "4", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "5", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "6", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "7", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "8", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "9", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, {"budgetId": null, "category": "system", "createdAt": "2026-11-20T00:00:00Z", "id": "10", "message": "Aviso de prueba", "occurredAt": "2026-11-20T00:00:00Z", "orderId": null, "partId": null, "priority": "normal", "read": false, "readAt": null, "requestId": "7", "targetRole": "all", "title": "QA", "type": "nueva_atencion.solicitada", "vehicleId": "12"}, …]
+
+      41 |   apiClient.defaults.adapter = async (config) => ({ config, status: 200, statusText: '',
+      42 |     headers: { 'x-notificaciones-total': '200' }, data: Array.from({ length: 100 }, (_, i) => notification(i+1)) });
+    > 43 |   await expect(new RealNotificationAdapter({ contractEnabled: true }).getNotifications()).rejects.toThrow(/incompleta|repitió/);
+         |         ^
+      44 | });
+      45 |
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/notifications-safety-phase36.test.ts:43:9)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 total
+Snapshots:   0 total
+Time:        0.754 s
+Ran all test suites within paths "__tests__/notifications-safety-phase36.test.ts".

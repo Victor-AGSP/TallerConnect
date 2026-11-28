@@ -1,0 +1,8 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/ms3-pagination-phase36.test.ts __tests__/parts-views-integration.test.tsx
+
+Test Suites: 2 passed, 2 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        1.963 s, estimated 2 s
+Ran all test suites within paths "__tests__/ms3-pagination-phase36.test.ts", "__tests__/parts-views-integration.test.tsx".

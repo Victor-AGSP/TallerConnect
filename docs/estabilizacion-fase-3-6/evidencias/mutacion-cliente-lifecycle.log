@@ -1,0 +1,239 @@
+FAIL __tests__/route-composition-phase35.test.tsx (13.3 s)
+  ● rutas: el panel de ciclo de vida y las evidencias están conectados › cliente: /mis-ordenes/31 recibida permite solicitar la cancelación sin herramientas del personal
+
+    Unable to find an element with testID: order-lifecycle-request-cancel
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden 31[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Actualizar"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"order-detail-refresh"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mActualizar[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33mtestID[39m=[32m"order-detail-31"[39m
+                            [36m>[39m
+                              [36m<View>[39m
+                                [36m<View>[39m
+                                  [36m<Text[39m
+                                    [33maccessibilityRole[39m=[32m"header"[39m
+                                  [36m>[39m
+                                    [0m31[0m
+                                  [36m</Text>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Estado de la orden: Recibido"[39m
+                                    [33maccessibilityRole[39m=[32m"text"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mRecibido[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                [36m</View>[39m
+                                [36m<View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Vehículo: 12"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mVehículo[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m12[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Ingreso: 18"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mIngreso[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m18[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Mecánico asignado: Sin asignar"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mMecánico asignado[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0mSin asignar[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Cliente: No disponible"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mCliente[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0mNo disponible[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Creada por: 99"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mCreada por[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m99[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Fecha de creación: 28-09-2026"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mFecha de creación[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m28-09-2026[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                  [36m<View[39m
+                                    [33maccessibilityLabel[39m=[32m"Última actualización: 28-09-2026"[39m
+                                    [33maccessible[39m=[32m{true}[39m
+                                  [36m>[39m
+                                    [36m<Text>[39m
+                                      [0mÚltima actualización[0m
+                                    [36m</Text>[39m
+                                    [36m<Text>[39m
+                                      [0m28-09-2026[0m
+                                    [36m</Text>[39m
+                                  [36m</View>[39m
+                                [36m</View>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver presupuesto"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"order-detail-open-budget"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer presupuesto[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33mtestID[39m=[32m"order-evidence-list"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mEvidencias de la orden[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mFotografías registradas para la orden 31.[0m
+                              [36m</Text>[39m
+                              [36m<View>[39m
+                                [36m<View[39m
+                                  [33maccessibilityLabel[39m=[32m"Ver evidencias"[39m
+                                  [33maccessibilityRole[39m=[32m"button"[39m
+                                  [33maccessibilityState[39m=[32m{
+                                    {
+                                      "busy": false,
+                                      "disabled": false,
+                                    }
+                                  }[39m
+                                  [33maccessible[39m=[32m{true}[39m
+                                  [33mtestID[39m=[32m"order-evidence-show"[39m
+                                [36m>[39m
+                                  [36m<Text>[39m
+                                    [0mVer evidencias[0m
+                                  [36m</Text>[39m
+                                [36m</View>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      147 |     await openAs('cliente', '/mis-ordenes/31');
+      148 |
+    > 149 |     await waitFor(() => expect(screen.getByTestId('order-lifecycle-request-cancel')).toBeTruthy());
+          |                  ^
+      150 |     expect(screen.getByTestId('order-evidence-show')).toBeTruthy();
+      151 |     expect(screen.queryByTestId('order-lifecycle-assign')).toBeNull();
+      152 |     expect(screen.queryByTestId('evidence-capture-panel')).toBeNull();
+
+      at Object.<anonymous> (__tests__/route-composition-phase35.test.tsx:149:18)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 3 passed, 4 total
+Snapshots:   0 total
+Time:        13.387 s
+Ran all test suites within paths "__tests__/route-composition-phase35.test.tsx".
+Test results written to: ../mutacion-cliente-lifecycle.json

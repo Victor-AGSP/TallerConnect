@@ -1,0 +1,9 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --json --outputFile=/tmp/phase36-inicial-jest.json
+
+Test Suites: 113 passed, 113 total
+Tests:       1722 passed, 1722 total
+Snapshots:   0 total
+Time:        36.548 s
+Ran all test suites.
+Test results written to: ../../../../../tmp/phase36-inicial-jest.json

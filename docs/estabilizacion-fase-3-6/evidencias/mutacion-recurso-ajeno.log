@@ -1,0 +1,287 @@
+FAIL __tests__/evidence-role-visibility.test.tsx (14.414 s)
+  ● Visualización de evidencias por rol › abrir la orden como cliente no consulta evidencias hasta que se piden
+
+    Found multiple elements with testID: order-evidence-show
+
+      234 |     async (role) => {
+      235 |       await openAs(role);
+    > 236 |       await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                    ^
+      237 |
+      238 |       expect(requests(/evidencias/)).toHaveLength(0);
+      239 |     },
+
+      at __tests__/evidence-role-visibility.test.tsx:236:20
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Visualización de evidencias por rol › cliente propietario: ve solo las visibles y sin datos internos
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at Object.showEvidence (__tests__/evidence-role-visibility.test.tsx:274:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Visualización de evidencias por rol › cliente ajeno: el 404 de MS4 se informa
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at Object.showEvidence (__tests__/evidence-role-visibility.test.tsx:285:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Visualización de evidencias por rol › sesión expirada: el 401 cierra la sesión
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at Object.showEvidence (__tests__/evidence-role-visibility.test.tsx:352:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Visualización de evidencias por rol › un 403 se informa sin cerrar la sesión
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at Object.showEvidence (__tests__/evidence-role-visibility.test.tsx:360:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Visualización de evidencias por rol › una lista vacía se muestra como tal
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at Object.showEvidence (__tests__/evidence-role-visibility.test.tsx:372:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Visualización de evidencias por rol › actualiza la lista a petición
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at Object.showEvidence (__tests__/evidence-role-visibility.test.tsx:399:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Fotografías con URL prefirmada › pide la URL al ver la fotografía y la muestra sin caché
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at showEvidence (__tests__/evidence-role-visibility.test.tsx:440:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Fotografías con URL prefirmada › no muestra en línea archivos que no son fotografías
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at showEvidence (__tests__/evidence-role-visibility.test.tsx:440:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Fotografías con URL prefirmada › reutiliza la URL vigente y pide otra cuando caducó
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at showEvidence (__tests__/evidence-role-visibility.test.tsx:440:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Fotografías con URL prefirmada › una imagen inaccesible se informa y puede reintentarse con una URL nueva
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at showEvidence (__tests__/evidence-role-visibility.test.tsx:440:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Fotografías con URL prefirmada › una URL caducada que falla al mostrarse se renueva automáticamente una vez
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at showEvidence (__tests__/evidence-role-visibility.test.tsx:440:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● Fotografías con URL prefirmada › una evidencia fuera de alcance (404) en la descarga se informa
+
+    Found multiple elements with testID: order-evidence-show
+
+      174 |
+      175 | async function showEvidence() {
+    > 176 |   await waitFor(() => expect(screen.getByTestId('order-evidence-show')).toBeTruthy());
+          |                ^
+      177 |   await fireEvent.press(screen.getByTestId('order-evidence-show'));
+      178 | }
+      179 |
+
+      at __tests__/evidence-role-visibility.test.tsx:176:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at ../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (__tests__/evidence-role-visibility.test.tsx:175:28)
+      at showEvidence (__tests__/evidence-role-visibility.test.tsx:440:11)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       13 failed, 15 passed, 28 total
+Snapshots:   0 total
+Time:        14.508 s
+Ran all test suites within paths "__tests__/evidence-role-visibility.test.tsx".
+Test results written to: ../mutacion-recurso-ajeno.json

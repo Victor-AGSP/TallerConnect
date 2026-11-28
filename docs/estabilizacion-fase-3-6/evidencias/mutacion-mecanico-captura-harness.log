@@ -1,0 +1,141 @@
+FAIL __tests__/route-composition-phase35.test.tsx
+  ● Test suite failed to run
+
+    Jest encountered an unexpected token
+
+    Jest failed to parse a file. This happens e.g. when your code or its dependencies use non-standard JavaScript syntax, or when Jest is not configured to support such syntax.
+
+    Out of the box Jest supports Babel, which will be used to transform your files into valid JS based on your Babel configuration.
+
+    By default "node_modules" folder is ignored by transformers.
+
+    Here's what you can do:
+     • If you are trying to use TypeScript, see https://jestjs.io/docs/getting-started#using-typescript
+     • To have some of your "node_modules" files transformed, you can specify a custom "transformIgnorePatterns" in your config.
+     • If you need a custom transformation, specify a "transform" option in your config.
+     • If you simply want to mock your non-JS modules (e.g. binary assets) you can stub them out with the "moduleNameMapper" config option.
+
+    You'll find more details and examples of these config options in the docs:
+    https://jestjs.io/docs/configuration
+    For information about custom transformations, see:
+    https://jestjs.io/docs/code-transformation
+
+    Details:
+
+    SyntaxError: /tmp/phase36-mutants-xtsi72hq/c675873/src/app/(mecanico)/ordenes-asignadas/[id].tsx: Unexpected token (39:39)
+
+      37 |         <OrderLifecyclePanel order={order} role="mecanico" onChanged={() => void refresh()} />
+      38 |         <MechanicUpdatePanel order={order} />
+    > 39 |         {acceptsEvidence(order.status) ?  : null}
+         |                                        ^
+      40 |         <OrderEvidenceList orderId={order.id} role="mecanico" />
+      41 |       </Fragment>
+      42 |     ),
+
+      at constructor (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parse-error.ts:96:45)
+      at TypeScriptParserMixin.toParseError [as raise] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/tokenizer/index.ts:1563:19)
+      at TypeScriptParserMixin.raise [as unexpected] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/tokenizer/index.ts:1603:16)
+      at TypeScriptParserMixin.unexpected [as checkExpressionErrors] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/util.ts:294:12)
+      at TypeScriptParserMixin.checkExpressionErrors (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:377:12)
+      at TypeScriptParserMixin.parseMaybeAssign [as tsParseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4094:22)
+      at TypeScriptParserMixin.tsParseMaybeAssign [as parseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:3914:21)
+      at TypeScriptParserMixin.parseMaybeAssign [as parseExpressionBase] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:228:23)
+      at parseExpressionBase (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:219:39)
+      at TypeScriptParserMixin.callback [as allowInAnd] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:3297:12)
+      at TypeScriptParserMixin.allowInAnd [as parseExpression] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:219:17)
+      at TypeScriptParserMixin.parseExpression [as jsxParseExpressionContainer] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/jsx/index.ts:376:33)
+      at TypeScriptParserMixin.jsxParseExpressionContainer [as jsxParseElementAt] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/jsx/index.ts:500:24)
+      at TypeScriptParserMixin.jsxParseElementAt [as jsxParseElement] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/jsx/index.ts:559:19)
+      at TypeScriptParserMixin.jsxParseElement [as parseExprAtom] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/jsx/index.ts:573:21)
+      at TypeScriptParserMixin.parseExprAtom [as parseExprSubscripts] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:788:23)
+      at TypeScriptParserMixin.parseExprSubscripts [as parseUpdate] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:767:21)
+      at TypeScriptParserMixin.parseUpdate (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:729:23)
+      at TypeScriptParserMixin.parseMaybeUnary (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4267:20)
+      at TypeScriptParserMixin.parseMaybeUnary [as parseMaybeUnaryOrPrivate] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:437:14)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate [as parseExprOps] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:449:23)
+      at TypeScriptParserMixin.parseExprOps (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:404:23)
+      at TypeScriptParserMixin.parseMaybeConditional (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4595:22)
+      at TypeScriptParserMixin.parseMaybeConditional (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:310:21)
+      at parseMaybeAssign (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4075:23)
+      at TypeScriptParserMixin.fn [as tryParse] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/util.ts:207:20)
+      at TypeScriptParserMixin.tryParse [as tsParseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4074:20)
+      at TypeScriptParserMixin.tsParseMaybeAssign [as parseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:3914:21)
+      at parseMaybeAssign (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:259:12)
+      at TypeScriptParserMixin.callback [as allowInAnd] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:3297:12)
+      at TypeScriptParserMixin.allowInAnd [as parseMaybeAssignAllowIn] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:258:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn [as parseMaybeAssignAllowInOrVoidPattern] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:3417:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern [as parseParenAndDistinguishExpression] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:1909:16)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:1251:21)
+      at TypeScriptParserMixin.parseExprAtom (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/jsx/index.ts:583:22)
+      at TypeScriptParserMixin.parseExprAtom [as parseExprSubscripts] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:788:23)
+      at TypeScriptParserMixin.parseExprSubscripts [as parseUpdate] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:767:21)
+      at TypeScriptParserMixin.parseUpdate (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:729:23)
+      at TypeScriptParserMixin.parseMaybeUnary (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4267:20)
+      at TypeScriptParserMixin.parseMaybeUnary [as parseMaybeUnaryOrPrivate] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:437:14)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate [as parseExprOps] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:449:23)
+      at TypeScriptParserMixin.parseExprOps (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:404:23)
+      at TypeScriptParserMixin.parseMaybeConditional (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4595:22)
+      at TypeScriptParserMixin.parseMaybeConditional (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:310:21)
+      at TypeScriptParserMixin.parseMaybeAssign [as tsParseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4094:22)
+      at TypeScriptParserMixin.tsParseMaybeAssign [as parseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:3914:21)
+      at TypeScriptParserMixin.parseMaybeAssign [as parseFunctionBody] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:2693:14)
+      at TypeScriptParserMixin.parseFunctionBody (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:2645:10)
+      at TypeScriptParserMixin.parseArrowExpression (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4633:20)
+      at TypeScriptParserMixin.parseArrowExpression [as parseParenAndDistinguishExpression] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:1933:12)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:1251:21)
+      at TypeScriptParserMixin.parseExprAtom (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/jsx/index.ts:583:22)
+      at TypeScriptParserMixin.parseExprAtom [as parseExprSubscripts] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:788:23)
+      at TypeScriptParserMixin.parseExprSubscripts [as parseUpdate] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:767:21)
+      at TypeScriptParserMixin.parseUpdate (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:729:23)
+      at TypeScriptParserMixin.parseMaybeUnary (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4267:20)
+      at TypeScriptParserMixin.parseMaybeUnary [as parseMaybeUnaryOrPrivate] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:437:14)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate [as parseExprOps] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:449:23)
+      at TypeScriptParserMixin.parseExprOps (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:404:23)
+      at TypeScriptParserMixin.parseMaybeConditional (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4595:22)
+      at TypeScriptParserMixin.parseMaybeConditional (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:310:21)
+      at TypeScriptParserMixin.parseMaybeAssign [as tsParseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4094:22)
+      at TypeScriptParserMixin.tsParseMaybeAssign [as parseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:3914:21)
+      at parseMaybeAssign (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:259:12)
+      at TypeScriptParserMixin.callback [as allowInAnd] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:3297:12)
+      at TypeScriptParserMixin.allowInAnd [as parseMaybeAssignAllowIn] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:258:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn [as parseMaybeAssignAllowInOrVoidPattern] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:3417:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern [as parseExprListItem] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:2879:18)
+      at TypeScriptParserMixin.parseExprListItem [as parseCallExpressionArguments] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:1111:24)
+      at TypeScriptParserMixin.parseCallExpressionArguments [as parseCoverCallAndAsyncArrowHead] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:992:29)
+      at TypeScriptParserMixin.parseCoverCallAndAsyncArrowHead (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:868:19)
+      at TypeScriptParserMixin.parseSubscript (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:2934:20)
+      at TypeScriptParserMixin.parseSubscript [as parseSubscripts] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:827:19)
+      at TypeScriptParserMixin.parseSubscripts [as parseExprSubscripts] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:794:17)
+      at TypeScriptParserMixin.parseExprSubscripts [as parseUpdate] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:767:21)
+      at TypeScriptParserMixin.parseUpdate (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:729:23)
+      at TypeScriptParserMixin.parseMaybeUnary (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4267:20)
+      at TypeScriptParserMixin.parseMaybeUnary [as parseMaybeUnaryOrPrivate] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:437:14)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate [as parseExprOps] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:449:23)
+      at TypeScriptParserMixin.parseExprOps (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:404:23)
+      at TypeScriptParserMixin.parseMaybeConditional (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4595:22)
+      at TypeScriptParserMixin.parseMaybeConditional (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:310:21)
+      at TypeScriptParserMixin.parseMaybeAssign [as tsParseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:4094:22)
+      at TypeScriptParserMixin.tsParseMaybeAssign [as parseMaybeAssign] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:3914:21)
+      at parseMaybeAssign (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:259:12)
+      at TypeScriptParserMixin.callback [as allowInAnd] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:3292:16)
+      at TypeScriptParserMixin.allowInAnd [as parseMaybeAssignAllowIn] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:258:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn [as parseVar] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/statement.ts:1650:18)
+      at TypeScriptParserMixin.parseVar (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/statement.ts:1309:10)
+      at TypeScriptParserMixin.parseVarStatement (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:3210:33)
+      at TypeScriptParserMixin.parseVarStatement (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/statement.ts:653:21)
+      at TypeScriptParserMixin.parseStatementContent (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:3345:20)
+      at TypeScriptParserMixin.parseStatementContent [as parseStatementLike] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/statement.ts:522:17)
+      at TypeScriptParserMixin.parseStatementLike [as parseStatementListItem] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/statement.ts:471:17)
+      at TypeScriptParserMixin.parseStatementListItem [as parseBlockOrModuleBlockBody] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/statement.ts:1507:16)
+      at TypeScriptParserMixin.parseBlockOrModuleBlockBody [as parseBlockBody] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/statement.ts:1480:10)
+      at TypeScriptParserMixin.parseBlockBody [as parseBlock] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/statement.ts:1448:10)
+      at TypeScriptParserMixin.parseBlock [as parseFunctionBody] (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:2707:24)
+      at TypeScriptParserMixin.parseFunctionBody (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/parser/expression.ts:2676:10)
+      at TypeScriptParserMixin.parseFunctionBodyAndFinish (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/parser/src/plugins/typescript/index.ts:2716:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        13.428 s
+Ran all test suites within paths "__tests__/route-composition-phase35.test.tsx".
+Test results written to: ../mutacion-mecanico-captura.json

@@ -1,0 +1,85 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/retry-budget-phase36.test.ts
+  console.warn
+    [Axios Retry] Reintentando operación segura (GET /ordenes) - Reintento 1/2 tras 1000ms
+
+      197 |       config.__retryWaitedMs = waited + delay;
+      198 |
+    > 199 |       console.warn(
+          |               ^
+      200 |         `[Axios Retry] Reintentando operación segura (${config.method?.toUpperCase()} ${config.url}) - Reintento ${config.__retryCount}/${maxRetries} tras ${delay}ms`
+      201 |       );
+      202 |
+
+      at warn (src/services/api/retry.ts:199:15)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (src/services/api/retry.ts:208:6)
+      at Axios.request (node_modules/axios/dist/browser/axios.cjs:5902:14)
+
+  console.warn
+    [Axios Retry] Reintentando operación segura (GET /ordenes) - Reintento 2/2 tras 2000ms
+
+      197 |       config.__retryWaitedMs = waited + delay;
+      198 |
+    > 199 |       console.warn(
+          |               ^
+      200 |         `[Axios Retry] Reintentando operación segura (${config.method?.toUpperCase()} ${config.url}) - Reintento ${config.__retryCount}/${maxRetries} tras ${delay}ms`
+      201 |       );
+      202 |
+
+      at warn (src/services/api/retry.ts:199:15)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12
+      at apply (src/services/api/retry.ts:208:6)
+      at Axios.request (node_modules/axios/dist/browser/axios.cjs:5902:14)
+      at Axios.request (node_modules/axios/dist/browser/axios.cjs:5902:14)
+
+FAIL __tests__/retry-budget-phase36.test.ts
+  ● cuenta el transporte y la espera dentro del plazo global
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 3
+    Received array:  [0, 29500, 59000]
+
+      14 |   attachRetryInterceptor(client);
+      15 |   await expect(client.get('/ordenes')).rejects.toMatchObject({ response: { status: 503 } });
+    > 16 |   expect(calls).toHaveLength(1);
+         |                 ^
+      17 | });
+      18 |
+      19 | it('reduce el timeout del reenvío al tiempo restante', async () => {
+
+      at Object.toHaveLength (__tests__/retry-budget-phase36.test.ts:16:17)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● reduce el timeout del reenvío al tiempo restante
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 5000
+    Received:    15000
+
+      30 |   attachRetryInterceptor(client, { retryDelayMs: 1 });
+      31 |   await expect(client.get('/ordenes')).resolves.toMatchObject({ status: 200 });
+    > 32 |   expect(timeouts[1]).toBeLessThanOrEqual(5000);
+         |                       ^
+      33 | });
+      34 |
+
+      at Object.toBeLessThanOrEqual (__tests__/retry-budget-phase36.test.ts:32:23)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        3.552 s
+Ran all test suites within paths "__tests__/retry-budget-phase36.test.ts".

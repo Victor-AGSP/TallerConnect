@@ -1,0 +1,25 @@
+FAIL __tests__/evidence-role-visibility.test.tsx (14.359 s)
+  ● Visualización de evidencias por rol › cliente en /(admin)/ordenes/32 ajena: detalle denegado, sin evidencias, sin MS4 y sin herramientas
+
+    expect(received).toBeNull()
+
+    Received: <View accessibilityLabel="Ver evidencias" accessibilityRole="button" accessibilityState={{"busy": false, "checked": undefined, "disabled": false, "expanded": undefined, "selected": undefined}} accessibilityValue={{"max": undefined, "min": undefined, "now": undefined, "text": undefined}} accessible={true} collapsable={false} focusable={true} onBlur={[Function onBlur]} onClick={[Function onClick]} onFocus={[Function onFocus]} onResponderGrant={[Function onResponderGrant]} onResponderMove={[Function onResponderMove]} onResponderRelease={[Function onResponderRelease]} onResponderTerminate={[Function onResponderTerminate]} onResponderTerminationRequest={[Function onResponderTerminationRequest]} onStartShouldSetResponder={[Function onStartShouldSetResponder]} style={[{"alignItems": "center", "borderColor": "transparent", "borderRadius": 16, "borderWidth": 1, "justifyContent": "center", "minHeight": 52, "paddingHorizontal": 16}, {"backgroundColor": "#FFFFFF", "borderColor": "#94A3B8"}, false, false, undefined]} testID="order-evidence-show"><Text style={[{"color": "#FFFFFF", "fontSize": 16, "fontWeight": "700"}, {"color": "#0F172A"}, undefined]}>Ver evidencias</Text></View>
+
+      339 |     expect(getRouteSegments()[0]).toBe('(cliente)');
+      340 |     expect(mockedOrders.getOrderById).toHaveBeenCalledWith('32');
+    > 341 |     expect(screen.queryByTestId('order-evidence-show')).toBeNull();
+          |                                                         ^
+      342 |     expect(screen.queryByTestId('order-evidence-list')).toBeNull();
+      343 |     expect(screen.queryByTestId('order-lifecycle-assign')).toBeNull();
+      344 |     expect(screen.queryByTestId('evidence-capture-panel')).toBeNull();
+
+      at Object.toBeNull (__tests__/evidence-role-visibility.test.tsx:341:57)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 26 skipped, 1 passed, 28 total
+Snapshots:   0 total
+Time:        14.458 s
+Ran all test suites within paths "__tests__/evidence-role-visibility.test.tsx".
+Test results written to: ../mutacion-recurso-ajeno-focal.json

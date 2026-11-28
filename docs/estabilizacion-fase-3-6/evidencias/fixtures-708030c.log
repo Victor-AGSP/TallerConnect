@@ -1,0 +1,7 @@
+
+Test Suites: 2 passed, 2 total
+Tests:       33 passed, 33 total
+Snapshots:   0 total
+Time:        15.518 s
+Ran all test suites within paths "__tests__/order-functional.test.tsx", "__tests__/order-role-access.test.tsx".
+Test results written to: ../fixtures-708030c.json

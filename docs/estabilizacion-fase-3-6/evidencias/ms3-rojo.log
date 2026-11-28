@@ -1,0 +1,28 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/ms3-pagination-phase36.test.ts
+FAIL __tests__/ms3-pagination-phase36.test.ts
+  ● una página repetida de MS3 no se anuncia como listado completo
+
+    TypeError: expect(received).toMatch(expected)
+
+    Matcher error: received value must be a string
+
+    Received has value: null
+
+       8 |   const { result } = await renderHook(() => useLoadMore(page, load, 'Error QA'));
+       9 |   await act(() => result.current.loadMore());
+    > 10 |   expect(result.current.loadMoreError).toMatch(/sin avance|repitió/);
+         |                                        ^
+      11 |   expect(result.current.items).toHaveLength(2);
+      12 |   expect(result.current.hasMore).toBe(false);
+      13 |   await act(() => result.current.loadMore());
+
+      at Object.toMatch (__tests__/ms3-pagination-phase36.test.ts:10:40)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.214 s
+Ran all test suites within paths "__tests__/ms3-pagination-phase36.test.ts".

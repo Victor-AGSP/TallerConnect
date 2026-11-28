@@ -1,0 +1,49 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/notifications-safety-phase36.test.ts __tests__/notifications-phase35.test.ts src/__tests__/notifications.service.test.ts
+FAIL src/__tests__/notifications.service.test.ts
+  ● NotificationsService & Notification Adapters › RealNotificationAdapter (Contrato disponible vs Fallback derivado) › consume GET /notificaciones, PATCH /notificaciones/{id}/leer y PATCH /notificaciones/leer-todas (contrato gateway 3.1.0) cuando está habilitado
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    - Expected
+    + Received
+
+      "/notificaciones",
+      Object {
+    +   "__sessionGeneration": 0,
+        "params": Object {
+          "limite": 100,
+          "offset": 0,
+    +   },
+    +   "signal": AbortSignal {
+    +     Symbol(kEvents): undefined,
+    +     Symbol(events.maxEventTargetListeners): 0,
+    +     Symbol(events.maxEventTargetListenersWarned): false,
+    +     Symbol(kHandlers): undefined,
+    +     Symbol(kAborted): false,
+    +     Symbol(kReason): undefined,
+    +     Symbol(kComposite): false,
+        },
+        "skipSessionLogoutOn403": true,
+      },
+
+    Number of calls: 1
+
+      184 |
+      185 |       // AUD-14: el rol no viaja; MS1 pagina con limite/offset.
+    > 186 |       expect(mockedApiClient.get).toHaveBeenCalledWith('/notificaciones', {
+          |                                   ^
+      187 |         params: { limite: 100, offset: 0 },
+      188 |         skipSessionLogoutOn403: true,
+      189 |       });
+
+      at Object.toHaveBeenCalledWith (src/__tests__/notifications.service.test.ts:186:35)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       1 failed, 30 passed, 31 total
+Snapshots:   0 total
+Time:        0.986 s, estimated 1 s
+Ran all test suites within paths "__tests__/notifications-safety-phase36.test.ts", "__tests__/notifications-phase35.test.ts", "src/__tests__/notifications.service.test.ts".

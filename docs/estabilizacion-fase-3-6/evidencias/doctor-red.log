@@ -1,0 +1,81 @@
+expo-doctor: v1.21.9
+2026-11-28T00:21:18.083Z expo:env Skipping .env files because EXPO_NO_DOTENV is defined
+2026-11-28T00:21:18.083Z expo:env Skipping .env files because EXPO_NO_DOTENV is defined
+Running 20 checks on your project...
+2026-11-28T00:21:18.231Z expo:env Skipping .env files because EXPO_NO_DOTENV is defined
+2026-11-28T00:21:18.231Z expo:env Skipping .env files because EXPO_NO_DOTENV is defined
+2026-11-28T00:21:18.231Z expo:env Skipping .env files because EXPO_NO_DOTENV is defined
+
+Expo Metro config:
+- Version: 58.0.23
+- Extensions: ts, tsx, mjs, js, jsx, json, cjs, scss, sass, css
+- React Native: /home/victor/Documents/Proyectos/TallerConnect/node_modules/react-native
+- Watch Folders: 
+- Node Module Paths: 
+- Sass: null
+- Reanimated: 4.7.1
+- Worklets: 0.13.0
+- Babel Runtime: 7.29.10
+
+✔ Check that local environment files are not committed (0s)
+✔ Check package.json for common issues (0s)
+✔ Check Expo config for common issues (0s)
+✔ Check for overridden dependencies (0s)
+✔ Check if the project meets version requirements for submission to app stores (0s)
+✔ Check for lock file (0s)
+
+Expo Metro config:
+- Version: 58.0.23
+- Extensions: ts, tsx, mjs, js, jsx, json, cjs, scss, sass, css
+- React Native: /home/victor/Documents/Proyectos/TallerConnect/node_modules/react-native
+- Watch Folders: 
+- Node Module Paths: 
+- Sass: null
+- Reanimated: 4.7.1
+- Worklets: 0.13.0
+- Babel Runtime: 7.29.10
+
+✔ Check dependencies for packages that should not be installed directly (0s)
+✔ Check for app config fields that may not be synced in a non-CNG project (0s)
+✔ Check for issues with Metro config (0s)
+✔ Check npm/yarn versions (0s)
+✔ Check native tooling versions (0s)
+✔ Check for common project setup issues (0s)
+✔ Check Expo config (app.json/ app.config.js) schema (0s)
+✔ Check that required peer dependencies are installed (0s)
+✔ Check that @expo/vector-icons package is not installed together with other potentially conflicting icon packages. (0s)
+✔ Check that native modules do not use incompatible support packages (0s)
+✔ Check that no duplicate dependencies are installed (0s)
+✖ Check that packages match versions required by installed Expo SDK (0s)
+✔ Check for legacy global CLI installed locally (0s)
+✔ Validate packages against React Native Directory package metadata (1s)
+
+19/20 checks passed. 1 checks failed. Possible issues detected:
+
+✖ Check that packages match versions required by installed Expo SDK
+
+⚠️ Minor version mismatches
+package             expected  found    
+expo                ~58.1.0   58.0.26  
+
+🔧 Patch version mismatches
+package             expected  found    
+@expo/ui            ~58.0.30  58.0.29  
+expo-glass-effect   ~58.0.6   58.0.5   
+expo-image          ~58.0.19  58.0.18  
+expo-router         ~58.0.33  58.0.32  
+expo-splash-screen  ~58.0.15  58.0.14  
+jest-expo           ~58.0.16  58.0.15  
+
+Changelogs:
+- expo-glass-effect → https://github.com/expo/expo/blob/sdk-58/packages/expo-glass-effect/CHANGELOG.md
+- expo-image → https://github.com/expo/expo/blob/sdk-58/packages/expo-image/CHANGELOG.md
+- expo-router → https://github.com/expo/expo/blob/sdk-58/packages/expo-router/CHANGELOG.md
+- expo-splash-screen → https://github.com/expo/expo/blob/sdk-58/packages/expo-splash-screen/CHANGELOG.md
+
+7 packages out of date.
+Advice:
+Use 'npx expo install --check' to review and upgrade your dependencies.
+To ignore specific packages, add them to "expo.install.exclude" in package.json. Learn more: https://expo.fyi/dependency-validation
+
+1 check failed, indicating possible issues with the project.

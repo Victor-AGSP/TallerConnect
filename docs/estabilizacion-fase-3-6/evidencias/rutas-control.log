@@ -1,0 +1,6 @@
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        13.159 s
+Ran all test suites within paths "__tests__/route-composition-phase35.test.tsx".
+Test results written to: ../rutas-control.json

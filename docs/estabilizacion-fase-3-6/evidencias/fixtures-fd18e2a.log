@@ -1,0 +1,2533 @@
+FAIL __tests__/order-functional.test.tsx (15.046 s)
+  ● caso de uso: consultar una orden de trabajo › el rol cliente inicia sesión, consulta y actualiza una orden, vuelve al panel y cierra la sesión
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      242 |       await openOrder(orderPath);
+      243 |
+    > 244 |       await waitFor(() =>
+          |                    ^
+      245 |         expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      246 |       );
+      247 |       expect(screen).toHavePathname(orderPath);
+
+      at __tests__/order-functional.test.tsx:244:20
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: consultar una orden de trabajo › el cliente recupera la orden reintentando tras agotarse los reintentos automáticos
+
+    Unable to find an element with testID: order-detail-loading
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mTiempo de espera agotado. El servidor tardó demasiado en responder.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      308 |     await openOrder('/mis-ordenes/31');
+      309 |
+    > 310 |     expect(screen.getByTestId('order-detail-loading')).toBeTruthy();
+          |                   ^
+      311 |
+      312 |     // renderRouter usa temporizadores simulados: se avanza el backoff (1 s + 2 s).
+      313 |     await act(async () => {
+
+      at Object.getByTestId (__tests__/order-functional.test.tsx:310:19)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: decidir el presupuesto de una orden › el cliente aprueba el presupuesto tras confirmar y la orden refleja la decisión
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      542 |
+      543 |   await openOrder('/mis-ordenes/31');
+    > 544 |   await waitFor(() =>
+          |                ^
+      545 |     expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      546 |   );
+      547 |
+
+      at __tests__/order-functional.test.tsx:544:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: decidir el presupuesto de una orden › el rechazo exige motivo, advierte la cancelación y puede deshacerse antes de confirmar
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      542 |
+      543 |   await openOrder('/mis-ordenes/31');
+    > 544 |   await waitFor(() =>
+          |                ^
+      545 |     expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      546 |   );
+      547 |
+
+      at __tests__/order-functional.test.tsx:544:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: decidir el presupuesto de una orden › un error del MS3 no se reintenta automáticamente y el cliente puede volver a intentarlo
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      542 |
+      543 |   await openOrder('/mis-ordenes/31');
+    > 544 |   await waitFor(() =>
+          |                ^
+      545 |     expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      546 |   );
+      547 |
+
+      at __tests__/order-functional.test.tsx:544:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: decidir el presupuesto de una orden › una aplicación pendiente se reintenta sin duplicar la decisión
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      542 |
+      543 |   await openOrder('/mis-ordenes/31');
+    > 544 |   await waitFor(() =>
+          |                ^
+      545 |     expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      546 |   );
+      547 |
+
+      at __tests__/order-functional.test.tsx:544:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: decidir el presupuesto de una orden › una decisión registrada no puede volver a enviarse
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      542 |
+      543 |   await openOrder('/mis-ordenes/31');
+    > 544 |   await waitFor(() =>
+          |                ^
+      545 |     expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      546 |   );
+      547 |
+
+      at __tests__/order-functional.test.tsx:544:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: decidir el presupuesto de una orden › una doble pulsación de confirmar con la decisión en curso envía una sola decisión
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      542 |
+      543 |   await openOrder('/mis-ordenes/31');
+    > 544 |   await waitFor(() =>
+          |                ^
+      545 |     expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      546 |   );
+      547 |
+
+      at __tests__/order-functional.test.tsx:544:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: decidir el presupuesto de una orden › una doble pulsación de reintentar la aplicación envía un solo reintento
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      542 |
+      543 |   await openOrder('/mis-ordenes/31');
+    > 544 |   await waitFor(() =>
+          |                ^
+      545 |     expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      546 |   );
+      547 |
+
+      at __tests__/order-functional.test.tsx:544:16
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: decidir el presupuesto de una orden › el presupuesto se recupera con el reintento manual tras agotarse los reintentos automáticos
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      863 |
+      864 |     await openOrder('/mis-ordenes/31');
+    > 865 |     await waitFor(() =>
+          |                  ^
+      866 |       expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      867 |     );
+      868 |     await fireEvent.press(screen.getByRole('button', { name: 'Ver presupuesto' }));
+
+      at Object.<anonymous> (__tests__/order-functional.test.tsx:865:18)
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● caso de uso: consultar vehículos, repuestos y proveedores › el rol cliente consulta sus vehículos desde el panel
+
+    Unable to find an element with testID: vehicle-card-12
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{true}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMi taller[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mConsulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Ver mis vehículos"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mVer mis vehículos[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Cerrar sesión"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mCerrar sesión[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"cliente"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mMis vehículos[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mVehículos registrados a tu nombre en el taller.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityLabel[39m=[32m"Registrar vehículo"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessibilityState[39m=[32m{
+                                {
+                                  "busy": false,
+                                  "disabled": false,
+                                }
+                              }[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"vehicle-register-start"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mRegistrar vehículo[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"vehicle-list-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0mNo simulado: post /clientes/perfil[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-vehiculos"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      1029 |
+      1030 |       await fireEvent.press(screen.getByRole('button', { name: button }));
+    > 1031 |       await waitFor(() => expect(screen.getByTestId('vehicle-card-12')).toBeTruthy());
+           |                    ^
+      1032 |       expect(screen).toHavePathname(path);
+      1033 |       expect(adapter.mock.calls.map(([config]) => `${config.method} ${config.url}`)).toEqual(
+      1034 |         role === 'cliente' ? ['post /clientes/perfil', request] : [request],
+
+      at __tests__/order-functional.test.tsx:1031:20
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+FAIL __tests__/order-role-access.test.tsx
+  ● vistas de órdenes: acceso autorizado › el rol cliente consulta su detalle con el token de la sesión
+
+    Unable to find an element with testID: order-detail-31
+
+    [36m<RNCSafeAreaProvider>[39m
+      [36m<RNCSafeAreaProvider>[39m
+        [36m<RNCSafeAreaView>[39m
+          [36m<View>[39m
+            [36m<RNSScreenStack>[39m
+              [36m<RNSScreen[39m
+                [33maria-hidden[39m=[32m{false}[39m
+              [36m>[39m
+                [36m<RNSScreenContentWrapper>[39m
+                  [36m<RNCSafeAreaView>[39m
+                    [36m<View>[39m
+                      [36m<RCTScrollView>[39m
+                        [36m<View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityHint[39m=[32m"Vuelve a la pantalla anterior"[39m
+                              [33maccessibilityLabel[39m=[32m"Atrás"[39m
+                              [33maccessibilityRole[39m=[32m"button"[39m
+                              [33maccessible[39m=[32m{true}[39m
+                              [33mtestID[39m=[32m"screen-back"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0m‹ Atrás[0m
+                              [36m</Text>[39m
+                            [36m</View>[39m
+                            [36m<Text>[39m
+                              [0mPortal del cliente[0m
+                            [36m</Text>[39m
+                            [36m<Text[39m
+                              [33maccessibilityRole[39m=[32m"header"[39m
+                            [36m>[39m
+                              [0mOrden de trabajo[0m
+                            [36m</Text>[39m
+                            [36m<Text>[39m
+                              [0mDetalle de la orden de trabajo y su estado actual.[0m
+                            [36m</Text>[39m
+                          [36m</View>[39m
+                          [36m<View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mNo pudimos preparar tu perfil del taller. Reintenta para consultar o registrar vehículos.[0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar preparación del perfil"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar preparación del perfil[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                            [36m<View[39m
+                              [33maccessibilityRole[39m=[32m"alert"[39m
+                              [33mtestID[39m=[32m"order-detail-error"[39m
+                            [36m>[39m
+                              [36m<Text>[39m
+                                [0mOcurrió un error[0m
+                              [36m</Text>[39m
+                              [36m<Text>[39m
+                                [0m[
+      {
+        "expected": "number",
+        "code": "invalid_type",
+        "path": [
+          "cliente_id"
+        ],
+        "message": "Invalid input: expected number, received undefined"
+      },
+      {
+        "expected": "number",
+        "code": "invalid_type",
+        "path": [
+          "usuario_id"
+        ],
+        "message": "Invalid input: expected number, received undefined"
+      },
+      {
+        "expected": "string",
+        "code": "invalid_type",
+        "path": [
+          "telefono"
+        ],
+        "message": "Invalid input: expected string, received undefined"
+      }
+    ][0m
+                              [36m</Text>[39m
+                              [36m<View[39m
+                                [33maccessibilityLabel[39m=[32m"Reintentar"[39m
+                                [33maccessibilityRole[39m=[32m"button"[39m
+                                [33maccessibilityState[39m=[32m{
+                                  {
+                                    "busy": false,
+                                    "disabled": false,
+                                  }
+                                }[39m
+                                [33maccessible[39m=[32m{true}[39m
+                              [36m>[39m
+                                [36m<Text>[39m
+                                  [0mReintentar[0m
+                                [36m</Text>[39m
+                              [36m</View>[39m
+                            [36m</View>[39m
+                          [36m</View>[39m
+                        [36m</View>[39m
+                      [36m</RCTScrollView>[39m
+                    [36m</View>[39m
+                  [36m</RNCSafeAreaView>[39m
+                [36m</RNSScreenContentWrapper>[39m
+                [36m<RNSScreenStackHeaderConfig[39m
+                  [33mpointerEvents[39m=[32m"box-none"[39m
+                  [33mtitle[39m=[32m"mis-ordenes/[id]"[39m
+                [36m/>[39m
+              [36m</RNSScreen>[39m
+            [36m</RNSScreenStack>[39m
+          [36m</View>[39m
+        [36m</RNCSafeAreaView>[39m
+      [36m</RNCSafeAreaProvider>[39m
+    [36m</RNCSafeAreaProvider>[39m
+
+      158 |       await router;
+      159 |
+    > 160 |       await waitFor(() =>
+          |                    ^
+      161 |         expect(screen.getByTestId('order-detail-31')).toBeTruthy(),
+      162 |       );
+      163 |
+
+      at __tests__/order-role-access.test.tsx:160:20
+      at asyncGeneratorStep (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../../../home/victor/Documents/Proyectos/TallerConnect/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 2 failed, 2 total
+Tests:       12 failed, 21 passed, 33 total
+Snapshots:   0 total
+Time:        15.631 s
+Ran all test suites within paths "__tests__/order-functional.test.tsx", "__tests__/order-role-access.test.tsx".
+Test results written to: ../fixtures-fd18e2a.json
