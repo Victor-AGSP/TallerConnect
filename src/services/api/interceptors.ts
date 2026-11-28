@@ -1,4 +1,4 @@
-import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios';
+import axios, { AxiosError, AxiosInstance, CanceledError, InternalAxiosRequestConfig } from 'axios';
 import { ENV, buildGatewayEndpointPath } from '@/config/env';
 import { storage, STORAGE_KEYS } from '@/utils/storage';
 import { useConnectivityStore } from '@/stores/connectivityStore';
@@ -247,7 +247,7 @@ export function attachAuthTokenInterceptor(client: AxiosInstance): void {
       }
 
       config.__sessionGeneration ??= sessionGeneration();
-      if (!isCurrentSession(config.__sessionGeneration)) throw new axios.CanceledError('Solicitud de una sesión anterior.');
+      if (!isCurrentSession(config.__sessionGeneration)) throw new CanceledError('Solicitud de una sesión anterior.');
       if (/\/(vehiculos|ordenes)(?:[/?#]|$)/.test(config.url ?? '')) {
         // Deferred import avoids the auth service -> client -> store cycle.
         // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -258,7 +258,7 @@ export function attachAuthTokenInterceptor(client: AxiosInstance): void {
 
       try {
         const token = await storage.get(STORAGE_KEYS.AUTH_TOKEN);
-        if (!isCurrentSession(config.__sessionGeneration)) throw new axios.CanceledError('Solicitud de una sesión anterior.');
+        if (!isCurrentSession(config.__sessionGeneration)) throw new CanceledError('Solicitud de una sesión anterior.');
 
         if (token && !config.headers?.get?.('Authorization') && !config.headers?.Authorization) {
           if (config.headers?.set) {

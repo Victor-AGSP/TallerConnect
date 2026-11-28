@@ -39,7 +39,7 @@ export interface BudgetEditActions {
   sendVersion?: (budgetId: string, versionNumber: number) => Promise<unknown>;
   /** Reintenta aplicar en la orden un envío ya guardado (503 de coordinación). */
   retrySendApplication?: (budgetId: string) => Promise<void>;
-  getSendStatus?: (budgetId: string, orderId: string) => Promise<'pending' | 'applied' | 'not_sent'>;
+  getSendStatus?: (budgetId: string, orderId: string, signal?: AbortSignal) => Promise<'pending' | 'applied' | 'not_sent'>;
 }
 
 interface BudgetManagementPanelProps {
@@ -59,7 +59,12 @@ const errorText = (caught: unknown, fallback: string) =>
 
 type Busy = null | 'save' | 'version' | 'send' | 'search' | 'stock';
 
-export function BudgetManagementPanel({
+export function BudgetManagementPanel(props: BudgetManagementPanelProps) {
+  // La edición y la recuperación pertenecen a una sola orden/presupuesto.
+  return <BudgetManagementContent key={`${props.orderId}:${props.budget?.id ?? ''}`} {...props} />;
+}
+
+function BudgetManagementContent({
   orderId,
   budget,
   version,
@@ -75,15 +80,19 @@ export function BudgetManagementPanel({
   // generar dos escrituras (presupuestos o versiones duplicadas).
   const inFlight = useRef(false);
   const firstSent = budget?.versions.some((v) => v.number === 1 && v.sentAt !== null);
+  const getSendStatus = actions.getSendStatus;
   useEffect(() => {
-    let active = true;
-    if (budget && firstSent && actions.getSendStatus) {
-      void actions.getSendStatus(budget.id, orderId).then((status) => {
-        if (active) setSendPending(status === 'pending' ? 'El envío está registrado. Falta aplicar el estado de la orden.' : null);
-      }).catch(() => { if (active) setError('No pudimos confirmar la aplicación del envío. Actualiza para consultar su estado.'); });
+    const controller = new AbortController();
+    if (budget && firstSent && getSendStatus) {
+      void getSendStatus(budget.id, orderId, controller.signal).then((status) => {
+        if (!controller.signal.aborted) {
+          setSendPending(status === 'pending' ? 'El envío está registrado. Falta aplicar el estado de la orden.' : null);
+          setError(null);
+        }
+      }).catch(() => { if (!controller.signal.aborted) setError('No pudimos confirmar la aplicación del envío. Actualiza para consultar su estado.'); });
     }
-    return () => { active = false; };
-  }, [budget?.id, firstSent, actions.getSendStatus, orderId]);
+    return () => { controller.abort(); };
+  }, [budget, firstSent, getSendStatus, orderId]);
 
   const run = async (kind: Busy, operation: () => Promise<void>, fallback: string) => {
     if (inFlight.current) return;

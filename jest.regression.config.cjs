@@ -13,6 +13,7 @@ module.exports = {
     '**/__tests__/use-data-query.test.ts',
     // Fase 3.5: pruebas discriminantes de todos los bloques y listado bajo demanda.
     '**/__tests__/*-phase35.test.ts?(x)',
+    '**/__tests__/*-phase36.test.ts?(x)',
     '**/__tests__/use-offset-list.test.ts',
     '**/__tests__/services-response-scenarios.test.ts',
     // SCRUM-162: errores y respuestas inválidas no se muestran como listas vacías.

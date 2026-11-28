@@ -93,11 +93,11 @@ export function createBudgetEditActions({ canSend }: { canSend: boolean }): Budg
               throw new Error(normalized.message || 'No fue posible aplicar el envío en la orden.');
             }
           },
-          getSendStatus: async (budgetId: string, orderId: string) => {
+          getSendStatus: async (budgetId: string, orderId: string, signal?: AbortSignal) => {
             try {
-              const response = await apiClient.get(`/presupuestos/${budgetId}/envio-inicial`);
+              const response = await apiClient.get(`/presupuestos/${budgetId}/envio-inicial`, { signal });
               const fact = z.object({ presupuesto_id: z.literal(Number(budgetId)), orden_id: z.literal(Number(orderId)), envio_inicial_confirmado: z.literal(true) }).parse(response.data);
-              const order = await apiClient.get(`/ordenes/${fact.orden_id}`);
+              const order = await apiClient.get(`/ordenes/${fact.orden_id}`, { signal });
               const state = z.object({ orden_id: z.literal(fact.orden_id), estado_codigo: z.number().int().min(1).max(8) }).parse(order.data).estado_codigo;
               if (state === 2) return 'pending' as const;
               if (state >= 3 && state <= 7) return 'applied' as const;
