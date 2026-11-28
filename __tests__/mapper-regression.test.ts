@@ -14,6 +14,7 @@ import {
   budgetDetailsGatewayResponse,
   budgetsPageGatewayResponse,
 } from '@/mocks/gateway/budgets.gateway';
+import { evidencesGatewayResponse } from '@/mocks/gateway/evidences.gateway';
 import { ordersGatewayResponse } from '@/mocks/gateway/orders.gateway';
 import { partsPageGatewayResponse } from '@/mocks/gateway/parts.gateway';
 import {
@@ -30,6 +31,7 @@ const FIXTURES = {
   'budgets.gateway.ts': [budgetsPageGatewayResponse, budgetDetailsGatewayResponse],
   'parts.gateway.ts': partsPageGatewayResponse,
   'providers.gateway.ts': [providersPageGatewayResponse, providerDetailGatewayResponse],
+  'evidences.gateway.ts': evidencesGatewayResponse,
 };
 
 /** Centena ficticia que corresponde a cada campo identificador según la convención de anonimización. */
@@ -49,6 +51,10 @@ const CENTENA_POR_IDENTIFICADOR: Record<string, number> = {
   decision_id: 8,
   proveedor_id: 9,
 };
+
+/** Identificadores UUID ficticios: prefijo fijo y un número correlativo en el último bloque. */
+const UUID_FICTICIO = /^a0000000-0000-4000-8000-\d{12}$/;
+const IDENTIFICADORES_UUID = ['evidencia_id'];
 
 /** Palabras que no pueden aparecer en el nombre de un campo, sin distinguir mayúsculas ni separadores. */
 const PALABRAS_DE_CREDENCIALES = [
@@ -103,11 +109,15 @@ describe('Fixtures anonimizadas de la API Gateway', () => {
   });
 
   it.each(camposPorFixture)(
-    '%s: cada identificador usa la centena ficticia de su entidad',
+    '%s: cada identificador usa la centena ficticia de su entidad o un UUID ficticio',
     (_, campos) => {
       campos
         .filter(([campo]) => campo === 'id' || campo.endsWith('_id'))
         .forEach(([campo, valor]) => {
+          if (IDENTIFICADORES_UUID.includes(campo)) {
+            expect([campo, valor]).toEqual([campo, expect.stringMatching(UUID_FICTICIO)]);
+            return;
+          }
           expect(Object.keys(CENTENA_POR_IDENTIFICADOR)).toContain(campo);
           if (valor !== null) {
             expect([campo, Number.isSafeInteger(valor)]).toEqual([campo, true]);
