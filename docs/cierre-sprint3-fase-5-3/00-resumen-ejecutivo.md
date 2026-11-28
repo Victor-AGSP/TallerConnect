@@ -36,7 +36,7 @@ Fecha: 28-11-2026. Rama `fix/sprint3-qa-navegacion-fase-5-3`, creada desde `orig
 ## Integridad y seguridad
 
 - Backend de solo lectura: 1027/1027 hashes y metadatos idénticos antes y después.
-- Ramas `main`, `Victor`, `Develop`, `integracion/final-tallerconnect-20261128`, `fix/sprint3-cierre-pendientes-fase-5-1`, `chore/expo-58.1`, `estabilizacion/expo-58.1-fase-3-7`, `checkpoint/estable-2026-11-24` y las remotas `Juan`, `Leo` y `Javier` en el mismo SHA que al inicio.
+- Ramas `main`, `Victor`, `Develop`, `integracion/final-tallerconnect-20261128`, `fix/sprint3-cierre-pendientes-fase-5-1`, `chore/expo-58.1`, `estabilizacion/expo-58.1-fase-3-7`, `checkpoint/estable-2026-11-24` y las remotas `Juan` y `Javier` en el mismo SHA que al inicio. `origin/Leo` avanzó de `db83b0a` a `1d6749f` (avance rápido; commit de LeonardoPlaceres de las 17:15 -03:00, «Registrar estructura de lista de evidencias MS4»): es trabajo de su autor, no de esta fase. `origin/main` sigue en 5a64b61.
 - Escrituras remotas: solo 7 `POST /auth/login` (2 ejecuciones × 3 roles + 1 de caducidad), autorizadas. Ningún POST/PUT/PATCH/DELETE más.
 - Las contraseñas se introdujeron con `read -s` en una terminal del usuario, se guardaron en un archivo 0600 fuera del repositorio, ya eliminado, y no aparecen en código, logs, evidencias ni commits. No se registraron JWT, cabeceras `Authorization` ni URL firmadas completas.
 
