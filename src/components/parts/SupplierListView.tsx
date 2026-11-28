@@ -18,6 +18,9 @@ import type { PagedList, Supplier } from '@/models/parts.model';
 export interface SupplierListViewProps {
   eyebrow: string;
 
+  /** `false` cuando el contenedor ya muestra «‹ Atrás» (p. ej. inventario con pestañas). */
+  showBack?: boolean;
+
   /**
    * Consulta al servicio de proveedores. Debe ser estable entre
    * renderizados porque dispara la carga.
@@ -41,6 +44,7 @@ const FALLBACK_ERROR = 'No fue posible cargar los proveedores.';
  */
 export function SupplierListView({
   eyebrow,
+  showBack,
   loadSuppliers,
   loadMoreSuppliers,
   onSelectSupplier,
@@ -60,6 +64,7 @@ export function SupplierListView({
 
   return (
     <AppScreen
+      showBack={showBack}
       eyebrow={eyebrow}
       title="Proveedores"
       subtitle="Proveedores de repuestos del taller."

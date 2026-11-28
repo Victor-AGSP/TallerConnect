@@ -1,6 +1,6 @@
 import { EMPTY_STATE_COPY } from '@/constants/emptyStates';
 import { useCallback } from 'react';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { ENV } from '@/config/env';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -66,8 +66,6 @@ export function BudgetDetailScreen() {
 }
 
 function LatestClientBudgetScreen() {
-  const router = useRouter();
-
   const loadLatestBudget = useCallback(async (): Promise<LoadedClientBudget | null> => {
     const orders = await ordersService.getOrders();
     const sortedOrders = [...orders].sort(
@@ -194,12 +192,6 @@ function LatestClientBudgetScreen() {
         </>
       )}
 
-      <Button
-        title="Volver al inicio"
-        variant="outline"
-        onPress={() => router.back()}
-        style={styles.backButton}
-      />
     </AppScreen>
   );
 }
@@ -302,9 +294,5 @@ const styles = StyleSheet.create({
     fontSize: 30,
     fontWeight: '900',
     marginTop: spacing.sm,
-  },
-  backButton: {
-    marginTop: spacing.sm,
-    marginBottom: spacing.lg,
   },
 });

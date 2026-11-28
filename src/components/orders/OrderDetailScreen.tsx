@@ -80,11 +80,8 @@ function OrderDetailScreenContent({
   role,
 }: OrderDetailScreenProps) {
   const router = useRouter();
-  // Sin historial (enlace directo, arranque en frío o recarga web) se vuelve al inicio del rol.
-  const goBack = () => {
-    if (router.canGoBack()) router.back();
-    else router.replace(getRouteByRole(role) as never);
-  };
+  // «‹ Atrás» de AppScreen; sin historial (enlace directo, arranque en frío o recarga web) va al inicio del rol.
+  const backFallback = getRouteByRole(role);
   const [order, setOrder] = useState<WorkOrder | null>(null);
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -127,6 +124,7 @@ function OrderDetailScreenContent({
   if (isLoading) {
     return (
       <AppScreen
+        backFallback={backFallback}
         eyebrow="Orden de trabajo"
         title="Detalle"
         subtitle="Cargando información..."
@@ -142,7 +140,7 @@ function OrderDetailScreenContent({
   if (errorMessage || !order) {
     return (
       <AppScreen
-        showBack={false}
+        backFallback={backFallback}
         eyebrow="Orden de trabajo"
         title="Detalle"
         subtitle="No fue posible mostrar la información solicitada."
@@ -159,19 +157,13 @@ function OrderDetailScreenContent({
           retryLabel="Reintentar"
           testID="order-detail-error"
         />
-
-        <Button
-          title="Volver"
-          variant="outline"
-          onPress={goBack}
-        />
       </AppScreen>
     );
   }
 
   return (
     <AppScreen
-      showBack={false}
+      backFallback={backFallback}
       eyebrow="Orden de trabajo"
       title={`Orden #${order.id}`}
       subtitle={getStatusLabel(order.status)}
@@ -304,12 +296,6 @@ function OrderDetailScreenContent({
           </>
         ) : null}
         <OrderEvidenceList key={`evidence-${order.id}`} orderId={order.id} role={role} />
-
-        <Button
-          title="Volver"
-          variant="outline"
-          onPress={goBack}
-        />
       </ScrollView>
     </AppScreen>
   );

@@ -143,53 +143,53 @@ describe('Recorrido principal del Cliente', () => {
     }
   });
 
-  it('los botones «Volver» de las pantallas regresan a la anterior', async () => {
+  it('«‹ Atrás» superior de las pantallas regresa a la anterior', async () => {
     await openAsCliente('/mis-vehiculos');
     await waitFor(() => expect(screen.getByTestId(`vehicle-card-${VEHICLE.vehiculo_id}`)).toBeTruthy());
     await press(/Ver detalle del vehículo/);
-    await waitFor(() => expect(screen.getByTestId('vehicle-detail-back-bottom')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('screen-back')).toBeTruthy());
 
-    await fireEvent.press(screen.getByTestId('vehicle-detail-back-bottom'));
+    await fireEvent.press(screen.getByTestId('screen-back'));
 
     await waitFor(() => expect(screen).toHavePathname('/mis-vehiculos'));
   });
 });
 
 describe('Enlace directo sin historial (arranque desde enlace en Android o recarga web)', () => {
-  it('«Volver a vehículos» lleva a la lista del Cliente', async () => {
+  it('«‹ Atrás» del vehículo lleva a la lista del Cliente', async () => {
     await openAsCliente(`/vehiculos/${VEHICLE.vehiculo_id}`);
-    await waitFor(() => expect(screen.getByTestId('vehicle-detail-back-bottom')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('screen-back')).toBeTruthy());
 
-    await fireEvent.press(screen.getByTestId('vehicle-detail-back-bottom'));
+    await fireEvent.press(screen.getByTestId('screen-back'));
 
     await waitFor(() => expect(screen).toHavePathname('/mis-vehiculos'));
   });
 
-  it('«Volver» del vehículo con error también tiene salida', async () => {
+  it('«‹ Atrás» del vehículo con error también tiene salida', async () => {
     serveBackend({ '/vehiculos/999': http(404) });
     await openAsCliente('/vehiculos/999');
-    await waitFor(() => expect(screen.getByTestId('vehicle-detail-back')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('screen-back')).toBeTruthy());
 
-    await fireEvent.press(screen.getByTestId('vehicle-detail-back'));
+    await fireEvent.press(screen.getByTestId('screen-back'));
 
     await waitFor(() => expect(screen).toHavePathname('/mis-vehiculos'));
   });
 
-  it('«Volver» de la orden lleva al portal del Cliente', async () => {
+  it('«‹ Atrás» de la orden lleva al portal del Cliente', async () => {
     await openAsCliente(`/ordenes/${ORDER_ID}`);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Ver presupuesto' })).toBeTruthy());
 
-    await press('Volver');
+    await fireEvent.press(screen.getByTestId('screen-back'));
 
     await waitFor(() => expect(screen).toHavePathname('/cliente'));
   });
 
-  it('«Volver» de la orden con error también tiene salida', async () => {
+  it('«‹ Atrás» de la orden con error también tiene salida', async () => {
     serveBackend({ [`/ordenes/${ORDER_ID}`]: http(500) });
     await openAsCliente(`/ordenes/${ORDER_ID}`);
     await waitFor(() => expect(screen.getByTestId('order-detail-error')).toBeTruthy());
 
-    await press('Volver');
+    await fireEvent.press(screen.getByTestId('screen-back'));
 
     await waitFor(() => expect(screen).toHavePathname('/cliente'));
   });
@@ -234,7 +234,7 @@ describe('Estados de error durante la navegación', () => {
 
     await waitFor(() => expect(screen.getByTestId('vehicle-detail-error')).toBeTruthy());
     expect(screen.getByRole('button', { name: 'Reintentar' })).toBeTruthy();
-    expect(screen.getByTestId('vehicle-detail-back')).toBeTruthy();
+    expect(screen.getByTestId('screen-back')).toBeTruthy();
   });
 
   it('un 403 en la orden se informa sin cerrar la sesión', async () => {

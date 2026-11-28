@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 
 import { AppScreen } from '@/components/layout/AppScreen';
-import { Button, Card, EmptyState } from '@/components/common';
+import { Card, EmptyState } from '@/components/common';
 import { colors, radius, spacing } from '@/constants/theme';
 import {
   calculateBudgetTotal,
@@ -128,12 +128,6 @@ function DemoBudgetDetailScreenContent() {
         </Text>
       </Card>
 
-      <Button
-        title="Volver al inicio"
-        variant="outline"
-        onPress={() => router.replace('/(cliente)/cliente')}
-        style={styles.backButton}
-      />
     </AppScreen>
   );
 }
@@ -253,9 +247,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 18,
     marginTop: spacing.md,
-  },
-  backButton: {
-    marginTop: spacing.sm,
-    marginBottom: spacing.lg,
   },
 });

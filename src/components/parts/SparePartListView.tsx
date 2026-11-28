@@ -19,6 +19,9 @@ import type { PagedList, SparePart } from '@/models/parts.model';
 export interface SparePartListViewProps {
   eyebrow: string;
 
+  /** `false` cuando el contenedor ya muestra «‹ Atrás» (p. ej. inventario con pestañas). */
+  showBack?: boolean;
+
   /**
    * Consulta al servicio de repuestos. Debe ser estable entre renderizados
    * porque dispara la carga.
@@ -45,6 +48,7 @@ const FALLBACK_ERROR = 'No fue posible cargar los repuestos.';
  */
 export function SparePartListView({
   eyebrow,
+  showBack,
   loadSpareParts,
   loadMoreSpareParts,
   renderHeader,
@@ -65,6 +69,7 @@ export function SparePartListView({
 
   return (
     <AppScreen
+      showBack={showBack}
       eyebrow={eyebrow}
       title="Repuestos"
       subtitle="Inventario de repuestos con su proveedor y stock."

@@ -115,10 +115,8 @@ function VehicleDetailScreenContent({
   vehicleId,
 }: VehicleDetailScreenProps) {
   const router = useRouter();
-  const goBack = () => {
-    if (router.canGoBack()) router.back();
-    else router.replace(VEHICLE_LIST_PATH[role] as never);
-  };
+  // «‹ Atrás» de AppScreen; sin historial vuelve al listado de vehículos del rol.
+  const backFallback = VEHICLE_LIST_PATH[role];
 
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [editing, setEditing] = useState(false);
@@ -191,6 +189,7 @@ function VehicleDetailScreenContent({
   if (isLoading) {
     return (
       <AppScreen
+        backFallback={backFallback}
         eyebrow="Vehículos"
         title="Detalle"
         subtitle="Cargando información..."
@@ -206,7 +205,7 @@ function VehicleDetailScreenContent({
   if (errorMessage || !vehicle) {
     return (
       <AppScreen
-        showBack={false}
+        backFallback={backFallback}
         eyebrow="Vehículos"
         title="Detalle"
         subtitle={getRoleSubtitle(role)}
@@ -223,20 +222,13 @@ function VehicleDetailScreenContent({
           retryLabel="Reintentar"
           testID="vehicle-detail-error"
         />
-
-        <Button
-          title="Volver a vehículos"
-          variant="outline"
-          onPress={goBack}
-          testID="vehicle-detail-back"
-        />
       </AppScreen>
     );
   }
 
   return (
     <AppScreen
-      showBack={false}
+      backFallback={backFallback}
       eyebrow="Vehículos"
       title={getRoleTitle(role)}
       subtitle={getRoleSubtitle(role)}
@@ -416,13 +408,6 @@ function VehicleDetailScreenContent({
             </Card>
           ))
         )}
-
-        <Button
-          title="Volver a vehículos"
-          variant="outline"
-          onPress={goBack}
-          testID="vehicle-detail-back-bottom"
-        />
       </ScrollView>
     </AppScreen>
   );

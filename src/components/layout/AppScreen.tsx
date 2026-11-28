@@ -25,10 +25,13 @@ interface AppScreenProps {
   subtitle?: string;
   children: ReactNode;
   /**
-   * Muestra «Atrás» en las pantallas internas del rol (por defecto). Usar
-   * `false` solo cuando la pantalla ya ofrece su propio retorno equivalente.
+   * Muestra «‹ Atrás» fijo arriba a la izquierda en las pantallas internas del
+   * rol (por defecto). BackButton lo oculta solo en el inicio del rol y fuera
+   * de los grupos de rol; no añadir botones «Volver» propios al final.
    */
   showBack?: boolean;
+  /** Destino de «Atrás» sin historial; por defecto, la pantalla ascendente. */
+  backFallback?: string;
 }
 
 export function AppScreen({
@@ -37,6 +40,7 @@ export function AppScreen({
   subtitle,
   children,
   showBack = true,
+  backFallback,
 }: AppScreenProps) {
   return (
     <SafeAreaView
@@ -52,6 +56,8 @@ export function AppScreen({
         }
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 24}
       >
+        {showBack ? <BackButton fallback={backFallback} /> : null}
+
         <ScrollView
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
@@ -63,8 +69,6 @@ export function AppScreen({
           }
         >
           <View style={styles.header}>
-            {showBack ? <BackButton /> : null}
-
             {eyebrow ? (
               <Text style={styles.eyebrow}>
                 {eyebrow}

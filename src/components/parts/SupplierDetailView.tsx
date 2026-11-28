@@ -19,6 +19,9 @@ import type { SupplierDetail } from '@/models/parts.model';
 export interface SupplierDetailViewProps {
   eyebrow: string;
 
+  /** `false` cuando el contenedor ya muestra «‹ Atrás» (p. ej. inventario con pestañas). */
+  showBack?: boolean;
+
   /** Identificador recibido en la ruta. Puede llegar vacío o ausente. */
   supplierId?: string;
 
@@ -39,6 +42,7 @@ const FALLBACK_ERROR = 'No fue posible cargar el proveedor.';
  */
 export function SupplierDetailView({
   eyebrow,
+  showBack,
   supplierId,
   loadSupplier,
   renderActions,
@@ -53,6 +57,7 @@ export function SupplierDetailView({
 
   return (
     <AppScreen
+      showBack={showBack}
       eyebrow={eyebrow}
       title={supplier ? supplier.name : 'Proveedor'}
       subtitle="Datos de contacto y repuestos suministrados."

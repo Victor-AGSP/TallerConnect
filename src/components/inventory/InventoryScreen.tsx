@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 
 import { AppScreen } from '@/components/layout/AppScreen';
+import { BackButton } from '@/components/layout/BackButton';
 import { Button, Card, Input } from '@/components/common';
 import { colors, radius, spacing } from '@/constants/theme';
 
@@ -45,6 +46,8 @@ function RealInventoryScreen() {
   return (
     <View style={{ flex: 1 }}>
       <SafeAreaView edges={['top']}>
+        {/* «‹ Atrás» arriba a la izquierda, sobre las pestañas, como en el resto de pantallas. */}
+        <BackButton />
         <View style={styles.tabs}>
           <View style={styles.tabButton}>
             <Button title="Repuestos" variant={activeTab === 'parts' ? 'primary' : 'outline'}
@@ -57,11 +60,11 @@ function RealInventoryScreen() {
         </View>
       </SafeAreaView>
       {activeTab === 'parts' ? (
-        <SparePartListView eyebrow="Inventario" loadSpareParts={loadSpareParts} loadMoreSpareParts={loadMoreSpareParts} />
+        <SparePartListView showBack={false} eyebrow="Inventario" loadSpareParts={loadSpareParts} loadMoreSpareParts={loadMoreSpareParts} />
       ) : supplierId ? (
-        <SupplierDetailView key={supplierId} eyebrow="Inventario" supplierId={supplierId} loadSupplier={loadSupplier} />
+        <SupplierDetailView key={supplierId} showBack={false} eyebrow="Inventario" supplierId={supplierId} loadSupplier={loadSupplier} />
       ) : (
-        <SupplierListView eyebrow="Inventario" loadSuppliers={loadSuppliers}
+        <SupplierListView showBack={false} eyebrow="Inventario" loadSuppliers={loadSuppliers}
           loadMoreSuppliers={loadMoreSuppliers} onSelectSupplier={setSupplierId} />
       )}
     </View>
