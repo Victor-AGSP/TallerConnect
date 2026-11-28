@@ -26,7 +26,7 @@ function isObject(value: unknown): value is Record<string, unknown> {
  * mostrar un registro vacío.
  */
 function requireId(value: unknown): string {
-  if (typeof value !== 'number' || !Number.isInteger(value)) {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0) {
     throw new Error(INVALID_INVENTORY_RESPONSE);
   }
   return String(value);
@@ -52,7 +52,7 @@ export function mapSparePartResponse(dto: SparePartResponseDto): SparePart {
   return {
     id: requireId(dto.repuesto_id),
     name: dto.nombre ?? '',
-    supplierId: dto.proveedor_id != null ? String(dto.proveedor_id) : '',
+    supplierId: requireId(dto.proveedor_id),
     supplierName: dto.proveedor_nombre ?? '',
     stock: typeof dto.stock === 'number' ? dto.stock : 0,
     ownThreshold: toNumberOrNull(dto.umbral_particular),

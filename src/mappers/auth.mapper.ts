@@ -6,7 +6,7 @@ import { User } from '@/models/user.model';
 
 // Validate before String(id) or dropping is_active: coercion can hide invalid data.
 const userResponseSchema = z.object({
-  id: z.number().int(),
+  id: z.number().int().positive().safe(),
   email: z.string().email(),
   full_name: z.string().trim().min(1),
   roles: z.array(z.string()),

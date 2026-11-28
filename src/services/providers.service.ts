@@ -1,3 +1,4 @@
+import { requireContractId } from '@/services/api/ids';
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
 import { HTTP_STATUS } from '@/services/api/types';
@@ -352,7 +353,7 @@ export class RealProviderAdapter implements ProviderServiceAdapter {
   }
 
   async getProviderById(id: string | number): Promise<ProviderDetail> {
-    const providerId = String(id);
+    const providerId = String(requireContractId(id, 'El identificador de proveedor no es compatible. Abre el recurso desde el listado actualizado.'));
     const response = await apiClient.get<ProviderDetailResponseDto>(
       `/proveedores/${providerId}`
     );
@@ -378,7 +379,7 @@ export class RealProviderAdapter implements ProviderServiceAdapter {
     id: string | number,
     data: UpdateProviderRequestDto
   ): Promise<DomainProvider> {
-    const providerId = String(id);
+    const providerId = String(requireContractId(id, 'El identificador de proveedor no es compatible. Abre el recurso desde el listado actualizado.'));
     const payload: UpdateProviderRequestDto = {
       ...(data.nombre !== undefined ? { nombre: data.nombre } : {}),
       ...(data.contacto !== undefined ? { contacto: data.contacto } : {}),
@@ -394,7 +395,7 @@ export class RealProviderAdapter implements ProviderServiceAdapter {
   }
 
   async deleteProvider(id: string | number): Promise<void> {
-    const providerId = String(id);
+    const providerId = String(requireContractId(id, 'El identificador de proveedor no es compatible. Abre el recurso desde el listado actualizado.'));
     await apiClient.delete(`/proveedores/${providerId}`);
   }
 }

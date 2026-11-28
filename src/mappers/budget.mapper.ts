@@ -44,10 +44,16 @@ function isObject(value: unknown): value is Record<string, unknown> {
 }
 
 function requireInteger(value: unknown): number {
-  if (typeof value !== 'number' || !Number.isInteger(value)) {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
     throw new Error(INVALID_BUDGET_RESPONSE);
   }
   return value;
+}
+
+function requireId(value: unknown): number {
+  const id = requireInteger(value);
+  if (id === 0) throw new Error(INVALID_BUDGET_RESPONSE);
+  return id;
 }
 
 function requireArray(value: unknown): unknown[] {
@@ -68,14 +74,14 @@ function toText(value: unknown): string {
 }
 
 function toIdOrNull(value: unknown): string | null {
-  return typeof value === 'number' ? String(value) : null;
+  return value === null || value === undefined ? null : String(requireId(value));
 }
 
 export function mapBudgetItemResponse(dto: BudgetItemResponseDto): BudgetItem {
   if (!isObject(dto)) throw new Error(INVALID_BUDGET_RESPONSE);
 
   return {
-    id: String(requireInteger(dto.item_id)),
+    id: String(requireId(dto.item_id)),
     type: dto.tipo === 'repuesto' ? 'repuesto' : 'mano_de_obra',
     description: toText(dto.descripcion),
     quantity: toText(dto.cantidad),
@@ -96,9 +102,9 @@ export function mapBudgetDecisionResponse(
   }
 
   return {
-    id: String(requireInteger(dto.decision_id)),
+    id: String(requireId(dto.decision_id)),
     decision: dto.decision,
-    clientUserId: toText(dto.cliente_usuario_id),
+    clientUserId: String(requireId(dto.cliente_usuario_id)),
     decidedAt: toText(dto.fecha_hora),
     reason: dto.motivo ?? null,
   };
@@ -113,7 +119,7 @@ export function mapBudgetVersionResponse(
     number: requireInteger(dto.numero),
     status: requireVersionStatus(dto.estado),
     isModification: dto.es_modificacion === true,
-    createdById: String(requireInteger(dto.creado_por_id)),
+    createdById: String(requireId(dto.creado_por_id)),
     lockedAt: dto.bloqueada_en ?? null,
     createdAt: toText(dto.creado_en),
     sentAt: dto.enviado_en ?? null,
@@ -139,8 +145,8 @@ export function mapBudgetDetailResponse(dto: BudgetDetailResponseDto): Budget {
     .sort((a, b) => a.number - b.number);
 
   return {
-    id: String(requireInteger(dto.presupuesto_id)),
-    orderId: String(requireInteger(dto.orden_id)),
+    id: String(requireId(dto.presupuesto_id)),
+    orderId: String(requireId(dto.orden_id)),
     createdAt: toText(dto.creado_en),
     latestVersion: requireInteger(dto.ultima_version),
     latestStatus: requireVersionStatus(dto.estado_ultima_version),
@@ -155,7 +161,7 @@ function mapMissingPart(dto: MissingPartResponseDto): MissingPart {
   if (!isObject(dto)) throw new Error(INVALID_BUDGET_RESPONSE);
 
   return {
-    partId: String(requireInteger(dto.repuesto_id)),
+    partId: String(requireId(dto.repuesto_id)),
     name: toText(dto.nombre),
     required: toText(dto.requerido),
     available: typeof dto.disponible === 'number' ? dto.disponible : 0,
@@ -209,8 +215,8 @@ export function mapBudgetSummaryResponse(
   }
 
   return {
-    id: String(requireInteger(dto.presupuesto_id)),
-    orderId: String(requireInteger(dto.orden_id)),
+    id: String(requireId(dto.presupuesto_id)),
+    orderId: String(requireId(dto.orden_id)),
     createdAt: toText(dto.creado_en),
     versionCount: requireInteger(dto.cantidad_versiones),
     latestVersion: requireInteger(dto.ultima_version),

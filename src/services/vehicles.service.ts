@@ -1,3 +1,4 @@
+import { requireContractId } from '@/services/api/ids';
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
 import { assertServerPageParams, getAllMs2Pages, readArrayPage, type ArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
@@ -327,7 +328,7 @@ export class RealVehicleAdapter implements VehicleServiceAdapter {
   }
 
   async getVehicleById(id: string | number): Promise<Vehicle> {
-    const vehicleId = String(id);
+    const vehicleId = String(requireContractId(id, 'El identificador de vehículo no es compatible. Abre el recurso desde el listado actualizado.'));
     const response = await apiClient.get<VehicleResponseDto>(`/vehiculos/${vehicleId}`);
     return mapVehicleResponse(response.data);
   }
@@ -343,7 +344,7 @@ export class RealVehicleAdapter implements VehicleServiceAdapter {
     id: string | number,
     data: UpdateVehicleRequestDto
   ): Promise<Vehicle> {
-    const vehicleId = String(id);
+    const vehicleId = String(requireContractId(id, 'El identificador de vehículo no es compatible. Abre el recurso desde el listado actualizado.'));
     const marca = data.marca !== undefined ? data.marca : data.brand;
     const modelo = data.modelo !== undefined ? data.modelo : data.model;
     const anio = data.anio !== undefined ? data.anio : data.year;

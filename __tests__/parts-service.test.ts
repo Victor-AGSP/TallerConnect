@@ -360,14 +360,9 @@ describe('PartsService.getSupplierById', () => {
     expect(supplier.parts).toHaveLength(2);
   });
 
-  it('codifica el identificador recibido en la ruta', async () => {
-    mockedApiClient.get.mockResolvedValueOnce({ data: SUPPLIER_DETAIL });
-
-    await partsService.getSupplierById('3/../repuestos');
-
-    expect(mockedApiClient.get).toHaveBeenCalledWith(
-      '/proveedores/3%2F..%2Frepuestos',
-    );
+  it('rechaza identificadores no contractuales antes de construir la ruta', async () => {
+    await expect(partsService.getSupplierById('3/../repuestos')).rejects.toThrow(/identificador.*no es compatible/);
+    expect(mockedApiClient.get).not.toHaveBeenCalled();
   });
 
   it('propaga el 404 de un proveedor inexistente', async () => {

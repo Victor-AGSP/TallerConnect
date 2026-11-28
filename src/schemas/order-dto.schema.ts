@@ -9,12 +9,12 @@ import { OrderResponseDto } from '@/dto/order.dto';
  * `estado_codigo` al estado de la app sigue a cargo del mapper.
  */
 export const orderResponseDtoSchema: z.ZodType<OrderResponseDto> = z.object({
-  orden_id: z.number().int(),
-  vehiculo_id: z.number().int(),
-  ingreso_id: z.number().int(),
+  orden_id: z.number().int().positive().safe(),
+  vehiculo_id: z.number().int().positive().safe(),
+  ingreso_id: z.number().int().positive().safe(),
   estado_codigo: z.number().int(),
-  mecanico_actual_id: z.number().int().nullable(),
-  creado_por_id: z.number().int(),
+  mecanico_actual_id: z.number().int().positive().safe().nullable(),
+  creado_por_id: z.number().int().positive().safe(),
   creado_en: z.iso.datetime({ offset: true }),
   actualizado_en: z.iso.datetime({ offset: true }),
 });

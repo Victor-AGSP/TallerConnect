@@ -395,7 +395,7 @@ export class RealOrderAdapter implements OrderServiceAdapter {
     id: string | number,
     params?: OrderDetailQueryParamsDto
   ): Promise<WorkOrder> {
-    const orderId = String(id);
+    const orderId = String(requireContractId(id, 'El identificador de orden no es compatible. Abre el recurso desde el listado actualizado.'));
     const response = params
       ? await apiClient.get<OrderResponseDto>(`/ordenes/${orderId}`, { params })
       : await apiClient.get<OrderResponseDto>(`/ordenes/${orderId}`);
@@ -403,7 +403,7 @@ export class RealOrderAdapter implements OrderServiceAdapter {
   }
 
   async createOrder(data: CreateOrderRequestDto): Promise<WorkOrder> {
-    const vehicleId = Number(data.vehiculo_id ?? data.vehicle_id);
+    const vehicleId = requireContractId(data.vehiculo_id ?? data.vehicle_id, 'Identificador de vehículo inválido. Abre el vehículo desde el listado actualizado.');
 
     if (!Number.isSafeInteger(vehicleId) || vehicleId <= 0) {
       throw new Error('Identificador de vehículo inválido.');
@@ -445,7 +445,7 @@ export class RealOrderAdapter implements OrderServiceAdapter {
     });
 
     const response = await apiClient.patch<OrderResponseDto>(
-      `/ordenes/${id}/estado`,
+      `/ordenes/${requireContractId(id, 'Identificador de orden inválido.')}/estado`,
       payload
     );
     return mapOrderResponse(response.data);
@@ -455,7 +455,7 @@ export class RealOrderAdapter implements OrderServiceAdapter {
     id: string | number,
     data: AssignMechanicRequestDto
   ): Promise<WorkOrder> {
-    const orderId = String(id);
+    const orderId = String(requireContractId(id, 'El identificador de orden no es compatible. Abre el recurso desde el listado actualizado.'));
     const payload = {
       mecanico_id: requireContractId(
         typeof data.mecanico_id === 'number' ? data.mecanico_id : String(data.mecanico_id),
@@ -471,7 +471,7 @@ export class RealOrderAdapter implements OrderServiceAdapter {
   }
 
   async getOrderHistory(id: string | number): Promise<OrderHistoryEntryDto[]> {
-    const orderId = String(id);
+    const orderId = String(requireContractId(id, 'El identificador de orden no es compatible. Abre el recurso desde el listado actualizado.'));
     const response = await apiClient.get<OrderHistoryEntryDto[]>(
       `/ordenes/${orderId}/historial`
     );

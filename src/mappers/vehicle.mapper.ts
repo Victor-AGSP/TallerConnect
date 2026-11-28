@@ -1,5 +1,6 @@
 import { Vehicle } from '@/models/vehicle.model';
 import { VehicleResponseDto } from '@/dto/vehicle.dto';
+import { parseContractId } from '@/services/api/ids';
 
 /**
  * Mapea un vehículo devuelto por la API Gateway al modelo Vehicle de la aplicación.
@@ -54,14 +55,18 @@ export function mapVehicleResponse(
     raw.cliente_id ?? raw.clientId ??
     raw.client_id ?? raw.owner_id ?? raw.ownerId;
 
-  const validId =
-    (typeof id === 'number' && Number.isInteger(id)) ||
-    (typeof id === 'string' && id.trim().length > 0);
+  const idAliases = [raw.vehiculo_id, raw.id].filter((value) => value !== undefined);
+  const ownerAliases = [raw.cliente_id, raw.clientId, raw.client_id, raw.owner_id, raw.ownerId].filter((value) => value !== undefined);
+  if (idAliases.some((value) => parseContractId(value) !== parseContractId(id)) ||
+    ownerAliases.some((value) => parseContractId(value) !== parseContractId(owner))) {
+    throw new Error('Respuesta de vehículo inválida: identificadores contradictorios. Actualiza el listado.');
+  }
+
+  const validId = parseContractId(id) !== null;
 
   const validOwner =
     owner === undefined ||
-    (typeof owner === 'number' && Number.isInteger(owner)) ||
-    (typeof owner === 'string' && owner.trim().length > 0);
+    parseContractId(owner) !== null;
 
   if (
     !validId ||
@@ -76,7 +81,7 @@ export function mapVehicleResponse(
     )) ||
     !validOwner
   ) {
-    throw new Error('Respuesta de vehículo inválida.');
+    throw new Error('Respuesta de vehículo inválida. Actualiza el listado; no se reinterpretan identificadores antiguos.');
   }
 
   // Si incluye cliente_id, debe respetar el contrato MS2.

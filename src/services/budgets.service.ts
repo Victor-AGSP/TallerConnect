@@ -721,7 +721,7 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
   }
 
   async getBudgetById(id: string | number): Promise<Budget> {
-    const budgetId = String(id);
+    const budgetId = String(requireContractId(id, 'El identificador de presupuesto no es compatible. Abre el recurso desde el listado actualizado.'));
     const response = await apiClient.get<BudgetDetailResponseDto>(
       `/presupuestos/${budgetId}`
     );
@@ -748,7 +748,7 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     versionNumber: number
   ): Promise<BudgetVersion> {
     const response = await apiClient.get<BudgetVersionResponseDto>(
-      `/presupuestos/${String(budgetId)}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}`
+      `/presupuestos/${String(requireContractId(budgetId, 'El identificador de presupuesto no es compatible. Abre el recurso desde el listado actualizado.'))}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}`
     );
     return mapBudgetVersionResponse(response.data);
   }
@@ -773,7 +773,7 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     data?: CreateBudgetVersionRequestDto
   ): Promise<Budget> {
     const response = await apiClient.post<BudgetDetailResponseDto>(
-      `/presupuestos/${String(budgetId)}/versiones`,
+      `/presupuestos/${String(requireContractId(budgetId, 'El identificador de presupuesto no es compatible. Abre el recurso desde el listado actualizado.'))}/versiones`,
       data ?? {}
     );
     return mapBudgetDetailResponse(response.data);
@@ -785,7 +785,7 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     data: UpdateBudgetVersionItemsRequestDto
   ): Promise<BudgetVersion> {
     const response = await apiClient.put<BudgetVersionResponseDto>(
-      `/presupuestos/${String(budgetId)}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}/items`,
+      `/presupuestos/${String(requireContractId(budgetId, 'El identificador de presupuesto no es compatible. Abre el recurso desde el listado actualizado.'))}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}/items`,
       { items: data.items }
     );
     return mapBudgetVersionResponse(response.data);
@@ -796,7 +796,7 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     versionNumber: number
   ): Promise<Budget> {
     const response = await apiClient.post<BudgetOperationResultDto>(
-      `/presupuestos/${String(budgetId)}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}/envio`
+      `/presupuestos/${String(requireContractId(budgetId, 'El identificador de presupuesto no es compatible. Abre el recurso desde el listado actualizado.'))}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}/envio`
     );
     return mapBudgetDetailResponse(response.data.presupuesto);
   }
@@ -814,7 +814,7 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
         : {}),
     };
     const response = await apiClient.post<BudgetOperationResultDto>(
-      `/presupuestos/${String(budgetId)}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}/decision`,
+      `/presupuestos/${String(requireContractId(budgetId, 'El identificador de presupuesto no es compatible. Abre el recurso desde el listado actualizado.'))}/versiones/${requireContractId(versionNumber, 'La versión del presupuesto no es válida.')}/decision`,
       payload
     );
     return mapBudgetDetailResponse(response.data.presupuesto);

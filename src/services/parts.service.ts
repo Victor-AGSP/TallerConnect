@@ -396,7 +396,7 @@ export class RealPartAdapter implements PartServiceAdapter {
   }
 
   async getPartById(id: string | number): Promise<DomainPart> {
-    const partId = String(id);
+    const partId = String(requireContractId(id, 'El identificador de repuesto no es compatible. Abre el recurso desde el listado actualizado.'));
     const response = await apiClient.get<PartResponseDto>(
       `/repuestos/${partId}`
     );
@@ -428,7 +428,7 @@ export class RealPartAdapter implements PartServiceAdapter {
     id: string | number,
     data: UpdatePartRequestDto
   ): Promise<DomainPart> {
-    const partId = String(id);
+    const partId = String(requireContractId(id, 'El identificador de repuesto no es compatible. Abre el recurso desde el listado actualizado.'));
 
     const payload: UpdatePartRequestDto = {
       ...(data.nombre !== undefined ? { nombre: data.nombre } : {}),
@@ -459,7 +459,7 @@ export class RealPartAdapter implements PartServiceAdapter {
   }
 
   async deletePart(id: string | number): Promise<void> {
-    const partId = String(id);
+    const partId = String(requireContractId(id, 'El identificador de repuesto no es compatible. Abre el recurso desde el listado actualizado.'));
     await apiClient.delete(`/repuestos/${partId}`);
   }
 }
@@ -692,7 +692,7 @@ export class PartsService {
 
     try {
       const response = await apiClient.get<SupplierDetailResponseDto>(
-        `/proveedores/${encodeURIComponent(id)}`,
+        `/proveedores/${requireContractId(id, 'El identificador de proveedor no es compatible. Abre el recurso desde el listado actualizado.')}`,
       );
       return mapSupplierDetailResponse(response.data);
     } catch (error: unknown) {

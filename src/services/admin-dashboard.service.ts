@@ -127,9 +127,8 @@ function formatOrderCode(orderId: string): string {
   if (upper.startsWith('OT-')) {
     return upper;
   }
-  const numeric = upper.replace(/\D/g, '');
-  if (numeric) {
-    return `OT-${numeric.padStart(5, '0')}`;
+  if (/^[1-9]\d*$/.test(upper) && Number.isSafeInteger(Number(upper))) {
+    return `OT-${upper.padStart(5, '0')}`;
   }
   return upper;
 }
@@ -163,11 +162,7 @@ export function buildAdminDashboardFromDomain(input: {
   const orderById = new Map<string, WorkOrder>();
   for (const order of orders) {
     orderById.set(String(order.id), order);
-    const numId = String(order.id).replace(/\D/g, '');
-    if (numId) {
-      orderById.set(numId, order);
-      orderById.set(`ot-${numId.padStart(5, '0')}`, order);
-    }
+
   }
 
   const activeOrders = orders.filter(
@@ -209,8 +204,7 @@ export function buildAdminDashboardFromDomain(input: {
 
   const pendingApprovalRows: AdminApprovalRowItem[] = pendingBudgets.slice(0, 5).map((budget) => {
     const matchedOrder =
-      orderById.get(String(budget.orderId)) ??
-      orderById.get(String(budget.orderId).replace(/\D/g, ''));
+      orderById.get(String(budget.orderId));
     const plate = matchedOrder
       ? vehiclePlateById.get(String(matchedOrder.vehicleId)) ?? `VEH-${matchedOrder.vehicleId}`
       : 'Por asignar';

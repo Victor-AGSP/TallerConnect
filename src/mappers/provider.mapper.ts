@@ -6,13 +6,14 @@ import type {
 import type { PaginatedList } from '@/models/pagination.model';
 import type { Provider, ProviderDetail } from '@/models/provider.model';
 import { mapPartResponse } from './part.mapper';
+import { requireContractId } from '@/services/api/ids';
 
 /**
  * Mapea un proveedor al modelo Provider de la aplicación.
  */
 export function mapProviderResponse(dto: ProviderResponseDto): Provider {
   return {
-    id: String(dto.proveedor_id),
+    id: String(requireContractId(dto.proveedor_id, 'El identificador del proveedor es incompatible. Actualiza el listado.')),
     name: dto.nombre,
     contact: dto.contacto,
     partCount: dto.cantidad_repuestos,

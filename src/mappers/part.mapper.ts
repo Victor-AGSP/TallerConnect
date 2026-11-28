@@ -1,15 +1,16 @@
 import type { PartPageResponseDto, PartResponseDto } from '@/dto/part.dto';
 import type { PaginatedList } from '@/models/pagination.model';
 import type { Part } from '@/models/part.model';
+import { requireContractId } from '@/services/api/ids';
 
 /**
  * Mapea un repuesto devuelto por la API Gateway al modelo Part de la aplicación.
  */
 export function mapPartResponse(dto: PartResponseDto): Part {
   return {
-    id: String(dto.repuesto_id),
+    id: String(requireContractId(dto.repuesto_id, 'El identificador del repuesto es incompatible. Actualiza el listado.')),
     name: dto.nombre,
-    providerId: String(dto.proveedor_id),
+    providerId: String(requireContractId(dto.proveedor_id, 'El identificador del proveedor es incompatible. Actualiza el listado.')),
     providerName: dto.proveedor_nombre,
     stock: dto.stock,
     customThreshold: dto.umbral_particular,
