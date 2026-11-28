@@ -1,0 +1,24 @@
+{
+  "nombre": "SCRUM-151-antes",
+  "comando": [
+    "node",
+    "node_modules/jest/bin/jest.js",
+    "--runInBand",
+    "--watchman=false",
+    "--runTestsByPath",
+    "src/__tests__/diagnostic-logging.test.tsx",
+    "--json",
+    "--outputFile=docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-151-antes-jest.json",
+    "--cacheDirectory=/tmp/tc51-jest-cache"
+  ],
+  "exit_code": 1,
+  "segundos": 13.45,
+  "inicio_utc": "2026-11-28T17:19:09.191338+00:00",
+  "head": "e8c089d18657fd2cb90294cb919234ba59309bb0",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

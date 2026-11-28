@@ -1,0 +1,7 @@
+{
+  "kind": "LOCAL_SYNTHETIC_NO_NETWORK",
+  "source": "originalError conservado internamente; VehicleDetail usa safeErrorDiagnostic y no imprime la causa cruda",
+  "synthetic_authorization_retained_in_logged_object": false,
+  "raw_error_is_original": true,
+  "real_secret_used": false
+}

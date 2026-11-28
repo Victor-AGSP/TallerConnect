@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const root='/tmp/tallerconnect-fase-5-1-20261128';const out='/tmp/tallerconnect-fase-5-1-20261128/docs/cierre-sprint3-fase-5-1/evidencias';
+const ts=require(root+'/node_modules/typescript'),axios=require(root+'/node_modules/axios');
+const captured=[];const spy={warn:(...a)=>captured.push(a),error:(...a)=>captured.push(a),info:(...a)=>captured.push(a)};
+function load(rel,mocks={}){const exports={};const code=ts.transpileModule(fs.readFileSync(root+'/'+rel,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const sandbox={exports,require:n=>Object.hasOwn(mocks,n)?mocks[n]:n==='axios'?axios:{},console:spy,setTimeout,clearTimeout,URL,AbortController};vm.runInNewContext(code,sandbox,{filename:rel});return exports;}
+(async()=>{
+ const retry=load('src/services/api/retry.ts');const client=axios.create({adapter:async config=>{throw new axios.AxiosError('synthetic','ERR_BAD_RESPONSE',config,null,{config,status:503,headers:{},data:{}})}});retry.attachRetryInterceptor(client,{maxRetries:1,retryDelayMs:1});await client.get('/ordenes?token=AUDIT_SYNTHETIC_ONLY').catch(()=>{});
+ const requestCapture=captured.some(a=>a.join(' ').includes('AUDIT_SYNTHETIC_ONLY'));
+ const inter=load('src/services/api/interceptors.ts',{'@/config/env':{ENV:{TIMEOUT_MS:15000,UPLOAD_TIMEOUT_MS:60000}},'@/utils/storage':{},'@/stores/connectivityStore':{useConnectivityStore:{getState:()=>({setNetworkIssue(){}})}},'./types':{HTTP_STATUS:{UNAUTHORIZED:401,FORBIDDEN:403}},'./session-identity':{isCurrentSession:()=>true}});
+ const handlers=[];inter.attachErrorInterceptor({interceptors:{response:{use:(ok,fail)=>handlers.push(fail)}}});inter.registerUnauthorizedHandler(()=>{});const config={url:'/ordenes?secret=AUDIT_SYNTHETIC_ONLY',method:'get'};await handlers[0](new axios.AxiosError('synthetic','ERR_BAD_RESPONSE',config,null,{config,status:401,headers:{},data:{}})).catch(()=>{});
+ const result={kind:'LOCAL_SYNTHETIC_NO_NETWORK',source_unchanged:true,retry_query_redaction:!requestCapture,protected_401_query_redaction:!captured.slice(1).some(a=>a.join(' ').includes('AUDIT_SYNTHETIC_ONLY')),captured,conclusion:'La traza HTTP sanitiza; retry y aviso 401 registran config.url completo. Se usó un marcador artificial, nunca un secreto.'};fs.writeFileSync(out+'/SCRUM-151-sonda-logs-antes.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+})();

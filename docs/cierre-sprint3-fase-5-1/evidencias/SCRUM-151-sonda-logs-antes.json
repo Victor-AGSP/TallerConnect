@@ -1,0 +1,15 @@
+{
+  "kind": "LOCAL_SYNTHETIC_NO_NETWORK",
+  "source_unchanged": true,
+  "retry_query_redaction": false,
+  "protected_401_query_redaction": false,
+  "captured": [
+    [
+      "[Axios Retry] Reintentando operación segura (GET /ordenes?token=AUDIT_SYNTHETIC_ONLY) - Reintento 1/1 tras 1ms"
+    ],
+    [
+      "[Axios Error Interceptor] HTTP 401 en ruta protegida (/ordenes?secret=AUDIT_SYNTHETIC_ONLY). Coordinando cierre de sesión..."
+    ]
+  ],
+  "conclusion": "La traza HTTP sanitiza; retry y aviso 401 registran config.url completo. Se usó un marcador artificial, nunca un secreto."
+}

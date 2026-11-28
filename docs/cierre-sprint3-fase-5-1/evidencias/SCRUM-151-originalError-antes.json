@@ -1,0 +1,7 @@
+{
+  "kind": "LOCAL_SYNTHETIC_NO_NETWORK",
+  "source": "normalizeOrderServiceError conserva originalError; VehicleDetailScreen.tsx lo pasa a console.error",
+  "synthetic_authorization_retained_in_logged_object": true,
+  "raw_error_is_original": true,
+  "real_secret_used": false
+}

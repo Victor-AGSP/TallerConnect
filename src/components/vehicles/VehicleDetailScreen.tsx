@@ -19,6 +19,7 @@ import type { Vehicle } from '@/models/vehicle.model';
 import type { WorkOrder } from '@/models/order.model';
 import { vehiclesService } from '@/services/vehicles.service';
 import { ordersService } from '@/services/orders.service';
+import { safeErrorDiagnostic } from '@/services/api/diagnostics';
 
 interface VehicleDetailScreenProps {
   role: UserRole;
@@ -146,7 +147,7 @@ function VehicleDetailScreenContent({
           } catch (ordersError: unknown) {
             console.error(
               '[VehicleDetail] No se pudieron cargar las órdenes:',
-              ordersError,
+              safeErrorDiagnostic(ordersError),
             );
             setOrders([]);
             setOrdersErrorMessage(

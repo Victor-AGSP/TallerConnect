@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosInstance, CanceledError, InternalAxiosRequestConfig } from 'axios';
 import { ENV, buildGatewayEndpointPath } from '@/config/env';
+import { safeErrorDiagnostic } from './diagnostics';
 import { storage, STORAGE_KEYS } from '@/utils/storage';
 import { useConnectivityStore } from '@/stores/connectivityStore';
 import { isCurrentSession, sessionGeneration } from './session-identity';
@@ -323,7 +324,8 @@ export function attachErrorInterceptor(client: AxiosInstance): void {
         if (!isLoginRequest && isCurrentSession(requestConfig?.__sessionGeneration) && !isHandlingUnauthorized) {
           isHandlingUnauthorized = true;
           console.warn(
-            `[Axios Error Interceptor] HTTP ${normalized.status} en ruta protegida (${requestUrl}). Coordinando cierre de sesión...`
+            '[Axios Error Interceptor] Coordinando cierre de sesión tras 401',
+            safeErrorDiagnostic(error)
           );
           try {
             if (customUnauthorizedHandler && normalized.status) {
@@ -339,7 +341,7 @@ export function attachErrorInterceptor(client: AxiosInstance): void {
               }
             }
           } catch (logoutError) {
-            console.error('Error al coordinar logout tras 401:', logoutError);
+            console.error('Error al coordinar logout tras 401:', safeErrorDiagnostic(logoutError));
           } finally {
             isHandlingUnauthorized = false;
           }

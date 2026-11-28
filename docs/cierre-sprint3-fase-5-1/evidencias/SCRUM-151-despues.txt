@@ -1,0 +1,7 @@
+
+Test Suites: 9 passed, 9 total
+Tests:       137 passed, 137 total
+Snapshots:   0 total
+Time:        2.917 s, estimated 13 s
+Ran all test suites within paths "src/__tests__/diagnostic-logging.test.tsx", "src/__tests__/http-trace.test.ts", "src/__tests__/interceptors.test.ts", "__tests__/retry-policy.test.ts", "__tests__/auth-session.test.tsx", "__tests__/auth-phase35.test.ts", "__tests__/retry-ids-phase35.test.ts", "__tests__/retry-budget-phase36.test.ts", "__tests__/services-response-scenarios.test.ts".
+Test results written to: docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-151-despues-jest.json

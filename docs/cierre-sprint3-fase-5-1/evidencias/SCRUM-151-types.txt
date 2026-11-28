@@ -1,0 +1,8 @@
+npm notice run tallerconnect@1.0.0 typecheck
+npm notice run tsc --noEmit
+src/__tests__/diagnostic-logging.test.tsx(24,50): error TS2345: Argument of type '{ config: { baseURL: string; url: string; method: string; headers: AxiosHeaders; data: { password: string; nested: { token: string; }; }; }; status: number; statusText: string; headers: { ...; }; data: { ...; }; } | undefined' is not assignable to parameter of type 'AxiosResponse<{ detail: string; nested: { token: string; }; }, { password: string; nested: { token: string; }; }, {}, any> | undefined'.
+  Type '{ config: { baseURL: string; url: string; method: string; headers: AxiosHeaders; data: { password: string; nested: { token: string; }; }; }; status: number; statusText: string; headers: { ...; }; data: { ...; }; }' is not assignable to type 'AxiosResponse<{ detail: string; nested: { token: string; }; }, { password: string; nested: { token: string; }; }, {}, any>'.
+    Types of property 'headers' are incompatible.
+      Type '{ 'set-cookie': string; }' is not assignable to type 'AxiosResponseHeaders | Partial<RawAxiosHeaders & { "Content-Length": AxiosHeaderValue; "Content-Encoding": AxiosHeaderValue; ... 7 more ...; "cache-control": AxiosHeaderValue; } & { ...; }>'.
+        Types of property ''set-cookie'' are incompatible.
+          Type 'string' is not assignable to type 'string[]'.

@@ -2,6 +2,7 @@ import { normalizeApiError } from '@/services/api/interceptors';
 import { HTTP_STATUS, NormalizedApiError } from '@/services/api/types';
 import { MediaPermissionError } from '@/utils/media-permissions';
 import { InvalidOrderResponseError } from '@/mappers/order.mapper';
+import { safeErrorDiagnostic } from '@/services/api/diagnostics';
 
 /**
  * Dominios soportados por la normalización de errores de la capa de servicios.
@@ -43,8 +44,14 @@ export class ServiceError extends Error {
     this.isNetworkError = Boolean(params.isNetworkError);
     this.isTimeout = Boolean(params.isTimeout);
     this.domain = params.domain;
-    this.originalError = params.originalError;
+    // La causa sigue accesible internamente, sin viajar en Object.keys/spread/JSON.
+    Object.defineProperty(this, 'originalError', { value: params.originalError, enumerable: false });
     Object.setPrototypeOf(this, ServiceError.prototype);
+  }
+
+  /** Serialización pública de diagnóstico, sin mensajes libres ni configuración Axios. */
+  toJSON() {
+    return safeErrorDiagnostic(this);
   }
 }
 

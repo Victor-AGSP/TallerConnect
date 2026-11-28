@@ -1,5 +1,6 @@
 import { AxiosError, AxiosInstance, CanceledError, InternalAxiosRequestConfig, isCancel } from 'axios';
 import { ApiRequestConfig, RetryConfig } from './types';
+import { safeErrorDiagnostic } from './diagnostics';
 
 /**
  * Métodos HTTP considerados seguros e idempotentes según el estándar RFC 7231 / RFC 9110.
@@ -212,7 +213,8 @@ export function attachRetryInterceptor(
       config.__retryWaitedMs = waited + delay;
 
       console.warn(
-        `[Axios Retry] Reintentando operación segura (${config.method?.toUpperCase()} ${config.url}) - Reintento ${config.__retryCount}/${maxRetries} tras ${delay}ms`
+        '[Axios Retry] Reintentando operación segura',
+        { ...safeErrorDiagnostic(error), retryCount: config.__retryCount, maxRetries, delayMs: delay }
       );
 
       // REGLA 5: una navegación o sesión que cancela la solicitud corta la espera.

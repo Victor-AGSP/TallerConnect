@@ -1,17 +1,6 @@
 import type { AxiosError, AxiosInstance } from 'axios';
-
-/** Nunca incluir query, fragmento, credenciales, cabeceras ni cuerpos en la traza. */
-export function safeHttpTarget(baseURL = '', path = ''): string {
-  try {
-    const absolute = /^https?:\/\//i.test(path)
-      ? path
-      : `${baseURL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
-    const url = new URL(absolute);
-    return `${url.origin}${url.pathname}`;
-  } catch {
-    return '[destino no disponible]';
-  }
-}
+import { safeHttpTarget } from './diagnostics';
+export { safeHttpTarget } from './diagnostics';
 
 export function attachHttpTraceInterceptor(client: AxiosInstance): void {
   client.interceptors.response.use(

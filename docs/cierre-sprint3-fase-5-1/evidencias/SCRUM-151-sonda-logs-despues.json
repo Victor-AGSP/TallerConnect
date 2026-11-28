@@ -1,0 +1,32 @@
+{
+  "kind": "LOCAL_SYNTHETIC_NO_NETWORK",
+  "source_unchanged": false,
+  "retry_query_redaction": true,
+  "protected_401_query_redaction": true,
+  "captured": [
+    [
+      "[Axios Retry] Reintentando operación segura",
+      {
+        "type": "AxiosError",
+        "code": "ERR_BAD_RESPONSE",
+        "status": 503,
+        "method": "GET",
+        "target": "/ordenes",
+        "retryCount": 1,
+        "maxRetries": 1,
+        "delayMs": 1
+      }
+    ],
+    [
+      "[Axios Error Interceptor] Coordinando cierre de sesión tras 401",
+      {
+        "type": "AxiosError",
+        "code": "ERR_BAD_RESPONSE",
+        "status": 401,
+        "method": "GET",
+        "target": "/ordenes"
+      }
+    ]
+  ],
+  "conclusion": "Después de la corrección: el marcador artificial no debe aparecer en retry ni 401; misma sonda y solo datos sintéticos."
+}
