@@ -47,6 +47,7 @@ function RealClienteScreen() {
       subtitle="Consulta tus vehículos y abre sus órdenes de trabajo para revisar el servicio y sus presupuestos."
     >
       <Button title="Ver mis vehículos" onPress={() => router.push('/(cliente)/mis-vehiculos')} />
+      <Button testID="client-notifications-open" title="Notificaciones" onPress={() => router.push('/(cliente)/notificaciones' as never)} />
       <Button title="Cerrar sesión" variant="outline" onPress={() => void logout()} />
     </AppScreen>
   );

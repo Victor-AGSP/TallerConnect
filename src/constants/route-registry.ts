@@ -47,6 +47,7 @@ export const ROLE_SCREEN_ROUTES: Record<UserRole, readonly string[]> = {
   ],
   cliente: [
     '/cliente',
+    '/notificaciones',
     '/mis-ordenes/[id]',
     '/mis-ordenes/[id]/presupuesto',
     '/mis-vehiculos',
