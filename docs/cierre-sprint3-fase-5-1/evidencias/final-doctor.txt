@@ -1,2 +1,2 @@
 Error: Failed to parse JSON output from 'npx expo config --json --full'.
-Output: 
+Output:

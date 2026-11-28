@@ -74,4 +74,3 @@ npm notice run 'eslint' /tmp/tallerconnect-fase-5-1-20261128/src --fix=false --c
 
 ✖ 47 problems (0 errors, 47 warnings)
   0 errors and 17 warnings potentially fixable with the `--fix` option.
-
