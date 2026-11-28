@@ -475,7 +475,10 @@ async function main() {
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const csv = `${[csvCols.join(','), ...results.map((r) => csvCols.map((k) => esc(r[k])).join(','))].join('\n')}\n`;
     writeFileSync(path.join(outDir, 'qa-autenticado-resultados.csv'), csv);
-    const sanitizedFacts = JSON.parse(JSON.stringify(facts, (k, v) => (k === 'id' && typeof v === 'string' && UUID.test(v) ? shortId(v) : v)));
+    const sanitizedFacts = JSON.parse(JSON.stringify(facts, (k, v) => {
+      if (k === 'id' && typeof v === 'string' && UUID.test(v)) return shortId(v);
+      return typeof v === 'string' ? redactQaText(v) : v;
+    }));
     writeFileSync(path.join(outDir, 'qa-autenticado-resultados.json'), `${JSON.stringify({ gateway: GATEWAY, commit, fecha: new Date().toISOString(), resumen: counts, resultados: results, hechos: sanitizedFacts }, null, 2)}\n`);
   }
   process.exitCode = qaExitCode(results);
