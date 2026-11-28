@@ -4,7 +4,7 @@
 // botón físico. Sin dependencias npm. Toda solicitud no local se bloquea.
 //
 // Uso: firefox --headless --remote-debugging-port 9238 --profile <dir> &
-//      python3 scripts/qa-phase37-server.py --root <export web local en /tmp> &
+//      python3 scripts/qa-phase37-server.py --root <export web local permanente> &
 //      TC_QA_OUT=<dir> node scripts/qa-navegacion-browser.mjs
 import { Buffer } from 'node:buffer';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -17,7 +17,7 @@ await mkdir(outDir, { recursive: true });
 const VIEWPORT = { width: 390, height: 844 };
 const report = {
   started: new Date().toISOString(), kind: 'REAL_FIREFOX_MOBILE_VIEWPORT_WITH_LOCAL_HTTP_FIXTURES',
-  viewport: VIEWPORT, remote_integration: false, cases: [], blocked_external: [], errors: [],
+  viewport: VIEWPORT, remote_integration: false, cases: [], blocked_external: [], errors: [], request_aborts: [],
 };
 const ws = new WebSocket('ws://127.0.0.1:9238/session');
 const pending = new Map();
@@ -39,7 +39,12 @@ ws.addEventListener('message', ({ data }) => {
     const url = new URL(request.url);
     const local = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) || ['data:', 'blob:'].includes(url.protocol);
     if (!local) report.blocked_external.push(url.origin + url.pathname);
-    if (isBlocked) void call(local ? 'network.continueRequest' : 'network.failRequest', { request: request.request }).catch((e) => report.errors.push(e.message));
+    if (isBlocked) void call(local ? 'network.continueRequest' : 'network.failRequest', { request: request.request }).catch((e) => {
+      // Firefox puede cancelar una solicitud interceptada al cambiar de página.
+      // Se conserva el diagnóstico; los otros errores BiDi siguen siendo fatales.
+      if (e.message.startsWith('no such request:')) report.request_aborts.push({ request: request.request, reason: e.message });
+      else report.errors.push(e.message);
+    });
   }
   if (message.method === 'log.entryAdded' && message.params.level === 'error') report.errors.push(message.params.text);
   const task = pending.get(message.id);
@@ -69,6 +74,8 @@ async function until(condition) {
 const exists = (id) => `document.querySelector('[data-testid="${id}"]')`;
 const navigate = (route) => call('browsingContext.navigate', { context, url: origin + route, wait: 'complete' });
 async function shot(name) {
+  await until(`document.body.innerText.trim().length > 30 && document.body.getBoundingClientRect().height > 0`);
+  await evaluate('document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))))');
   const value = await call('browsingContext.captureScreenshot', { context, origin: 'viewport' });
   await writeFile(path.join(outDir, `${name}.png`), Buffer.from(value.data, 'base64'));
 }
@@ -125,7 +132,9 @@ async function login(role) {
     }
   })()`);
   await evaluate(`${exists('login-submit')}.click()`);
-  await until(`!location.pathname.includes('/login')`);
+  const homes = { cliente: ['/cliente', 'Mi taller'], mecanico: ['/mecanico', 'Mis órdenes'], administrador: ['/administrador', 'Panel del taller'] };
+  const [home, title] = homes[role];
+  await until(`location.pathname === ${JSON.stringify(home)} && [...document.querySelectorAll('[role="heading"]')].some(el => el.innerText.trim() === ${JSON.stringify(title)}) && !document.body.innerText.includes('Cargando')`);
 }
 
 try {
@@ -164,7 +173,6 @@ try {
     await call('browsingContext.setViewport', { context, viewport: VIEWPORT });
     await check(`${role}-login-e-inicio-sin-atras`, async () => {
       await login(role);
-      await until(`!document.body.innerText.includes('Cargando')`);
       const count = await evaluate(`document.querySelectorAll('[data-testid="screen-back"]').length`);
       await shot(`${role}-inicio`);
       if (count !== 0) throw new Error(`inicio con ${count} botón(es) Atrás`);
@@ -178,8 +186,12 @@ try {
         await until(exists('vehicle-order-31'));
         await evaluate(`${exists('vehicle-order-31')}.click()`);
         await until(`location.pathname === '/ordenes/31'`);
-        const visited = [await evaluate('location.pathname')];
-        for (const expected of ['/vehiculos/12', '/mis-vehiculos']) {
+        await until(`[...document.querySelectorAll('[role="button"],button')].some(b => b.innerText.trim() === 'Ver presupuesto')`);
+        await evaluate(`[...document.querySelectorAll('[role="button"],button')].find(b => b.innerText.trim() === 'Ver presupuesto').click()`);
+        await until(exists('order-budget-version-1'));
+        await until(`location.pathname === '/mis-ordenes/31/presupuesto'`);
+        const visited = ['/mis-vehiculos', '/vehiculos/12', '/ordenes/31', await evaluate('location.pathname')];
+        for (const expected of ['/ordenes/31', '/vehiculos/12', '/mis-vehiculos']) {
           await until(exists('screen-back'));
           await evaluate(`${exists('screen-back')}.click()`);
           await until(`location.pathname === ${JSON.stringify(expected)}`);
@@ -201,4 +213,4 @@ try {
   pending.clear();
 }
 console.log(JSON.stringify({ summary: report.summary, failed: report.cases.filter((c) => c.state !== 'PASS'), blocked_external: report.blocked_external.length, errors: report.errors.length, fatal: report.fatal }));
-if (report.summary.failed || report.blocked_external.length) process.exitCode = 1;
+if (report.summary.failed || report.blocked_external.length || report.errors.length || report.cases.length !== 20) process.exitCode = 1;

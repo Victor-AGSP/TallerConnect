@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { validApprovedBudget, validEvidenceList, validIdentities, validMe, validTtl, validDownloadUrl, validImagePrefix, qaExitCode, REQUIRED_QA_CASES, redactQaText } from './qa-validation.mjs';
 
 const GATEWAY = 'https://api-tallerconnect.inf.uct.cl/api';
 const PAUSE_MS = 400;
@@ -73,6 +74,7 @@ function shortId(uuid) {
 }
 
 async function http(method, route, { token, body, params } = {}) {
+  if (method !== 'GET' && !(method === 'POST' && route === '/auth/login')) throw new Error('Método/ruta fuera del alcance QA de solo lectura.');
   const url = new URL(`${GATEWAY}${route}`);
   for (const [key, value] of Object.entries(params ?? {})) url.searchParams.set(key, String(value));
   const headers = { Accept: 'application/json' };
@@ -125,6 +127,7 @@ function record(entry) {
     fecha: new Date().toISOString(),
     commit,
   };
+  for (const key of ['ruta', 'esperado', 'obtenido', 'evidencia']) row[key] = redactQaText(row[key]);
   results.push(row);
   console.log(`${row.resultado.padEnd(7)} ${row.id.padEnd(9)} ${row.rol.padEnd(13)} ${row.metodo} ${row.ruta} → ${row.http} (${row.ms} ms) ${row.obtenido}`);
   return row;
@@ -144,10 +147,8 @@ async function expectGet(id, ticket, rol, token, route, expectedStatus, esperado
       evidencia = outcome.evidencia ?? '';
     } catch (error) {
       resultado = 'FAIL';
-      obtenido = `contrato inesperado: ${error.message}`;
+      obtenido = `contrato inesperado (${error?.name ?? 'Error'})`;
     }
-  } else if (res.status !== expectedStatus && res.json?.detail && typeof res.json.detail === 'string') {
-    obtenido += ` — ${res.json.detail.slice(0, 120)}`;
   }
   if (res.status === 0 || res.status >= 500) resultado = 'BLOCKED';
   record({ id, ticket, rol, ruta: res.display, http: res.status, ms: res.ms, esperado, obtenido, resultado, evidencia });
@@ -169,12 +170,16 @@ function asList(json, key) {
 
 async function login(rol, password) {
   const res = await http('POST', '/auth/login', { body: { email: ACCOUNTS[rol], password } });
-  const ok = res.status === 200 && typeof res.json?.access_token === 'string';
+  let ok = res.status === 200 && typeof res.json?.access_token === 'string' && res.json.access_token.length > 0 && res.json.token_type === 'bearer' && validMe(rol, res.json.user);
   let evidencia = '';
   let claims = null;
   if (ok) {
-    claims = decodeJwtClaims(res.json.access_token);
-    evidencia = `token_type=${res.json.token_type}; claims=${claims.claimNames}; ttl≈${claims.exp - (claims.iat ?? claims.issuedSeenAt)}s; exp=${new Date(claims.exp * 1000).toISOString()}; user.roles=${JSON.stringify(res.json.user?.roles)}`;
+    try {
+      claims = decodeJwtClaims(res.json.access_token);
+      const raw = JSON.parse(Buffer.from(res.json.access_token.split('.')[1], 'base64url').toString('utf8'));
+      ok = typeof raw.sub === 'string' && raw.sub.length > 0 && raw.roles?.[0] === rol && validTtl(claims.exp - (claims.iat ?? claims.issuedSeenAt));
+      if (ok) evidencia = `token_type=${res.json.token_type}; claims=${claims.claimNames}; ttl≈${claims.exp - (claims.iat ?? claims.issuedSeenAt)}s; exp=${new Date(claims.exp * 1000).toISOString()}; user.roles=${JSON.stringify(res.json.user?.roles)}`;
+    } catch { ok = false; claims = null; }
   }
   record({
     id: `AUTH-${rol.slice(0, 3).toUpperCase()}-01`, ticket: 'SCRUM-158', rol, metodo: 'POST', ruta: '/auth/login',
@@ -190,7 +195,7 @@ async function checkMe(rol, token) {
     `email ${ACCOUNTS[rol]}, roles[0]=${rol}, activo`, (res) => {
       const roles = res.json.roles;
       const mobileRole = roles?.[0];
-      const ok = res.json.email === ACCOUNTS[rol] && mobileRole === rol && MOBILE_ROLES.includes(mobileRole) && res.json.is_active === true;
+      const ok = validMe(rol, res.json) && MOBILE_ROLES.includes(mobileRole);
       return { ok, obtenido: `roles=${JSON.stringify(roles)}; is_active=${res.json.is_active}; email coincide=${res.json.email === ACCOUNTS[rol]}`, evidencia: `campos=${Object.keys(res.json).sort().join(',')}` };
     });
 }
@@ -214,21 +219,21 @@ async function sessionChecks(tokens) {
   // 4) Sin cabecera Authorization.
   await expectGet('SES-04', ticket, 'anónimo', null, '/ordenes', 401, '401 sin credenciales', null, { limite: 1, desde: 0 });
   // 5) Aislamiento: cada token identifica a su propio usuario.
-  const emails = {};
-  for (const rol of Object.keys(tokens)) {
+  const identities = {};
+  for (const rol of Object.keys(ACCOUNTS)) {
     if (!tokens[rol]) continue;
     const res = await http('GET', '/auth/me', { token: tokens[rol] });
-    emails[rol] = res.json?.email;
+    identities[rol] = res;
   }
-  const distinct = new Set(Object.values(emails)).size === Object.keys(emails).length;
-  record({ id: 'SES-05', ticket, rol: 'todos', ruta: '/auth/me', http: 200, ms: '', esperado: 'tres identidades distintas', obtenido: distinct ? 'identidades distintas por token' : 'colisión de identidad', resultado: distinct ? 'PASS' : 'FAIL' });
+  const distinct = validIdentities(identities);
+  record({ id: 'SES-05', ticket, rol: 'todos', ruta: '/auth/me', http: Object.keys(ACCOUNTS).map((role) => identities[role]?.status ?? 'NOT_RUN').join('/'), ms: '', esperado: 'tres identidades correctas y distintas, HTTP 200', obtenido: distinct ? 'identidades correctas y distintas por token' : 'identidad, rol, respuesta o token faltante/inválido', resultado: distinct ? 'PASS' : 'FAIL' });
   // 6) TTL emitido.
   for (const rol of Object.keys(facts)) {
     const c = facts[rol]?.claims;
     if (!c) continue;
     const ttl = c.exp - (c.iat ?? c.issuedSeenAt);
     record({ id: `SES-06-${rol.slice(0, 3).toUpperCase()}`, ticket, rol, metodo: '—', ruta: '(claims JWT)', http: '', ms: '', esperado: 'exp declarado; TTL MS1 por defecto 3600 s',
-      obtenido: `ttl${c.iat ? '' : '≈ (sin iat; exp − hora local del login)'}=${ttl}s; exp=${new Date(c.exp * 1000).toISOString()}`, resultado: Number.isFinite(ttl) && ttl > 0 ? 'PASS' : 'FAIL',
+      obtenido: `ttl${c.iat ? '' : '≈ (sin iat; exp − hora local del login)'}=${ttl}s; exp=${new Date(c.exp * 1000).toISOString()}`, resultado: validTtl(ttl) ? 'PASS' : 'FAIL',
       evidencia: 'Caducidad natural NO observada en esta ejecución (requiere esperar al exp).' });
   }
 }
@@ -236,7 +241,7 @@ async function sessionChecks(tokens) {
 async function evidenceDownload(id, rol, token, evidenceId) {
   const res = await http('GET', `/evidencias/${evidenceId}/descarga`, { token });
   if (res.status !== 200) {
-    record({ id, ticket: 'SCRUM-164', rol, ruta: res.display, http: res.status, ms: res.ms, esperado: '200 url firmada + expira_en', obtenido: `HTTP ${res.status}${res.json?.detail ? ` — ${String(res.json.detail).slice(0, 100)}` : ''}`, resultado: res.status >= 500 || res.status === 0 ? 'BLOCKED' : 'FAIL' });
+    record({ id, ticket: 'SCRUM-164', rol, ruta: res.display, http: res.status, ms: res.ms, esperado: '200 url firmada + expira_en', obtenido: `HTTP ${res.status}`, resultado: res.status >= 500 || res.status === 0 ? 'BLOCKED' : 'FAIL' });
     return;
   }
   const { url, expira_en: expiresIn } = res.json ?? {};
@@ -247,9 +252,8 @@ async function evidenceDownload(id, rol, token, evidenceId) {
     record({ id, ticket: 'SCRUM-164', rol, ruta: res.display, http: 200, ms: res.ms, esperado: 'url válida', obtenido: 'url ausente o inválida', resultado: 'FAIL' });
     return;
   }
-  const local = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|minio$)/i.test(target.hostname);
-  const signed = [...target.searchParams.keys()].some((k) => /^X-Amz-(Signature|Credential)$/i.test(k) || /^Signature$/.test(k));
-  const urlOk = target.protocol === 'https:' && !local && signed && Number.isInteger(expiresIn) && expiresIn > 0;
+  const signed = [...target.searchParams.keys()].some((key) => /^(X-Amz-Signature|Signature)$/i.test(key));
+  const urlOk = validDownloadUrl(target, expiresIn, res.cacheControl);
   record({ id, ticket: 'SCRUM-164', rol, ruta: res.display, http: 200, ms: res.ms, esperado: 'URL https firmada, host público, expira_en>0, Cache-Control no-store',
     obtenido: `host=${target.hostname}; https=${target.protocol === 'https:'}; firmada=${signed}; expira_en=${expiresIn}s; cache-control=${res.cacheControl}`, resultado: urlOk ? 'PASS' : 'FAIL',
     evidencia: 'URL completa no registrada' });
@@ -258,13 +262,27 @@ async function evidenceDownload(id, rol, token, evidenceId) {
   const started = Date.now();
   try {
     const file = await fetch(target, { headers: { Range: 'bytes=0-65535' }, redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
-    const bytes = Buffer.from(await file.arrayBuffer());
+    // Limita la lectura aun si el servidor ignora Range. Solo se valida el prefijo.
+    const reader = file.body?.getReader();
+    const chunks = [];
+    let size = 0;
+    if (reader) {
+      try {
+        while (size <= 65536) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          size += value.length;
+          if (size > 65536) break;
+          chunks.push(Buffer.from(value));
+        }
+      } finally { await reader.cancel(); }
+    }
+    const bytes = size > 65536 ? Buffer.alloc(0) : Buffer.concat(chunks);
     const total = file.headers.get('content-range')?.split('/')[1] ?? file.headers.get('content-length');
-    const magic = bytes.subarray(0, 4).toString('hex');
-    const image = /^(ffd8ff|89504e47|52494646)/.test(magic);
+    const image = validImagePrefix(file.status, file.headers, bytes);
     record({ id: `${id}-F`, ticket: 'SCRUM-164', rol, ruta: `GET https://${target.hostname}/{objeto-firmado}`, http: file.status, ms: Date.now() - started,
       esperado: '200/206 imagen', obtenido: `content-type=${file.headers.get('content-type')}; tamaño=${total} B; leídos=${bytes.length} B; firma binaria imagen=${image}`,
-      resultado: (file.status === 200 || file.status === 206) && image ? 'PASS' : 'FAIL', evidencia: 'contenido descartado en memoria' });
+      resultado: image ? 'PASS' : 'FAIL', evidencia: 'prefijo y cabeceras coherentes; no decodifica ni certifica la imagen completa; contenido descartado en memoria' });
   } catch (error) {
     record({ id: `${id}-F`, ticket: 'SCRUM-164', rol, ruta: `GET https://${target.hostname}/{objeto-firmado}`, http: 0, ms: Date.now() - started, esperado: '200/206 imagen', obtenido: `error ${error?.name}`, resultado: 'BLOCKED' });
   }
@@ -294,7 +312,7 @@ async function budgetChecks(rol, token, ticket) {
     const decision = last.decision ?? null;
     const detail = items.map((it) => `${it.descripcion}: ${it.cantidad} x ${it.precio_unitario} = ${it.subtotal ?? '?'}`).join(' | ');
     facts[`budget_${rol}`] = { budgetId, estado: res.json.estado_ultima_version, vigente: res.json.version_vigente, version: last.numero, total: last.total, items: detail, decision: decision ? { decision: decision.decision, fecha: decision.fecha_hora, motivo: decision.motivo } : null, versionKeys: Object.keys(last).sort() };
-    const ok = Number(last.total) === sum && items.length > 0;
+    const ok = validApprovedBudget(res.json, ORDER_ID);
     return { ok, obtenido: `presupuesto ${budgetId}; estado_ultima_version=${res.json.estado_ultima_version}; vigente=${res.json.version_vigente}; versión=${last.numero} (${last.estado}); ${items.length} ítem(s); total=${last.total}; suma ítems=${sum}`, evidencia: `${detail}; decisión=${JSON.stringify(facts[`budget_${rol}`].decision)}` };
   });
 }
@@ -307,7 +325,7 @@ async function evidenceList(rol, token, ticket) {
     const uuids = list.every((e) => UUID.test(e.evidencia_id ?? e.id));
     const clientScope = rol !== 'cliente' || list.every((e) => e.visible_cliente === true && e.estado === 'confirmada');
     facts[`evidence_${rol}`] = list.map((e) => ({ id: e.evidencia_id ?? e.id, contexto: e.contexto, estado: e.estado, visible: e.visible_cliente }));
-    return { ok: sameOrder && uuids && clientScope, obtenido: `${list.length} evidencia(s); X-Total-Count=${r.total}; orden correcta=${sameOrder}; UUID=${uuids}; alcance cliente=${clientScope}`, evidencia: `${summarizeEvidence(list)}; campos=${list[0] ? Object.keys(list[0]).sort().join(',') : '—'}` };
+    return { ok: validEvidenceList(rol, list, r.total, ORDER_ID), obtenido: `${list.length} evidencia(s); X-Total-Count=${r.total}; orden correcta=${sameOrder}; UUID=${uuids}; alcance cliente=${clientScope}`, evidencia: `${summarizeEvidence(list)}; campos=${list[0] ? Object.keys(list[0]).sort().join(',') : '—'}` };
   }, { orden_id: ORDER_ID });
   return res;
 }
@@ -320,7 +338,7 @@ async function expiryCheck() {
   const credentials = readCredentials();
   const token = await login('cliente', credentials.cliente);
   for (const key of Object.keys(credentials)) delete credentials[key];
-  if (!token) return;
+  if (!token) { process.exitCode = 1; return; }
   await expectGet('SES-07a', 'SCRUM-144', 'cliente', token, '/auth/me', 200, '200 antes de exp');
   const waitMs = facts.cliente.claims.exp * 1000 + 60000 - Date.now();
   console.log(`Esperando ${Math.round(waitMs / 1000)} s hasta exp + 60 s…`);
@@ -336,11 +354,11 @@ async function expiryCheck() {
 }
 
 async function main() {
-  if (args.includes('--expiry')) return expiryCheck();
   if (dryRun) {
     console.log('DRY RUN — sin solicitudes. Gateway:', GATEWAY);
     return;
   }
+  if (args.includes('--expiry')) return expiryCheck();
   const credentials = readCredentials();
   const tokens = {};
   for (const rol of ['mecanico', 'administrador', 'cliente']) {
@@ -368,13 +386,13 @@ async function main() {
       const rows = asList(r.json, 'repuestos');
       const filtro = rows.find((p) => /filtro de aceite/i.test(p.nombre ?? ''));
       facts.oilFilter = filtro ? { id: filtro.id ?? filtro.repuesto_id, nombre: filtro.nombre } : null;
-      return { ok: true, obtenido: `${rows.length} repuesto(s); total=${r.json.total ?? r.total}; filtro aceite=${filtro ? filtro.nombre : 'no hallado'}` };
+      return { ok: !!filtro && validCatalog(rows, r.json.total ?? r.total, 'repuesto_id'), obtenido: `${rows.length} repuesto(s); total=${r.json.total ?? r.total}; filtro aceite=${filtro ? filtro.nombre : 'no hallado'}` };
     }, { limite: 100, desde: 0 });
     if (facts.oilFilter) {
-      await expectGet('MEC-06', 'SCRUM-158', 'mecanico', m, `/inventario/stock/${facts.oilFilter.id}`, 200, 'stock del filtro de aceite', (r) => ({ ok: true, obtenido: `stock=${JSON.stringify(pick(r.json, ['stock', 'stock_actual', 'cantidad', 'umbral', 'umbral_minimo', 'bajo_umbral']))}` }));
+      await expectGet('MEC-06', 'SCRUM-158', 'mecanico', m, `/inventario/stock/${facts.oilFilter.id}`, 200, 'stock del filtro de aceite', (r) => ({ ok: Number.isInteger(r.json.stock) && r.json.stock >= 0 && typeof r.json.bajo_umbral === 'boolean', obtenido: `stock=${JSON.stringify(pick(r.json, ['stock', 'stock_actual', 'cantidad', 'umbral', 'umbral_minimo', 'bajo_umbral']))}` }));
     }
-    await expectGet('MEC-07', 'SCRUM-158', 'mecanico', m, '/inventario/alertas', 200, 'alertas de stock', (r) => ({ ok: true, obtenido: `umbral_general=${r.json.umbral_general}; alertas=${r.json.total}` }));
-    await expectGet('MEC-08', 'SCRUM-158', 'mecanico', m, '/proveedores', 200, 'proveedores (lectura personal)', (r) => ({ ok: true, obtenido: `${asList(r.json, 'proveedores').length} proveedor(es)` }), { limite: 10, desde: 0 });
+    await expectGet('MEC-07', 'SCRUM-158', 'mecanico', m, '/inventario/alertas', 200, 'alertas de stock', (r) => ({ ok: validAlerts(r.json), obtenido: `umbral_general=${r.json.umbral_general}; alertas=${r.json.total}` }));
+    await expectGet('MEC-08', 'SCRUM-158', 'mecanico', m, '/proveedores', 200, 'proveedores (lectura personal)', (r) => ({ ok: validCatalog(asList(r.json, 'proveedores'), r.json.total ?? r.total, 'proveedor_id'), obtenido: `${asList(r.json, 'proveedores').length} proveedor(es)` }), { limite: 10, desde: 0 });
   }
 
   // ---------- Administrador ----------
@@ -385,13 +403,13 @@ async function main() {
       facts.adminOrders = r.json.map((o) => o.orden_id);
       const active = r.json.filter((o) => !CLOSED.includes(o.estado_codigo));
       const unassigned = active.filter((o) => o.mecanico_actual_id == null);
-      return { ok: true, obtenido: `${r.json.length} orden(es); estados=${JSON.stringify(orderStatusCount(r.json))}; sin mecánico (no cerradas)=${unassigned.length}; no cerradas=${active.length}` };
+      return { ok: r.json.length > 0 && r.json.every((order) => Number.isSafeInteger(order.orden_id) && order.orden_id > 0 && ORDER_STATUS[order.estado_codigo]), obtenido: `${r.json.length} orden(es); estados=${JSON.stringify(orderStatusCount(r.json))}; sin mecánico (no cerradas)=${unassigned.length}; no cerradas=${active.length}` };
     }, { limite: 100, desde: 0 });
     await expectGet('ADM-03', 'SCRUM-158', 'administrador', a, `/ordenes/${ORDER_ID}`, 200, 'detalle orden 1', (r) => ({ ok: r.json.orden_id === ORDER_ID, obtenido: `estado=${statusOf(r.json)}` }));
     await budgetChecks('administrador', a, 'SCRUM-158');
-    await expectGet('ADM-04', 'SCRUM-158', 'administrador', a, '/repuestos', 200, 'repuestos', (r) => ({ ok: true, obtenido: `${asList(r.json, 'repuestos').length} repuesto(s); total=${r.json.total}` }), { limite: 100, desde: 0 });
-    await expectGet('ADM-05', 'SCRUM-158', 'administrador', a, '/proveedores', 200, 'proveedores', (r) => ({ ok: true, obtenido: `${asList(r.json, 'proveedores').length} proveedor(es); total=${r.json.total}` }), { limite: 100, desde: 0 });
-    await expectGet('ADM-06', 'SCRUM-158', 'administrador', a, '/inventario/alertas', 200, 'alertas de stock', (r) => ({ ok: true, obtenido: `umbral_general=${r.json.umbral_general}; alertas=${r.json.total}` }));
+    await expectGet('ADM-04', 'SCRUM-158', 'administrador', a, '/repuestos', 200, 'repuestos', (r) => ({ ok: validCatalog(asList(r.json, 'repuestos'), r.json.total, 'repuesto_id'), obtenido: `${asList(r.json, 'repuestos').length} repuesto(s); total=${r.json.total}` }), { limite: 100, desde: 0 });
+    await expectGet('ADM-05', 'SCRUM-158', 'administrador', a, '/proveedores', 200, 'proveedores', (r) => ({ ok: validCatalog(asList(r.json, 'proveedores'), r.json.total, 'proveedor_id'), obtenido: `${asList(r.json, 'proveedores').length} proveedor(es); total=${r.json.total}` }), { limite: 100, desde: 0 });
+    await expectGet('ADM-06', 'SCRUM-158', 'administrador', a, '/inventario/alertas', 200, 'alertas de stock', (r) => ({ ok: validAlerts(r.json), obtenido: `umbral_general=${r.json.umbral_general}; alertas=${r.json.total}` }));
     await expectGet('ADM-07', 'SCRUM-158', 'administrador', a, '/inventario/movimientos', 200, 'movimientos (lectura)', (r) => ({ ok: Array.isArray(r.json.movimientos), obtenido: `total=${r.json.total}` }), { limite: 5, desde: 0 });
     await expectGet('ADM-08', 'SCRUM-158', 'administrador', a, '/auth/usuarios', 200, 'usuarios (panel)', (r) => ({ ok: Array.isArray(r.json), obtenido: `${r.json.length} usuario(s); mecánicos=${r.json.filter((u) => u.roles?.includes('mecanico')).length}` }));
     await evidenceList('administrador', a, 'SCRUM-148');
@@ -448,6 +466,8 @@ async function main() {
   await sessionChecks(tokens);
   for (const key of Object.keys(tokens)) tokens[key] = null;
 
+  const missing = REQUIRED_QA_CASES.filter((id) => !results.some((row) => row.id === id));
+  if (missing.length) record({ id: 'QA-COVERAGE', ticket: 'SCRUM-156', rol: 'todos', metodo: '—', ruta: '(cobertura)', esperado: 'todos los casos declarados ejecutados', obtenido: `faltan=${missing.join(',')}`, resultado: 'NOT_RUN' });
   const counts = countBy(results, 'resultado');
   console.log('\nResumen:', JSON.stringify(counts));
   if (outDir) {
@@ -458,7 +478,7 @@ async function main() {
     const sanitizedFacts = JSON.parse(JSON.stringify(facts, (k, v) => (k === 'id' && typeof v === 'string' && UUID.test(v) ? shortId(v) : v)));
     writeFileSync(path.join(outDir, 'qa-autenticado-resultados.json'), `${JSON.stringify({ gateway: GATEWAY, commit, fecha: new Date().toISOString(), resumen: counts, resultados: results, hechos: sanitizedFacts }, null, 2)}\n`);
   }
-  process.exitCode = counts.FAIL ? 1 : 0;
+  process.exitCode = qaExitCode(results);
 }
 
 function countBy(rows, key) {
@@ -469,7 +489,15 @@ function pick(obj, keys) {
   return Object.fromEntries(keys.filter((k) => obj?.[k] !== undefined).map((k) => [k, obj[k]]));
 }
 
+function validCatalog(rows, total, idKey) {
+  return rows.length > 0 && total !== null && Number.isInteger(Number(total)) && Number(total) >= rows.length && rows.every((row) => Number.isSafeInteger(row[idKey] ?? row.id) && (row[idKey] ?? row.id) > 0 && typeof row.nombre === 'string' && row.nombre.trim().length > 0);
+}
+
+function validAlerts(data) {
+  return Number.isInteger(data.umbral_general) && data.umbral_general >= 0 && Array.isArray(data.alertas) && data.total === data.alertas.length && data.alertas.every((row) => Number.isSafeInteger(row.repuesto_id) && row.repuesto_id > 0 && Number.isInteger(row.stock) && row.stock >= 0);
+}
+
 main().catch((error) => {
-  console.error('Error del runner:', error.message);
+  console.error('Error del runner:', redactQaText(error.message));
   process.exitCode = 2;
 });

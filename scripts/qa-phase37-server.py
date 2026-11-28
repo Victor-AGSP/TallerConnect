@@ -6,12 +6,14 @@ import pathlib
 import urllib.parse
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--root', default='/tmp/phase37-web-local')
+parser.add_argument('--root', required=True, help='Directorio de export web local (no repositorios ni datos institucionales).')
 parser.add_argument('--port', type=int, default=8099)
 args = parser.parse_args()
 root = pathlib.Path(args.root).resolve()
-if not root.is_relative_to('/tmp'):
-    raise SystemExit('The isolated export must be under /tmp.')
+if not root.is_dir() or not (root / 'index.html').is_file():
+    raise SystemExit('The isolated export must exist and contain index.html.')
+if any((parent / '.git').exists() for parent in [root, *root.parents]):
+    raise SystemExit('Do not serve a Git checkout as a static fixture export.')
 stamp = '2026-11-20T00:00:00Z'
 users = {role: dict(id=uid, full_name='QA ' + role, email=role+'@example.invalid', roles=[role], is_active=True)
          for role, uid in [('administrador', 99), ('mecanico', 50), ('cliente', 4)]}
@@ -30,6 +32,14 @@ state = dict(error_path=None, notifications_read=False, profiles=0)
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(root), **kw)
+
+    def send_head(self):
+        # La resolución de SPA también debe quedar dentro del export permitido.
+        target = pathlib.Path(self.translate_path(self.path)).resolve()
+        if not target.is_relative_to(root):
+            self.send_error(403)
+            return None
+        return super().send_head()
 
     def reply(self, data, status=200, headers=None):
         self.send_response(status)
