@@ -14,8 +14,9 @@ Las fixtures están en `src/mocks/gateway/`.
 | `budgets.gateway.ts` | `GET /api/presupuestos` y `GET /api/presupuestos/{presupuesto_id}` | Administrador | 4 presupuestos, como resumen y como detalle | UCT (`https://api-tallerconnect.inf.uct.cl/api`) |
 | `parts.gateway.ts` | `GET /api/repuestos` | Administrador | 1 repuesto | UCT |
 | `providers.gateway.ts` | `GET /api/proveedores` y `GET /api/proveedores/{proveedor_id}` | Administrador | 1 proveedor, como resumen y como detalle | UCT |
+| `evidences.gateway.ts` | `GET /api/evidencias?orden_id={orden_id}` | Mecánico | 3 evidencias de una orden | UCT |
 
-Cubren MS1 (usuarios), MS2 (vehículos y órdenes) y MS3 (presupuestos, repuestos y proveedores). Las evidencias de MS4 no tienen fixtures reales: su contrato se audita en las tareas de la Semana 3.
+Cubren MS1 (usuarios), MS2 (vehículos y órdenes), MS3 (presupuestos, repuestos y proveedores) y MS4 (evidencias).
 
 ## Anonimización
 
@@ -26,6 +27,7 @@ Cubren MS1 (usuarios), MS2 (vehículos y órdenes) y MS3 (presupuestos, repuesto
 - Correos: los usuarios usan `example.invalid` y el proveedor, `proveedor.example`.
 - Nombres de usuarios.
 - Fechas, que conservan su formato y su orden dentro de cada archivo.
+- Nombres de archivo de las evidencias, por `evidencia-N` con su extensión original.
 
 **Se conservó** tal como lo entregó la API:
 
@@ -33,6 +35,7 @@ Cubren MS1 (usuarios), MS2 (vehículos y órdenes) y MS3 (presupuestos, repuesto
 - Marcas, modelos, años y kilometrajes.
 - Descripciones de ítems y motivos de decisión.
 - Nombres de repuestos y el nombre del proveedor de prueba.
+- Contexto, tipo de archivo, visibilidad, estado, tipo MIME y tamaño de las evidencias.
 
 **Ninguna fixture contiene:**
 
@@ -54,6 +57,8 @@ Cada identificador usa una centena ficticia según su entidad. Así se conservan
 | Decisión de presupuesto | `decision_id` | 8xx |
 | Proveedor | `proveedor_id` | 9xx |
 
+Las evidencias se identifican con UUID, así que no usan centena: `evidencia_id` toma el valor `a0000000-0000-4000-8000-` seguido de un número correlativo de 12 dígitos.
+
 ## Relaciones entre fixtures
 
 Se mantienen estas relaciones:
@@ -64,13 +69,14 @@ Se mantienen estas relaciones:
 - Las versiones las crea el mecánico `502` y las decide el cliente `501`.
 - Los ítems de repuesto apuntan al repuesto `601`, que pertenece al proveedor `901`. El detalle de ese proveedor incluye el mismo repuesto.
 
-Hay tres registros que no están en las fixtures:
+Hay registros que no están en las fixtures:
 
 | Registro | Dónde aparece | Por qué no está |
 |---|---|---|
 | Vehículo `104` | Orden `203` | La fixture de vehículos se capturó con la cuenta del cliente, y el vehículo `104` solo aparece en la respuesta de órdenes del administrador. No se pudo confirmar su dueño. |
 | Usuario `506` | Mecánico de la orden `203` | `auth-me.gateway.ts` tiene un usuario por rol, el de cada cuenta de prueba. |
 | Orden `206` | Presupuesto `404` | La fixture de órdenes se capturó en otra fecha y no incluye esa orden. |
+| Orden `207` y presupuesto `405` | Evidencias | La fixture de evidencias se anonimizó por separado y no se pudo confirmar a qué orden y presupuesto de las otras fixtures corresponden. |
 
 Las fechas ficticias **no son comparables entre archivos**. Cada fixture se anonimizó por separado, así que el orden de las fechas solo vale dentro de un mismo archivo. Por ejemplo, en las fixtures la orden `203` figura devuelta en febrero y su presupuesto `403`, creado en marzo. Las pruebas no relacionan fechas de fixtures distintas.
 
@@ -88,7 +94,8 @@ Las fechas ficticias **no son comparables entre archivos**. Cada fixture se anon
 - Hay un solo repuesto y un solo proveedor. Ningún repuesto real tiene `umbral_particular` con valor.
 - Los vehículos reales no tienen `anio` ni `kilometraje` en `null`. Esos casos se cubren con las fixtures de contrato de `src/mocks/payloads/`.
 - La relación `501` = cliente y `502` = mecánico en los presupuestos sigue la convención de anonimización. Ninguna respuesta de MS3 la confirma por sí sola.
-- No hay fixtures reales de historial de estados, avisos, alertas de stock ni evidencias.
+- No hay fixtures reales de historial de estados, avisos ni alertas de stock.
+- Las evidencias reales son fotografías PNG en estado `confirmada`. No hay casos reales de video, de evidencias eliminadas ni de contexto `resultado_final`.
 
 ## Pruebas de mappers
 
@@ -96,10 +103,11 @@ Estas suites usan las fixtures de `src/mocks/gateway/`:
 
 | Suite | Qué comprueba | Pruebas |
 |---|---|---|
-| `__tests__/mapper-regression.test.ts` | En cada fixture, la ausencia de credenciales y tokens, los correos ficticios y las centenas de los identificadores. Las relaciones entre fixtures y sus excepciones. La salida completa de cada mapper de la capa de contratos, comparada campo por campo con `toStrictEqual`. | 34 |
+| `__tests__/mapper-regression.test.ts` | En cada fixture, la ausencia de credenciales y tokens, los correos ficticios y las centenas o UUID ficticios de los identificadores. Las relaciones entre fixtures y sus excepciones. La salida completa de cada mapper de la capa de contratos, comparada campo por campo con `toStrictEqual`. | 38 |
 | `__tests__/ms3-gateway-response.test.ts` | Presupuestos, repuestos y proveedores reales: esquemas, totales, cantidades decimales, estados aprobado y rechazado, `vigente`, paginación, y correspondencia entre `part.mapper`/`provider.mapper` y `parts.mapper` | 14 |
 | `__tests__/auth-me-gateway-response.test.ts` | Campos del contrato, esquema, rol y correo ficticio de cada usuario | 12 |
 | `__tests__/vehicle-gateway-response.test.ts` | Campos y esquema de los vehículos reales | 2 |
+| `__tests__/evidence-gateway-response.test.ts` | Campos, esquema e identificadores distintos de las evidencias reales | 3 |
 | `__tests__/gateway-contract-contrast.test.ts` | Órdenes reales y casos incompatibles O1, O2 y V1 a V4 | 8 |
 | `__tests__/gateway-schema-conformity.test.ts` | Esquemas de órdenes y autenticación frente a respuestas reales y errores de validación | 10 |
 | `__tests__/gateway-missing-fields.test.ts` | Campos ausentes, nulos e inválidos en respuestas HTTP | 5 |
@@ -121,13 +129,13 @@ La regresión cubre estos mappers:
 ### Ejecución
 
 ```powershell
-npx jest __tests__/mapper-regression.test.ts __tests__/ms3-gateway-response.test.ts __tests__/auth-me-gateway-response.test.ts __tests__/vehicle-gateway-response.test.ts __tests__/gateway-contract-contrast.test.ts __tests__/gateway-schema-conformity.test.ts __tests__/gateway-missing-fields.test.ts __tests__/mapper-ids-dates-nulls.test.ts __tests__/plate-normalization.test.ts __tests__/order-date-display.test.tsx
+npx jest __tests__/mapper-regression.test.ts __tests__/ms3-gateway-response.test.ts __tests__/auth-me-gateway-response.test.ts __tests__/vehicle-gateway-response.test.ts __tests__/evidence-gateway-response.test.ts __tests__/gateway-contract-contrast.test.ts __tests__/gateway-schema-conformity.test.ts __tests__/gateway-missing-fields.test.ts __tests__/mapper-ids-dates-nulls.test.ts __tests__/plate-normalization.test.ts __tests__/order-date-display.test.tsx
 ```
 
-Resultado del 28 de noviembre de 2026, en la rama `Leo`:
+Resultado en la rama `Leo`:
 
-- **Las 10 suites:** 134 pruebas aprobadas.
-- **Suite completa del proyecto:** 91 suites y 1502 pruebas aprobadas.
+- **Las 11 suites:** 141 pruebas aprobadas.
+- **Suite completa del proyecto:** 92 suites y 1509 pruebas aprobadas.
 
 Además, se comprobó que la regresión detecta cambios. Cada uno de estos cambios temporales hizo fallar la suite, y después se deshizo:
 
