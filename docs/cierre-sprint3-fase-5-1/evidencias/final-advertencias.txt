@@ -1,0 +1,5 @@
+Test Suites: 4 passed, 4 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        2.528 s, estimated 16 s
+Ran all test suites within paths "__tests__/sprint3-semana1-juan.test.tsx", "__tests__/sprint3-semana3-juan.test.tsx", "__tests__/client-notifications-route-phase37.test.tsx", "__tests__/retry-budget-phase36.test.ts".

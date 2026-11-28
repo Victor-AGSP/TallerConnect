@@ -1,0 +1,17 @@
+{
+  "nombre": "final-doctor-reintento",
+  "comando": [
+    "node",
+    "/home/victor/.npm/_npx/c15e4b19a90d9797/node_modules/expo-doctor/build/index.js"
+  ],
+  "exit_code": 0,
+  "segundos": 1.48,
+  "inicio_utc": "2026-11-28T17:40:02.829404+00:00",
+  "head": "04921b1f66dc0dd657306a7589a4c924ff4897e8",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

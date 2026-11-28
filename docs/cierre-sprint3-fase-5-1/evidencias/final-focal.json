@@ -1,0 +1,34 @@
+{
+  "nombre": "final-focal",
+  "comando": [
+    "node",
+    "node_modules/jest/bin/jest.js",
+    "--runInBand",
+    "--watchman=false",
+    "--verbose",
+    "--silent=false",
+    "--runTestsByPath",
+    "src/__tests__/diagnostic-logging.test.tsx",
+    "__tests__/empty-state-catalog.test.tsx",
+    "__tests__/shared-inventory-contract.test.ts",
+    "__tests__/notifications-phase35.test.ts",
+    "__tests__/notifications-safety-phase36.test.ts",
+    "__tests__/client-notifications-entry-phase37.test.tsx",
+    "__tests__/client-notifications-route-phase37.test.tsx",
+    "src/__tests__/notifications.service.test.ts",
+    "__tests__/mapper-regression.test.ts",
+    "--json",
+    "--outputFile=docs/cierre-sprint3-fase-5-1/evidencias/final-focal-resultados.json",
+    "--cacheDirectory=/tmp/tc51-jest-cache"
+  ],
+  "exit_code": 0,
+  "segundos": 17.09,
+  "inicio_utc": "2026-11-28T17:40:42.981318+00:00",
+  "head": "04921b1f66dc0dd657306a7589a4c924ff4897e8",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

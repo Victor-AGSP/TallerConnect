@@ -1,0 +1,7 @@
+
+Test Suites: 89 passed, 89 total
+Tests:       1412 passed, 1412 total
+Snapshots:   0 total
+Time:        39.416 s
+Ran all test suites.
+Test results written to: docs/cierre-sprint3-fase-5-1/evidencias/final-regresion-resultados.json

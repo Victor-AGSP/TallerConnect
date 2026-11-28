@@ -1,0 +1,19 @@
+{
+  "filas": 112,
+  "ids_unicos": 112,
+  "ids_modificados": [
+    "SCRUM-151",
+    "SCRUM-196",
+    "SCRUM-131",
+    "SCRUM-129"
+  ],
+  "resto_filas_identicas": 108,
+  "estados_jira_sin_cambios": true,
+  "estado_tecnico": {
+    "COMPLETADA": 92,
+    "IMPLEMENTADA_SIN_VERIFICACION": 14,
+    "PARCIAL": 5,
+    "NO_IMPLEMENTADA": 1
+  },
+  "PASS": true
+}

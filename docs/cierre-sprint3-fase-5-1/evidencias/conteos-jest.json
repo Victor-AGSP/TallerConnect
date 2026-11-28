@@ -1,0 +1,30 @@
+{
+  "bruto": {
+    "suites": 144,
+    "ejecuciones": 2065,
+    "fallos": 0
+  },
+  "vigentes": {
+    "suites": 142,
+    "ejecuciones": 2033,
+    "fallos": 0
+  },
+  "archivadas": {
+    "suites": 2,
+    "ejecuciones": 32,
+    "fallos": 0
+  },
+  "duplicados_cuerpo_tokens": 25,
+  "ejecuciones_sin_duplicados_demostrados": 2040,
+  "regresion": {
+    "suites": 89,
+    "ejecuciones": 1412,
+    "fallos": 0
+  },
+  "focal": {
+    "suites": 9,
+    "ejecuciones": 101,
+    "fallos": 0
+  },
+  "advertencia": "2040 tras descontar25 no significa cobertura independiente única; siete variantes archivadas no demostradas idénticas se mantienen."
+}

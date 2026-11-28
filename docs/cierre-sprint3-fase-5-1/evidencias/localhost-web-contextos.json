@@ -1,0 +1,18 @@
+{
+  "clasificacion": "Tooling preexistente: fallback de origen Axios y parsing web de Expo Linking; no son API configurada. Fuera del alcance SCRUM-203 excluida. El escaneo estricto web falla y se conserva.",
+  "contextos": [
+    {
+      "archivo": "/tmp/tc51-export-web/_expo/static/js/web/entry-55d4032cbb320285b7ea998f69cc019f.js",
+      "contexto": "ew URL(n)}catch{return'undefined'==typeof window?{hostname:null,path:n,queryParams:{},scheme:null}:{hostname:'localhost',path:n,queryParams:{},scheme:'http'}}const o={};return t.searchParams.forEach((n,t)=>{o[t]=n}),{hos"
+    },
+    {
+      "archivo": "/tmp/tc51-export-web/_expo/static/js/web/__common-e10899bb04fcef6bae8e4449f51978bb.js",
+      "contexto": "&&self instanceof WorkerGlobalScope&&'function'==typeof self.importScripts,f=t&&window.location.href||'http://localhost'},904,[]);\n__d(function(g,r,_i,a,m,_e,d){'use strict';function t(t){return t&&t.__esModule?t:{defaul"
+    }
+  ],
+  "fuentes": [
+    "node_modules/axios/lib/platform/common/utils.js:44",
+    "node_modules/expo-linking (parser web empaquetado)"
+  ],
+  "antecedente": "Auditoría Fase5.0,13-validaciones-y-evidencias.md, sección URLs y bundle"
+}

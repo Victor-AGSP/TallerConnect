@@ -1,0 +1,27 @@
+{
+  "nombre": "final-advertencias",
+  "comando": [
+    "node",
+    "node_modules/jest/bin/jest.js",
+    "--runInBand",
+    "--watchman=false",
+    "--verbose",
+    "--silent=false",
+    "--runTestsByPath",
+    "__tests__/sprint3-semana1-juan.test.tsx",
+    "__tests__/sprint3-semana3-juan.test.tsx",
+    "__tests__/client-notifications-route-phase37.test.tsx",
+    "__tests__/retry-budget-phase36.test.ts",
+    "--cacheDirectory=/tmp/tc51-jest-cache"
+  ],
+  "exit_code": 0,
+  "segundos": 2.81,
+  "inicio_utc": "2026-11-28T17:41:36.152937+00:00",
+  "head": "04921b1f66dc0dd657306a7589a4c924ff4897e8",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "method": "Identidad de secuencia de tokens del cuerpo de cada it/test; ignora espacios/comentarios, conserva literales y aserciones. Incluye mismos imports @/src.",
+  "pairs": [
+    {
+      "file": "retry-policy.test.ts",
+      "archive_tests": 14,
+      "current_tests": 14,
+      "exact_body_token_duplicates": 14,
+      "names": [
+        "'reconoce como seguras e idempotentes exclusivamente a GET, HEAD y OPTIONS'",
+        "'rechaza categóricamente métodos NO seguros o con efectos secundarios (POST, PUT, DELETE, PATCH)'",
+        "'clasifica como recuperable un timeout de red (ECONNABORTED)'",
+        "'clasifica como recuperable una pérdida de conexión a internet (sin response)'",
+        "'clasifica como recuperables códigos de indisponibilidad temporal del servidor (502, 503, 504, 429)'",
+        "'rechaza reintentar errores de cliente no recuperables (400, 401, 403, 404, 409, 422)'",
+        "'no reintenta solicitudes canceladas por el usuario'",
+        "'calcula retroceso exponencial matemáticamente consistente'",
+        "'utiliza DEFAULT_RETRY_DELAY_MS si no se especifica retraso base'",
+        "'reintenta automáticamente una solicitud segura (GET) que falla por timeout y tiene éxito después'",
+        "'NUNCA reintenta una operación no segura (POST), fallando inmediatamente'",
+        "'no reintenta solicitudes GET con errores 4xx definitivos (ej. 404 Not Found)'",
+        "'respeta el límite de maxRetries y luego rechaza la promesa si la falla persiste'",
+        "'no reintenta cuando se especifica disableRetry: true en la configuración de la petición'"
+      ],
+      "not_identical_archive": []
+    },
+    {
+      "file": "env-config.test.ts",
+      "archive_tests": 18,
+      "current_tests": 16,
+      "exact_body_token_duplicates": 11,
+      "names": [
+        "'prioriza la URL explícita de Gateway en desarrollo y limpia barras finales'",
+        "'rechaza HTTP y orígenes ajenos en integración/producción'",
+        "'rechaza URLs que apuntan a OpenAPI o rutas de microservicios'",
+        "'resuelve entornos correctamente mediante resolveAppEnvironment'",
+        "'valida timeouts personalizados y usa fallback ante valores inválidos'",
+        "'exige HTTPS, origen oficial y ruta /api en integración y producción'",
+        "'evalúa flags de modo simulado (mocks) con prioridad para EXPO_PUBLIC_USE_MOCK_SERVICES'",
+        "'desactiva mocks de servicios en integration/production incluso si el flag está activo'",
+        "'define timeouts estándar (15s), de subida multimedia (60s) y de ping (5s)'",
+        "'sincroniza API_BASE_URL de apiClient con la configuración ENV.API_URL'",
+        "'expone propiedades de configuración tipadas y rutas de Gateway en el objeto ENV'"
+      ],
+      "not_identical_archive": [
+        "'resuelve la URL de la nube (Kubero UCT) para entorno de integración'",
+        "'resuelve la URL de la nube para entorno de producción'",
+        "'resuelve localhost para desarrollo en Web o iOS'",
+        "'resuelve 10.0.2.2 para desarrollo en emulador Android'",
+        "'evita duplicar el prefijo /api cuando la URL base ya termina en /api'",
+        "'rechaza URLs absolutas para impedir que apiClient omita la Gateway'",
+        "'conserva rutas relativas cuando la base no termina en /api'"
+      ]
+    }
+  ],
+  "proven_duplicate_tests": 25,
+  "tests_without_proven_archive_duplicates": 2040,
+  "current_directory_tests": 2033
+}

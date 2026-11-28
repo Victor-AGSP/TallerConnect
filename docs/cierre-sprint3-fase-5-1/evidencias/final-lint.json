@@ -1,0 +1,20 @@
+{
+  "nombre": "final-lint",
+  "comando": [
+    "npm",
+    "run",
+    "lint",
+    "--",
+    "--no-cache"
+  ],
+  "exit_code": 0,
+  "segundos": 7.96,
+  "inicio_utc": "2026-11-28T17:39:28.140968+00:00",
+  "head": "04921b1f66dc0dd657306a7589a4c924ff4897e8",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "fecha_utc": "2026-11-28T17:42:05.658442+00:00",
+  "backend": {
+    "manifest_archivos": 1027,
+    "verificados": 1027,
+    "faltantes": [],
+    "modificados": [],
+    "adicionales": [],
+    "archivos_con_bits_escritura": [],
+    "manifest_sha256": "d26c8a4fde525271a3e4febb305e85785aa59fd628a0cb5f7aa86218cfa28278"
+  },
+  "referencias_originales_modificadas": [],
+  "config_hashes": {
+    "package.json": "d03876f9651dc8e172889945540713e6f8392aa32c6834775c35de5991cb7c42",
+    "package-lock.json": "96afbd6c8a39a53a483daba3aeb17688fe3a2890c8f5e553274080e8fafaa8a1",
+    "app.json": "7b5ceb333242fff256de5bbb053db1b03f2d5e3188817549a36929df533c1bf8"
+  },
+  "origin_main": "e8c089d18657fd2cb90294cb919234ba59309bb0",
+  "head_validado": "04921b1f66dc0dd657306a7589a4c924ff4897e8",
+  "branch": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "worktrees_originales": [
+    {
+      "worktree": "/home/victor/Documents/Proyectos/TallerConnect",
+      "head": "ec3ad0b2f78c2b4e673f5800eb173d6d997e8b98",
+      "status": []
+    },
+    {
+      "worktree": "/home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128",
+      "head": "e8c089d18657fd2cb90294cb919234ba59309bb0",
+      "status": []
+    }
+  ],
+  "fsck_exit": 0,
+  "no_push_ejecutado": true,
+  "alcance": "No env/package/app/Jest/dependencias/backend/Jira modificados; solo rama aislada. Antes del commit documental final."
+}

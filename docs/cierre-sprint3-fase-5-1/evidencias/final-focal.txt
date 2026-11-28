@@ -1,0 +1,6 @@
+Test Suites: 9 passed, 9 total
+Tests:       101 passed, 101 total
+Snapshots:   0 total
+Time:        16.701 s
+Ran all test suites within paths "src/__tests__/diagnostic-logging.test.tsx", "__tests__/empty-state-catalog.test.tsx", "__tests__/shared-inventory-contract.test.ts", "__tests__/notifications-phase35.test.ts", "__tests__/notifications-safety-phase36.test.ts", "__tests__/client-notifications-entry-phase37.test.tsx", "__tests__/client-notifications-route-phase37.test.tsx", "src/__tests__/notifications.service.test.ts", "__tests__/mapper-regression.test.ts".
+Test results written to: docs/cierre-sprint3-fase-5-1/evidencias/final-focal-resultados.json

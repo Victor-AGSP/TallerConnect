@@ -1,0 +1,29 @@
+{
+  "nombre": "export-web",
+  "comando": [
+    "node",
+    "node_modules/expo/bin/cli",
+    "export",
+    "--platform",
+    "web",
+    "--output-dir",
+    "/tmp/tc51-export-web",
+    "--max-workers",
+    "2"
+  ],
+  "exit_code": 0,
+  "segundos": 3.14,
+  "inicio_utc": "2026-11-28T17:39:39.880450+00:00",
+  "head": "04921b1f66dc0dd657306a7589a4c924ff4897e8",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1",
+    "EXPO_PUBLIC_APP_ENV": "integration",
+    "EXPO_PUBLIC_API_URL": "https://api-tallerconnect.inf.uct.cl/api",
+    "EXPO_PUBLIC_USE_MOCK_AUTH": "false",
+    "EXPO_PUBLIC_USE_MOCK_SERVICES": "false",
+    "EXPO_PUBLIC_DEMO_WORKFLOW": "false"
+  }
+}

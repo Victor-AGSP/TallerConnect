@@ -1,12 +1,12 @@
 # SCRUM-129 — Unificar tipos compartidos sin duplicar reglas de negocio
 
-## Hallazgo y contraste con180
+## Hallazgo y contraste con 180
 
-La auditoría identifica duplicación del catálogo TipoDistribuidor, schemas y proyecciones MS3. SCRUM-180 ya inventaría el problema y no se vuelve a auditar/reclasificar. Backend readonly schemas/catalogo.py define un único Literal oficial/generico (línea13), ProveedorSalida.tipo_distribuidor y RepuestoSalida.proveedor_tipo_distribuidor.
+La auditoría identifica duplicación del catálogo TipoDistribuidor, schemas y proyecciones MS 3. SCRUM-180 ya inventaría el problema y no se vuelve a auditar/reclasificar. Backend readonly schemas/catalogo.py define un único Literal oficial/generico (línea 13), ProveedorSalida.tipo_distribuidor y RepuestoSalida.proveedor_tipo_distribuidor.
 
 ## Reproducción y corrección
 
-Nueva shared-inventory-contract demuestra que el adaptador anterior no consumía el mapper común: **2 FAIL/4 PASS**, exit1. Los dos contraejemplos sustituyen temporalmente la salida del mapper contractual para comprobar que el consumidor real recibe la misma regla; cuatro casos conservan el rechazo de IDs inválidos del adaptador.
+Nueva shared-inventory-contract demuestra que el adaptador anterior no consumía el mapper común: **2 FAIL/4 PASS**, exit 1. Los dos contraejemplos sustituyen temporalmente la salida del mapper contractual para comprobar que el consumidor real recibe la misma regla; cuatro casos conservan el rechazo de IDs inválidos del adaptador.
 
 Fuente única de valores/tipo: src/constants/distributor.ts (DISTRIBUTOR_TYPES/DistributorType). Fuente única Zod: src/schemas/distributor.schema.ts; part-dto y provider-dto consumen distributorTypeSchema.optional(). Los nombres públicos PartDistributorType y ProviderDistributorType se conservan como alias, no nuevos Literals independientes.
 
@@ -24,14 +24,18 @@ Part/SparePart y Provider/Supplier permanecen separados por necesidades de consu
 - src/schemas/provider-dto.schema.ts
 - Nuevos: src/constants/distributor.ts, src/schemas/distributor.schema.ts y __tests__/shared-inventory-contract.test.ts.
 
-Después: **12 suites/239 PASS,0 FAIL**, exit0: schemas/DTO/mappers, MS3 real anonimizado, regresión estricta, servicios, disponibilidad, formularios, vistas e inventario. TypeScript exit0; lint exit0/0 errores/46 advertencias previas. No se modificaron expectativas ni fixtures existentes. Evidencias SCRUM-129-*.
+Después: **12 suites/239 PASS,0 FAIL**, exit 0: schemas/DTO/mappers, MS 3 real anonimizado, regresión estricta, servicios, disponibilidad, formularios, vistas e inventario. TypeScript exit 0; lint exit 0/0 errores/46 advertencias previas. No se modificaron expectativas ni fixtures existentes. Evidencias SCRUM-129-*.
 
-Referencia verificable de centralización: buscar `oficial.*generico` en src/constants,src/dto,src/schemas; la definición de valores queda en distributor.ts. Referencias a distributorTypeSchema en los dos esquemas; mapPartResponse/mapProviderResponse en parts.mapper. No quedan reglas independientes de mapeo de los mismos campos en esas proyecciones.
+Referencia verificable de centralización: buscar `oficial.*generico` en src/constants, src/dto, src/schemas; la definición de valores queda en distributor.ts. Referencias a distributorTypeSchema en los dos esquemas; mapPartResponse/mapProviderResponse en parts.mapper. No quedan reglas independientes de mapeo de los mismos campos en esas proyecciones.
 
 ## Commit, límites y estado
 
 Commit: `refactor(SCRUM-129): centralizar tipos y validaciones compartidos`; resolver SHA con `git log -1 --format=%H -- src/constants/distributor.ts`, fijado en resumen final.
 
-**Estado técnico final: COMPLETADA**, sujeto a validación global de05. Solo contratos locales/fixtures; sin consultas autenticadas ni cambio del backend.
+**Estado técnico final: COMPLETADA**, con validación global satisfactoria registrada en 05. Solo contratos locales/fixtures; sin consultas autenticadas ni cambio del backend.
 
 Comentario Jira: «Se centralizó TipoDistribuidor y su schema Zod; DTO equivalentes son alias y proyecciones de inventario consumen mappers canónicos conservando modelos públicos y compatibilidad. Dos contraejemplos detectaban reglas independientes antes;239 pruebas focalizadas pasan después, tipos/lint sin errores. Ver SCRUM-129.md y commit del resumen final». No se modificó Jira.
+
+## Referencia definitiva Fase 5.1
+
+Commit independiente: `e2e19e47710bcf89cfec9137d61a45ab7f2a265e`. Validación global: [05-validacion-final.md](05-validacion-final.md). Sin cambios de Jira ni publicación.

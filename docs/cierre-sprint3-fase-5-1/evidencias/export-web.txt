@@ -1,0 +1,72 @@
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+| (node:12) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:12) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Web Bundled 2441ms ../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/entry.js (1162 modules)
+
+› Assets (18):
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png (364B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)
+../../home/victor/Documents/Proyectos/TallerConnect-integracion-final-20261128/node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)
+
+› web bundles (40):
+_expo/static/js/web/__common-e10899bb04fcef6bae8e4449f51978bb.js (1.2MB)
+_expo/static/js/web/__expo-metro-runtime-ed4c1cfa6193d76fc294130e42bd1916.js (3.5KB)
+_expo/static/js/web/_layout-2ce713f1e0876223795b56e9a0e317a9.js (476B)
+_expo/static/js/web/_layout-8c2855380eb809c8922dc97dd68a9624.js (1.2KB)
+_expo/static/js/web/_layout-ad24437c419c038050ce149362522e91.js (481B)
+_expo/static/js/web/_layout-b7ab961c05d7fd9528243515009ab417.js (475B)
+_expo/static/js/web/_layout-cecf029a1987a0d4aa1cbe85a40ffdbc.js (400B)
+_expo/static/js/web/[id]-11f0f613d145e5406bbd2896efa17dc4.js (1.1KB)
+_expo/static/js/web/[id]-6f479db3d84be930a9cd3cb2caa42eea.js (391B)
+_expo/static/js/web/[id]-8f8fe8178e77afd69ba6a67f43ac361e.js (418B)
+_expo/static/js/web/[id]-aafdbee9a9278b8528f52ee14086fd78.js (413B)
+_expo/static/js/web/[id]-bcd30754129b5e70eca22d6b2fb7f79c.js (435B)
+_expo/static/js/web/[id]-bde3db2200ef89a24d3f7d638151ec0e.js (434B)
+_expo/static/js/web/[id]-c5e60767872a621c8b16e517e6bde1bb.js (986B)
+_expo/static/js/web/[id]-cb47c19c6e81b04d05c5e53f756d808a.js (979B)
+_expo/static/js/web/[id]-cd32713d8ff7e3e06c624c4f9e5801f4.js (780B)
+_expo/static/js/web/[id]-ffa9161711277d6bdda9902cdf16e523.js (412B)
+_expo/static/js/web/administrador-bfd6e5a07aabe495d587a43c21477c96.js (18KB)
+_expo/static/js/web/cliente-75be970147ebb98e90cdf4fcb257f895.js (29KB)
+_expo/static/js/web/entry-55d4032cbb320285b7ea998f69cc019f.js (1.1MB)
+_expo/static/js/web/index-0c9a6f33d1b5433d2f3eb8bfdfe3df57.js (12KB)
+_expo/static/js/web/index-6afe107874c4fffc33d4fb037323a945.js (864B)
+_expo/static/js/web/index-782d5913e5e8ee2cd9e9d17e055070e3.js (9.3KB)
+_expo/static/js/web/index-9d2bb2bf4720fdf6cf6d07c0e91ac612.js (1.8KB)
+_expo/static/js/web/index-b635a61f8755bf2c7547ecaffd3fcc39.js (45KB)
+_expo/static/js/web/inventario-01cb1053e34a9bbbffa16cde193cb02c.js (363B)
+_expo/static/js/web/inventario-4fb531b3a49b003a8e0eaf0de495626e.js (363B)
+_expo/static/js/web/login-c84bc16517cdfea4ff05440aa5f2845f.js (8.5KB)
+_expo/static/js/web/mecanico-325a93383857fc5a98f9ec8a94a55ba7.js (22KB)
+_expo/static/js/web/mis-vehiculos-e5b27d9be1a8ee1639dfb961a07a0ae7.js (1.1KB)
+_expo/static/js/web/notificaciones-1f303d47e6c775de9bd67203a3eeda64.js (5.3KB)
+_expo/static/js/web/presupuesto-61f6f66a84d31a29e59e2c6835df81e6.js (595B)
+_expo/static/js/web/presupuesto-7beadd217c7fda2ed46b3bd78b8f0490.js (702B)
+_expo/static/js/web/presupuesto-854e9bfc2bdc443dca1c6b7013f7eb79.js (13KB)
+_expo/static/js/web/presupuesto-b26f3ccfde9b0e54754119c0911e8ade.js (604B)
+_expo/static/js/web/repuestos-d05bc69ee34ce74c41a6416466b2e655.js (2.6KB)
+_expo/static/js/web/vehiculos-asignados-3e49b60dba9fb419324e664593a21672.js (715B)
+_expo/static/js/web/vehiculos-b8a90f0ed12c4ce3fb481707ec988f63.js (379B)
+_expo/static/js/web/vehiculos-c9ef11732c55052383b3fb2c48b14988.js (380B)
+_expo/static/js/web/vehiculos-d8c7a15bd737c1b43dcbb4038d759875.js (710B)
+
+› Files (3):
+favicon.ico (15KB)
+index.html (1.4KB)
+metadata.json (49B)
+
+Exported: /tmp/tc51-export-web
