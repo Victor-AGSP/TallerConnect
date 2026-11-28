@@ -12,8 +12,14 @@ jest.mock('expo-router', () => ({
   useSegments: () => [],
   usePathname: () => '/',
 }));
-jest.mock('@/services/orders.service', () => ({ ordersService: { getOrders: jest.fn() } }));
-jest.mock('@/services/vehicles.service', () => ({ vehiclesService: { getVehicles: jest.fn() } }));
+jest.mock('@/services/orders.service', () => {
+  const service = { getOrders: jest.fn(), getOrdersPage: (params: unknown) => service.getOrders(params) };
+  return { ordersService: service };
+});
+jest.mock('@/services/vehicles.service', () => {
+  const service = { getVehicles: jest.fn(), getVehiclesPage: (params: unknown) => service.getVehicles(params) };
+  return { vehiclesService: service };
+});
 jest.mock('@/services/notifications.service', () => ({ notificationsService: { getNotifications: jest.fn() } }));
 
 const getOrders = jest.mocked(ordersService.getOrders);

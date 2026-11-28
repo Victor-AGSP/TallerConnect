@@ -36,7 +36,7 @@ export default function AssignedOrdersScreen() {
   const router = useRouter();
   const userId = useAuthStore((state) => state.user?.id);
 
-  const loadPage = useCallback((skip: number, signal: AbortSignal) => ordersService.getOrders({ skip, limit: 100, signal }), []);
+  const loadPage = useCallback((skip: number, signal: AbortSignal) => ordersService.getOrdersPage({ skip, limit: 100, signal }), []);
   const { items: orders, loading, error, hasMore, refresh, loadMore } = useOffsetList(loadPage);
   const refreshing = loading && orders.length > 0;
   const reload = (_refresh = false) => refresh();

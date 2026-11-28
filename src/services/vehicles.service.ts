@@ -1,6 +1,6 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
-import { assertServerPageParams, getAllMs2Pages, readArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
+import { assertServerPageParams, getAllMs2Pages, readArrayPage, type ArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
 import { HTTP_STATUS } from '@/services/api/types';
 import {
   ServiceError,
@@ -142,6 +142,7 @@ function vehicleValidationError(message: string): ServiceError {
  * Contrato común para los adaptadores (Mock y Real HTTP) de Vehículos.
  */
 export interface VehicleServiceAdapter {
+  getVehiclesPage?(params: VehicleQueryParamsDto, scope?: 'all' | 'mine' | 'assigned'): Promise<ArrayPage<Vehicle>>;
   getVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]>;
   getMyVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]>;
   getAssignedVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]>;
@@ -289,6 +290,12 @@ export class MockVehicleAdapter implements VehicleServiceAdapter {
  * Adaptador HTTP real conectado a la API Gateway (`/vehiculos`).
  */
 export class RealVehicleAdapter implements VehicleServiceAdapter {
+  async getVehiclesPage(params: VehicleQueryParamsDto, scope: 'all' | 'mine' | 'assigned' = 'all'): Promise<ArrayPage<Vehicle>> {
+    assertServerPageParams(params);
+    const page = await readArrayPage<VehicleResponseDto>(scope === 'assigned' ? '/vehiculos/asignados' : '/vehiculos', params.skip ?? 0, params.limit ?? 100, params.signal, invalidPage);
+    return { ...page, items: mapVehiclesResponseList(page.items) };
+  }
+
   async getVehicles(params?: VehicleQueryParamsDto): Promise<Vehicle[]> {
     if (params?.limit) {
       assertServerPageParams(params);
@@ -415,6 +422,18 @@ export class VehiclesService {
         error,
         'No fue posible cargar los vehículos.'
       );
+    }
+  }
+
+  /** Metadatos del servidor para listados incrementales por rol. */
+  async getVehiclesPage(params: VehicleQueryParamsDto, scope: 'all' | 'mine' | 'assigned' = 'all'): Promise<ArrayPage<Vehicle>> {
+    try {
+      if (this.adapter.getVehiclesPage) return await this.adapter.getVehiclesPage(params, scope);
+      const items = await (scope === 'assigned' ? this.adapter.getAssignedVehicles(params)
+        : scope === 'mine' ? this.adapter.getMyVehicles(params) : this.adapter.getVehicles(params));
+      return { items, total: null, nextOffset: (params.skip ?? 0) + items.length, hasMore: items.length === (params.limit ?? 100) };
+    } catch (error: unknown) {
+      throw normalizeVehicleServiceError(error, 'No fue posible cargar los vehículos.');
     }
   }
 

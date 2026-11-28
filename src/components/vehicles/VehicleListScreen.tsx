@@ -20,6 +20,7 @@ import { AppScreen } from '@/components/layout/AppScreen';
 import { colors, radius, spacing } from '@/constants/theme';
 import type { UserRole } from '@/constants/roles';
 import type { Vehicle } from '@/models/vehicle.model';
+import type { ArrayPage } from '@/services/api/pagination';
 import { useOffsetList } from '@/hooks/useOffsetList';
 import { vehiclesService } from '@/services/vehicles.service';
 
@@ -27,17 +28,17 @@ interface VehicleListScreenProps {
   role: UserRole;
 }
 
-function getVehiclesByRole(role: UserRole, offset: number, signal: AbortSignal): Promise<Vehicle[]> {
+function getVehiclesByRole(role: UserRole, offset: number, signal: AbortSignal): Promise<ArrayPage<Vehicle>> {
   const params = { skip: offset, limit: 100, signal };
   switch (role) {
     case 'cliente':
-      return vehiclesService.getMyVehicles(params);
+      return vehiclesService.getVehiclesPage(params, 'mine');
     case 'mecanico':
-      return vehiclesService.getAssignedVehicles(params);
+      return vehiclesService.getVehiclesPage(params, 'assigned');
     case 'administrador':
-      return vehiclesService.getVehicles(params);
+      return vehiclesService.getVehiclesPage(params);
     default:
-      return Promise.resolve([]);
+      return Promise.resolve({ items: [], total: 0, hasMore: false, nextOffset: 0 });
   }
 }
 

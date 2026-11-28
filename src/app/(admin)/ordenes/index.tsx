@@ -31,8 +31,8 @@ export default function AdminOrdersScreen() {
 
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<OrderFilter>('todas');
-  const loadOrders = useCallback((skip: number, signal: AbortSignal) => ordersService.getOrders({ skip, limit: 100, signal }), []);
-  const loadVehicles = useCallback((skip: number, signal: AbortSignal) => vehiclesService.getVehicles({ skip, limit: 100, signal }), []);
+  const loadOrders = useCallback((skip: number, signal: AbortSignal) => ordersService.getOrdersPage({ skip, limit: 100, signal }), []);
+  const loadVehicles = useCallback((skip: number, signal: AbortSignal) => vehiclesService.getVehiclesPage({ skip, limit: 100, signal }), []);
   const orderPages = useOffsetList(loadOrders);
   const vehiclePages = useOffsetList(loadVehicles);
   const orders = orderPages.items;

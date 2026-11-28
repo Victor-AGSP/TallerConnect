@@ -1,7 +1,7 @@
 import { isMockModeEnabled } from '@/config/env';
 import { apiClient } from '@/services/api/client';
 import { requireContractId } from '@/services/api/ids';
-import { assertServerPageParams, getAllMs2Pages, readArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
+import { assertServerPageParams, getAllMs2Pages, readArrayPage, type ArrayPage, type InvalidPageFactory } from '@/services/api/pagination';
 import { HTTP_STATUS } from '@/services/api/types';
 import { WorkOrder, WorkOrderStatus } from '@/models/order.model';
 import {
@@ -114,6 +114,7 @@ export function filterOrdersByParams(
  * Contrato común para los adaptadores (Mock y Real HTTP) de Órdenes de Trabajo.
  */
 export interface OrderServiceAdapter {
+  getOrdersPage?(params: OrderQueryParamsDto): Promise<ArrayPage<WorkOrder>>;
   getOrders(params?: OrderQueryParamsDto): Promise<WorkOrder[]>;
   getOrderById(
     id: string | number,
@@ -375,10 +376,15 @@ export class MockOrderAdapter implements OrderServiceAdapter {
  * Adaptador HTTP real conectado a la API Gateway (`/ordenes`).
  */
 export class RealOrderAdapter implements OrderServiceAdapter {
+  async getOrdersPage(params: OrderQueryParamsDto): Promise<ArrayPage<WorkOrder>> {
+    assertServerPageParams(params);
+    const page = await readArrayPage<OrderResponseDto>('/ordenes', params.skip ?? 0, params.limit ?? 100, params.signal, invalidPage);
+    return { ...page, items: mapOrdersResponseList(page.items) };
+  }
+
   async getOrders(params?: OrderQueryParamsDto): Promise<WorkOrder[]> {
     if (params?.limit) {
-      assertServerPageParams(params);
-      return mapOrdersResponseList((await readArrayPage<OrderResponseDto>('/ordenes', params.skip ?? 0, params.limit, params.signal, invalidPage)).items);
+      return (await this.getOrdersPage(params)).items;
     }
     const rows = await getAllMs2Pages<OrderResponseDto>('/ordenes', { signal: params?.signal, invalid: invalidPage });
     const mapped = mapOrdersResponseList(rows);
@@ -533,6 +539,17 @@ export class OrdersService {
         error,
         'No fue posible cargar las órdenes de trabajo.'
       );
+    }
+  }
+
+  /** Página con metadatos, conservados hasta el consumidor incremental. */
+  async getOrdersPage(params: OrderQueryParamsDto): Promise<ArrayPage<WorkOrder>> {
+    try {
+      if (this.adapter.getOrdersPage) return await this.adapter.getOrdersPage(params);
+      const items = await this.adapter.getOrders(params);
+      return { items, total: null, nextOffset: (params.skip ?? 0) + items.length, hasMore: items.length === (params.limit ?? 100) };
+    } catch (error: unknown) {
+      throw normalizeOrderServiceError(error, 'No fue posible cargar las órdenes de trabajo.');
     }
   }
 
