@@ -1,0 +1,7 @@
+
+Test Suites: 12 passed, 12 total
+Tests:       239 passed, 239 total
+Snapshots:   0 total
+Time:        3.38 s
+Ran all test suites within paths "__tests__/shared-inventory-contract.test.ts", "__tests__/part-provider-schema.test.ts", "__tests__/part-provider-mapper.test.ts", "__tests__/parts-service.test.ts", "__tests__/ms3-gateway-response.test.ts", "__tests__/mapper-regression.test.ts", "src/__tests__/parts.service.test.ts", "src/__tests__/providers.service.test.ts", "__tests__/inventory-availability.test.ts", "__tests__/forms-contract-phase35.test.tsx", "__tests__/parts-views-integration.test.tsx", "__tests__/inventory-management.test.tsx".
+Test results written to: docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-129-despues-jest.json

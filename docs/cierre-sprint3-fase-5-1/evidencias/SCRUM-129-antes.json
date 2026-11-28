@@ -1,0 +1,24 @@
+{
+  "nombre": "SCRUM-129-antes",
+  "comando": [
+    "node",
+    "node_modules/jest/bin/jest.js",
+    "--runInBand",
+    "--watchman=false",
+    "--runTestsByPath",
+    "__tests__/shared-inventory-contract.test.ts",
+    "--json",
+    "--outputFile=docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-129-antes-jest.json",
+    "--cacheDirectory=/tmp/tc51-jest-cache"
+  ],
+  "exit_code": 1,
+  "segundos": 0.8,
+  "inicio_utc": "2026-11-28T17:28:51.182475+00:00",
+  "head": "ec3832b504f71d8dd99d2e37cc76bcb5d9ed5613",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

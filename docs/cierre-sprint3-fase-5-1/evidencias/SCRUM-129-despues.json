@@ -1,0 +1,35 @@
+{
+  "nombre": "SCRUM-129-despues",
+  "comando": [
+    "node",
+    "node_modules/jest/bin/jest.js",
+    "--runInBand",
+    "--watchman=false",
+    "--runTestsByPath",
+    "__tests__/shared-inventory-contract.test.ts",
+    "__tests__/part-provider-schema.test.ts",
+    "__tests__/part-provider-mapper.test.ts",
+    "__tests__/parts-service.test.ts",
+    "__tests__/ms3-gateway-response.test.ts",
+    "__tests__/mapper-regression.test.ts",
+    "src/__tests__/parts.service.test.ts",
+    "src/__tests__/providers.service.test.ts",
+    "__tests__/inventory-availability.test.ts",
+    "__tests__/forms-contract-phase35.test.tsx",
+    "__tests__/parts-views-integration.test.tsx",
+    "__tests__/inventory-management.test.tsx",
+    "--json",
+    "--outputFile=docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-129-despues-jest.json",
+    "--cacheDirectory=/tmp/tc51-jest-cache"
+  ],
+  "exit_code": 0,
+  "segundos": 3.72,
+  "inicio_utc": "2026-11-28T17:30:29.692239+00:00",
+  "head": "ec3832b504f71d8dd99d2e37cc76bcb5d9ed5613",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

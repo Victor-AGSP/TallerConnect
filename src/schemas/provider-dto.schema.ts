@@ -6,12 +6,13 @@ import type {
   ProviderResponseDto,
 } from '@/dto/provider.dto';
 import { partResponseDtoSchema } from './part-dto.schema';
+import { distributorTypeSchema } from './distributor.schema';
 
 const providerShape = z.object({
   proveedor_id: z.number().int(),
   nombre: z.string(),
   contacto: z.string(),
-  tipo_distribuidor: z.enum(['oficial', 'generico']).optional(),
+  tipo_distribuidor: distributorTypeSchema.optional(),
   cantidad_repuestos: z.number().int(),
 });
 

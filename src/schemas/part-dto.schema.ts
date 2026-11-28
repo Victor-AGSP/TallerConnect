@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { PartPageResponseDto, PartResponseDto } from '@/dto/part.dto';
+import { distributorTypeSchema } from './distributor.schema';
 
 /**
  * Valida un repuesto recibido de la API (GET /api/repuestos/{repuesto_id}).
@@ -11,7 +12,7 @@ export const partResponseDtoSchema: z.ZodType<PartResponseDto> = z.object({
   nombre: z.string(),
   proveedor_id: z.number().int(),
   proveedor_nombre: z.string(),
-  proveedor_tipo_distribuidor: z.enum(['oficial', 'generico']).optional(),
+  proveedor_tipo_distribuidor: distributorTypeSchema.optional(),
   stock: z.number().int(),
   umbral_particular: z.number().int().nullable(),
   umbral_efectivo: z.number().int().nullable(),

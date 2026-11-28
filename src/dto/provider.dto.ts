@@ -1,9 +1,10 @@
 import type { PartResponseDto } from './part.dto';
+import type { DistributorType as ProviderDistributorType } from '@/constants/distributor';
 
 /**
  * Tipo de distribuidor del proveedor en el contrato MS3 (`oficial` o `generico`).
  */
-export type ProviderDistributorType = 'oficial' | 'generico';
+export type { DistributorType as ProviderDistributorType } from '@/constants/distributor';
 
 /**
  * Proveedor devuelto por la API Gateway (`ProveedorSalida` del contrato MS3).

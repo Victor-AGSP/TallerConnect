@@ -11,6 +11,8 @@ import type {
   Supplier,
   SupplierDetail,
 } from '@/models/parts.model';
+import { mapPartResponse } from './part.mapper';
+import { mapProviderResponse } from './provider.mapper';
 
 /** Mensaje para respuestas que no cumplen el contrato del MS3. */
 export const INVALID_INVENTORY_RESPONSE =
@@ -20,16 +22,13 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
-/**
- * Exige el identificador entero del recurso: sin él no se puede representar
- * ni consultar después, de modo que la respuesta se rechaza en lugar de
- * mostrar un registro vacío.
- */
-function requireId(value: unknown): string {
-  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0) {
+/** Conserva el mensaje público del adaptador de inventario al rechazar un contrato. */
+function inventoryResponse<T>(map: () => T): T {
+  try {
+    return map();
+  } catch {
     throw new Error(INVALID_INVENTORY_RESPONSE);
   }
-  return String(value);
 }
 
 function requireArray(value: unknown): unknown[] {
@@ -47,17 +46,31 @@ function toNumberOrNull(value: unknown): number | null {
  * Mapea un `RepuestoSalida` al modelo SparePart.
  */
 export function mapSparePartResponse(dto: SparePartResponseDto): SparePart {
-  if (!isObject(dto)) throw new Error(INVALID_INVENTORY_RESPONSE);
+  if (!isObject(dto) || typeof dto.repuesto_id !== 'number' || typeof dto.proveedor_id !== 'number') {
+    throw new Error(INVALID_INVENTORY_RESPONSE);
+  }
+
+  // Compatibilidad de entrada del adaptador de inventario, no otra regla de negocio.
+  // La conversión/validación de IDs y la transformación contractual son compartidas.
+  const part = inventoryResponse(() => mapPartResponse({
+    ...dto,
+    nombre: dto.nombre ?? '',
+    proveedor_nombre: dto.proveedor_nombre ?? '',
+    stock: typeof dto.stock === 'number' ? dto.stock : 0,
+    umbral_particular: toNumberOrNull(dto.umbral_particular),
+    umbral_efectivo: toNumberOrNull(dto.umbral_efectivo),
+    bajo_umbral: dto.bajo_umbral === true,
+  }));
 
   return {
-    id: requireId(dto.repuesto_id),
-    name: dto.nombre ?? '',
-    supplierId: requireId(dto.proveedor_id),
-    supplierName: dto.proveedor_nombre ?? '',
-    stock: typeof dto.stock === 'number' ? dto.stock : 0,
-    ownThreshold: toNumberOrNull(dto.umbral_particular),
-    effectiveThreshold: toNumberOrNull(dto.umbral_efectivo),
-    belowThreshold: dto.bajo_umbral === true,
+    id: part.id,
+    name: part.name,
+    supplierId: part.providerId,
+    supplierName: part.providerName,
+    stock: part.stock,
+    ownThreshold: part.customThreshold,
+    effectiveThreshold: part.effectiveThreshold,
+    belowThreshold: part.belowThreshold,
   };
 }
 
@@ -65,14 +78,20 @@ export function mapSparePartResponse(dto: SparePartResponseDto): SparePart {
  * Mapea un `ProveedorSalida` al modelo Supplier.
  */
 export function mapSupplierResponse(dto: SupplierResponseDto): Supplier {
-  if (!isObject(dto)) throw new Error(INVALID_INVENTORY_RESPONSE);
+  if (!isObject(dto) || typeof dto.proveedor_id !== 'number') throw new Error(INVALID_INVENTORY_RESPONSE);
+
+  const provider = inventoryResponse(() => mapProviderResponse({
+    ...dto,
+    nombre: dto.nombre ?? '',
+    contacto: dto.contacto ?? '',
+    cantidad_repuestos: typeof dto.cantidad_repuestos === 'number' ? dto.cantidad_repuestos : 0,
+  }));
 
   return {
-    id: requireId(dto.proveedor_id),
-    name: dto.nombre ?? '',
-    contact: dto.contacto ?? '',
-    partsCount:
-      typeof dto.cantidad_repuestos === 'number' ? dto.cantidad_repuestos : 0,
+    id: provider.id,
+    name: provider.name,
+    contact: provider.contact,
+    partsCount: provider.partCount,
   };
 }
 

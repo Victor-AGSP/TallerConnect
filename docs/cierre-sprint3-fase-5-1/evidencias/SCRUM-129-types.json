@@ -1,0 +1,18 @@
+{
+  "nombre": "SCRUM-129-types",
+  "comando": [
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "exit_code": 0,
+  "segundos": 3.78,
+  "inicio_utc": "2026-11-28T17:30:30.833705+00:00",
+  "head": "ec3832b504f71d8dd99d2e37cc76bcb5d9ed5613",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

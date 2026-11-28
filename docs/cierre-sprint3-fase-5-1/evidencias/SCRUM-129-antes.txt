@@ -1,0 +1,63 @@
+FAIL __tests__/shared-inventory-contract.test.ts
+  ● la proyección SparePart consume la transformación común, sin otra regla de stock/umbral
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+      Object {
+    -   "belowThreshold": true,
+    -   "effectiveThreshold": 9,
+    +   "belowThreshold": false,
+    +   "effectiveThreshold": 5,
+        "id": "10",
+        "name": "Filtro de aceite",
+        "ownThreshold": null,
+    -   "stock": 27,
+    +   "stock": 12,
+        "supplierId": "1",
+        "supplierName": "Repuestos Sur",
+      }
+
+      12 |   const mapped = { ...partMapper.mapPartResponse(dto), stock: 27, effectiveThreshold: 9, belowThreshold: true };
+      13 |   const common = jest.spyOn(partMapper, 'mapPartResponse').mockReturnValueOnce(mapped);
+    > 14 |   expect(mapSparePartResponse(dto)).toEqual({
+         |                                     ^
+      15 |     id: mapped.id, name: mapped.name, supplierId: mapped.providerId, supplierName: mapped.providerName,
+      16 |     stock: 27, ownThreshold: mapped.customThreshold, effectiveThreshold: 9, belowThreshold: true,
+      17 |   });
+
+      at Object.toEqual (__tests__/shared-inventory-contract.test.ts:14:37)
+
+  ● la proyección Supplier consume la transformación común y solo adapta el nombre del conteo
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "contact": "ventas@repuestossur.cl",
+        "id": "1",
+        "name": "Repuestos Sur",
+    -   "partsCount": 17,
+    +   "partsCount": 2,
+      }
+
+      23 |   const mapped = { ...providerMapper.mapProviderResponse(dto), partCount: 17 };
+      24 |   const common = jest.spyOn(providerMapper, 'mapProviderResponse').mockReturnValueOnce(mapped);
+    > 25 |   expect(mapSupplierResponse(dto)).toEqual({ id: mapped.id, name: mapped.name, contact: mapped.contact, partsCount: 17 });
+         |                                    ^
+      26 |   expect(common).toHaveBeenCalledTimes(1);
+      27 | });
+      28 |
+
+      at Object.toEqual (__tests__/shared-inventory-contract.test.ts:25:36)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 4 passed, 6 total
+Snapshots:   0 total
+Time:        0.465 s
+Ran all test suites within paths "__tests__/shared-inventory-contract.test.ts".
+Test results written to: docs/cierre-sprint3-fase-5-1/evidencias/SCRUM-129-antes-jest.json

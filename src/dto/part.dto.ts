@@ -1,7 +1,8 @@
 /**
  * Tipo de distribuidor del proveedor en el contrato MS3.
  */
-export type PartDistributorType = 'oficial' | 'generico';
+export type { DistributorType as PartDistributorType } from '@/constants/distributor';
+import type { DistributorType as PartDistributorType } from '@/constants/distributor';
 
 /**
  * Criterio de ordenamiento para `GET /api/repuestos` en el contrato MS3.
