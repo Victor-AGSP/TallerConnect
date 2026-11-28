@@ -1,0 +1,18 @@
+{
+  "nombre": "SCRUM-131-despues",
+  "comando": [
+    "python3",
+    "/tmp/tc51-check-catalog.py",
+    "despues"
+  ],
+  "exit_code": 0,
+  "segundos": 0.02,
+  "inicio_utc": "2026-11-28T17:37:31.140241+00:00",
+  "head": "e2e19e47710bcf89cfec9137d61a45ab7f2a265e",
+  "rama": "fix/sprint3-cierre-pendientes-fase-5-1",
+  "entorno": {
+    "CI": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_NO_TELEMETRY": "1"
+  }
+}

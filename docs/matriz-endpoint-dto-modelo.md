@@ -1,124 +1,34 @@
-# Matriz endpoint → DTO → modelo (Cobertura completa MS1–MS4 y Avisos)
+# Matriz vigente endpoint → DTO → transformación → modelo
 
-Esta matriz documenta, para cada endpoint publicado por los microservicios a través de la API Gateway (`https://tallerconect.vercel.app/api`) y consumido por la app móvil, toda la cadena de transformación de datos: función del servicio en `src/services/`, DTO de entrada y salida en `src/dto/`, esquema Zod en `src/schemas/`, mapper en `src/mappers/` y modelo de dominio en `src/models/`.
+Reconciliada en SCRUM-131 el 28-11-2026, junto con el [catálogo final](catalogo-endpoints-gateway.md). Referencia de código: `e2e19e47710bcf89cfec9137d61a45ab7f2a265e` de la rama de cierre; backend readonly `9e4df5428d171be4b5c1ed507f2620ae7438e461`, OpenAPI Gateway 3.1.0. Base institucional `https://api-tallerconnect.inf.uct.cl/api`; proxy web `https://frontend-movil.inf.uct.cl/api`.
 
-## Estados de cobertura
+**SIN_VERIFICACION_AUTENTICADA.** Esta es una matriz estática de transformaciones. No declara cobertura completa, validación Zod en todos los consumidores, autorización real ni persistencia entre servicios. El catálogo enlazado contiene las 61 operaciones y sus referencias exactas; aquí se agrupan las cadenas para evitar inventar un esquema distinto para cada endpoint.
 
-| Estado | Significado |
-|---|---|
-| **Alineado** | El endpoint del contrato está cubierto por el servicio, DTO, schema Zod, mapper y modelo de dominio |
-| **Fallback / Opcional** | El servicio soporta el contrato dedicado si está publicado y aplica derivación local o respaldo cuando aún no está habilitado |
-| **Sin uso en la app** | El endpoint existe en el contrato del microservicio pero no forma parte del flujo móvil actual |
+| Familia / operaciones (rutas relativas a `/api`) | Consumidor | DTO / forma contractual | Transformación efectiva | Modelo / límite |
+|---|---|---|---|---|
+| POST `/auth/login`, GET `/auth/me` | `auth.service.ts` | `LoginResponseDto`, `UserResponseDto` (`dto/auth.dto.ts`) | `mapLoginResponse`, `mapUserResponse` (`mappers/auth.mapper.ts`); validación de usuario interna al mapper. También existen `schemas/auth-dto.schema.ts` y formularios `auth.schema.ts`, cuya existencia no implica que todos se invoquen aquí. | `AuthResponse`, `User`; sesión aislada por generación. |
+| GET `/auth/usuarios`; consultas agregadas de órdenes, vehículos, presupuestos, inventario, cancelaciones/capacidad | `admin-dashboard.service.ts` | Respuestas agregadas del Gateway | Construcción explícita de filas y resumen, `buildAdminDashboardFromDomain`; no atribuir un mapper Zod universal a las agregaciones. | `AdminDashboardData`; `getAdminSummary()` disponible sin consumidor visual acreditado en integración. |
+| POST `/clientes/perfil` | `client-profile.service.ts` | `ClientProfileResponseDto` | `profileSchema` local al servicio | Perfil de cliente confirmado por respuesta; no comprobado contra servidor en esta fase. |
+| GET lista/asignados/detalle, POST, PATCH `/vehiculos` | `vehicles.service.ts` | `VehicleResponseDto`, `VehicleCreatePayloadDto`, DTO de creación/actualización | `mapVehicleResponse`, `mapVehiclesResponseList` (`vehicle.mapper.ts`); normalización de IDs/campos y comprobaciones manuales. Existe `vehicleResponseDtoSchema`; no afirmar que el mapper lo usa si no lo invoca. | `Vehicle`; nulls y patente normalizados; `limite`/`desde`, `X-Total-Count`. |
+| GET lista/detalle, POST, PATCH estado, PUT mecánico `/ordenes` | `orders.service.ts` | `OrderResponseDto`, `CreateOrderRequestDto`, `UpdateOrderStatusRequestDto`, `AssignMechanicRequestDto` | `mapOrderResponse` usa `orderResponseDtoSchema`; `mapOrderStatusUpdateRequest`, `CODE_TO_STATUS`/`STATUS_TO_CODE` delegan estados compartidos. | `WorkOrder`; creador y propietario no son equivalentes. Paginación MS2 mediante helpers. |
+| GET `/ordenes/{id}/historial` | `orders.service.ts` | `OrderHistoryEntryDto[]` | Retorno tipado; no existe `orderHistoryEntryDtoSchema` invocado para esta respuesta. | Historial DTO, sin afirmar validación runtime exhaustiva. |
+| GET/POST `/ordenes/{id}/bitacora` | `order-log.service.ts` | DTO de bitácora en `order-log.dto.ts` | `mappers/order-log.mapper.ts`, `orderLogEntryResponseDtoSchema` / `orderLogResponseDtoSchema` | Entradas de bitácora, separadas del historial de estados. |
+| POST cancelación, confirmación, devolución y entrega de orden | `orders.service.ts` | DTO de ciclo de orden en `order.dto.ts`; la respuesta puede expresar efectos pendientes | Servicio comprueba resultado y refetch; no garantizar atomicidad por recibir HTTP 2xx. | Orden / efectos de operación; D-4 y hallazgos B-01…B-09 siguen abiertos. |
+| GET/POST `/presupuestos`, GET detalle/version/envío inicial, POST versión/envío/decisión/aplicaciones, PUT items | `budgets.service.ts` | DTO de `budget.dto.ts`, páginas `presupuestos`, `total`, `desde`, `limite`; detalle/versiones/items/decisiones | `budget-management.mapper.ts` para administración; `budget.mapper.ts` para proyección de consulta y resultados. Ambos reutilizan `DECIMAL_TEXT_PATTERN` de `budget-dto.schema.ts`. Los schemas existen; cada mapper conserva validaciones propias según proyección. | `ManagedBudget`/`ManagedBudgetVersion`, `Budget`/`BudgetSummary`/`BudgetDecisionResult`; modelos de administración y consulta distintos. No existen rutas actuales `/aprobar` o PATCH directo al presupuesto. |
+| GET/POST/PATCH/DELETE `/repuestos` | `parts.service.ts` | `PartResponseDto`, `PartPageResponseDto`; aliases de compatibilidad en `parts.dto.ts` | Canónico `mapPartResponse`/`mapPartPageResponse`; `parts.mapper.ts` delega en el canónico y proyecta `SparePart`. `part-dto.schema.ts` comparte `distributorTypeSchema`. | `Part`/`SparePart`: proyecciones distintas, contrato compartido. IDs seguros; no hay `/ajustar-stock` en el consumidor. |
+| GET/POST/PATCH/DELETE `/proveedores` | `providers.service.ts`; proyección UI en `parts.service.ts` | `ProviderResponseDto`, `ProviderDetailResponseDto`, `ProviderPageResponseDto`; aliases `Supplier*` en `parts.dto.ts` | Canónico `provider.mapper.ts`; `parts.mapper.ts` delega/proyecta. `provider-dto.schema.ts` comparte enum de distribuidor con repuestos. | `Provider`/`ProviderDetail`, `Supplier`/`SupplierDetail`; conceptos UI legítimamente distintos, 204 de DELETE → void. |
+| GET/POST disponibilidad general/por orden | `inventory.service.ts` | `AvailabilityRequestDto`, `AvailabilityResponseDto`, `PartAvailabilityDto` | `buildAvailabilityRequest`, `inventory.mapper.ts` | `AvailabilityResult`, `PartAvailability`; validación local no repara consistencia remota. |
+| GET stock/alertas/movimientos/umbral; POST movimientos; PUT umbral general | `stockService` en `inventory.service.ts` | Formas de movimiento, stock, umbral y página definidas en el servicio | Validaciones y proyección locales del servicio; no inventar DTO/Zod separado donde no existe. | `PartStock`, `StockAlert`, `StockMovement`, `MovementPage`; B-04…B-07 pendientes externos. |
+| GET `/evidencias` con `orden_id`, GET detalle y descarga, POST multipart | `evidence.service.ts` | `EvidenceResponseDto`, `EvidenceDownloadUrlResponseDto`, `UploadEvidenceRequestDto` | `mapEvidenceResponse`, `mapEvidenceListResponse`, `mapEvidenceDownloadResponse` usan `evidence-dto.schema.ts`; `buildEvidenceFormData` para envío. | `Evidence`, URL temporal/expiración; UUID. Sin DELETE, sin recorrido automático exhaustivo MS4; B-10/B-11 y validación storage autenticada pendientes. |
+| GET `/notificaciones` | `RealNotificationAdapter` en `notifications.service.ts` | `NotificacionRespuestaDto` inferido desde `notificacionRespuestaSchema` | `mapContractNotification`, paginación `limite`/`offset`, cabeceras `X-Notificaciones-Total` y `X-Notificaciones-No-Leidas`. El mapper antiguo `mapNotificationResponse` no es este pipeline. | `WorkshopNotification[]`; categoría/prioridad/targetRole son proyección móvil. Identidad determinada por MS1, no query rol. |
+| PATCH `/notificaciones/{id}/leer`, PATCH `/notificaciones/leer-todas` | `markAsRead`, `markAllAsRead` | Sin cuerpo de solicitud; respuesta 204 sin contenido | Validación del ID individual, `await apiClient.patch`, sin parsear una notificación ni un conteo ficticio | `Promise<void>`; lectura derivada en memoria si el contrato está deshabilitado. |
 
----
+## Fuentes compartidas y diferencias deliberadas
 
-## 1. Autenticación y Sesión (MS1 — `/ms1/openapi.json`)
+SCRUM-129 centraliza `DistributorType` en `constants/distributor.ts`, `distributorTypeSchema` en `schemas/distributor.schema.ts` y los DTO equivalentes de repuestos/proveedores mediante reexports. La proyección de UI delega en los mappers canónicos. Esto no fusiona modelos de negocio diferentes ni convierte un DTO de TypeScript en validación de runtime por sí solo.
 
-| Método y endpoint | Servicio / Método | DTO de solicitud | DTO de respuesta | Mapper / Schema | Modelo | Estado |
-|---|---|---|---|---|---|---|
-| `POST /api/auth/login` | `AuthService.login()` (`auth.service.ts`) | `LoginRequestDto` (`email`, `password`) | `LoginResponseDto` | `mapLoginResponse` / `loginResponseDtoSchema` | `AuthResponse` | **Alineado** |
-| `GET /api/auth/me` | `AuthService.getCurrentUser()` (`auth.service.ts`) | — | `UserResponseDto` | `mapUserResponse` / `userResponseDtoSchema` | `User` | **Alineado** |
-| `POST /api/auth/register` | — | `RegisterRequestDto` | `UserResponseDto` | — | — | Sin uso en la app |
+Las páginas MS3 de repuestos contienen `repuestos` y las de proveedores `proveedores`; las de presupuestos contienen `presupuestos`. Sus aliases y proyecciones pueden usar `items`, pero no se debe atribuir `items` a todos los cuerpos HTTP. Para los parámetros exactos, revisar los builders de cada servicio y el OpenAPI, evitando trasladar filtros de un recurso a otro.
 
----
+Los fixtures anonimizados y las suites de contratos/mappers acreditan validación local. El modo demo y la derivación operativa de notificaciones son alternativas explícitas y no acreditan persistencia ni una bandeja autenticada de MS1. No se mantiene la antigua afirmación de “100 % alineado” basada únicamente en esta matriz.
 
-## 2. Vehículos y Órdenes de Trabajo (MS2 — `/ms2/openapi.json`)
-
-### Vehículos (`/api/vehiculos`)
-
-| Método y endpoint | Servicio / Método | DTO de solicitud | DTO de respuesta | Mapper / Schema | Modelo | Estado |
-|---|---|---|---|---|---|---|
-| `GET /api/vehiculos` | `vehiclesService.getVehicles()` / `getMyVehicles()` (`vehicles.service.ts`) | `VehicleQueryParamsDto` | `VehicleResponseDto[]` | `mapVehiclesResponseList` / `vehicleResponseDtoSchema` | `Vehicle[]` | **Alineado** |
-| `GET /api/vehiculos/{vehiculo_id}` | `vehiclesService.getVehicleById()` | — | `VehicleResponseDto` | `mapVehicleResponse` / `vehicleResponseDtoSchema` | `Vehicle` | **Alineado** |
-| `POST /api/vehiculos` | `vehiclesService.createVehicle()` | `CreateVehicleRequestDto` | `VehicleResponseDto` | `mapVehicleResponse` / `vehicleResponseDtoSchema` | `Vehicle` | **Alineado** |
-| `PATCH /api/vehiculos/{vehiculo_id}` | `vehiclesService.updateVehicle()` | `UpdateVehicleRequestDto` (`VehiculoActualizar`) | `VehicleResponseDto` | `mapVehicleResponse` / `vehicleResponseDtoSchema` | `Vehicle` | **Alineado** |
-| `GET /api/vehiculos/asignados` | `vehiclesService.getAssignedVehicles()` | `VehicleQueryParamsDto` | `VehicleResponseDto[]` | `mapVehiclesResponseList` | `Vehicle[]` | **Fallback / Opcional** |
-
-### Órdenes de Trabajo (`/api/ordenes`)
-
-| Método y endpoint | Servicio / Método | DTO de solicitud | DTO de respuesta | Mapper / Schema | Modelo | Estado |
-|---|---|---|---|---|---|---|
-| `GET /api/ordenes` | `ordersService.getOrders()` (`orders.service.ts`) | `OrderQueryParamsDto` | `OrderResponseDto[]` | `mapOrdersResponseList` / `orderResponseDtoSchema` | `WorkOrder[]` | **Alineado** |
-| `GET /api/ordenes/{orden_id}` | `ordersService.getOrderById()` | `OrderDetailQueryParamsDto` (`solo_propietario`) | `OrderResponseDto` | `mapOrderResponse` / `orderResponseDtoSchema` | `WorkOrder` | **Alineado** |
-| `POST /api/ordenes` | `ordersService.createOrder()` | `CreateOrderRequestDto` (`OrdenCrear`) | `OrderResponseDto` | `mapOrderResponse` / `orderResponseDtoSchema` | `WorkOrder` | **Alineado** |
-| `PATCH /api/ordenes/{orden_id}/estado` | `ordersService.updateOrderStatus()` | `UpdateOrderStatusRequestDto` (`CambioEstadoSolicitud`: `estado_destino`, `observacion`) | `OrderResponseDto` | `mapOrderStatusUpdateRequest` + `mapOrderResponse` | `WorkOrder` | **Alineado** |
-| `PUT /api/ordenes/{orden_id}/mecanico` | `ordersService.assignMechanic()` | `AssignMechanicRequestDto` (`AsignacionMecanicoActualizar`) | `OrderResponseDto` | `mapOrderResponse` | `WorkOrder` | **Alineado** |
-| `GET /api/ordenes/{orden_id}/historial` | `ordersService.getOrderHistory()` | — | `OrderHistoryEntryDto[]` | `orderHistoryEntryDtoSchema` | `OrderHistoryEntryDto[]` | **Alineado** |
-
----
-
-## 3. Presupuestos, Repuestos y Proveedores (MS3 — `/ms3/openapi.json`)
-
-### Presupuestos (`/api/presupuestos`)
-
-| Método y endpoint | Servicio / Método | DTO de solicitud | DTO de respuesta | Mapper / Schema | Modelo | Estado |
-|---|---|---|---|---|---|---|
-| `GET /api/presupuestos` | `budgetsService.getBudgets()` (`budgets.service.ts`) | `BudgetQueryParamsDto` (`orden_id`, `estado`, `skip`, `limit`) | `BudgetResponseDto[]` | `mapBudgetsResponseList` / `budgetResponseDtoSchema` | `Budget[]` | **Alineado** |
-| `GET /api/presupuestos/{presupuesto_id}` | `budgetsService.getBudgetById()` / `getBudgetByOrderId()` | — | `BudgetResponseDto` | `mapBudgetResponse` / `budgetResponseDtoSchema` | `Budget` | **Alineado** |
-| `POST /api/presupuestos` | `budgetsService.createBudget()` | `CreateBudgetRequestDto` (`PresupuestoCreate`) | `BudgetResponseDto` | `mapBudgetResponse` | `Budget` | **Alineado** |
-| `PATCH /api/presupuestos/{presupuesto_id}` | `budgetsService.updateBudget()` | `UpdateBudgetRequestDto` (`PresupuestoUpdate`) | `BudgetResponseDto` | `mapBudgetResponse` | `Budget` | **Alineado** |
-| `POST /api/presupuestos/{presupuesto_id}/aprobar` | `budgetsService.approveBudget()` / `updateBudgetStatus()` | `BudgetDecisionRequestDto` (`AprobacionRequest`: `aprobado`, `motivo`) | `BudgetDecisionResponseDto` | `mapBudgetResponse` | `Budget` | **Alineado** |
-
-### Repuestos (`/api/repuestos`)
-
-| Método y endpoint | Servicio / Método | DTO de solicitud | DTO de respuesta | Mapper / Schema | Modelo | Estado |
-|---|---|---|---|---|---|---|
-| `GET /api/repuestos` | `partsService.getParts()` (`parts.service.ts`) | `PartQueryParamsDto` (`solo_activos`, `search`, `providerId`, `lowStockOnly`, `skip`, `limit`) | `PartResponseDto[]` | `mapPartsResponseList` / `partResponseDtoSchema` | `Part[]` | **Alineado** |
-| `GET /api/repuestos/{repuesto_id}` | `partsService.getPartById()` | — | `PartResponseDto` | `mapPartResponse` / `partResponseDtoSchema` | `Part` | **Alineado** |
-| `POST /api/repuestos` | `partsService.createPart()` | `CreatePartRequestDto` (`RepuestoCreate`) | `PartResponseDto` | `mapPartResponse` | `Part` | **Alineado** |
-| `PATCH /api/repuestos/{repuesto_id}` | `partsService.updatePart()` | `UpdatePartRequestDto` (`RepuestoUpdate`) | `PartResponseDto` | `mapPartResponse` | `Part` | **Alineado** |
-| `POST /api/repuestos/{repuesto_id}/ajustar-stock` | `partsService.adjustStock()` / `consumePartStock()` | `StockAdjustmentRequestDto` (`AjusteStockRequest`: `cantidad`, `motivo`) | `PartResponseDto` | `mapPartResponse` | `Part` | **Alineado** |
-
-### Proveedores (`/api/proveedores`)
-
-| Método y endpoint | Servicio / Método | DTO de solicitud | DTO de respuesta | Mapper / Schema | Modelo | Estado |
-|---|---|---|---|---|---|---|
-| `GET /api/proveedores` | `providersService.getProviders()` (`providers.service.ts`) | `ProviderQueryParamsDto` (`solo_activos`, `search`, `skip`, `limit`) | `ProviderResponseDto[]` | `mapProvidersResponseList` / `providerResponseDtoSchema` | `Provider[]` | **Alineado** |
-| `GET /api/proveedores/{proveedor_id}` | `providersService.getProviderById()` | — | `ProviderResponseDto` | `mapProviderResponse` / `providerResponseDtoSchema` | `Provider` | **Alineado** |
-| `POST /api/proveedores` | `providersService.createProvider()` | `CreateProviderRequestDto` (`ProveedorCreate`) | `ProviderResponseDto` | `mapProviderResponse` | `Provider` | **Alineado** |
-| `PATCH /api/proveedores/{proveedor_id}` | `providersService.updateProvider()` | `UpdateProviderRequestDto` (`ProveedorUpdate`) | `ProviderResponseDto` | `mapProviderResponse` | `Provider` | **Alineado** |
-| `DELETE /api/proveedores/{proveedor_id}` | `providersService.deleteProvider()` | — | `204 No Content` | — | `void` | **Alineado** |
-
----
-
-## 4. Evidencia Multimedia (MS4 — `/api/evidencias`)
-
-| Método y endpoint | Servicio / Método | DTO de solicitud | DTO de respuesta | Mapper / Schema | Modelo | Estado |
-|---|---|---|---|---|---|---|
-| `GET /api/evidencias?orden_id={orden_id}` | `evidenceService.listEvidence()` (vistas) / `getEvidencesByOrder()` (adaptador) | `EvidenceQueryParamsDto` | `EvidenceResponseDto[]` | `mapEvidenceListResponse` / `evidenceListResponseDtoSchema` | `Evidence[]` | **Contrato y código revisados; real autenticado pendiente** |
-| `GET /api/evidencias/{evidencia_id}` | `evidenceService.getEvidenceById()` | — | `EvidenceResponseDto` | `mapEvidenceResponse` / `evidenceResponseDtoSchema` | `Evidence` | **Contrato y código revisados** |
-| `GET /api/evidencias/{evidencia_id}/descarga` | `evidenceService.getDownloadUrl()` (vistas) / `getEvidenceDownloadUrl()` (adaptador) | — | `EvidenceDownloadUrlResponseDto` | `mapEvidenceDownloadResponse` / `evidenceDownloadResponseDtoSchema` | URL temporal, expiración | **Contrato y código revisados; real autenticado pendiente** |
-| `POST /api/evidencias` (`multipart/form-data`) | `evidenceService.uploadEvidence()` | `UploadEvidenceRequestDto` / `FormData` | `EvidenceResponseDto` | `mapEvidenceResponse` / `evidenceResponseDtoSchema` | `Evidence` | **Contrato y código revisados; subida real pendiente** |
-| Referencia histórica: `DELETE /api/evidencias/{evidencia_id}` | No hay `deleteEvidence()` implementado ni operación DELETE en el contrato consultado | — | — | — | — | **Referencia previa sin respaldo; no usar como prueba** |
-
-Corrección SCRUM-157 (11-11-2026): el contrato MS4 0.1.0 consultado no publica `/ordenes/{id}/evidencias`, ni DELETE; no hay fallback de listado a esa ruta. Se conserva la referencia histórica de eliminación identificada como no respaldada. [Metadatos del contrato consultado](sprint-3/evidencias/SCRUM-157-ms4-contrato.json) y [registro de incidencia](sprint-3/SCRUM-157-incidencias-ms4.md).
-
----
-
-## 5. Avisos y Notificaciones (`/api/notificaciones` + Derivación Operativa)
-
-| Método y endpoint | Servicio / Método | DTO de solicitud | DTO de respuesta | Mapper / Schema | Modelo | Estado |
-|---|---|---|---|---|---|---|
-| `GET /api/notificaciones` (o derivación desde MS2/MS3) | `notificationsService.getNotifications()` / `getUnreadCount()` (`notifications.service.ts`) | `NotificationQueryParamsDto` | `NotificationResponseDto[]` | `mapNotificationsResponseList` + `deriveWorkshopNotificationsFromDomain` / `notificationResponseDtoSchema` | `WorkshopNotification[]` | **Fallback / Opcional** |
-| `PATCH /api/notificaciones/{id}/leida` | `notificationsService.markAsRead()` | `{ leida: true }` | `NotificationResponseDto` | `mapNotificationResponse` | `WorkshopNotification` | **Fallback / Opcional** |
-| `POST /api/notificaciones/leer-todas` | `notificationsService.markAllAsRead()` | `{}` | `MarkNotificationReadResponseDto` | — | `number` | **Fallback / Opcional** |
-
----
-
-## Resumen de cobertura
-
-| Microservicio / Dominio | Endpoints cubiertos | Servicios asociados | Estado general |
-|---|---|---|---|
-| **MS1 — Autenticación** | `POST /auth/login`, `GET /auth/me` | `AuthService` | **100 % Alineado** |
-| **MS2 — Vehículos y Órdenes** | `GET/POST/PATCH /vehiculos`, `GET/POST /ordenes`, `PATCH /ordenes/{id}/estado`, `PUT /ordenes/{id}/mecanico`, `GET /ordenes/{id}/historial` | `VehiclesService`, `OrdersService` | **100 % Alineado** |
-| **MS3 — Presupuestos, Repuestos y Proveedores** | `GET/POST/PATCH /presupuestos`, `POST /presupuestos/{id}/aprobar`, `GET/POST/PATCH /repuestos`, `POST /repuestos/{id}/ajustar-stock`, `GET/POST/PATCH/DELETE /proveedores` | `BudgetsService`, `PartsService`, `ProvidersService` | **100 % Alineado** |
-| **MS4 — Evidencia Multimedia** | `GET /evidencias?orden_id=`, `GET /evidencias/{id}`, `GET /evidencias/{id}/descarga`, `POST /evidencias` (`multipart/form-data`) | `EvidenceService` | **Contrato revisado; integración autenticada pendiente, storage 503** |
-| **Avisos / Notificaciones** | `GET/PATCH/POST /notificaciones` con fallback derivado de órdenes, presupuestos y stock | `NotificationsService` | **Cubierto con Fallback** |
-
----
-
-## Nota de validacion de integracion (05-11-2026)
-
-El estado 'Alineado' refleja la matriz de contratos y codigo; no implica que todos los endpoints esten validados contra produccion.
-
-MS4 mantiene una incidencia de almacenamiento (GET /ms4/health/storage: HTTP 503). La consulta real de evidencias requiere validacion posterior.
+Las diferencias resueltas, límites MS4, D-4 y B-01…B-11 están clasificados en el catálogo final y en [auditoría backend](auditoria-backend-readonly/10-tickets-segundo-anio.md). Los documentos anteriores conservan su carácter histórico; no usar sus rutas retiradas como una especificación actual.

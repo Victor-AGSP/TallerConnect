@@ -1,0 +1,1754 @@
+{
+  "backend_commit": "9e4df5428d171be4b5c1ed507f2620ae7438e461",
+  "spec": "backend/docs/openapi/sgtm-gateway-3.1.0.json",
+  "version": "3.1.0",
+  "operations": [
+    {
+      "method": "DELETE",
+      "path": "/proveedores/{proveedor_id}",
+      "contract": true,
+      "codes": [
+        "204",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "DELETE",
+          "path": "/proveedores/{id}",
+          "file": "src/services/providers.service.ts",
+          "line": 399
+        }
+      ],
+      "summary": "Eliminar un proveedor sin repuestos"
+    },
+    {
+      "method": "DELETE",
+      "path": "/repuestos/{repuesto_id}",
+      "contract": true,
+      "codes": [
+        "204",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "DELETE",
+          "path": "/repuestos/{id}",
+          "file": "src/services/parts.service.ts",
+          "line": 463
+        }
+      ],
+      "summary": "Eliminar un repuesto que nunca se usó"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/auth/me",
+          "file": "src/services/auth.service.ts",
+          "line": 187
+        },
+        {
+          "method": "GET",
+          "path": "/auth/me",
+          "file": "src/services/auth.service.ts",
+          "line": 241
+        }
+      ],
+      "summary": "Usuario actual"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/usuarios",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/auth/usuarios",
+          "file": "src/services/admin-dashboard.service.ts",
+          "line": 327
+        },
+        {
+          "method": "GET",
+          "path": "/auth/usuarios",
+          "file": "src/services/order-lifecycle.service.ts",
+          "line": 270
+        }
+      ],
+      "summary": "Listar todos los usuarios"
+    },
+    {
+      "method": "GET",
+      "path": "/evidencias",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/evidencias",
+          "file": "src/services/evidence.service.ts",
+          "line": 319
+        },
+        {
+          "method": "GET",
+          "path": "/evidencias",
+          "file": "src/services/evidence.service.ts",
+          "line": 796
+        }
+      ],
+      "summary": "Listar las evidencias de una orden"
+    },
+    {
+      "method": "GET",
+      "path": "/evidencias/{evidencia_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/evidencias/{id}",
+          "file": "src/services/evidence.service.ts",
+          "line": 326
+        }
+      ],
+      "summary": "Consultar una evidencia"
+    },
+    {
+      "method": "GET",
+      "path": "/evidencias/{evidencia_id}/descarga",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/evidencias/{id}/descarga",
+          "file": "src/services/evidence.service.ts",
+          "line": 333
+        },
+        {
+          "method": "GET",
+          "path": "/evidencias/{id}/descarga",
+          "file": "src/services/evidence.service.ts",
+          "line": 824
+        }
+      ],
+      "summary": "Obtener la URL de descarga de una evidencia"
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/alertas",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/inventario/alertas",
+          "file": "src/services/admin-dashboard.service.ts",
+          "line": 333
+        },
+        {
+          "method": "GET",
+          "path": "/inventario/alertas",
+          "file": "src/services/inventory.service.ts",
+          "line": 227
+        },
+        {
+          "method": "GET",
+          "path": "/inventario/alertas",
+          "file": "src/services/notifications.service.ts",
+          "line": 263
+        }
+      ],
+      "summary": "Repuestos con stock bajo su umbral efectivo"
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/movimientos",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/inventario/movimientos",
+          "file": "src/services/inventory.service.ts",
+          "line": 246
+        }
+      ],
+      "summary": "Movimientos de stock (más recientes primero)"
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/ordenes/{orden_id}/disponibilidad",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/inventario/ordenes/{id}/disponibilidad",
+          "file": "src/services/order-lifecycle.service.ts",
+          "line": 225
+        }
+      ],
+      "summary": "Validar el stock para lo que falta usar en una orden"
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/stock/{repuesto_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/inventario/stock/{id}",
+          "file": "src/services/inventory.service.ts",
+          "line": 209
+        }
+      ],
+      "summary": "Stock físico, comprometido por orden y disponible"
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/umbral-general",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/inventario/umbral-general",
+          "file": "src/services/inventory.service.ts",
+          "line": 297
+        }
+      ],
+      "summary": "Umbral general vigente"
+    },
+    {
+      "method": "GET",
+      "path": "/notificaciones",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/notificaciones",
+          "file": "src/services/notifications.service.ts",
+          "line": 368
+        }
+      ],
+      "summary": "Consultar mis notificaciones"
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/ordenes",
+          "file": "src/services/admin-dashboard.service.ts",
+          "line": 321
+        },
+        {
+          "method": "GET",
+          "path": "/ordenes",
+          "file": "src/services/orders.service.ts",
+          "line": 381
+        },
+        {
+          "method": "GET",
+          "path": "/ordenes",
+          "file": "src/services/orders.service.ts",
+          "line": 389
+        }
+      ],
+      "summary": "Listar órdenes visibles"
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/cancelaciones/pendientes",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/ordenes/cancelaciones/pendientes",
+          "file": "src/services/admin-dashboard.service.ts",
+          "line": 336
+        },
+        {
+          "method": "GET",
+          "path": "/ordenes/cancelaciones/pendientes",
+          "file": "src/services/notifications.service.ts",
+          "line": 266
+        },
+        {
+          "method": "GET",
+          "path": "/ordenes/cancelaciones/pendientes",
+          "file": "src/services/order-lifecycle.service.ts",
+          "line": 202
+        },
+        {
+          "method": "GET",
+          "path": "/ordenes/cancelaciones/pendientes",
+          "file": "src/services/order-lifecycle.service.ts",
+          "line": 202
+        }
+      ],
+      "summary": "Listar solicitudes pendientes de cancelación"
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/configuracion/capacidad/ingresos-diarios",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/ordenes/configuracion/capacidad/ingresos-diarios",
+          "file": "src/services/admin-dashboard.service.ts",
+          "line": 344
+        },
+        {
+          "method": "GET",
+          "path": "/ordenes/configuracion/capacidad/ingresos-diarios",
+          "file": "src/services/notifications.service.ts",
+          "line": 274
+        }
+      ],
+      "summary": "Consultar el cupo diario de ingresos físicos"
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/configuracion/capacidad/mecanicos",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/ordenes/configuracion/capacidad/mecanicos",
+          "file": "src/services/admin-dashboard.service.ts",
+          "line": 340
+        },
+        {
+          "method": "GET",
+          "path": "/ordenes/configuracion/capacidad/mecanicos",
+          "file": "src/services/notifications.service.ts",
+          "line": 270
+        }
+      ],
+      "summary": "Consultar la capacidad máxima por mecánico"
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/{orden_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/ordenes/{id}",
+          "file": "src/components/budgets/budget-edit-actions.ts",
+          "line": 103
+        },
+        {
+          "method": "GET",
+          "path": "/ordenes/{id}",
+          "file": "src/services/orders.service.ts",
+          "line": 400
+        },
+        {
+          "method": "GET",
+          "path": "/ordenes/{id}",
+          "file": "src/services/orders.service.ts",
+          "line": 401
+        }
+      ],
+      "summary": "Consultar una orden visible"
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/{orden_id}/bitacora",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/ordenes/{id}/bitacora",
+          "file": "src/services/order-log.service.ts",
+          "line": 63
+        }
+      ],
+      "summary": "Consultar la bitácora de trabajo de una orden"
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/{orden_id}/historial",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/ordenes/{id}/historial",
+          "file": "src/services/orders.service.ts",
+          "line": 475
+        }
+      ],
+      "summary": "Consultar el historial de estados de una orden"
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/presupuestos",
+          "file": "src/services/admin-dashboard.service.ts",
+          "line": 330
+        },
+        {
+          "method": "GET",
+          "path": "/presupuestos",
+          "file": "src/services/budgets.service.ts",
+          "line": 698
+        },
+        {
+          "method": "GET",
+          "path": "/presupuestos",
+          "file": "src/services/budgets.service.ts",
+          "line": 701
+        },
+        {
+          "method": "GET",
+          "path": "/presupuestos",
+          "file": "src/services/budgets.service.ts",
+          "line": 1156
+        }
+      ],
+      "summary": "Listar presupuestos o buscar el de una orden"
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos/{presupuesto_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/presupuestos/{id}",
+          "file": "src/services/budgets.service.ts",
+          "line": 725
+        },
+        {
+          "method": "GET",
+          "path": "/presupuestos/{id}",
+          "file": "src/services/budgets.service.ts",
+          "line": 1168
+        }
+      ],
+      "summary": "Detalle de un presupuesto con sus versiones"
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos/{presupuesto_id}/envio-inicial",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/presupuestos/{id}/envio-inicial",
+          "file": "src/components/budgets/budget-edit-actions.ts",
+          "line": 101
+        }
+      ],
+      "summary": "Verificar el envío inicial (coordinación con MS2)"
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos/{presupuesto_id}/versiones/{numero}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/presupuestos/{id}/versiones/{id}",
+          "file": "src/services/budgets.service.ts",
+          "line": 750
+        }
+      ],
+      "summary": "Una versión del presupuesto con sus ítems y decisión"
+    },
+    {
+      "method": "GET",
+      "path": "/proveedores",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/proveedores",
+          "file": "src/services/parts.service.ts",
+          "line": 667
+        },
+        {
+          "method": "GET",
+          "path": "/proveedores",
+          "file": "src/services/parts.service.ts",
+          "line": 668
+        },
+        {
+          "method": "GET",
+          "path": "/proveedores",
+          "file": "src/services/providers.service.ts",
+          "line": 342
+        },
+        {
+          "method": "GET",
+          "path": "/proveedores",
+          "file": "src/services/providers.service.ts",
+          "line": 345
+        }
+      ],
+      "summary": "Listar o buscar proveedores"
+    },
+    {
+      "method": "GET",
+      "path": "/proveedores/{proveedor_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/proveedores/{id}",
+          "file": "src/services/parts.service.ts",
+          "line": 694
+        },
+        {
+          "method": "GET",
+          "path": "/proveedores/{id}",
+          "file": "src/services/providers.service.ts",
+          "line": 357
+        }
+      ],
+      "summary": "Detalle del proveedor con sus repuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/repuestos",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/repuestos",
+          "file": "src/services/parts.service.ts",
+          "line": 385
+        },
+        {
+          "method": "GET",
+          "path": "/repuestos",
+          "file": "src/services/parts.service.ts",
+          "line": 388
+        },
+        {
+          "method": "GET",
+          "path": "/repuestos",
+          "file": "src/services/parts.service.ts",
+          "line": 639
+        },
+        {
+          "method": "GET",
+          "path": "/repuestos",
+          "file": "src/services/parts.service.ts",
+          "line": 640
+        }
+      ],
+      "summary": "Listar o buscar repuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/repuestos/{repuesto_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/repuestos/{id}",
+          "file": "src/services/parts.service.ts",
+          "line": 400
+        }
+      ],
+      "summary": "Detalle de un repuesto"
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/vehiculos",
+          "file": "src/services/admin-dashboard.service.ts",
+          "line": 324
+        },
+        {
+          "method": "GET",
+          "path": "/vehiculos",
+          "file": "src/services/vehicles.service.ts",
+          "line": 296
+        },
+        {
+          "method": "GET",
+          "path": "/vehiculos",
+          "file": "src/services/vehicles.service.ts",
+          "line": 303
+        },
+        {
+          "method": "GET",
+          "path": "/vehiculos",
+          "file": "src/services/vehicles.service.ts",
+          "line": 305
+        },
+        {
+          "method": "GET",
+          "path": "/vehiculos",
+          "file": "src/services/vehicles.service.ts",
+          "line": 313
+        },
+        {
+          "method": "GET",
+          "path": "/vehiculos",
+          "file": "src/services/vehicles.service.ts",
+          "line": 315
+        }
+      ],
+      "summary": "Listar vehículos"
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos/asignados",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/vehiculos/asignados",
+          "file": "src/services/vehicles.service.ts",
+          "line": 296
+        },
+        {
+          "method": "GET",
+          "path": "/vehiculos/asignados",
+          "file": "src/services/vehicles.service.ts",
+          "line": 323
+        },
+        {
+          "method": "GET",
+          "path": "/vehiculos/asignados",
+          "file": "src/services/vehicles.service.ts",
+          "line": 325
+        }
+      ],
+      "summary": "Listar vehículos asignados al mecánico"
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos/{vehiculo_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "GET",
+          "path": "/vehiculos/{id}",
+          "file": "src/services/vehicles.service.ts",
+          "line": 332
+        }
+      ],
+      "summary": "Consultar un vehículo"
+    },
+    {
+      "method": "PATCH",
+      "path": "/notificaciones/leer-todas",
+      "contract": true,
+      "codes": [
+        "204",
+        "401",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "PATCH",
+          "path": "/notificaciones/leer-todas",
+          "file": "src/services/notifications.service.ts",
+          "line": 504
+        }
+      ],
+      "summary": "Marcar todos mis avisos como leídos"
+    },
+    {
+      "method": "PATCH",
+      "path": "/notificaciones/{notificacion_id}/leer",
+      "contract": true,
+      "codes": [
+        "204",
+        "401",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "PATCH",
+          "path": "/notificaciones/{id}/leer",
+          "file": "src/services/notifications.service.ts",
+          "line": 491
+        }
+      ],
+      "summary": "Marcar un aviso propio como leído"
+    },
+    {
+      "method": "PATCH",
+      "path": "/ordenes/{orden_id}/estado",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "PATCH",
+          "path": "/ordenes/{id}/estado",
+          "file": "src/services/orders.service.ts",
+          "line": 447
+        }
+      ],
+      "summary": "Cambiar el estado de una orden"
+    },
+    {
+      "method": "PATCH",
+      "path": "/proveedores/{proveedor_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "PATCH",
+          "path": "/proveedores/{id}",
+          "file": "src/services/providers.service.ts",
+          "line": 390
+        }
+      ],
+      "summary": "Modificar nombre, contacto y/o tipo de distribuidor"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repuestos/{repuesto_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "PATCH",
+          "path": "/repuestos/{id}",
+          "file": "src/services/parts.service.ts",
+          "line": 454
+        }
+      ],
+      "summary": "Modificar nombre, proveedor o umbral particular"
+    },
+    {
+      "method": "PATCH",
+      "path": "/vehiculos/{vehiculo_id}",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "PATCH",
+          "path": "/vehiculos/{id}",
+          "file": "src/services/vehicles.service.ts",
+          "line": 361
+        }
+      ],
+      "summary": "Actualizar parcialmente un vehículo"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "429",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/auth/login",
+          "file": "src/services/auth.service.ts",
+          "line": 159
+        }
+      ],
+      "summary": "Iniciar sesión"
+    },
+    {
+      "method": "POST",
+      "path": "/clientes/perfil",
+      "contract": true,
+      "codes": [
+        "201",
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/clientes/perfil",
+          "file": "src/services/client-profile.service.ts",
+          "line": 30
+        }
+      ],
+      "summary": "Preparar mi perfil Cliente"
+    },
+    {
+      "method": "POST",
+      "path": "/evidencias",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "400",
+        "409",
+        "415",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504",
+        "413"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/evidencias",
+          "file": "src/services/evidence.service.ts",
+          "line": 295
+        },
+        {
+          "method": "POST",
+          "path": "/evidencias",
+          "file": "src/services/evidence.service.ts",
+          "line": 764
+        }
+      ],
+      "summary": "Subir una evidencia de una orden"
+    },
+    {
+      "method": "POST",
+      "path": "/inventario/disponibilidad",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/inventario/disponibilidad",
+          "file": "src/services/inventory.service.ts",
+          "line": 102
+        }
+      ],
+      "summary": "Validar si alcanza el stock antes de usar repuestos"
+    },
+    {
+      "method": "POST",
+      "path": "/inventario/movimientos",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504",
+        "200",
+        "409"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/inventario/movimientos",
+          "file": "src/services/inventory.service.ts",
+          "line": 283
+        }
+      ],
+      "summary": "Registrar un movimiento de stock"
+    },
+    {
+      "method": "POST",
+      "path": "/inventario/ordenes/{orden_id}/disponibilidad",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "503",
+        "404",
+        "502",
+        "500",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/inventario/ordenes/{id}/disponibilidad",
+          "file": "src/services/order-lifecycle.service.ts",
+          "line": 241
+        }
+      ],
+      "summary": "Confirmar disponibilidad y reservar repuestos"
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/ordenes",
+          "file": "src/services/orders.service.ts",
+          "line": 412
+        }
+      ],
+      "summary": "Crear una orden de trabajo"
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{orden_id}/bitacora",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/ordenes/{id}/bitacora",
+          "file": "src/services/order-log.service.ts",
+          "line": 97
+        }
+      ],
+      "summary": "Registrar una observación o acción en la bitácora"
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{orden_id}/cancelacion",
+      "contract": true,
+      "codes": [
+        "201",
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "503",
+        "404",
+        "502",
+        "500",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/ordenes/{id}/cancelacion",
+          "file": "src/services/order-lifecycle.service.ts",
+          "line": 191
+        }
+      ],
+      "summary": "Solicitar la cancelación administrativa de una orden"
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{orden_id}/cancelacion/confirmacion",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "503",
+        "404",
+        "502",
+        "500",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/ordenes/{id}/cancelacion/confirmacion",
+          "file": "src/services/order-lifecycle.service.ts",
+          "line": 214
+        }
+      ],
+      "summary": "Confirmar administrativamente una cancelación"
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{orden_id}/devolucion",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/ordenes/{id}/devolucion",
+          "file": "src/services/order-lifecycle.service.ts",
+          "line": 175
+        }
+      ],
+      "summary": "Registrar la devolución física de una orden cancelada"
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{orden_id}/entrega",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/ordenes/{id}/entrega",
+          "file": "src/services/order-lifecycle.service.ts",
+          "line": 164
+        }
+      ],
+      "summary": "Registrar la entrega física de una orden lista"
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/presupuestos",
+          "file": "src/services/budgets.service.ts",
+          "line": 764
+        }
+      ],
+      "summary": "Crear el presupuesto de una orden"
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/decisiones/{decision_id}/aplicacion",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "409",
+        "503",
+        "404",
+        "502",
+        "500",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/presupuestos/decisiones/{id}/aplicacion",
+          "file": "src/services/budgets.service.ts",
+          "line": 1253
+        }
+      ],
+      "summary": "Reintentar la aplicación de una decisión"
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/{presupuesto_id}/envio-inicial/aplicacion",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/presupuestos/{id}/envio-inicial/aplicacion",
+          "file": "src/components/budgets/budget-edit-actions.ts",
+          "line": 87
+        }
+      ],
+      "summary": "Reintentar la aplicación del envío inicial en MS2"
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/{presupuesto_id}/versiones",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/presupuestos/{id}/versiones",
+          "file": "src/services/budgets.service.ts",
+          "line": 775
+        }
+      ],
+      "summary": "Crear la versión siguiente sin sobrescribir las anteriores"
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/{presupuesto_id}/versiones/{numero}/decision",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/presupuestos/{id}/versiones/{id}/decision",
+          "file": "src/services/budgets.service.ts",
+          "line": 816
+        },
+        {
+          "method": "POST",
+          "path": "/presupuestos/{id}/versiones/{id}/decision",
+          "file": "src/services/budgets.service.ts",
+          "line": 1224
+        }
+      ],
+      "summary": "Aprobar o rechazar la versión enviada"
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/{presupuesto_id}/versiones/{numero}/envio",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/presupuestos/{id}/versiones/{id}/envio",
+          "file": "src/services/budgets.service.ts",
+          "line": 798
+        }
+      ],
+      "summary": "Enviar la versión al cliente (queda congelada)"
+    },
+    {
+      "method": "POST",
+      "path": "/proveedores",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/proveedores",
+          "file": "src/services/providers.service.ts",
+          "line": 371
+        }
+      ],
+      "summary": "Registrar un proveedor"
+    },
+    {
+      "method": "POST",
+      "path": "/repuestos",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/repuestos",
+          "file": "src/services/parts.service.ts",
+          "line": 420
+        }
+      ],
+      "summary": "Registrar un repuesto"
+    },
+    {
+      "method": "POST",
+      "path": "/vehiculos",
+      "contract": true,
+      "codes": [
+        "201",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "POST",
+          "path": "/vehiculos",
+          "file": "src/services/vehicles.service.ts",
+          "line": 339
+        }
+      ],
+      "summary": "Registrar un vehículo"
+    },
+    {
+      "method": "PUT",
+      "path": "/inventario/umbral-general",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "PUT",
+          "path": "/inventario/umbral-general",
+          "file": "src/services/inventory.service.ts",
+          "line": 313
+        }
+      ],
+      "summary": "Configurar el umbral general"
+    },
+    {
+      "method": "PUT",
+      "path": "/ordenes/{orden_id}/mecanico",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "PUT",
+          "path": "/ordenes/{id}/mecanico",
+          "file": "src/services/orders.service.ts",
+          "line": 466
+        }
+      ],
+      "summary": "Asignar o reasignar el mecánico responsable"
+    },
+    {
+      "method": "PUT",
+      "path": "/presupuestos/{presupuesto_id}/versiones/{numero}/items",
+      "contract": true,
+      "codes": [
+        "200",
+        "401",
+        "403",
+        "409",
+        "422",
+        "404",
+        "502",
+        "500",
+        "503",
+        "504"
+      ],
+      "references": [
+        {
+          "method": "PUT",
+          "path": "/presupuestos/{id}/versiones/{id}/items",
+          "file": "src/services/budgets.service.ts",
+          "line": 787
+        }
+      ],
+      "summary": "Reemplazar los ítems de una versión en borrador"
+    }
+  ]
+}

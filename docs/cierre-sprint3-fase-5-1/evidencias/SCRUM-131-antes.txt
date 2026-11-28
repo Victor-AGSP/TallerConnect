@@ -1,0 +1,99 @@
+{
+  "tipo": "VALIDACION_DOCUMENTAL_ESTATICA",
+  "fase": "antes",
+  "operaciones_fuente": 61,
+  "operaciones_documentadas": 46,
+  "faltantes": [
+    [
+      "GET",
+      "/inventario/movimientos"
+    ],
+    [
+      "GET",
+      "/inventario/ordenes/{}/disponibilidad"
+    ],
+    [
+      "GET",
+      "/inventario/stock/{}"
+    ],
+    [
+      "GET",
+      "/inventario/umbral-general"
+    ],
+    [
+      "GET",
+      "/presupuestos/{}/envio-inicial"
+    ],
+    [
+      "PATCH",
+      "/notificaciones/leer-todas"
+    ],
+    [
+      "PATCH",
+      "/notificaciones/{}/leer"
+    ],
+    [
+      "POST",
+      "/clientes/perfil"
+    ],
+    [
+      "POST",
+      "/inventario/disponibilidad"
+    ],
+    [
+      "POST",
+      "/inventario/movimientos"
+    ],
+    [
+      "POST",
+      "/inventario/ordenes/{}/disponibilidad"
+    ],
+    [
+      "POST",
+      "/ordenes/{}/cancelacion"
+    ],
+    [
+      "POST",
+      "/ordenes/{}/cancelacion/confirmacion"
+    ],
+    [
+      "POST",
+      "/ordenes/{}/devolucion"
+    ],
+    [
+      "POST",
+      "/ordenes/{}/entrega"
+    ],
+    [
+      "POST",
+      "/presupuestos/{}/envio-inicial/aplicacion"
+    ],
+    [
+      "PUT",
+      "/inventario/umbral-general"
+    ]
+  ],
+  "obsoletas_o_no_usadas": [
+    [
+      "PATCH",
+      "/notificaciones/{}/leida"
+    ],
+    [
+      "POST",
+      "/notificaciones/leer-todas"
+    ]
+  ],
+  "campos_contexto_ausentes": [
+    "X-Notificaciones-Total",
+    "X-Notificaciones-No-Leidas",
+    "notificacionRespuestaSchema",
+    "mapContractNotification",
+    "envio-inicial",
+    "D-4",
+    "B-01",
+    "B-11",
+    "SIN_VERIFICACION_AUTENTICADA"
+  ],
+  "rutas_con_contrato": 61,
+  "PASS": false
+}

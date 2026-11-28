@@ -1,0 +1,661 @@
+{
+  "method": "AST TypeScript; llamadas apiClient + helpers MS2, condiciones y ENV.ROUTES. Solo lectura; usos dinámicos se conservan para revisión.",
+  "calls": [
+    {
+      "method": "POST",
+      "path": "/presupuestos/{id}/envio-inicial/aplicacion",
+      "file": "src/components/budgets/budget-edit-actions.ts",
+      "line": 87
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos/{id}/envio-inicial",
+      "file": "src/components/budgets/budget-edit-actions.ts",
+      "line": 101
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/{id}",
+      "file": "src/components/budgets/budget-edit-actions.ts",
+      "line": 103
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes",
+      "file": "src/services/admin-dashboard.service.ts",
+      "line": 321
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos",
+      "file": "src/services/admin-dashboard.service.ts",
+      "line": 324
+    },
+    {
+      "method": "GET",
+      "path": "/auth/usuarios",
+      "file": "src/services/admin-dashboard.service.ts",
+      "line": 327
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos",
+      "file": "src/services/admin-dashboard.service.ts",
+      "line": 330
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/alertas",
+      "file": "src/services/admin-dashboard.service.ts",
+      "line": 333
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/cancelaciones/pendientes",
+      "file": "src/services/admin-dashboard.service.ts",
+      "line": 336
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/configuracion/capacidad/mecanicos",
+      "file": "src/services/admin-dashboard.service.ts",
+      "line": 340
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/configuracion/capacidad/ingresos-diarios",
+      "file": "src/services/admin-dashboard.service.ts",
+      "line": 344
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "file": "src/services/auth.service.ts",
+      "line": 159
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "file": "src/services/auth.service.ts",
+      "line": 187
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "file": "src/services/auth.service.ts",
+      "line": 241
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos",
+      "file": "src/services/budgets.service.ts",
+      "line": 698
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos",
+      "file": "src/services/budgets.service.ts",
+      "line": 701
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos/{id}",
+      "file": "src/services/budgets.service.ts",
+      "line": 725
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos/{id}/versiones/{id}",
+      "file": "src/services/budgets.service.ts",
+      "line": 750
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos",
+      "file": "src/services/budgets.service.ts",
+      "line": 764
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/{id}/versiones",
+      "file": "src/services/budgets.service.ts",
+      "line": 775
+    },
+    {
+      "method": "PUT",
+      "path": "/presupuestos/{id}/versiones/{id}/items",
+      "file": "src/services/budgets.service.ts",
+      "line": 787
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/{id}/versiones/{id}/envio",
+      "file": "src/services/budgets.service.ts",
+      "line": 798
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/{id}/versiones/{id}/decision",
+      "file": "src/services/budgets.service.ts",
+      "line": 816
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos",
+      "file": "src/services/budgets.service.ts",
+      "line": 1156
+    },
+    {
+      "method": "GET",
+      "path": "/presupuestos/{id}",
+      "file": "src/services/budgets.service.ts",
+      "line": 1168
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/{id}/versiones/{id}/decision",
+      "file": "src/services/budgets.service.ts",
+      "line": 1224
+    },
+    {
+      "method": "POST",
+      "path": "/presupuestos/decisiones/{id}/aplicacion",
+      "file": "src/services/budgets.service.ts",
+      "line": 1253
+    },
+    {
+      "method": "POST",
+      "path": "/clientes/perfil",
+      "file": "src/services/client-profile.service.ts",
+      "line": 30
+    },
+    {
+      "method": "POST",
+      "path": "/evidencias",
+      "file": "src/services/evidence.service.ts",
+      "line": 295
+    },
+    {
+      "method": "GET",
+      "path": "/evidencias",
+      "file": "src/services/evidence.service.ts",
+      "line": 319
+    },
+    {
+      "method": "GET",
+      "path": "/evidencias/{id}",
+      "file": "src/services/evidence.service.ts",
+      "line": 326
+    },
+    {
+      "method": "GET",
+      "path": "/evidencias/{id}/descarga",
+      "file": "src/services/evidence.service.ts",
+      "line": 333
+    },
+    {
+      "method": "POST",
+      "path": "/evidencias",
+      "file": "src/services/evidence.service.ts",
+      "line": 764
+    },
+    {
+      "method": "GET",
+      "path": "/evidencias",
+      "file": "src/services/evidence.service.ts",
+      "line": 796
+    },
+    {
+      "method": "GET",
+      "path": "/evidencias/{id}/descarga",
+      "file": "src/services/evidence.service.ts",
+      "line": 824
+    },
+    {
+      "method": "POST",
+      "path": "/inventario/disponibilidad",
+      "file": "src/services/inventory.service.ts",
+      "line": 102
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/stock/{id}",
+      "file": "src/services/inventory.service.ts",
+      "line": 209
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/alertas",
+      "file": "src/services/inventory.service.ts",
+      "line": 227
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/movimientos",
+      "file": "src/services/inventory.service.ts",
+      "line": 246
+    },
+    {
+      "method": "POST",
+      "path": "/inventario/movimientos",
+      "file": "src/services/inventory.service.ts",
+      "line": 283
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/umbral-general",
+      "file": "src/services/inventory.service.ts",
+      "line": 297
+    },
+    {
+      "method": "PUT",
+      "path": "/inventario/umbral-general",
+      "file": "src/services/inventory.service.ts",
+      "line": 313
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/alertas",
+      "file": "src/services/notifications.service.ts",
+      "line": 263
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/cancelaciones/pendientes",
+      "file": "src/services/notifications.service.ts",
+      "line": 266
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/configuracion/capacidad/mecanicos",
+      "file": "src/services/notifications.service.ts",
+      "line": 270
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/configuracion/capacidad/ingresos-diarios",
+      "file": "src/services/notifications.service.ts",
+      "line": 274
+    },
+    {
+      "method": "GET",
+      "path": "/notificaciones",
+      "file": "src/services/notifications.service.ts",
+      "line": 368
+    },
+    {
+      "method": "PATCH",
+      "path": "/notificaciones/{id}/leer",
+      "file": "src/services/notifications.service.ts",
+      "line": 491
+    },
+    {
+      "method": "PATCH",
+      "path": "/notificaciones/leer-todas",
+      "file": "src/services/notifications.service.ts",
+      "line": 504
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{id}/entrega",
+      "file": "src/services/order-lifecycle.service.ts",
+      "line": 164
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{id}/devolucion",
+      "file": "src/services/order-lifecycle.service.ts",
+      "line": 175
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{id}/cancelacion",
+      "file": "src/services/order-lifecycle.service.ts",
+      "line": 191
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/cancelaciones/pendientes",
+      "file": "src/services/order-lifecycle.service.ts",
+      "line": 202
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/cancelaciones/pendientes",
+      "file": "src/services/order-lifecycle.service.ts",
+      "line": 202
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{id}/cancelacion/confirmacion",
+      "file": "src/services/order-lifecycle.service.ts",
+      "line": 214
+    },
+    {
+      "method": "GET",
+      "path": "/inventario/ordenes/{id}/disponibilidad",
+      "file": "src/services/order-lifecycle.service.ts",
+      "line": 225
+    },
+    {
+      "method": "POST",
+      "path": "/inventario/ordenes/{id}/disponibilidad",
+      "file": "src/services/order-lifecycle.service.ts",
+      "line": 241
+    },
+    {
+      "method": "GET",
+      "path": "/auth/usuarios",
+      "file": "src/services/order-lifecycle.service.ts",
+      "line": 270
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/{id}/bitacora",
+      "file": "src/services/order-log.service.ts",
+      "line": 63
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes/{id}/bitacora",
+      "file": "src/services/order-log.service.ts",
+      "line": 97
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes",
+      "file": "src/services/orders.service.ts",
+      "line": 381
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes",
+      "file": "src/services/orders.service.ts",
+      "line": 389
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/{id}",
+      "file": "src/services/orders.service.ts",
+      "line": 400
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/{id}",
+      "file": "src/services/orders.service.ts",
+      "line": 401
+    },
+    {
+      "method": "POST",
+      "path": "/ordenes",
+      "file": "src/services/orders.service.ts",
+      "line": 412
+    },
+    {
+      "method": "PATCH",
+      "path": "/ordenes/{id}/estado",
+      "file": "src/services/orders.service.ts",
+      "line": 447
+    },
+    {
+      "method": "PUT",
+      "path": "/ordenes/{id}/mecanico",
+      "file": "src/services/orders.service.ts",
+      "line": 466
+    },
+    {
+      "method": "GET",
+      "path": "/ordenes/{id}/historial",
+      "file": "src/services/orders.service.ts",
+      "line": 475
+    },
+    {
+      "method": "GET",
+      "path": "/repuestos",
+      "file": "src/services/parts.service.ts",
+      "line": 385
+    },
+    {
+      "method": "GET",
+      "path": "/repuestos",
+      "file": "src/services/parts.service.ts",
+      "line": 388
+    },
+    {
+      "method": "GET",
+      "path": "/repuestos/{id}",
+      "file": "src/services/parts.service.ts",
+      "line": 400
+    },
+    {
+      "method": "POST",
+      "path": "/repuestos",
+      "file": "src/services/parts.service.ts",
+      "line": 420
+    },
+    {
+      "method": "PATCH",
+      "path": "/repuestos/{id}",
+      "file": "src/services/parts.service.ts",
+      "line": 454
+    },
+    {
+      "method": "DELETE",
+      "path": "/repuestos/{id}",
+      "file": "src/services/parts.service.ts",
+      "line": 463
+    },
+    {
+      "method": "GET",
+      "path": "/repuestos",
+      "file": "src/services/parts.service.ts",
+      "line": 639
+    },
+    {
+      "method": "GET",
+      "path": "/repuestos",
+      "file": "src/services/parts.service.ts",
+      "line": 640
+    },
+    {
+      "method": "GET",
+      "path": "/proveedores",
+      "file": "src/services/parts.service.ts",
+      "line": 667
+    },
+    {
+      "method": "GET",
+      "path": "/proveedores",
+      "file": "src/services/parts.service.ts",
+      "line": 668
+    },
+    {
+      "method": "GET",
+      "path": "/proveedores/{id}",
+      "file": "src/services/parts.service.ts",
+      "line": 694
+    },
+    {
+      "method": "GET",
+      "path": "/proveedores",
+      "file": "src/services/providers.service.ts",
+      "line": 342
+    },
+    {
+      "method": "GET",
+      "path": "/proveedores",
+      "file": "src/services/providers.service.ts",
+      "line": 345
+    },
+    {
+      "method": "GET",
+      "path": "/proveedores/{id}",
+      "file": "src/services/providers.service.ts",
+      "line": 357
+    },
+    {
+      "method": "POST",
+      "path": "/proveedores",
+      "file": "src/services/providers.service.ts",
+      "line": 371
+    },
+    {
+      "method": "PATCH",
+      "path": "/proveedores/{id}",
+      "file": "src/services/providers.service.ts",
+      "line": 390
+    },
+    {
+      "method": "DELETE",
+      "path": "/proveedores/{id}",
+      "file": "src/services/providers.service.ts",
+      "line": 399
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos/asignados",
+      "file": "src/services/vehicles.service.ts",
+      "line": 296
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos",
+      "file": "src/services/vehicles.service.ts",
+      "line": 296
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos",
+      "file": "src/services/vehicles.service.ts",
+      "line": 303
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos",
+      "file": "src/services/vehicles.service.ts",
+      "line": 305
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos",
+      "file": "src/services/vehicles.service.ts",
+      "line": 313
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos",
+      "file": "src/services/vehicles.service.ts",
+      "line": 315
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos/asignados",
+      "file": "src/services/vehicles.service.ts",
+      "line": 323
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos/asignados",
+      "file": "src/services/vehicles.service.ts",
+      "line": 325
+    },
+    {
+      "method": "GET",
+      "path": "/vehiculos/{id}",
+      "file": "src/services/vehicles.service.ts",
+      "line": 332
+    },
+    {
+      "method": "POST",
+      "path": "/vehiculos",
+      "file": "src/services/vehicles.service.ts",
+      "line": 339
+    },
+    {
+      "method": "PATCH",
+      "path": "/vehiculos/{id}",
+      "file": "src/services/vehicles.service.ts",
+      "line": 361
+    }
+  ],
+  "dynamic": [
+    {
+      "method": "GET",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 71
+    },
+    {
+      "method": "GET",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 72
+    },
+    {
+      "method": "POST",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 82
+    },
+    {
+      "method": "POST",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 83
+    },
+    {
+      "method": "PUT",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 93
+    },
+    {
+      "method": "PUT",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 94
+    },
+    {
+      "method": "PATCH",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 104
+    },
+    {
+      "method": "PATCH",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 105
+    },
+    {
+      "method": "DELETE",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 111
+    },
+    {
+      "method": "DELETE",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 112
+    },
+    {
+      "method": "POST",
+      "argument": "url",
+      "file": "src/services/api/client.ts",
+      "line": 121
+    },
+    {
+      "method": "GET",
+      "argument": "url",
+      "file": "src/services/api/pagination.ts",
+      "line": 42
+    },
+    {
+      "method": "GET",
+      "argument": "url",
+      "file": "src/services/api/pagination.ts",
+      "line": 97
+    }
+  ]
+}

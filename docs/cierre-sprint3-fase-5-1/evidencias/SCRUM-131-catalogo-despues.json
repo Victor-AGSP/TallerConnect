@@ -1,0 +1,11 @@
+{
+  "tipo": "VALIDACION_DOCUMENTAL_ESTATICA",
+  "fase": "despues",
+  "operaciones_fuente": 61,
+  "operaciones_documentadas": 61,
+  "faltantes": [],
+  "obsoletas_o_no_usadas": [],
+  "campos_contexto_ausentes": [],
+  "rutas_con_contrato": 61,
+  "PASS": true
+}
