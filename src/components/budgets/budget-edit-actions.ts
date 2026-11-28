@@ -1,5 +1,6 @@
 import { ROLE_CAPABILITIES } from '@/constants/permissions';
 import { apiClient } from '@/services/api/client';
+import { requireContractId } from '@/services/api/ids';
 import { normalizeApiError } from '@/services/api/interceptors';
 import { budgetsService } from '@/services/budgets.service';
 import { inventoryService } from '@/services/inventory.service';
@@ -81,10 +82,10 @@ export function createBudgetEditActions({ canSend }: { canSend: boolean }): Budg
             }
           },
           retrySendApplication: async (budgetId: string) => {
-            if (!/^[1-9]\d*$/.test(budgetId)) throw new Error('El presupuesto no es válido.');
+            const id = requireContractId(budgetId, 'El presupuesto no es válido.');
             try {
-              const response = await apiClient.post(`/presupuestos/${budgetId}/envio-inicial/aplicacion`);
-              if (!z.object({ presupuesto_id: z.literal(Number(budgetId)), orden_id: z.number().int().positive(), estado_aplicado: z.literal(3), historial_id: z.number().int().positive() }).safeParse(response.data).success) {
+              const response = await apiClient.post(`/presupuestos/${id}/envio-inicial/aplicacion`);
+              if (!z.object({ presupuesto_id: z.literal(id), orden_id: z.number().int().positive(), estado_aplicado: z.literal(3), historial_id: z.number().int().positive() }).safeParse(response.data).success) {
                 throw new OperationOutcomeError('incompatible', 'MS2 no entregó una confirmación de aplicación válida. Consulta la orden.');
               }
             } catch (error: unknown) {
@@ -94,11 +95,13 @@ export function createBudgetEditActions({ canSend }: { canSend: boolean }): Budg
             }
           },
           getSendStatus: async (budgetId: string, orderId: string, signal?: AbortSignal) => {
+            const id = requireContractId(budgetId, 'El presupuesto no es válido.');
+            const order = requireContractId(orderId, 'La orden no es válida.');
             try {
-              const response = await apiClient.get(`/presupuestos/${budgetId}/envio-inicial`, { signal });
-              const fact = z.object({ presupuesto_id: z.literal(Number(budgetId)), orden_id: z.literal(Number(orderId)), envio_inicial_confirmado: z.literal(true) }).parse(response.data);
-              const order = await apiClient.get(`/ordenes/${fact.orden_id}`, { signal });
-              const state = z.object({ orden_id: z.literal(fact.orden_id), estado_codigo: z.number().int().min(1).max(8) }).parse(order.data).estado_codigo;
+              const response = await apiClient.get(`/presupuestos/${id}/envio-inicial`, { signal });
+              const fact = z.object({ presupuesto_id: z.literal(id), orden_id: z.literal(order), envio_inicial_confirmado: z.literal(true) }).parse(response.data);
+              const orderResponse = await apiClient.get(`/ordenes/${fact.orden_id}`, { signal });
+              const state = z.object({ orden_id: z.literal(fact.orden_id), estado_codigo: z.number().int().min(1).max(8) }).parse(orderResponse.data).estado_codigo;
               if (state === 2) return 'pending' as const;
               if (state >= 3 && state <= 7) return 'applied' as const;
               throw new Error('La orden está en un estado que requiere revisión del envío.');
