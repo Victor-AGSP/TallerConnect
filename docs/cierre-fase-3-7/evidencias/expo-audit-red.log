@@ -1,0 +1,12 @@
+npm error code UNKNOWN
+npm error syscall write
+npm error errno -122
+npm error UNKNOWN: unknown error, write
+{
+  "error": {
+    "code": "UNKNOWN",
+    "summary": "UNKNOWN: unknown error, write",
+    "detail": ""
+  }
+}
+npm error A complete log of this run can be found in: /tmp/phase37-npm-cache/_logs/2026-11-28T12_58_45_816Z-debug-0.log

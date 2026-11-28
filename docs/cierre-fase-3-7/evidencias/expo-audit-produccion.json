@@ -1,0 +1,16 @@
+{
+  "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+  "command": [
+    "npm",
+    "audit",
+    "--omit=dev",
+    "--json",
+    "--cache",
+    "/home/victor/Documents/Proyectos/TallerConnect/.expo/phase37-npm-audit",
+    "--fetch-retries=0",
+    "--fetch-timeout=20000"
+  ],
+  "exit_code": 1,
+  "seconds": 3.35,
+  "utc": "2026-11-28T13:42:29.373009+00:00"
+}

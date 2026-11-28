@@ -1,0 +1,13 @@
+{
+  "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/legacy-ids-phase37.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 1.78,
+  "utc": "2026-11-28T11:25:21.638054+00:00"
+}

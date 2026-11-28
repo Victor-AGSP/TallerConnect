@@ -1,0 +1,783 @@
+{
+  "started": "2026-11-28T11:21:33.608Z",
+  "kind": "REAL_FIREFOX_WITH_LOCAL_HTTP_FIXTURES",
+  "app": "http://127.0.0.1:8099",
+  "remote_integration": false,
+  "cases": [
+    {
+      "name": "administrador-login",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-ordenes",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-detalle",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-asignacion-conectada",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-presupuesto",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-repuestos",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-inventario",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-proveedores",
+      "state": "PASS"
+    },
+    {
+      "name": "administrador-recarga-enlace-directo",
+      "state": "PASS"
+    },
+    {
+      "name": "administrador-error-simulado",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-login",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-ordenes",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-acciones",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-presupuesto-lectura",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-recarga-enlace-directo",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-error-simulado",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-login",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-preparacion-perfil",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-vehiculos",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-orden",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-presupuesto",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-recarga-enlace-directo",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-error-simulado",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-notificaciones-ui",
+      "state": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehiculos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/usuarios"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/repuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/repuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/proveedores"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehiculos"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/notificaciones/7/leer"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/notificaciones/leer-todas"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    }
+  ],
+  "responses": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehiculos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/usuarios",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/repuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/repuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/proveedores",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5/envio-inicial",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehiculos",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 503
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/notificaciones/7/leer",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/notificaciones/leer-todas",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    }
+  ],
+  "blocked_external": [],
+  "errors": [],
+  "browser": "firefox",
+  "version": "160.0.1",
+  "ended": "2026-11-28T11:21:51.644Z",
+  "summary": {
+    "passed": 24,
+    "failed": 0
+  }
+}

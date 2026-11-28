@@ -1,0 +1,23 @@
+{
+  "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+  "command": [
+    "env",
+    "TMPDIR=/home/victor/Documents/Proyectos/TallerConnect/.expo/phase37-tmp",
+    "EXPO_PUBLIC_APP_ENV=development",
+    "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+    "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+    "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+    "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+    "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+    "node",
+    "node_modules/expo/bin/cli",
+    "export",
+    "--platform",
+    "android",
+    "--output-dir",
+    "/tmp/phase37-expo-android"
+  ],
+  "exit_code": 0,
+  "seconds": 16.59,
+  "utc": "2026-11-28T13:01:06.536394+00:00"
+}

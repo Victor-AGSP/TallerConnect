@@ -1,0 +1,405 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/legacy-ids-phase37.test.ts
+FAIL __tests__/legacy-ids-phase37.test.ts
+  ● el alta de orden no transforma "1e3"
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/ordenes", {"vehiculo_id": 1000}
+
+      23 |   const post = jest.spyOn(apiClient, 'post').mockRejectedValue(new Error('HTTP no permitido'));
+      24 |   await expect(new RealOrderAdapter().createOrder({ vehiculo_id: value })).rejects.toThrow();
+    > 25 |   expect(post).not.toHaveBeenCalled();
+         |                    ^
+      26 | });
+      27 |
+      28 | it.each(['ot-00124', '1e3', '01', '9007199254740992'])('las rutas reales rechazan %p antes de HTTP', async (value) => {
+
+      at toHaveBeenCalled (__tests__/legacy-ids-phase37.test.ts:25:20)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● el alta de orden no transforma "01"
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/ordenes", {"vehiculo_id": 1}
+
+      23 |   const post = jest.spyOn(apiClient, 'post').mockRejectedValue(new Error('HTTP no permitido'));
+      24 |   await expect(new RealOrderAdapter().createOrder({ vehiculo_id: value })).rejects.toThrow();
+    > 25 |   expect(post).not.toHaveBeenCalled();
+         |                    ^
+      26 | });
+      27 |
+      28 | it.each(['ot-00124', '1e3', '01', '9007199254740992'])('las rutas reales rechazan %p antes de HTTP', async (value) => {
+
+      at toHaveBeenCalled (__tests__/legacy-ids-phase37.test.ts:25:20)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● el alta de orden no transforma "+1"
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/ordenes", {"vehiculo_id": 1}
+
+      23 |   const post = jest.spyOn(apiClient, 'post').mockRejectedValue(new Error('HTTP no permitido'));
+      24 |   await expect(new RealOrderAdapter().createOrder({ vehiculo_id: value })).rejects.toThrow();
+    > 25 |   expect(post).not.toHaveBeenCalled();
+         |                    ^
+      26 | });
+      27 |
+      28 | it.each(['ot-00124', '1e3', '01', '9007199254740992'])('las rutas reales rechazan %p antes de HTTP', async (value) => {
+
+      at toHaveBeenCalled (__tests__/legacy-ids-phase37.test.ts:25:20)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● el alta de orden no transforma " 1 "
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/ordenes", {"vehiculo_id": 1}
+
+      23 |   const post = jest.spyOn(apiClient, 'post').mockRejectedValue(new Error('HTTP no permitido'));
+      24 |   await expect(new RealOrderAdapter().createOrder({ vehiculo_id: value })).rejects.toThrow();
+    > 25 |   expect(post).not.toHaveBeenCalled();
+         |                    ^
+      26 | });
+      27 |
+      28 | it.each(['ot-00124', '1e3', '01', '9007199254740992'])('las rutas reales rechazan %p antes de HTTP', async (value) => {
+
+      at toHaveBeenCalled (__tests__/legacy-ids-phase37.test.ts:25:20)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● las rutas reales rechazan "ot-00124" antes de HTTP
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 3
+
+    1: "/ordenes/ot-00124"
+    2: "/vehiculos/ot-00124"
+    3: "/repuestos/ot-00124"
+
+      31 |   await new RealVehicleAdapter().getVehicleById(value).catch(() => {});
+      32 |   await new RealPartAdapter().getPartById(value).catch(() => {});
+    > 33 |   expect(get).not.toHaveBeenCalled();
+         |                   ^
+      34 | });
+      35 |
+      36 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('mappers de inventario rechazan ID %p', (id) => {
+
+      at toHaveBeenCalled (__tests__/legacy-ids-phase37.test.ts:33:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● las rutas reales rechazan "1e3" antes de HTTP
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 3
+
+    1: "/ordenes/1e3"
+    2: "/vehiculos/1e3"
+    3: "/repuestos/1e3"
+
+      31 |   await new RealVehicleAdapter().getVehicleById(value).catch(() => {});
+      32 |   await new RealPartAdapter().getPartById(value).catch(() => {});
+    > 33 |   expect(get).not.toHaveBeenCalled();
+         |                   ^
+      34 | });
+      35 |
+      36 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('mappers de inventario rechazan ID %p', (id) => {
+
+      at toHaveBeenCalled (__tests__/legacy-ids-phase37.test.ts:33:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● las rutas reales rechazan "01" antes de HTTP
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 3
+
+    1: "/ordenes/01"
+    2: "/vehiculos/01"
+    3: "/repuestos/01"
+
+      31 |   await new RealVehicleAdapter().getVehicleById(value).catch(() => {});
+      32 |   await new RealPartAdapter().getPartById(value).catch(() => {});
+    > 33 |   expect(get).not.toHaveBeenCalled();
+         |                   ^
+      34 | });
+      35 |
+      36 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('mappers de inventario rechazan ID %p', (id) => {
+
+      at toHaveBeenCalled (__tests__/legacy-ids-phase37.test.ts:33:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● las rutas reales rechazan "9007199254740992" antes de HTTP
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 3
+
+    1: "/ordenes/9007199254740992"
+    2: "/vehiculos/9007199254740992"
+    3: "/repuestos/9007199254740992"
+
+      31 |   await new RealVehicleAdapter().getVehicleById(value).catch(() => {});
+      32 |   await new RealPartAdapter().getPartById(value).catch(() => {});
+    > 33 |   expect(get).not.toHaveBeenCalled();
+         |                   ^
+      34 | });
+      35 |
+      36 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('mappers de inventario rechazan ID %p', (id) => {
+
+      at toHaveBeenCalled (__tests__/legacy-ids-phase37.test.ts:33:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● mappers de inventario rechazan ID 0
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      35 |
+      36 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('mappers de inventario rechazan ID %p', (id) => {
+    > 37 |   expect(() => mapSparePartResponse({ ...part, repuesto_id: id })).toThrow();
+         |                                                                    ^
+      38 |   expect(() => mapPartResponse({ ...part, proveedor_id: id })).toThrow();
+      39 |   expect(() => mapSupplierResponse({ proveedor_id: id, nombre: 'QA', contacto: 'QA', cantidad_repuestos: 0 })).toThrow();
+      40 | });
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:37:68)
+
+  ● mappers de inventario rechazan ID -1
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      35 |
+      36 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('mappers de inventario rechazan ID %p', (id) => {
+    > 37 |   expect(() => mapSparePartResponse({ ...part, repuesto_id: id })).toThrow();
+         |                                                                    ^
+      38 |   expect(() => mapPartResponse({ ...part, proveedor_id: id })).toThrow();
+      39 |   expect(() => mapSupplierResponse({ proveedor_id: id, nombre: 'QA', contacto: 'QA', cantidad_repuestos: 0 })).toThrow();
+      40 | });
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:37:68)
+
+  ● mappers de inventario rechazan ID 9007199254740992
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      35 |
+      36 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('mappers de inventario rechazan ID %p', (id) => {
+    > 37 |   expect(() => mapSparePartResponse({ ...part, repuesto_id: id })).toThrow();
+         |                                                                    ^
+      38 |   expect(() => mapPartResponse({ ...part, proveedor_id: id })).toThrow();
+      39 |   expect(() => mapSupplierResponse({ proveedor_id: id, nombre: 'QA', contacto: 'QA', cantidad_repuestos: 0 })).toThrow();
+      40 | });
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:37:68)
+
+  ● el mapper de vehículos rechaza "veh-001"
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      40 | });
+      41 | it.each(['veh-001', '1e3', '01', ' 1 ', Number.MAX_SAFE_INTEGER + 1, -1, 0])('el mapper de vehículos rechaza %p', (id) => {
+    > 42 |   expect(() => mapVehicleResponse({ id, license_plate: 'QA12', brand: 'QA', model: 'QA', ownerId: '1' })).toThrow();
+         |                                                                                                           ^
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+      45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:42:107)
+
+  ● el mapper de vehículos rechaza "1e3"
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      40 | });
+      41 | it.each(['veh-001', '1e3', '01', ' 1 ', Number.MAX_SAFE_INTEGER + 1, -1, 0])('el mapper de vehículos rechaza %p', (id) => {
+    > 42 |   expect(() => mapVehicleResponse({ id, license_plate: 'QA12', brand: 'QA', model: 'QA', ownerId: '1' })).toThrow();
+         |                                                                                                           ^
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+      45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:42:107)
+
+  ● el mapper de vehículos rechaza "01"
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      40 | });
+      41 | it.each(['veh-001', '1e3', '01', ' 1 ', Number.MAX_SAFE_INTEGER + 1, -1, 0])('el mapper de vehículos rechaza %p', (id) => {
+    > 42 |   expect(() => mapVehicleResponse({ id, license_plate: 'QA12', brand: 'QA', model: 'QA', ownerId: '1' })).toThrow();
+         |                                                                                                           ^
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+      45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:42:107)
+
+  ● el mapper de vehículos rechaza " 1 "
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      40 | });
+      41 | it.each(['veh-001', '1e3', '01', ' 1 ', Number.MAX_SAFE_INTEGER + 1, -1, 0])('el mapper de vehículos rechaza %p', (id) => {
+    > 42 |   expect(() => mapVehicleResponse({ id, license_plate: 'QA12', brand: 'QA', model: 'QA', ownerId: '1' })).toThrow();
+         |                                                                                                           ^
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+      45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:42:107)
+
+  ● el mapper de vehículos rechaza 9007199254740992
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      40 | });
+      41 | it.each(['veh-001', '1e3', '01', ' 1 ', Number.MAX_SAFE_INTEGER + 1, -1, 0])('el mapper de vehículos rechaza %p', (id) => {
+    > 42 |   expect(() => mapVehicleResponse({ id, license_plate: 'QA12', brand: 'QA', model: 'QA', ownerId: '1' })).toThrow();
+         |                                                                                                           ^
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+      45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:42:107)
+
+  ● el mapper de vehículos rechaza -1
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      40 | });
+      41 | it.each(['veh-001', '1e3', '01', ' 1 ', Number.MAX_SAFE_INTEGER + 1, -1, 0])('el mapper de vehículos rechaza %p', (id) => {
+    > 42 |   expect(() => mapVehicleResponse({ id, license_plate: 'QA12', brand: 'QA', model: 'QA', ownerId: '1' })).toThrow();
+         |                                                                                                           ^
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+      45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:42:107)
+
+  ● el mapper de vehículos rechaza 0
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      40 | });
+      41 | it.each(['veh-001', '1e3', '01', ' 1 ', Number.MAX_SAFE_INTEGER + 1, -1, 0])('el mapper de vehículos rechaza %p', (id) => {
+    > 42 |   expect(() => mapVehicleResponse({ id, license_plate: 'QA12', brand: 'QA', model: 'QA', ownerId: '1' })).toThrow();
+         |                                                                                                           ^
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+      45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:42:107)
+
+  ● presupuesto/usuario/orden rechazan ID 0
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+    > 45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+         |                                                                                   ^
+      46 |   expect(() => mapUserResponse({ id, email: 'qa@example.invalid', full_name: 'QA', roles: ['cliente'], is_active: true })).toThrow();
+      47 |   expect(() => mapOrderResponse({ ...order, orden_id: id })).toThrow();
+      48 | });
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:45:83)
+
+  ● presupuesto/usuario/orden rechazan ID -1
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+    > 45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+         |                                                                                   ^
+      46 |   expect(() => mapUserResponse({ id, email: 'qa@example.invalid', full_name: 'QA', roles: ['cliente'], is_active: true })).toThrow();
+      47 |   expect(() => mapOrderResponse({ ...order, orden_id: id })).toThrow();
+      48 | });
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:45:83)
+
+  ● presupuesto/usuario/orden rechazan ID 9007199254740992
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      43 | });
+      44 | it.each([0, -1, Number.MAX_SAFE_INTEGER + 1])('presupuesto/usuario/orden rechazan ID %p', (id) => {
+    > 45 |   expect(() => mapBudgetSummaryResponse({ ...budgetDetail, presupuesto_id: id })).toThrow();
+         |                                                                                   ^
+      46 |   expect(() => mapUserResponse({ id, email: 'qa@example.invalid', full_name: 'QA', roles: ['cliente'], is_active: true })).toThrow();
+      47 |   expect(() => mapOrderResponse({ ...order, orden_id: id })).toThrow();
+      48 | });
+
+      at toThrow (__tests__/legacy-ids-phase37.test.ts:45:83)
+
+  ● el resumen no asocia un presupuesto prefijado a una orden numérica distinta
+
+    TypeError: Cannot read properties of undefined (reading '0')
+
+      54 |   const result = buildAdminDashboardFromDomain({ vehicles: [mapVehicleResponse(vehicle)], orders: [mapOrderResponse(order)],
+      55 |     budgets: [{ ...mapBudgetSummaryResponse(budgetDetail), orderId: 'ot-00031' }], parts: [], providers: [], notifications: [] });
+    > 56 |   expect(result.pendingApprovals[0].plate).toBe('Por asignar');
+         |                                 ^
+      57 | });
+      58 |
+
+      at Object.<anonymous> (__tests__/legacy-ids-phase37.test.ts:56:33)
+
+Test Suites: 1 failed, 1 total
+Tests:       22 failed, 3 passed, 25 total
+Snapshots:   0 total
+Time:        0.974 s
+Ran all test suites within paths "__tests__/legacy-ids-phase37.test.ts".

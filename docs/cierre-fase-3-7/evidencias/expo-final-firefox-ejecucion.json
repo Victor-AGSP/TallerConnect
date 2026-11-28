@@ -1,0 +1,19 @@
+{
+  "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+  "command": [
+    "env",
+    "TC_QA_LABEL=expo-final-firefox",
+    "node",
+    "scripts/qa-phase37-browser.mjs"
+  ],
+  "exit_code": 0,
+  "result": "expo-final-firefox/result.json",
+  "started": "2026-11-28T14:04:36.930Z",
+  "ended": "2026-11-28T14:04:55.695Z",
+  "summary": {
+    "passed": 24,
+    "failed": 0
+  },
+  "errors": [],
+  "external": []
+}

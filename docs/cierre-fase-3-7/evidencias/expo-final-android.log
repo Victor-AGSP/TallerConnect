@@ -1,0 +1,150 @@
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:3) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+
+Failed to generate Hermes bytecode for: /tmp/tallerconnect-expo-fase-3-7/node_modules/expo-router/entry.js
+
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:873:13: warning: the variable "Promise" was not declared in anonymous function
+    var z = Promise,
+            ^~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:3453:26: warning: the variable "URL" was not declared in anonymous arrow function
+          props[0] = new URL(props[0], origin).toString();
+                         ^~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:3485:42: warning: the variable "fetch" was not declared in anonymous function
+      value: wrapFetchWithWindowLocation(fetch)
+                                         ^~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:5852:57: warning: the variable "AbortSignal" was not declared in anonymous function
+        if (signal !== undefined && !(signal instanceof AbortSignal)) {
+                                                        ^~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:6112:5: warning: the variable "setTimeout" was not declared in function "reportListenerError"
+    setTimeout(() => {
+    ^~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:6158:71: warning: the variable "performance" was not declared in anonymous function
+      this._timeStamp = initTimestamp !== undefined ? initTimestamp : performance.now();
+                                                                      ^~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:22359:21: warning: the variable "clearTimeout" was not declared in anonymous function
+    cancelTimeout = clearTimeout;
+                    ^~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:22397:42: warning: the variable "Node" was not declared in anonymous function
+    if (null === parentHostFiber) return Node.DOCUMENT_POSITION_DISCONNECTED;
+                                         ^~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:27269:15: warning: the variable "Blob" was not declared in anonymous function
+          new Blob();
+              ^~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:27408:24: warning: the variable "FileReader" was not declared in function "readBlobAsArrayBuffer"
+      var reader = new FileReader();
+                       ^~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:27461:40: warning: the variable "FormData" was not declared in anonymous function
+        } else if (support.formData && FormData.prototype.isPrototypeOf(body)) {
+                                       ^~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:27463:44: warning: the variable "URLSearchParams" was not declared in anonymous function
+        } else if (support.searchParams && URLSearchParams.prototype.isPrototypeOf(body)) {
+                                           ^~~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:27716:23: warning: the variable "XMLHttpRequest" was not declared in anonymous function
+        var xhr = new XMLHttpRequest();
+                      ^~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:31816:25: warning: the variable "ErrorUtils" was not declared in anonymous function
+    var globalHandler = ErrorUtils.getGlobalHandler();
+                        ^~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:32151:35: warning: the variable "TransformStream" was not declared in anonymous function
+  class TextDecoderStream extends TransformStream {
+                                  ^~~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:32153:25: warning: the variable "TextDecoder" was not declared in anonymous function
+      var decoder = new TextDecoder(label, options);
+                        ^~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:32591:72: warning: the variable "atob" was not declared in function "prepareBitmap"
+    return [A, e.split(",").map(A => parseInt(A, 36)), Uint8Array.from(atob(t), A => A.charCodeAt(0))];
+                                                                       ^~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:35369:50: warning: the variable "Request" was not declared in anonymous arrow function
+      return 'body' in input || input instanceof Request || input[Symbol.toStringTag] === 'Request';
+                                                 ^~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:38662:5: warning: the variable "clearImmediate" was not declared in function "scheduleQueueFlush"
+    clearImmediate(flushQueueImmediate);
+    ^~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:40568:32: warning: the variable "requestAnimationFrame" was not declared in anonymous function
+        this._animationFrame = requestAnimationFrame(() => this.onUpdate());
+                               ^~~~~~~~~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:57058:22: warning: the variable "ReadableStream" was not declared in function "wrapWithConsumption"
+    var stream = new ReadableStream({
+                     ^~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:57316:18: warning: the variable "Headers" was not declared in anonymous function
+      return new Headers(this._rawHeaders);
+                 ^~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:58032:16: warning: Direct call to eval(), but lexical scope is not supported.
+        return eval(body);
+               ^~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:59099:21: warning: the variable "Image" was not declared in anonymous arrow function
+      var img = new Image();
+                    ^~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:80438:26: warning: the variable "ResizeObserver" was not declared in anonymous arrow function
+      var observer = new ResizeObserver(entries => {
+                         ^~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:81854:16: warning: the variable "requestIdleCallback" was not declared in anonymous arrow function
+      var id = requestIdleCallback(() => {
+               ^~~~~~~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:81857:20: warning: the variable "cancelIdleCallback" was not declared in anonymous arrow function
+      return () => cancelIdleCallback(id);
+                   ^~~~~~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:94477:7: warning: the variable "cancelAnimationFrame" was not declared in function "cancelSplashScreenAnimationFrame"
+      cancelAnimationFrame(splashScreenAnimationFrame);
+      ^~~~~~~~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:101462:51: warning: the variable "WeakRef" was not declared in function "createSerializable"
+      if (globalThis.WeakRef && cached instanceof WeakRef) {
+                                                  ^~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:103528:28: warning: Direct call to eval(), but lexical scope is not supported.
+              workletFun = eval(initData.code);
+                           ^~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:111583:9: warning: the variable "REACT_NAVIGATION_DEVTOOLS" was not declared in anonymous arrow function
+        REACT_NAVIGATION_DEVTOOLS.set(containerRef.current, {
+        ^~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:125572:20: warning: the variable "btoa" was not declared in function "resolveConfig"
+        'Basic ' + btoa((encodeUsername ? encodeUTF8$1(username) : username) + ':' + (password ? encodeUTF8$1(password) : '')));
+                   ^~~~
+/tmp/expo-bundler-0.6652267964085675-1795869074883/index.js:181519:77: warning: the variable "HTMLElement" was not declared in anonymous arrow function
+      return e instanceof (r && r.defaultView ? r.defaultView.HTMLElement : HTMLElement);
+                                                                            ^~~~~~~~~~~
+LLVM ERROR: IO failure on output stream: Disk quota exceeded
+
+Android Bundling failed 15126ms node_modules/expo-router/entry.js (1574 modules)
+ ERROR  Error: /tmp/tallerconnect-expo-fase-3-7/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc -emit-binary -out /tmp/expo-bundler-0.6652267964085675-1795869074883/index.hbc /tmp/expo-bundler-0.6652267964085675-1795869074883/index.js -O exited with non-zero code: 1
+    at ChildProcess.completionListener (/tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/spawn-async/build/spawnAsync.js:113:23)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:20)
+    at maybeClose (node:internal/child_process:1156:16)
+    at Socket.<anonymous> (node:internal/child_process:526:11)
+    at Socket.emit (node:events:514:20)
+    at Pipe.<anonymous> (node:net:362:12)
+    ...
+    at spawnAsync (/tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/spawn-async/build/spawnAsync.js:9:23)
+    at directlyBuildHermesBundleAsync (/tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/metro-config/build/serializer/exportHermes.js:141:41)
+    at async buildHermesBundleAsync (/tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/metro-config/build/serializer/exportHermes.js:109:12)
+    at async transformJsAssetToHermesBytecodeAsync (/tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/metro-config/build/serializer/hermesArtifacts.js:69:32)
+    at async Chunk.serializeToAssetsAsync (/tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/metro-config/build/serializer/chunking/Chunk.js:306:13)
+    at async Promise.all (index 0)
+    at async serializeChunksAsync (/tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/metro-config/build/serializer/chunking/chunkingStrategy.js:152:20)
+    at async graphToSerialAssetsAsync (/tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/metro-config/build/serializer/serializeChunks.js:61:22)
+    at async expoSerializer (/tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/metro-config/build/serializer/withExpoSerializers.js:241:63)
+    at async /tmp/tallerconnect-expo-fase-3-7/node_modules/@expo/metro-config/build/serializer/withExpoSerializers.js:264:24
+
+Error: /tmp/tallerconnect-expo-fase-3-7/node_modules/hermes-compiler/hermesc/linux64-bin/hermesc -emit-binary -out /tmp/expo-bundler-0.6652267964085675-1795869074883/index.hbc /tmp/expo-bundler-0.6652267964085675-1795869074883/index.js -O exited with non-zero code: 1

@@ -1,0 +1,15 @@
+{
+  "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+  "command": [
+    "npm",
+    "audit",
+    "--json",
+    "--cache",
+    "/tmp/phase37-npm-cache",
+    "--fetch-retries=0",
+    "--fetch-timeout=20000"
+  ],
+  "exit_code": 1,
+  "seconds": 5.92,
+  "utc": "2026-11-28T11:31:37.460892+00:00"
+}

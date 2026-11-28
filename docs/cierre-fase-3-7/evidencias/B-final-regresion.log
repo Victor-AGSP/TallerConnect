@@ -1,0 +1,104 @@
+npm notice run tallerconnect@1.0.0 test:regression
+npm notice run jest --runInBand --config jest.regression.config.cjs
+FAIL __tests__/parts-service.test.ts
+  ● PartsService.getSupplierById › codifica el identificador recibido en la ruta
+
+    El identificador de proveedor no es compatible. Abre el recurso desde el listado actualizado.
+
+      698 |     } catch (error: unknown) {
+      699 |       const normalized = normalizeApiError(error);
+    > 700 |       throw new Error(normalized.message || 'No fue posible cargar el proveedor.');
+          |             ^
+      701 |     }
+      702 |   }
+      703 | }
+
+      at PartsService.<anonymous> (src/services/parts.service.ts:700:13)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at PartsService.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+      at PartsService.apply [as getSupplierById] (src/services/parts.service.ts:680:24)
+      at Object.getSupplierById (__tests__/parts-service.test.ts:366:24)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● PartsService.getSupplierById › propaga el 404 de un proveedor inexistente
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"contact": "ventas@repuestosdelsur.cl", "id": "3", "name": "Repuestos del Sur", "parts": [{"belowThreshold": false, "effectiveThreshold": 5, "id": "7", "name": "Filtro de aceite", "ownThreshold": null, "stock": 12, "supplierId": "3", "supplierName": "Repuestos del Sur"}, {"belowThreshold": true, "effectiveThreshold": 4, "id": "8", "name": "Bujía", "ownThreshold": 4, "stock": 1, "supplierId": "3", "supplierName": "Repuestos del Sur"}], "partsCount": 2}
+
+      376 |     );
+      377 |
+    > 378 |     await expect(partsService.getSupplierById('999')).rejects.toThrow(
+          |           ^
+      379 |       'Proveedor inexistente',
+      380 |     );
+      381 |   });
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/parts-service.test.ts:378:11)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+
+Summary of all failing tests
+FAIL __tests__/parts-service.test.ts
+  ● PartsService.getSupplierById › codifica el identificador recibido en la ruta
+
+    El identificador de proveedor no es compatible. Abre el recurso desde el listado actualizado.
+
+      698 |     } catch (error: unknown) {
+      699 |       const normalized = normalizeApiError(error);
+    > 700 |       throw new Error(normalized.message || 'No fue posible cargar el proveedor.');
+          |             ^
+      701 |     }
+      702 |   }
+      703 | }
+
+      at PartsService.<anonymous> (src/services/parts.service.ts:700:13)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at PartsService.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+      at PartsService.apply [as getSupplierById] (src/services/parts.service.ts:680:24)
+      at Object.getSupplierById (__tests__/parts-service.test.ts:366:24)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+  ● PartsService.getSupplierById › propaga el 404 de un proveedor inexistente
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"contact": "ventas@repuestosdelsur.cl", "id": "3", "name": "Repuestos del Sur", "parts": [{"belowThreshold": false, "effectiveThreshold": 5, "id": "7", "name": "Filtro de aceite", "ownThreshold": null, "stock": 12, "supplierId": "3", "supplierName": "Repuestos del Sur"}, {"belowThreshold": true, "effectiveThreshold": 4, "id": "8", "name": "Bujía", "ownThreshold": 4, "stock": 1, "supplierId": "3", "supplierName": "Repuestos del Sur"}], "partsCount": 2}
+
+      376 |     );
+      377 |
+    > 378 |     await expect(partsService.getSupplierById('999')).rejects.toThrow(
+          |           ^
+      379 |       'Proveedor inexistente',
+      380 |     );
+      381 |   });
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.expect (__tests__/parts-service.test.ts:378:11)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+      at node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7
+      at Object.<anonymous> (node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)
+
+
+Test Suites: 1 failed, 84 passed, 85 total
+Tests:       2 failed, 1331 passed, 1333 total
+Snapshots:   0 total
+Time:        23.041 s, estimated 39 s
+Ran all test suites.

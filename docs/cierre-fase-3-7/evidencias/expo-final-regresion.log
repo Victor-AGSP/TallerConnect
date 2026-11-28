@@ -1,0 +1,1412 @@
+npm notice run tallerconnect@1.0.0 test:regression
+npm notice run jest --runInBand --config jest.regression.config.cjs
+FAIL __tests__/order-functional.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/81/mockconfig_819b3abd52e8e5f041366f7c9a4cf70e.map
+    Failure message: UNKNOWN: unknown error, write
+
+    > 1 | export {
+        | ^
+      2 |   act,
+      3 |   cleanup,
+      4 |   fireEvent,
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+      at Object.<anonymous> (node_modules/expo-router/build/testing-library/index.js:49:19)
+      at Object.require (test-utils/index.ts:1:1)
+      at Object.require (__tests__/order-functional.test.tsx:10:1)
+
+FAIL __tests__/evidence-functional.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/2d/evidencefunctionaltest_2dadeb0dcaa2932238baf45a5b412801
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-flow-regression.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/08/orderflowregressiontest_0872ba3fca897682601c4b2b276c240b.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-role-visibility.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/a6/evidencerolevisibilitytest_a62a18201ef2d9673457c0ac7d87a9d0.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/parts-views-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/6b/partsviewsintegrationtest_6b9250c0ad919aa04638fa1b322f86cc.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-mechanic-updates.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/7f/evidencemechanicupdatestest_7f6f2a9dedb74c49f368a3a6c3cf640a.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-upload-states.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/6c/evidenceuploadstatestest_6c168642b65c04788916f591018daddb.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-views-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/6d/budgetviewsintegrationtest_6d43d40d143a7300123b0865cb83d9d1.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/0e/budgetservicetest_0e0934ee66ff3de3afce17111427c5de.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-permissions.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/f8/evidencepermissionstest_f8176ecda2d03b9c6afe942fb269f435.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-capture.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/8d/evidencecapturetest_8df9c719e4c614530f80f717345094c4.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-parts-management.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b8/budgetpartsmanagementtest_b83c0468b0a7e8e6fc135623584d5b6d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/inventory-management.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/70/inventorymanagementtest_705776b31ae0ea6aad0788604ab9a205.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-view-states.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/a5/orderviewstatestest_a5202473b8c28177ae567d317066a537.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/parts-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/c9/partsservicetest_c9c29a3fb7a2aad9c9a49adc70254720.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-file-validation.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/05/evidencefilevalidationtest_0554c96ce5c4aa1b36fb3db58249ff08.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/services-response-scenarios.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ae/servicesresponsescenariostest_ae6b0d362600fee1c1a325c9accedd99.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/views-services-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/24/viewsservicesintegrationtest_246c2b2667d3659d9f667f932786b49e.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-role-access.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/83/orderroleaccesstest_83cc444ea5c668fcad24477e6c9e6cae.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-lifecycle-panel.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/f1/orderlifecyclepaneltest_f1e95306f44045977627d195ce07df80.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/cliente-navigation-flow.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/81/mockconfig_819b3abd52e8e5f041366f7c9a4cf70e.map
+    Failure message: UNKNOWN: unknown error, write
+
+    > 1 | export {
+        | ^
+      2 |   act,
+      3 |   cleanup,
+      4 |   fireEvent,
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+      at Object.<anonymous> (node_modules/expo-router/build/testing-library/index.js:49:19)
+      at Object.require (test-utils/index.ts:1:1)
+      at Object.require (__tests__/cliente-navigation-flow.test.tsx:4:1)
+
+FAIL __tests__/hardcoded-figures-detection.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/e2/hardcodedfiguresdetectiontest_e2625b5ae841d3dd53615c5a0517a7ee.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/manual-refresh-retry.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/f9/manualrefreshretrytest_f9eba3982fb5f04b7ac4e5eb94033daa.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/verification-phase36.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b9/verificationphase36test_b94ea2e60f690b75c3d23e7ef62ed606.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/client-notifications-route-phase37.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ee/clientnotificationsroutephase37test_ee43e2511a45e0bb9003159b5904ec25.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/common-components.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/26/commoncomponentstest_26996f4425718a1700689a7676217144.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-flow-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/61/budgetflowintegrationtest_6138cbaac4808e3b71c9367495d76554.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/retry-ids-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/84/retryidsphase35test_842e9dcd6f8d732f93ac6d29a0f78e98.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/2c/evidenceservicetest_2ca9f2477424f290084e64a71409aa67.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-schema.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ec/budgetschematest_ec83cb505a3cb8581abc312c23122748.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-lifecycle-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/92/orderlifecycleservicetest_922c2712c272cd5ad6931bc36f9bef77.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/route-composition-phase35.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/8b/routecompositionphase35test_8b40bc9f1217c7031c0e8a7647148eef.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/list-error-empty-regression.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/98/listerroremptyregressiontest_988b1590dbdf591c1c882883e114e59b.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-detail-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ff/orderdetailintegrationtest_ff311e4bed4cc7306008c4fdd447efce.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-contract-compatibility.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/43/ordercontractcompatibilitytest_432837db2302f02f2d5f342e4ed3e17d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-mapper.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/d5/budgetmappertest_d589367119542d31ee054238f57aca1d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-session.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/5c/authsessiontest_5c4aa04416621482f4ee81efd593fed0.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/use-data-query.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ee/usedataquerytest_ee1f5be15fe8452837d86e2604786e88.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/vehicle-form.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/4b/vehicleformtest_4bd282e32d3113a7b00e9656d66354ac.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/notifications-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/3f/notificationsphase35test_3f279b19efbcaab8cf812439543c3207.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/http-500-client-states.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/1f/http500clientstatestest_1f7fc98820b432dd4a482bd260179885.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-request-serialization.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/37/evidencerequestserializationtest_37a828b10c3c7deb2fcc660de29edaf7.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/forms-contract-phase35.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/da/formscontractphase35test_da4ae56da4fdcef37c483c7433dfd982.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-full-flow.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/28/authfullflowtest_2803b0aa881cba54839822e1c0432c6d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-pagination-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/02/orderpaginationphase35test_02f68dbe91910a5acc536ed72d770f08.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/use-offset-list.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/bb/useoffsetlisttest_bb6c577c632a41ce63c3c80999fdb634.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-ms4-revalidation.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/42/evidencems4revalidationtest_42d753082f2925c692d61c849d7bdf28.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/protected-routes.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/7b/protectedroutestest_7ba9630cf6f70a024025efbc0771593d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/legacy-ids-phase37.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/26/legacyidsphase37test_26f165ad6cd0fadf52a0b42c37ed00ae.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/navigation-deep-links.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b3/navigationdeeplinkstest_b32517734e3129e4a3769b10cb256198.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/14/authphase35test_14a3ce882a0a68a3d86bf9d2c8592d01.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-client-scope.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/1b/orderclientscopetest_1bbbec77785c0a629d9d2658d1b107c5.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-logout.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/bc/authlogouttest_bccadbb848cf7e65cb9d7b23db26910b.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/cliente-portal-figures.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/52/clienteportalfigurestest_524c59ebef9c8afe548e551a8dba22d0.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-schema.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/6a/orderschematest_6a68407db0136c7633abc357b6b382ae.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-edit-actions.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/2f/budgeteditactionstest_2f036f36905df21ba7d225e1c653a8a9.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-contract.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/51/authcontracttest_518e528c1c69eae2547aec964e00d741.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/inventory-availability.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b7/inventoryavailabilitytest_b7d7093503fcfcfe6a57dee02cb95bfc.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/ms2-pagination.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/4f/ms2paginationtest_4f6ac080515c3427af56b7a03475ea05.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-read-refresh.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/df/budgetreadrefreshtest_dfc833ab0e9ffcc99d66aa3055ed6079.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-request-serialization.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ae/orderrequestserializationtest_aec8f69e903130f390edd6c4aeeb945a.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-recovery-phase36.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/27/budgetrecoveryphase36test_27fb005aa4ab5f03e4bc1788b9e62766.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/pagination-phase36.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/9a/paginationphase36test_9af95c5e746d1556460e6d2891e05a2c.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-draft.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/e4/budgetdrafttest_e41eee4ecc05e0ea78017f33cea43391.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-demo-empty.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/56/budgetdemoemptytest_5664617ad836abd8fa8e4e5756bdb035.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/65/budgetphase35test_650fd04ccbb74197ffbbd6636e8f5848.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-storage.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/22/authstoragetest_2216aa418bd05601bde76c0a1f696cd4.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/demo-mode-banner.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/7e/demomodebannertest_7e731abc953ab534857007ad060ded66.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-schema.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/c2/authschematest_c28c2541f42fa7fa6c6daf55f8059df0.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/inventory-phase35.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/52/inventoryphase35test_5298a09242c936a396aa49f23282e34e.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-flow.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/5a/authflowtest_5ac475eadb64c719338ec215ebdbc564.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/route-registry.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/d0/routeregistrytest_d0f2aced161dacbfc48260d1ed6939e9.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-mapper.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ab/authmappertest_ab22108d80b638117e1fb4f2123233a7.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b8/authservicetest_b83a77b68d752ae155cef2eec67fcae3.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-order-transition.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/68/budgetordertransitiontest_6879d579129a8d1463f3f3cf9e501910.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-query-isolation.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/83/orderqueryisolationtest_83d1d25c6425f248d598dc8d5297ea3c.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/test-utils.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/5b/testutilstest_5badc9fd522851911349d9fc6653b2c5.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/notifications-safety-phase36.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/04/notificationssafetyphase36test_0496e6a1bd66e7ea1196fd19b4becba5.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-client-profile.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/11/authclientprofiletest_11095bd4510556e17d05f701a9863461.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/role-capabilities.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/bb/rolecapabilitiestest_bb131960cb5e2ac1deb98211a994bcff.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/retry-budget-phase36.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/36/retrybudgetphase36test_36cc468e929603af4e00c2979bf53379.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/client-notifications-entry-phase37.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/79/clientnotificationsentryphase37test_79c7c166f2b65487b240a15902eebb52.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/hardcoded-threshold.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/8d/hardcodedthresholdtest_8dec42021a2dea3bf517379b521fd3ec.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-role.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/12/authroletest_122f56a4b4355b215970d00de1070c74.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/ms3-pagination-phase36.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/40/ms3paginationphase36test_40b3ebacde86b55194d0e4f3cb7984e7.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+Summary of all failing tests
+FAIL __tests__/order-functional.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/81/mockconfig_819b3abd52e8e5f041366f7c9a4cf70e.map
+    Failure message: UNKNOWN: unknown error, write
+
+    > 1 | export {
+        | ^
+      2 |   act,
+      3 |   cleanup,
+      4 |   fireEvent,
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+      at Object.<anonymous> (node_modules/expo-router/build/testing-library/index.js:49:19)
+      at Object.require (test-utils/index.ts:1:1)
+      at Object.require (__tests__/order-functional.test.tsx:10:1)
+
+FAIL __tests__/evidence-functional.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/2d/evidencefunctionaltest_2dadeb0dcaa2932238baf45a5b412801
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-flow-regression.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/08/orderflowregressiontest_0872ba3fca897682601c4b2b276c240b.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-role-visibility.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/a6/evidencerolevisibilitytest_a62a18201ef2d9673457c0ac7d87a9d0.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/parts-views-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/6b/partsviewsintegrationtest_6b9250c0ad919aa04638fa1b322f86cc.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-mechanic-updates.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/7f/evidencemechanicupdatestest_7f6f2a9dedb74c49f368a3a6c3cf640a.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-upload-states.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/6c/evidenceuploadstatestest_6c168642b65c04788916f591018daddb.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-views-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/6d/budgetviewsintegrationtest_6d43d40d143a7300123b0865cb83d9d1.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/0e/budgetservicetest_0e0934ee66ff3de3afce17111427c5de.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-permissions.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/f8/evidencepermissionstest_f8176ecda2d03b9c6afe942fb269f435.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-capture.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/8d/evidencecapturetest_8df9c719e4c614530f80f717345094c4.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-parts-management.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b8/budgetpartsmanagementtest_b83c0468b0a7e8e6fc135623584d5b6d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/inventory-management.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/70/inventorymanagementtest_705776b31ae0ea6aad0788604ab9a205.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-view-states.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/a5/orderviewstatestest_a5202473b8c28177ae567d317066a537.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/parts-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/c9/partsservicetest_c9c29a3fb7a2aad9c9a49adc70254720.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-file-validation.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/05/evidencefilevalidationtest_0554c96ce5c4aa1b36fb3db58249ff08.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/services-response-scenarios.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ae/servicesresponsescenariostest_ae6b0d362600fee1c1a325c9accedd99.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/views-services-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/24/viewsservicesintegrationtest_246c2b2667d3659d9f667f932786b49e.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-role-access.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/83/orderroleaccesstest_83cc444ea5c668fcad24477e6c9e6cae.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-lifecycle-panel.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/f1/orderlifecyclepaneltest_f1e95306f44045977627d195ce07df80.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/cliente-navigation-flow.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/81/mockconfig_819b3abd52e8e5f041366f7c9a4cf70e.map
+    Failure message: UNKNOWN: unknown error, write
+
+    > 1 | export {
+        | ^
+      2 |   act,
+      3 |   cleanup,
+      4 |   fireEvent,
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+      at Object.<anonymous> (node_modules/expo-router/build/testing-library/index.js:49:19)
+      at Object.require (test-utils/index.ts:1:1)
+      at Object.require (__tests__/cliente-navigation-flow.test.tsx:4:1)
+
+FAIL __tests__/hardcoded-figures-detection.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/e2/hardcodedfiguresdetectiontest_e2625b5ae841d3dd53615c5a0517a7ee.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/manual-refresh-retry.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/f9/manualrefreshretrytest_f9eba3982fb5f04b7ac4e5eb94033daa.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/verification-phase36.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b9/verificationphase36test_b94ea2e60f690b75c3d23e7ef62ed606.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/client-notifications-route-phase37.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ee/clientnotificationsroutephase37test_ee43e2511a45e0bb9003159b5904ec25.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/common-components.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/26/commoncomponentstest_26996f4425718a1700689a7676217144.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-flow-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/61/budgetflowintegrationtest_6138cbaac4808e3b71c9367495d76554.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/retry-ids-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/84/retryidsphase35test_842e9dcd6f8d732f93ac6d29a0f78e98.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/2c/evidenceservicetest_2ca9f2477424f290084e64a71409aa67.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-schema.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ec/budgetschematest_ec83cb505a3cb8581abc312c23122748.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-lifecycle-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/92/orderlifecycleservicetest_922c2712c272cd5ad6931bc36f9bef77.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/route-composition-phase35.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/8b/routecompositionphase35test_8b40bc9f1217c7031c0e8a7647148eef.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/list-error-empty-regression.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/98/listerroremptyregressiontest_988b1590dbdf591c1c882883e114e59b.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-detail-integration.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ff/orderdetailintegrationtest_ff311e4bed4cc7306008c4fdd447efce.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-contract-compatibility.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/43/ordercontractcompatibilitytest_432837db2302f02f2d5f342e4ed3e17d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-mapper.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/d5/budgetmappertest_d589367119542d31ee054238f57aca1d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-session.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/5c/authsessiontest_5c4aa04416621482f4ee81efd593fed0.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/use-data-query.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ee/usedataquerytest_ee1f5be15fe8452837d86e2604786e88.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/vehicle-form.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/4b/vehicleformtest_4bd282e32d3113a7b00e9656d66354ac.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/notifications-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/3f/notificationsphase35test_3f279b19efbcaab8cf812439543c3207.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/http-500-client-states.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/1f/http500clientstatestest_1f7fc98820b432dd4a482bd260179885.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-request-serialization.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/37/evidencerequestserializationtest_37a828b10c3c7deb2fcc660de29edaf7.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/forms-contract-phase35.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/da/formscontractphase35test_da4ae56da4fdcef37c483c7433dfd982.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-full-flow.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/28/authfullflowtest_2803b0aa881cba54839822e1c0432c6d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-pagination-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/02/orderpaginationphase35test_02f68dbe91910a5acc536ed72d770f08.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/use-offset-list.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/bb/useoffsetlisttest_bb6c577c632a41ce63c3c80999fdb634.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/evidence-ms4-revalidation.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/42/evidencems4revalidationtest_42d753082f2925c692d61c849d7bdf28.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/protected-routes.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/7b/protectedroutestest_7ba9630cf6f70a024025efbc0771593d.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/legacy-ids-phase37.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/26/legacyidsphase37test_26f165ad6cd0fadf52a0b42c37ed00ae.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/navigation-deep-links.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b3/navigationdeeplinkstest_b32517734e3129e4a3769b10cb256198.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/14/authphase35test_14a3ce882a0a68a3d86bf9d2c8592d01.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-client-scope.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/1b/orderclientscopetest_1bbbec77785c0a629d9d2658d1b107c5.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-logout.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/bc/authlogouttest_bccadbb848cf7e65cb9d7b23db26910b.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/cliente-portal-figures.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/52/clienteportalfigurestest_524c59ebef9c8afe548e551a8dba22d0.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-schema.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/6a/orderschematest_6a68407db0136c7633abc357b6b382ae.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-edit-actions.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/2f/budgeteditactionstest_2f036f36905df21ba7d225e1c653a8a9.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-contract.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/51/authcontracttest_518e528c1c69eae2547aec964e00d741.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/inventory-availability.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b7/inventoryavailabilitytest_b7d7093503fcfcfe6a57dee02cb95bfc.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/ms2-pagination.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/4f/ms2paginationtest_4f6ac080515c3427af56b7a03475ea05.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-read-refresh.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/df/budgetreadrefreshtest_dfc833ab0e9ffcc99d66aa3055ed6079.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-request-serialization.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ae/orderrequestserializationtest_aec8f69e903130f390edd6c4aeeb945a.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-recovery-phase36.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/27/budgetrecoveryphase36test_27fb005aa4ab5f03e4bc1788b9e62766.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/pagination-phase36.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/9a/paginationphase36test_9af95c5e746d1556460e6d2891e05a2c.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-draft.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/e4/budgetdrafttest_e41eee4ecc05e0ea78017f33cea43391.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-demo-empty.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/56/budgetdemoemptytest_5664617ad836abd8fa8e4e5756bdb035.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-phase35.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/65/budgetphase35test_650fd04ccbb74197ffbbd6636e8f5848.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-storage.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/22/authstoragetest_2216aa418bd05601bde76c0a1f696cd4.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/demo-mode-banner.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/7e/demomodebannertest_7e731abc953ab534857007ad060ded66.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-schema.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/c2/authschematest_c28c2541f42fa7fa6c6daf55f8059df0.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/inventory-phase35.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/52/inventoryphase35test_5298a09242c936a396aa49f23282e34e.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-flow.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/5a/authflowtest_5ac475eadb64c719338ec215ebdbc564.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/route-registry.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/d0/routeregistrytest_d0f2aced161dacbfc48260d1ed6939e9.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-mapper.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/ab/authmappertest_ab22108d80b638117e1fb4f2123233a7.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-service.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/b8/authservicetest_b83a77b68d752ae155cef2eec67fcae3.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/budget-order-transition.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/68/budgetordertransitiontest_6879d579129a8d1463f3f3cf9e501910.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/order-query-isolation.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/83/orderqueryisolationtest_83d1d25c6425f248d598dc8d5297ea3c.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/test-utils.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/5b/testutilstest_5badc9fd522851911349d9fc6653b2c5.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/notifications-safety-phase36.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/04/notificationssafetyphase36test_0496e6a1bd66e7ea1196fd19b4becba5.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-client-profile.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/11/authclientprofiletest_11095bd4510556e17d05f701a9863461.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/role-capabilities.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/bb/rolecapabilitiestest_bb131960cb5e2ac1deb98211a994bcff.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/retry-budget-phase36.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/36/retrybudgetphase36test_36cc468e929603af4e00c2979bf53379.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/client-notifications-entry-phase37.test.tsx
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/79/clientnotificationsentryphase37test_79c7c166f2b65487b240a15902eebb52.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/hardcoded-threshold.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/8d/hardcodedthresholdtest_8dec42021a2dea3bf517379b521fd3ec.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/auth-role.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/12/authroletest_122f56a4b4355b215970d00de1070c74.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+FAIL __tests__/ms3-pagination-phase36.test.ts
+  ● Test suite failed to run
+
+    jest: failed to cache transform results in: /tmp/jest_rs/jest-transform-cache-dc455e2538582d11621669cd1137c88b-33e9a252a52783adb262261baf4dff05/40/ms3paginationphase36test_40b3ebacde86b55194d0e4f3cb7984e7.map
+    Failure message: UNKNOWN: unknown error, write
+
+      at writeFileSync (node_modules/jest-runner/node_modules/write-file-atomic/lib/index.js:223:10)
+
+
+Test Suites: 85 failed, 85 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        19.843 s
+Ran all test suites.
+Error: Unknown system error -122: Unknown system error -122, write
+    at Object.writeFileSync (node:fs:3028:20)
+    at TestSequencer.cacheResults (/tmp/tallerconnect-expo-fase-3-7/node_modules/@jest/test-sequencer/build/index.js:239:64)
+    at runJest (/tmp/tallerconnect-expo-fase-3-7/node_modules/@jest/core/build/index.js:3583:13)
+    at _run10000 (/tmp/tallerconnect-expo-fase-3-7/node_modules/@jest/core/build/index.js:1556:5)
+    at runCLI (/tmp/tallerconnect-expo-fase-3-7/node_modules/@jest/core/build/index.js:1457:3)
+    at Object.run (/tmp/tallerconnect-expo-fase-3-7/node_modules/jest-cli/build/index.js:665:9)

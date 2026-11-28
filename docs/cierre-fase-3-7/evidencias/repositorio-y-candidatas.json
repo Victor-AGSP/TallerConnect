@@ -1,0 +1,13 @@
+{
+  "initial_head": "f6c60366e4bddce9337a40c2191932594d9b6396",
+  "victor_code": "d0aee7c11f69bc42569c5dc76688c5ef2fd9d8cd",
+  "expo_branch": "estabilizacion/expo-58.1-fase-3-7",
+  "expo_worktree": "/tmp/tallerconnect-expo-fase-3-7",
+  "expo_base": "d0aee7c11f69bc42569c5dc76688c5ef2fd9d8cd",
+  "preserved_expo": "7c002ae4b6acd575ff02dbf55cb91bd57375edc9",
+  "expo_head": "f9d282f171a57452c8237ea9e1f80f4ef3519933",
+  "expo_diff": " app.json          |   3 +-\n package-lock.json | 319 +++++++++++++++++++++++++-----------------------------\n package.json      |  20 ++--\n 3 files changed, 159 insertions(+), 183 deletions(-)\n",
+  "expo_lock_sha256": "630b2686ec5e578db468b0efbcc506a109a6ca494d417bb83f8ffadcf6f128d5",
+  "expo_tarball_sha256": "0cf19e0a80610e65f0895a17e848ea3ae315d10795d401c349fddd44e758a7eb",
+  "published_native_manifest_sha256": "c6550b378cd0787b2330034cd277c76abd7ce72d17fa76c96d3a6dd096b90cf8"
+}

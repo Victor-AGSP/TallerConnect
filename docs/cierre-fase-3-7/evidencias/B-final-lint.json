@@ -1,0 +1,11 @@
+{
+  "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+  "command": [
+    "npm",
+    "run",
+    "lint"
+  ],
+  "exit_code": 0,
+  "seconds": 1.72,
+  "utc": "2026-11-28T11:25:22.709860+00:00"
+}

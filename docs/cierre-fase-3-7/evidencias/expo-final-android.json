@@ -1,0 +1,22 @@
+{
+  "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+  "command": [
+    "env",
+    "EXPO_PUBLIC_APP_ENV=development",
+    "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+    "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+    "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+    "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+    "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+    "node",
+    "node_modules/expo/bin/cli",
+    "export",
+    "--platform",
+    "android",
+    "--output-dir",
+    "/tmp/phase37-expo-android"
+  ],
+  "exit_code": 1,
+  "seconds": 16.47,
+  "utc": "2026-11-28T12:31:25.334178+00:00"
+}

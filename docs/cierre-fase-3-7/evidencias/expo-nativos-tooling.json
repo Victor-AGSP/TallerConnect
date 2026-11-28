@@ -1,0 +1,11 @@
+{
+  "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+  "command": [
+    "node",
+    "-e",
+    "require(\"@parcel/watcher\"); require(\"unrs-resolver\"); console.log(\"Native build tooling modules loaded\")"
+  ],
+  "exit_code": 0,
+  "seconds": 0.04,
+  "utc": "2026-11-28T12:58:47.436524+00:00"
+}

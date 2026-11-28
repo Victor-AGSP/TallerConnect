@@ -1,0 +1,13 @@
+{
+  "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+  "command": [
+    "npm",
+    "run",
+    "test:regression",
+    "--",
+    "--cacheDirectory=/home/victor/Documents/Proyectos/TallerConnect/.expo/phase37-expo-regresion"
+  ],
+  "exit_code": 0,
+  "seconds": 45.17,
+  "utc": "2026-11-28T13:01:33.970221+00:00"
+}

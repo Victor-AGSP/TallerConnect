@@ -1,0 +1,11 @@
+{
+  "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+  "command": [
+    "npm",
+    "run",
+    "test:regression"
+  ],
+  "exit_code": 0,
+  "seconds": 39.54,
+  "utc": "2026-11-28T11:16:47.018720+00:00"
+}

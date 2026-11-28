@@ -1,0 +1,8 @@
+npm notice run tallerconnect@1.0.0 test:regression
+npm notice run jest --runInBand --config jest.regression.config.cjs
+
+Test Suites: 84 passed, 84 total
+Tests:       1306 passed, 1306 total
+Snapshots:   0 total
+Time:        38.796 s
+Ran all test suites.

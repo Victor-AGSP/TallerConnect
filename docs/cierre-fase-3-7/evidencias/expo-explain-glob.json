@@ -1,0 +1,12 @@
+{
+  "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+  "command": [
+    "npm",
+    "explain",
+    "glob",
+    "--json"
+  ],
+  "exit_code": 0,
+  "seconds": 0.4,
+  "utc": "2026-11-28T13:42:26.129098+00:00"
+}

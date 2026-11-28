@@ -1,0 +1,14 @@
+{
+  "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runTestsByPath",
+    "__tests__/client-notifications-entry-phase37.test.tsx",
+    "__tests__/route-registry.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 2.23,
+  "utc": "2026-11-28T11:13:58.176519+00:00"
+}

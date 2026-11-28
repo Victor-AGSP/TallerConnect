@@ -1,0 +1,172 @@
+[
+  {
+    "path": "node_modules/@expo/cli",
+    "before": "58.1.21",
+    "after": "58.1.22"
+  },
+  {
+    "path": "node_modules/@expo/config",
+    "before": "58.0.12",
+    "after": "58.0.13"
+  },
+  {
+    "path": "node_modules/@expo/config-plugins",
+    "before": "58.0.13",
+    "after": "58.0.14"
+  },
+  {
+    "path": "node_modules/@expo/config-plugins/node_modules/semver",
+    "before": "7.8.5",
+    "after": "7.8.6"
+  },
+  {
+    "path": "node_modules/@expo/fingerprint",
+    "before": "0.21.10",
+    "after": "0.22.0"
+  },
+  {
+    "path": "node_modules/@expo/inline-modules",
+    "before": "0.2.10",
+    "after": "0.2.11"
+  },
+  {
+    "path": "node_modules/@expo/local-build-cache-provider",
+    "before": "58.0.12",
+    "after": "58.0.13"
+  },
+  {
+    "path": "node_modules/@expo/metro-config",
+    "before": "58.0.23",
+    "after": "58.0.24"
+  },
+  {
+    "path": "node_modules/@expo/metro-file-map",
+    "before": "58.0.6",
+    "after": "58.0.7"
+  },
+  {
+    "path": "node_modules/@expo/prebuild-config",
+    "before": "58.0.20",
+    "after": "58.0.21"
+  },
+  {
+    "path": "node_modules/@expo/router-server",
+    "before": "58.0.23",
+    "after": "58.0.24"
+  },
+  {
+    "path": "node_modules/@expo/ui",
+    "before": "58.0.29",
+    "after": "58.0.30"
+  },
+  {
+    "path": "node_modules/@expo/ws-tunnel",
+    "before": "2.0.1",
+    "after": "2.1.1"
+  },
+  {
+    "path": "node_modules/@react-native-masked-view/masked-view",
+    "before": "0.3.2",
+    "after": null
+  },
+  {
+    "path": "node_modules/agent-cli-detector",
+    "before": "0.1.7",
+    "after": "0.1.8"
+  },
+  {
+    "path": "node_modules/babel-preset-expo",
+    "before": "58.0.26",
+    "after": "58.0.27"
+  },
+  {
+    "path": "node_modules/bplist-parser",
+    "before": "0.3.1",
+    "after": "0.3.2"
+  },
+  {
+    "path": "node_modules/color",
+    "before": "4.2.3",
+    "after": null
+  },
+  {
+    "path": "node_modules/color-string",
+    "before": "1.9.1",
+    "after": null
+  },
+  {
+    "path": "node_modules/expo",
+    "before": "58.0.26",
+    "after": "58.1.0"
+  },
+  {
+    "path": "node_modules/expo-file-system",
+    "before": "58.0.14",
+    "after": "58.0.15"
+  },
+  {
+    "path": "node_modules/expo-glass-effect",
+    "before": "58.0.5",
+    "after": "58.0.6"
+  },
+  {
+    "path": "node_modules/expo-image",
+    "before": "58.0.18",
+    "after": "58.0.19"
+  },
+  {
+    "path": "node_modules/expo-modules-core",
+    "before": "58.1.0",
+    "after": "58.2.0"
+  },
+  {
+    "path": "node_modules/expo-modules-jsi",
+    "before": "58.0.23",
+    "after": "58.0.24"
+  },
+  {
+    "path": "node_modules/expo-router",
+    "before": "58.0.32",
+    "after": "58.0.33"
+  },
+  {
+    "path": "node_modules/expo-splash-screen",
+    "before": "58.0.14",
+    "after": "58.0.15"
+  },
+  {
+    "path": "node_modules/jest-expo",
+    "before": "58.0.15",
+    "after": "58.0.16"
+  },
+  {
+    "path": "node_modules/postcss",
+    "before": "8.5.33",
+    "after": "8.5.34"
+  },
+  {
+    "path": "node_modules/react-fast-compare",
+    "before": "3.2.2",
+    "after": "3.2.4"
+  },
+  {
+    "path": "node_modules/react-native-drawer-layout",
+    "before": "4.2.12",
+    "after": "4.2.13"
+  },
+  {
+    "path": "node_modules/simple-plist/node_modules/bplist-parser",
+    "before": null,
+    "after": "0.3.1"
+  },
+  {
+    "path": "node_modules/simple-swizzle",
+    "before": "0.2.4",
+    "after": null
+  },
+  {
+    "path": "node_modules/simple-swizzle/node_modules/is-arrayish",
+    "before": "0.3.4",
+    "after": null
+  }
+]

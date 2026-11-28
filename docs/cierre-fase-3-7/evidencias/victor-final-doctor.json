@@ -1,0 +1,14 @@
+{
+  "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+  "command": [
+    "env",
+    "CI=1",
+    "EXPO_NO_DOTENV=1",
+    "node",
+    "/home/victor/.npm/_npx/c15e4b19a90d9797/node_modules/expo-doctor/build/index.js",
+    "--verbose"
+  ],
+  "exit_code": 1,
+  "seconds": 1.71,
+  "utc": "2026-11-28T11:45:01.277943+00:00"
+}

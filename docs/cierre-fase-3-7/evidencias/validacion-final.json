@@ -1,0 +1,287 @@
+{
+  "Victor": {
+    "code_sha": "d0aee7c11f69bc42569c5dc76688c5ef2fd9d8cd",
+    "checks": {
+      "jest": {
+        "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+        "command": [
+          "npm",
+          "test"
+        ],
+        "exit_code": 0,
+        "seconds": 31.25,
+        "utc": "2026-11-28T12:30:38.807621+00:00"
+      },
+      "regresion": {
+        "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+        "command": [
+          "npm",
+          "run",
+          "test:regression"
+        ],
+        "exit_code": 0,
+        "seconds": 26.77,
+        "utc": "2026-11-28T12:30:34.326836+00:00"
+      },
+      "tipos": {
+        "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+        "command": [
+          "npm",
+          "run",
+          "typecheck"
+        ],
+        "exit_code": 0,
+        "seconds": 4.5,
+        "utc": "2026-11-28T12:30:12.064549+00:00"
+      },
+      "lint": {
+        "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+        "command": [
+          "npm",
+          "run",
+          "lint"
+        ],
+        "exit_code": 0,
+        "seconds": 1.68,
+        "utc": "2026-11-28T12:30:09.233788+00:00"
+      },
+      "doctor": {
+        "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+        "command": [
+          "env",
+          "CI=1",
+          "EXPO_NO_DOTENV=1",
+          "node",
+          "/home/victor/.npm/_npx/c15e4b19a90d9797/node_modules/expo-doctor/build/index.js",
+          "--verbose"
+        ],
+        "exit_code": 1,
+        "seconds": 1.71,
+        "utc": "2026-11-28T11:45:01.277943+00:00"
+      },
+      "web": {
+        "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+        "command": [
+          "env",
+          "EXPO_PUBLIC_APP_ENV=development",
+          "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+          "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+          "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+          "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+          "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+          "node",
+          "node_modules/expo/bin/cli",
+          "export",
+          "--platform",
+          "web",
+          "--output-dir",
+          "/tmp/phase37-victor-web"
+        ],
+        "exit_code": 0,
+        "seconds": 3.57,
+        "utc": "2026-11-28T11:38:24.232038+00:00"
+      },
+      "android": {
+        "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+        "command": [
+          "env",
+          "EXPO_PUBLIC_APP_ENV=development",
+          "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+          "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+          "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+          "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+          "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+          "node",
+          "node_modules/expo/bin/cli",
+          "export",
+          "--platform",
+          "android",
+          "--output-dir",
+          "/tmp/phase37-victor-android"
+        ],
+        "exit_code": 0,
+        "seconds": 10.66,
+        "utc": "2026-11-28T11:38:32.472095+00:00"
+      },
+      "audit": {
+        "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+        "command": [
+          "npm",
+          "audit",
+          "--json",
+          "--cache",
+          "/tmp/phase37-npm-cache",
+          "--fetch-retries=0",
+          "--fetch-timeout=20000"
+        ],
+        "exit_code": 1,
+        "seconds": 5.92,
+        "utc": "2026-11-28T11:31:37.460892+00:00"
+      }
+    },
+    "firefox": {
+      "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+      "command": [
+        "env",
+        "TC_QA_LABEL=victor-final-firefox",
+        "node",
+        "scripts/qa-phase37-browser.mjs"
+      ],
+      "exit_code": 0,
+      "result": "victor-final-firefox/result.json",
+      "started": "2026-11-28T11:47:34.973Z",
+      "ended": "2026-11-28T11:47:53.077Z",
+      "summary": {
+        "passed": 24,
+        "failed": 0
+      },
+      "errors": [],
+      "external": []
+    }
+  },
+  "Expo": {
+    "code_sha": "f9d282f171a57452c8237ea9e1f80f4ef3519933",
+    "checks": {
+      "jest": {
+        "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+        "command": [
+          "npm",
+          "test",
+          "--",
+          "--cacheDirectory=/home/victor/Documents/Proyectos/TallerConnect/.expo/phase37-expo-jest"
+        ],
+        "exit_code": 0,
+        "seconds": 50.46,
+        "utc": "2026-11-28T13:01:38.135323+00:00"
+      },
+      "regresion": {
+        "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+        "command": [
+          "npm",
+          "run",
+          "test:regression",
+          "--",
+          "--cacheDirectory=/home/victor/Documents/Proyectos/TallerConnect/.expo/phase37-expo-regresion"
+        ],
+        "exit_code": 0,
+        "seconds": 45.17,
+        "utc": "2026-11-28T13:01:33.970221+00:00"
+      },
+      "tipos": {
+        "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+        "command": [
+          "npm",
+          "run",
+          "typecheck"
+        ],
+        "exit_code": 0,
+        "seconds": 11.11,
+        "utc": "2026-11-28T12:31:19.966518+00:00"
+      },
+      "lint": {
+        "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+        "command": [
+          "npm",
+          "run",
+          "lint"
+        ],
+        "exit_code": 0,
+        "seconds": 15.26,
+        "utc": "2026-11-28T12:31:24.127073+00:00"
+      },
+      "doctor": {
+        "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+        "command": [
+          "env",
+          "CI=1",
+          "EXPO_NO_DOTENV=1",
+          "node",
+          "/home/victor/.npm/_npx/c15e4b19a90d9797/node_modules/expo-doctor/build/index.js",
+          "--verbose"
+        ],
+        "exit_code": 0,
+        "seconds": 1.82,
+        "utc": "2026-11-28T12:33:22.848692+00:00"
+      },
+      "web": {
+        "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+        "command": [
+          "env",
+          "EXPO_PUBLIC_APP_ENV=development",
+          "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+          "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+          "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+          "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+          "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+          "node",
+          "node_modules/expo/bin/cli",
+          "export",
+          "--platform",
+          "web",
+          "--output-dir",
+          "/tmp/phase37-expo-web"
+        ],
+        "exit_code": 0,
+        "seconds": 10.06,
+        "utc": "2026-11-28T12:31:18.943313+00:00"
+      },
+      "android": {
+        "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+        "command": [
+          "env",
+          "TMPDIR=/home/victor/Documents/Proyectos/TallerConnect/.expo/phase37-tmp",
+          "EXPO_PUBLIC_APP_ENV=development",
+          "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+          "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+          "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+          "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+          "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+          "node",
+          "node_modules/expo/bin/cli",
+          "export",
+          "--platform",
+          "android",
+          "--output-dir",
+          "/tmp/phase37-expo-android"
+        ],
+        "exit_code": 0,
+        "seconds": 16.59,
+        "utc": "2026-11-28T13:01:06.536394+00:00"
+      },
+      "audit": {
+        "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+        "command": [
+          "npm",
+          "audit",
+          "--json",
+          "--cache",
+          "/home/victor/Documents/Proyectos/TallerConnect/.expo/phase37-npm-audit",
+          "--fetch-retries=0",
+          "--fetch-timeout=20000"
+        ],
+        "exit_code": 1,
+        "seconds": 5.41,
+        "utc": "2026-11-28T13:42:29.378507+00:00"
+      }
+    },
+    "firefox": {
+      "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+      "command": [
+        "env",
+        "TC_QA_LABEL=expo-final-firefox",
+        "node",
+        "scripts/qa-phase37-browser.mjs"
+      ],
+      "exit_code": 0,
+      "result": "expo-final-firefox/result.json",
+      "started": "2026-11-28T14:04:36.930Z",
+      "ended": "2026-11-28T14:04:55.695Z",
+      "summary": {
+        "passed": 24,
+        "failed": 0
+      },
+      "errors": [],
+      "external": []
+    }
+  }
+}

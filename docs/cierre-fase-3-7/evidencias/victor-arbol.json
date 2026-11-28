@@ -1,0 +1,14 @@
+{
+  "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+  "command": [
+    "npm",
+    "ls",
+    "glob",
+    "minimatch",
+    "--all",
+    "--json"
+  ],
+  "exit_code": 0,
+  "seconds": 1.19,
+  "utc": "2026-11-28T12:31:10.064948+00:00"
+}

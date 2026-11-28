@@ -1,0 +1,16 @@
+{
+  "cwd": "/tmp/tallerconnect-expo-fase-3-7",
+  "command": [
+    "npm",
+    "install",
+    "--package-lock-only",
+    "--ignore-scripts",
+    "--cache",
+    "/tmp/phase37-npm-cache",
+    "--fetch-retries=0",
+    "--fetch-timeout=20000"
+  ],
+  "exit_code": 0,
+  "seconds": 23.27,
+  "utc": "2026-11-28T11:45:40.042959+00:00"
+}

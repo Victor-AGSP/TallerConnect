@@ -1,0 +1,22 @@
+{
+  "cwd": "/home/victor/Documents/Proyectos/TallerConnect",
+  "command": [
+    "env",
+    "EXPO_PUBLIC_APP_ENV=development",
+    "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+    "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+    "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+    "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+    "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+    "node",
+    "node_modules/expo/bin/cli",
+    "export",
+    "--platform",
+    "web",
+    "--output-dir",
+    "/tmp/phase37-web-local"
+  ],
+  "exit_code": 0,
+  "seconds": 2.71,
+  "utc": "2026-11-28T01:29:46.324148+00:00"
+}

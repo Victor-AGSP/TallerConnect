@@ -1,0 +1,45 @@
+npm notice run tallerconnect@1.0.0 test
+npm notice run jest --runInBand --runTestsByPath __tests__/legacy-ids-phase37.test.ts --testNamePattern=presupuesto y proveedor|contradictorios
+FAIL __tests__/legacy-ids-phase37.test.ts
+  ● presupuesto y proveedor validan también sus límites de lectura
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: "/presupuestos/ot-00124/versiones/1"
+
+      62 |   const get = jest.spyOn(apiClient, 'get').mockRejectedValue(new Error('HTTP no permitido'));
+      63 |   await new RealBudgetAdapter().getBudgetVersion('ot-00124', 1).catch(() => {});
+    > 64 |   expect(get).not.toHaveBeenCalled();
+         |                   ^
+      65 |   expect(() => mapProviderResponse({ proveedor_id: Number.MAX_SAFE_INTEGER + 1, nombre: 'QA', contacto: 'QA', cantidad_repuestos: 0 })).toThrow();
+      66 | });
+      67 | it('rechaza aliases de ID contradictorios en la misma respuesta', () => {
+
+      at Object.toHaveBeenCalled (__tests__/legacy-ids-phase37.test.ts:64:19)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+  ● rechaza aliases de ID contradictorios en la misma respuesta
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      66 | });
+      67 | it('rechaza aliases de ID contradictorios en la misma respuesta', () => {
+    > 68 |   expect(() => mapVehicleResponse({ ...vehicle, id: '999' })).toThrow();
+         |                                                               ^
+      69 |   expect(() => mapVehicleResponse({ ...vehicle, ownerId: '999' })).toThrow();
+      70 | });
+      71 |
+
+      at Object.toThrow (__tests__/legacy-ids-phase37.test.ts:68:63)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 25 skipped, 27 total
+Snapshots:   0 total
+Time:        0.711 s, estimated 1 s
+Ran all test suites within paths "__tests__/legacy-ids-phase37.test.ts".

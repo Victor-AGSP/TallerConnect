@@ -1,0 +1,1470 @@
+{
+  "Victor": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 22,
+        "high": 0,
+        "critical": 0,
+        "total": 22
+      },
+      "dependencies": {
+        "prod": 1180,
+        "dev": 120,
+        "optional": 65,
+        "peer": 70,
+        "peerOptional": 0,
+        "total": 1399
+      }
+    },
+    "root_advisories": {
+      "GHSA-3g3m-2fjr-6pw4": {
+        "source": 1244013,
+        "name": "glob",
+        "dependency": "glob",
+        "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+        "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-400"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        },
+        "range": ">=9.0.0 <=14.0.1"
+      },
+      "GHSA-g3hv-75wg-m249": {
+        "source": 1244623,
+        "name": "minimatch",
+        "dependency": "minimatch",
+        "title": "minimatch has potential denial of service via globparts amplification",
+        "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-405"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        },
+        "range": ">=7.0.0 <11.0.1"
+      }
+    },
+    "entries": [
+      {
+        "name": "@expo/fingerprint",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=0.11.12-canary-20250303-4dba60e",
+        "via": [
+          "minimatch"
+        ],
+        "fix": {
+          "name": "expo",
+          "version": "52.0.49",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@expo/fingerprint",
+            "version": "0.21.10",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/core",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/reporters",
+          "@jest/transform",
+          "jest-config",
+          "jest-resolve-dependencies",
+          "jest-runner",
+          "jest-runtime",
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/expect",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/expect",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/globals",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "@jest/expect"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/globals",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/reporters",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/transform",
+          "glob"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/reporters",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/transform",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "babel-plugin-istanbul"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "babel-jest",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "@jest/transform",
+          "babel-plugin-istanbul"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-config/node_modules/babel-jest",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/babel-jest",
+            "version": "30.5.2",
+            "dev": true
+          }
+        ]
+      },
+      {
+        "name": "babel-plugin-istanbul",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=8.0.0",
+        "via": [
+          "test-exclude"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "expo",
+        "is_direct": true,
+        "severity": "moderate",
+        "range": ">=53.0.0-canary-20241211-61c49bd",
+        "via": [
+          "@expo/fingerprint"
+        ],
+        "fix": {
+          "name": "expo",
+          "version": "52.0.49",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/expo",
+            "version": "58.0.26",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "glob",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": "9.0.0 - 14.0.1",
+        "via": [
+          {
+            "source": 1244013,
+            "name": "glob",
+            "dependency": "glob",
+            "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+            "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-400"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=9.0.0 <=14.0.1"
+          },
+          "minimatch"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/test-exclude/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/glob",
+            "version": "13.0.6",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/test-exclude/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/glob",
+            "version": "10.5.0",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/test-exclude/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest",
+        "is_direct": true,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/core",
+          "jest-cli"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-circus",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/expect",
+          "jest-runtime",
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-circus",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-cli",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/core",
+          "jest-config"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-cli",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-config",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "babel-jest",
+          "glob",
+          "jest-circus",
+          "jest-runner"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-config",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-expo",
+        "is_direct": true,
+        "severity": "moderate",
+        "range": ">=58.0.7",
+        "via": [
+          "jest-watch-typeahead"
+        ],
+        "fix": {
+          "name": "jest-expo",
+          "version": "58.0.6",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-expo",
+            "version": "58.0.15",
+            "dev": true
+          }
+        ]
+      },
+      {
+        "name": "jest-resolve-dependencies",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-resolve-dependencies",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-runner",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/transform",
+          "jest-runtime"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-runner",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-runtime",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/globals",
+          "@jest/transform",
+          "glob",
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-runtime",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-snapshot",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "@jest/transform"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-snapshot",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-watch-typeahead",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=3.0.0",
+        "via": [
+          "jest"
+        ],
+        "fix": {
+          "name": "jest-expo",
+          "version": "58.0.6",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-watch-typeahead",
+            "version": "3.0.1",
+            "dev": true
+          }
+        ]
+      },
+      {
+        "name": "minimatch",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": "7.0.0 - 11.0.0",
+        "via": [
+          {
+            "source": 1244623,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-405"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=7.0.0 <11.0.1"
+          }
+        ],
+        "fix": {
+          "name": "expo",
+          "version": "52.0.49",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/test-exclude/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/test-exclude/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/test-exclude/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/minimatch",
+            "version": "10.2.6",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "test-exclude",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=7.0.0",
+        "via": [
+          "glob",
+          "minimatch"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          }
+        ]
+      }
+    ]
+  },
+  "Expo": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 22,
+        "high": 0,
+        "critical": 0,
+        "total": 22
+      },
+      "dependencies": {
+        "prod": 1173,
+        "dev": 123,
+        "optional": 65,
+        "peer": 73,
+        "peerOptional": 0,
+        "total": 1395
+      }
+    },
+    "root_advisories": {
+      "GHSA-3g3m-2fjr-6pw4": {
+        "source": 1244013,
+        "name": "glob",
+        "dependency": "glob",
+        "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+        "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-400"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        },
+        "range": ">=9.0.0 <=14.0.1"
+      },
+      "GHSA-g3hv-75wg-m249": {
+        "source": 1244623,
+        "name": "minimatch",
+        "dependency": "minimatch",
+        "title": "minimatch has potential denial of service via globparts amplification",
+        "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "severity": "moderate",
+        "cwe": [
+          "CWE-405"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        },
+        "range": ">=7.0.0 <11.0.1"
+      }
+    },
+    "entries": [
+      {
+        "name": "@expo/fingerprint",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=0.11.12-canary-20250303-4dba60e",
+        "via": [
+          "minimatch"
+        ],
+        "fix": {
+          "name": "expo",
+          "version": "52.0.49",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@expo/fingerprint",
+            "version": "0.22.0",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/core",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/reporters",
+          "@jest/transform",
+          "jest-config",
+          "jest-resolve-dependencies",
+          "jest-runner",
+          "jest-runtime",
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/expect",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/expect",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/globals",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "@jest/expect"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/globals",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/reporters",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/transform",
+          "glob"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/reporters",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "@jest/transform",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "babel-plugin-istanbul"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/@jest/transform",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "babel-jest",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "@jest/transform",
+          "babel-plugin-istanbul"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-config/node_modules/babel-jest",
+            "version": "30.5.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/babel-jest",
+            "version": "30.5.2",
+            "dev": true
+          }
+        ]
+      },
+      {
+        "name": "babel-plugin-istanbul",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=8.0.0",
+        "via": [
+          "test-exclude"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/babel-plugin-istanbul",
+            "version": "8.0.0",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "expo",
+        "is_direct": true,
+        "severity": "moderate",
+        "range": ">=53.0.0-canary-20241211-61c49bd",
+        "via": [
+          "@expo/fingerprint"
+        ],
+        "fix": {
+          "name": "expo",
+          "version": "52.0.49",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/expo",
+            "version": "58.1.0",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "glob",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": "9.0.0 - 14.0.1",
+        "via": [
+          {
+            "source": 1244013,
+            "name": "glob",
+            "dependency": "glob",
+            "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+            "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-400"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=9.0.0 <=14.0.1"
+          },
+          "minimatch"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/test-exclude/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/glob",
+            "version": "13.0.6",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/test-exclude/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/glob",
+            "version": "10.5.0",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/test-exclude/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/glob",
+            "version": "10.5.0",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest",
+        "is_direct": true,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/core",
+          "jest-cli"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-circus",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/expect",
+          "jest-runtime",
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-circus",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-cli",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/core",
+          "jest-config"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-cli",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-config",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "babel-jest",
+          "glob",
+          "jest-circus",
+          "jest-runner"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-config",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-expo",
+        "is_direct": true,
+        "severity": "moderate",
+        "range": ">=58.0.7",
+        "via": [
+          "jest-watch-typeahead"
+        ],
+        "fix": {
+          "name": "jest-expo",
+          "version": "58.0.6",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-expo",
+            "version": "58.0.16",
+            "dev": true
+          }
+        ]
+      },
+      {
+        "name": "jest-resolve-dependencies",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-resolve-dependencies",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-runner",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/transform",
+          "jest-runtime"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-runner",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-runtime",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.0.0-alpha.1",
+        "via": [
+          "@jest/globals",
+          "@jest/transform",
+          "glob",
+          "jest-snapshot"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-runtime",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-snapshot",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=30.5.0",
+        "via": [
+          "@jest/transform"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-snapshot",
+            "version": "30.5.2",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "jest-watch-typeahead",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=3.0.0",
+        "via": [
+          "jest"
+        ],
+        "fix": {
+          "name": "jest-expo",
+          "version": "58.0.6",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/jest-watch-typeahead",
+            "version": "3.0.1",
+            "dev": true
+          }
+        ]
+      },
+      {
+        "name": "minimatch",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": "7.0.0 - 11.0.0",
+        "via": [
+          {
+            "source": 1244623,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-405"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=7.0.0 <11.0.1"
+          }
+        ],
+        "fix": {
+          "name": "expo",
+          "version": "52.0.49",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/test-exclude/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/test-exclude/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/test-exclude/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "dev": false
+          },
+          {
+            "path": "node_modules/minimatch",
+            "version": "10.2.6",
+            "dev": false
+          }
+        ]
+      },
+      {
+        "name": "test-exclude",
+        "is_direct": false,
+        "severity": "moderate",
+        "range": ">=7.0.0",
+        "via": [
+          "glob",
+          "minimatch"
+        ],
+        "fix": {
+          "name": "jest",
+          "version": "29.7.0",
+          "isSemVerMajor": true
+        },
+        "installations": [
+          {
+            "path": "node_modules/@jest/core/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/@jest/reporters/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-config/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-expo/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": true
+          },
+          {
+            "path": "node_modules/jest-runner/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-runtime/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          },
+          {
+            "path": "node_modules/jest-snapshot/node_modules/test-exclude",
+            "version": "7.0.2",
+            "dev": false
+          }
+        ]
+      }
+    ]
+  }
+}

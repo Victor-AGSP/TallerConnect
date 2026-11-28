@@ -1,0 +1,16 @@
+{
+  "code_candidate_victor": "d0aee7c11f69bc42569c5dc76688c5ef2fd9d8cd",
+  "code_candidate_expo": "f9d282f171a57452c8237ea9e1f80f4ef3519933",
+  "branch_victor": "Victor",
+  "new_code_commits_victor": [
+    "38992d5de68f42a65d916e4a362c4590497e30fe fix(cliente): conectar bandeja personal, conteos, marcado y navegaci\u00f3n",
+    "d0aee7c11f69bc42569c5dc76688c5ef2fd9d8cd fix(ids): rechazar referencias legacy ambiguas en contratos y rutas reales"
+  ],
+  "expo_original_preserved": "7c002ae4b6acd575ff02dbf55cb91bd57375edc9",
+  "candidate_status": "",
+  "protected_diff_empty": true,
+  "fsck_exit": 0,
+  "fsck_output": "",
+  "pre_docs_commit_status": "?? docs/cierre-fase-3-7/\n",
+  "documentation_head_resolution": "git log -1 --format=%H -- docs/cierre-fase-3-7/"
+}

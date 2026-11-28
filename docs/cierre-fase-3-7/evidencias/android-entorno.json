@@ -1,0 +1,17 @@
+{
+  "node": "v26.13.1",
+  "npm": "12.2.3",
+  "commands": {
+    "adb": null,
+    "java": "/usr/bin/java",
+    "javac": null,
+    "sdkmanager": null,
+    "emulator": null,
+    "gradle": null
+  },
+  "sdk_directories": {
+    "/opt/android-sdk": false,
+    "/home/victor/Android/Sdk": false
+  },
+  "android_device_observation": "No Android USB device observed by authorized lsusb; adb unavailable. No device tests executed."
+}
