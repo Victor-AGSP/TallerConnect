@@ -1,0 +1,6 @@
+DRY RUN — 2026-11-28T15:16:38.619Z — no se enviaron solicitudes.
+Gateway: https://api-tallerconnect.inf.uct.cl/api
+GET /health (sin autenticación)
+GET /health/servicios (sin autenticación)
+GET /health/servicios/ms2_taller (sin autenticación)
+GET /ordenes (token inválido ficticio)

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npx",
+    "expo",
+    "lint"
+  ],
+  "exit_code": 0,
+  "seconds": 1.18,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:15:44.152063+00:00"
+}

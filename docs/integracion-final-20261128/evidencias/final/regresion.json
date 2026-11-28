@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npx",
+    "jest",
+    "--runInBand",
+    "--config",
+    "jest.regression.config.cjs",
+    "--json",
+    "--outputFile=/home/victor/Documents/Proyectos/TallerConnect-qa-tmp/reg-final.json"
+  ],
+  "exit_code": 0,
+  "seconds": 23.33,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:15:42.932217+00:00"
+}

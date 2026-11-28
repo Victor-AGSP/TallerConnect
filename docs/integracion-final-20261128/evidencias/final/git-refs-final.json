@@ -1,0 +1,11 @@
+{
+  "refs_iniciales": 20,
+  "cambiadas": {
+    "refs/heads/integracion/final-tallerconnect-20261128": [
+      "ec3ad0b2f78c2b4e673f5800eb173d6d997e8b98",
+      "1ca226d61573e1dba4af5d335e1d9af3e1c701ad"
+    ]
+  },
+  "nuevas": {},
+  "stash_igual": true
+}

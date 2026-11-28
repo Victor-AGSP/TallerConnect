@@ -1,0 +1,19 @@
+{
+  "command": [
+    "env",
+    "EXPO_PUBLIC_APP_ENV=integration",
+    "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+    "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+    "node",
+    "node_modules/expo/bin/cli",
+    "export",
+    "--platform",
+    "android",
+    "--output-dir",
+    "/home/victor/Documents/Proyectos/TallerConnect-qa-tmp/exp-android"
+  ],
+  "exit_code": 0,
+  "seconds": 9.62,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:16:28.630436+00:00"
+}

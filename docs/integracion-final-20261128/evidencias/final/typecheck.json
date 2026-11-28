@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npx",
+    "tsc",
+    "--noEmit"
+  ],
+  "exit_code": 0,
+  "seconds": 3.7,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:14:49.379305+00:00"
+}

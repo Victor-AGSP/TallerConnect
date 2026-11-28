@@ -1,0 +1,22 @@
+{
+  "command": [
+    "env",
+    "EXPO_PUBLIC_APP_ENV=development",
+    "EXPO_PUBLIC_API_URL=http://127.0.0.1:8099/api",
+    "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+    "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+    "EXPO_PUBLIC_DEMO_WORKFLOW=false",
+    "EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true",
+    "node",
+    "node_modules/expo/bin/cli",
+    "export",
+    "--platform",
+    "web",
+    "--output-dir",
+    "/tmp/claude-1000/-home-victor-Documents-Proyectos-TallerConnect/46ede58d-22db-471b-bca4-1335b2efd8a3/scratchpad/exp-web"
+  ],
+  "exit_code": 0,
+  "seconds": 1.39,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:16:17.209756+00:00"
+}

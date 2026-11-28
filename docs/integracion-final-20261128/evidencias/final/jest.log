@@ -1,0 +1,9 @@
+npm notice run tallerconnect@1.0.0 npx
+npm notice run 'jest' --runInBand --json --outputFile=/home/victor/Documents/Proyectos/TallerConnect-qa-tmp/jest-final.json
+
+Test Suites: 140 passed, 140 total
+Tests:       2007 passed, 2007 total
+Snapshots:   0 total
+Time:        29.249 s, estimated 31 s
+Ran all test suites.
+Test results written to: ../TallerConnect-qa-tmp/jest-final.json

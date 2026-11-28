@@ -1,0 +1,4 @@
+a2f6a904513a976344617a417902d5a4d257bf70 stash@{0} On release/develop-main-20261107-154929: rescate-release-worktree-20261121
+1d6d370f4b8c69b85111557a1c145f2cdcf5e717 stash@{1} On Victor: TallerConnect-premerge-20261105-095655
+3adf7f69744fe6cbb53c0b0c27acbf86a361367b stash@{2} On Victor: respaldo-Victor-20261102-235123
+aab0ab69555447213708c1604fb8412d4a3b710e stash@{3} On Develop: backup-uncommitted-20261011-224142

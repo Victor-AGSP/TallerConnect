@@ -1,0 +1,12 @@
+{
+  "command": [
+    "env",
+    "TC_QA_LABEL=../../integracion-final-20261128/evidencias/final/firefox-24",
+    "node",
+    "scripts/qa-phase37-browser.mjs"
+  ],
+  "exit_code": 0,
+  "seconds": 34.57,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:17:19.129760+00:00"
+}

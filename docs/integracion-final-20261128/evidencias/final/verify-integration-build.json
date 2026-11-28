@@ -1,0 +1,10 @@
+{
+  "command": [
+    "node",
+    "scripts/verify-integration-build.mjs"
+  ],
+  "exit_code": 0,
+  "seconds": 9.87,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:16:38.533805+00:00"
+}

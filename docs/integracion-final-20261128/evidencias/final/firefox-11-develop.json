@@ -1,0 +1,12 @@
+{
+  "command": [
+    "env",
+    "TC_QA_LABEL=final/firefox-11",
+    "node",
+    "scripts/qa-integracion-final-browser.mjs"
+  ],
+  "exit_code": 0,
+  "seconds": 9.04,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:17:28.201181+00:00"
+}

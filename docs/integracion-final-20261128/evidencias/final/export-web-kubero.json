@@ -1,0 +1,20 @@
+{
+  "command": [
+    "env",
+    "EXPO_PUBLIC_APP_ENV=integration",
+    "EXPO_PUBLIC_API_URL=https://frontend-movil.inf.uct.cl/api",
+    "EXPO_PUBLIC_USE_MOCK_AUTH=false",
+    "EXPO_PUBLIC_USE_MOCK_SERVICES=false",
+    "node",
+    "node_modules/expo/bin/cli",
+    "export",
+    "--platform",
+    "web",
+    "--output-dir",
+    "/home/victor/Documents/Proyectos/TallerConnect-qa-tmp/exp-web-kubero"
+  ],
+  "exit_code": 0,
+  "seconds": 1.73,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:16:18.971459+00:00"
+}

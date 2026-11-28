@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "scripts/smoke-api.mjs",
+    "--dry-run"
+  ],
+  "exit_code": 0,
+  "seconds": 0.04,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:16:38.623525+00:00"
+}

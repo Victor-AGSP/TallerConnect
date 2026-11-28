@@ -1,0 +1,12 @@
+{
+  "command": [
+    "npx",
+    "expo",
+    "install",
+    "--check"
+  ],
+  "exit_code": 0,
+  "seconds": 0.96,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:14:43.207976+00:00"
+}

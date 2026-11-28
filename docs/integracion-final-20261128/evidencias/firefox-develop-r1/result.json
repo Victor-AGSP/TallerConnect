@@ -1,0 +1,336 @@
+{
+  "started": "2026-11-28T15:12:11.563Z",
+  "kind": "REAL_FIREFOX_WITH_LOCAL_HTTP_FIXTURES",
+  "suite": "integracion-final-develop",
+  "app": "http://127.0.0.1:8099",
+  "remote_integration": false,
+  "cases": [
+    {
+      "name": "administrador-login-movil",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-panel-real-accesible",
+      "state": "PASS"
+    },
+    {
+      "name": "admin-retorno-unico",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-login-movil",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-panel-real-develop",
+      "state": "PASS"
+    },
+    {
+      "name": "mecanico-retorno-unico",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-login-movil",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-panel-real-develop",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-presupuesto-sin-id",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-presupuesto-con-id-decisiones",
+      "state": "PASS"
+    },
+    {
+      "name": "cliente-retorno-unico",
+      "state": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehiculos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/repuestos"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehiculos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31"
+    }
+  ],
+  "responses": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehiculos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notificaciones",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/repuestos",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehiculos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/presupuestos/5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes/perfil",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordenes/31",
+      "status": 200
+    }
+  ],
+  "blocked_external": [],
+  "errors": [],
+  "browser": "firefox",
+  "version": "160.0.1",
+  "ended": "2026-11-28T15:12:20.385Z",
+  "summary": {
+    "passed": 11,
+    "failed": 0
+  }
+}

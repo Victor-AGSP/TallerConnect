@@ -1,0 +1,13 @@
+{
+  "command": [
+    "npx",
+    "jest",
+    "--runInBand",
+    "--json",
+    "--outputFile=/home/victor/Documents/Proyectos/TallerConnect-qa-tmp/jest-final.json"
+  ],
+  "exit_code": 0,
+  "seconds": 30.14,
+  "head": "1ca226d61573e1dba4af5d335e1d9af3e1c701ad",
+  "utc": "2026-11-28T15:15:19.552891+00:00"
+}
