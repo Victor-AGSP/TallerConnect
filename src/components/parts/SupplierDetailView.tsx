@@ -21,6 +21,7 @@ export interface SupplierDetailViewProps {
 
   /** `false` cuando el contenedor ya muestra «‹ Atrás» (p. ej. inventario con pestañas). */
   showBack?: boolean;
+  safeAreaTop?: boolean;
 
   /** Identificador recibido en la ruta. Puede llegar vacío o ausente. */
   supplierId?: string;
@@ -43,6 +44,7 @@ const FALLBACK_ERROR = 'No fue posible cargar el proveedor.';
 export function SupplierDetailView({
   eyebrow,
   showBack,
+  safeAreaTop,
   supplierId,
   loadSupplier,
   renderActions,
@@ -58,6 +60,7 @@ export function SupplierDetailView({
   return (
     <AppScreen
       showBack={showBack}
+      safeAreaTop={safeAreaTop}
       eyebrow={eyebrow}
       title={supplier ? supplier.name : 'Proveedor'}
       subtitle="Datos de contacto y repuestos suministrados."

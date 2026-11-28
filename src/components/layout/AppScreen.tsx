@@ -32,6 +32,8 @@ interface AppScreenProps {
   showBack?: boolean;
   /** Destino de «Atrás» sin historial; por defecto, la pantalla ascendente. */
   backFallback?: string;
+  /** Desactivar solo si una cabecera externa ya consume el inset superior. */
+  safeAreaTop?: boolean;
 }
 
 export function AppScreen({
@@ -41,10 +43,11 @@ export function AppScreen({
   children,
   showBack = true,
   backFallback,
+  safeAreaTop = true,
 }: AppScreenProps) {
   return (
     <SafeAreaView
-      edges={['top', 'left', 'right', 'bottom']}
+      edges={safeAreaTop ? ['top', 'left', 'right', 'bottom'] : ['left', 'right', 'bottom']}
       style={styles.safeArea}
     >
       <KeyboardAvoidingView

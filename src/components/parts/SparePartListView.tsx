@@ -21,6 +21,7 @@ export interface SparePartListViewProps {
 
   /** `false` cuando el contenedor ya muestra «‹ Atrás» (p. ej. inventario con pestañas). */
   showBack?: boolean;
+  safeAreaTop?: boolean;
 
   /**
    * Consulta al servicio de repuestos. Debe ser estable entre renderizados
@@ -49,6 +50,7 @@ const FALLBACK_ERROR = 'No fue posible cargar los repuestos.';
 export function SparePartListView({
   eyebrow,
   showBack,
+  safeAreaTop,
   loadSpareParts,
   loadMoreSpareParts,
   renderHeader,
@@ -70,6 +72,7 @@ export function SparePartListView({
   return (
     <AppScreen
       showBack={showBack}
+      safeAreaTop={safeAreaTop}
       eyebrow={eyebrow}
       title="Repuestos"
       subtitle="Inventario de repuestos con su proveedor y stock."

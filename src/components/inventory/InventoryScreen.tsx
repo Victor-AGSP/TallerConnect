@@ -45,7 +45,7 @@ function RealInventoryScreen() {
   const [supplierId, setSupplierId] = useState<string | undefined>();
   return (
     <View style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']}>
+      <SafeAreaView edges={['top', 'left', 'right']}>
         {/* «‹ Atrás» arriba a la izquierda, sobre las pestañas, como en el resto de pantallas. */}
         <BackButton />
         <View style={styles.tabs}>
@@ -60,11 +60,11 @@ function RealInventoryScreen() {
         </View>
       </SafeAreaView>
       {activeTab === 'parts' ? (
-        <SparePartListView showBack={false} eyebrow="Inventario" loadSpareParts={loadSpareParts} loadMoreSpareParts={loadMoreSpareParts} />
+        <SparePartListView showBack={false} safeAreaTop={false} eyebrow="Inventario" loadSpareParts={loadSpareParts} loadMoreSpareParts={loadMoreSpareParts} />
       ) : supplierId ? (
-        <SupplierDetailView key={supplierId} showBack={false} eyebrow="Inventario" supplierId={supplierId} loadSupplier={loadSupplier} />
+        <SupplierDetailView key={supplierId} showBack={false} safeAreaTop={false} eyebrow="Inventario" supplierId={supplierId} loadSupplier={loadSupplier} />
       ) : (
-        <SupplierListView showBack={false} eyebrow="Inventario" loadSuppliers={loadSuppliers}
+        <SupplierListView showBack={false} safeAreaTop={false} eyebrow="Inventario" loadSuppliers={loadSuppliers}
           loadMoreSuppliers={loadMoreSuppliers} onSelectSupplier={setSupplierId} />
       )}
     </View>

@@ -2,6 +2,8 @@
 module.exports = {
   ...require('./package.json').jest,
   testMatch: [
+    '**/__tests__/back-navigation-unified.test.tsx',
+    '**/__tests__/inventory-safe-area.test.tsx',
     '**/__tests__/auth-*.test.ts?(x)',
     '**/__tests__/protected-routes.test.tsx',
     '**/__tests__/common-components.test.tsx',

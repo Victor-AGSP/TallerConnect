@@ -20,6 +20,7 @@ export interface SupplierListViewProps {
 
   /** `false` cuando el contenedor ya muestra «‹ Atrás» (p. ej. inventario con pestañas). */
   showBack?: boolean;
+  safeAreaTop?: boolean;
 
   /**
    * Consulta al servicio de proveedores. Debe ser estable entre
@@ -45,6 +46,7 @@ const FALLBACK_ERROR = 'No fue posible cargar los proveedores.';
 export function SupplierListView({
   eyebrow,
   showBack,
+  safeAreaTop,
   loadSuppliers,
   loadMoreSuppliers,
   onSelectSupplier,
@@ -65,6 +67,7 @@ export function SupplierListView({
   return (
     <AppScreen
       showBack={showBack}
+      safeAreaTop={safeAreaTop}
       eyebrow={eyebrow}
       title="Proveedores"
       subtitle="Proveedores de repuestos del taller."
