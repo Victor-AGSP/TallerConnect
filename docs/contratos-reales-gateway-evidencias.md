@@ -260,9 +260,11 @@ El contrato publica dos parámetros opcionales para `GET /api/evidencias`, y el 
 | `desde` | 0 | 0 o más |
 
 - Con respuestas reales, `limite=1` devolvió 1 de las 3 evidencias de la orden, y `limite=0`, `limite=100000` y `desde=-1` respondieron 422.
-- La app no envía `limite` ni `desde`: `listEvidence` y `getEvidencesByOrder`, en `src/services/evidence.service.ts`, solo envían `orden_id`. En una orden con más de 50 evidencias, la app recibiría solo las 50 más antiguas, sin aviso.
-- `findUploadedEvidence` usa ese listado para comprobar si una subida incierta ya quedó guardada antes de reenviarla. En una orden con más de 50 evidencias, la recién subida quedaría fuera de la primera página y podría reenviarse.
-- Las órdenes del entorno de pruebas tienen como máximo 3 evidencias, así que hoy no ocurre.
+- `listEvidence`, en `src/services/evidence.service.ts`, pide el listado por páginas de 50. La primera solicitud lleva solo `orden_id`, de modo que el servidor aplica `limite` 50 y `desde` 0. Mientras una página llegue completa, pide la siguiente con `desde` y `limite` (`desde=50&limite=50`, `desde=100&limite=50`, etc.), hasta recibir una página incompleta. Así, una orden con más de 50 evidencias no queda limitada a la primera página.
+- Si una evidencia aparece repetida, en la misma página o en una anterior, las páginas no son coherentes entre sí: el servidor pudo no avanzar de página o, con evidencias de igual fecha de creación, cambiar su orden entre solicitudes. La respuesta se rechaza como inválida (`EVIDENCE_INVALID_RESPONSE`) en vez de seguir pidiendo páginas. Un error en cualquier página se informa como error de la consulta, sin entregar una lista parcial.
+- `findUploadedEvidence` usa ese listado para comprobar si una subida incierta ya quedó guardada antes de reenviarla, así que encuentra la evidencia aunque quede después de la primera página.
+- `getEvidencesByOrder`, de `RealEvidenceAdapter`, sigue enviando solo `orden_id`, por lo que entrega como máximo la primera página. Ninguna pantalla lo usa: la lista de evidencias de la orden usa `listEvidence`.
+- Las órdenes del entorno de pruebas tienen como máximo 3 evidencias, así que la paginación se comprueba con listas ficticias en `__tests__/evidence-list-pagination.test.ts`.
 
 ## Nombres de los esquemas
 

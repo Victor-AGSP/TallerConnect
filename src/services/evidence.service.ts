@@ -734,6 +734,9 @@ const isValidEvidenceId = (id: string): boolean =>
 /** Margen ante relojes desfasados entre el dispositivo y el servidor. */
 const CLOCK_SKEW_MS = 5 * 60_000;
 
+/** Tamaño de página del listado de evidencias: el `limite` por omisión del contrato. */
+const EVIDENCE_PAGE_SIZE = 50;
+
 /**
  * Evidencias fotográficas de las órdenes (MS4) a través de la API Gateway.
  */
@@ -811,18 +814,38 @@ class LegacyEvidenceService {
    * Evidencias de una orden según el alcance que MS4 aplica al solicitante
    * (cliente: solo visibles; personal: no eliminadas; administrador: todas).
    *
-   * Ruta Gateway: GET /api/evidencias?orden_id={id}
+   * El listado es paginado: la primera página se pide solo con `orden_id`
+   * (el servidor aplica `limite` 50 y `desde` 0) y, mientras una página llegue
+   * completa, se piden las siguientes con `desde` y `limite`. Así una orden con
+   * más evidencias que una página no queda truncada.
+   *
+   * Ruta Gateway: GET /api/evidencias?orden_id={id}[&desde={n}&limite={n}]
    */
   async listEvidence(orderId: string): Promise<Evidence[]> {
     const ordenId = requirePositiveId(orderId);
     try {
-      const response = await apiClient.get('/evidencias', { params: { orden_id: ordenId } });
-      const evidence = mapEvidenceListResponse(response.data);
-      // Nunca se muestran evidencias de otra orden aunque el servidor las devuelva.
-      if (evidence.some((item) => item.orderId !== String(ordenId))) {
-        throw new InvalidEvidenceResponseError();
+      const evidence: Evidence[] = [];
+      const seenIds = new Set<string>();
+      let params: Record<string, number> = { orden_id: ordenId };
+
+      for (;;) {
+        const response = await apiClient.get('/evidencias', { params });
+        const page = mapEvidenceListResponse(response.data);
+        // Nunca se muestran evidencias de otra orden aunque el servidor las devuelva.
+        // Una evidencia repetida, en la misma página o en una anterior, indica que las
+        // páginas no son coherentes (por ejemplo, el servidor no avanzó de página): se
+        // rechaza la respuesta en vez de seguir pidiendo páginas.
+        for (const item of page) {
+          if (item.orderId !== String(ordenId) || seenIds.has(item.id)) {
+            throw new InvalidEvidenceResponseError();
+          }
+          seenIds.add(item.id);
+        }
+        evidence.push(...page);
+
+        if (page.length < EVIDENCE_PAGE_SIZE) return evidence;
+        params = { orden_id: ordenId, desde: evidence.length, limite: EVIDENCE_PAGE_SIZE };
       }
-      return evidence;
     } catch (error: unknown) {
       throw toServiceError(error, 'No fue posible cargar las evidencias.', 'query');
     }
