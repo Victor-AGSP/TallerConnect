@@ -6,7 +6,7 @@ Este catálogo reúne los endpoints de la API Gateway que consume la app móvil,
 - **Códigos del contrato**: respuestas que declara el OpenAPI para esa operación.
 - **Observado**: códigos obtenidos en la Gateway anterior (`https://tallerconect.vercel.app/api`, ya retirada) con las cuentas de prueba de los tres roles, mediante consultas `GET` y el inicio de sesión (`POST /auth/login`), sin operaciones que modifiquen datos. Un guion indica que la ruta no se consultó. Que un código no aparezca en esta columna no significa que la operación no pueda devolverlo.
 
-Los ejemplos anonimizados de las respuestas están en [Ejemplos anonimizados](#ejemplos-anonimizados).
+Los ejemplos anonimizados de las respuestas están en [Ejemplos anonimizados](#ejemplos-anonimizados). La función del servicio, el DTO, el esquema Zod, el mapper y el modelo de cada ruta están en la [Matriz endpoint → DTO → modelo](matriz-endpoint-dto-modelo.md).
 
 ## Autenticación y notificaciones (MS1)
 
@@ -132,12 +132,3 @@ Respuestas reales de la Gateway obtenidas con las cuentas de prueba, solo con co
 | `GET /auth/me`, `GET /notificaciones`, `GET /ordenes/configuracion/capacidad/mecanicos` y `GET /ordenes/configuracion/capacidad/ingresos-diarios` | Rutas protegidas con `HTTPBearer` | El contrato no declara 401, aunque la ruta exige token |
 
 Las tres diferencias de notificaciones solo se ejercitan con `EXPO_PUBLIC_ENABLE_NOTIFICATIONS_API=true`; sin esa variable, la app deriva los avisos de las rutas de cancelaciones, capacidad e inventario. Los parámetros de consulta de `/presupuestos`, `/repuestos`, `/proveedores`, `/evidencias` y `/ordenes/{orden_id}` coinciden con los del contrato, y `GET /ordenes` no envía parámetros: los filtros se aplican en la app.
-
-### Diferencias con `docs/matriz-endpoint-dto-modelo.md`
-
-La matriz endpoint → DTO → modelo registra rutas y nombres que ya no coinciden con los contratos ni con el código, por lo que no debe usarse como referencia de rutas hasta que se actualice; mientras tanto, la referencia es este catálogo. Las diferencias son:
-
-- `PATCH /presupuestos/{presupuesto_id}`, `POST /presupuestos/{presupuesto_id}/aprobar`, `POST /repuestos/{repuesto_id}/ajustar-stock`, `GET /ordenes/{orden_id}/evidencias` y `DELETE /evidencias/{evidencia_id}` no existen en los contratos ni se usan en la app.
-- `GET /ordenes/{orden_id}/historial` cita `orderHistoryEntryDtoSchema`, que no existe; la respuesta del historial no se valida con un esquema.
-- Los parámetros de consulta de `/presupuestos`, `/repuestos` y `/proveedores` no son los del contrato (por ejemplo `skip`, `limit` y `search` en lugar de `desde`, `limite` y `q`).
-- No incluye 15 rutas que la app consume: `GET /auth/usuarios`, `GET` y `POST /ordenes/{orden_id}/bitacora`, `GET /ordenes/cancelaciones/pendientes`, las dos rutas de capacidad, `GET /presupuestos/{presupuesto_id}/versiones/{numero}`, `POST /presupuestos/{presupuesto_id}/versiones`, `PUT .../items`, `POST .../envio`, `POST .../decision`, `POST /presupuestos/decisiones/{decision_id}/aplicacion`, `DELETE /repuestos/{repuesto_id}`, `GET /inventario/alertas` y `GET /evidencias/{evidencia_id}/descarga`.
