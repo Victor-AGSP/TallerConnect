@@ -150,11 +150,39 @@ El formato indica quién construyó la respuesta, no necesariamente dónde se or
 | 503 | `detail` | `{"detail": "El almacenamiento de evidencias no está disponible"}` | Contrato |
 | 503 | `detail` | `{"detail": "El servicio de órdenes no está disponible"}` | Contrato |
 | 503 | `ErrorRespuesta` | `error.codigo: GATEWAY_SATURADA` | Contrato |
+| 503 | `detail` | `{"detail": "No se pudo guardar la evidencia, intenta nuevamente"}`, solo en la subida | Contrato |
 | 504 | — | Declarado como `TiempoAgotado`; su cuerpo no se revisó | Contrato |
 
-- Un 503 de MS4 llega en formato `detail`, y su texto indica si falló el almacenamiento o el servicio de órdenes. Un 503 con `error.codigo: GATEWAY_SATURADA` corresponde a la saturación de la Gateway, no al almacenamiento.
+- Un 503 de MS4 llega en formato `detail`, y su texto indica si falló el almacenamiento, el servicio de órdenes o, en la subida, el guardado en la base de datos. Un 503 con `error.codigo: GATEWAY_SATURADA` corresponde a la saturación de la Gateway, no al almacenamiento.
 - Solicitar la URL de descarga y abrirla son operaciones distintas. Un error al solicitarla lo responde la Gateway o MS4; un error al abrirla lo responde el almacenamiento, porque esa solicitud no pasa por la Gateway.
 - Durante la revisión, MS4 informaba su proceso, su base de datos y su almacenamiento como operativos (`GET /api/health/servicios/ms4_evidencias`). No se forzaron fallos, así que los códigos 500, 502, 503 y 504 solo están contrastados con el contrato.
+
+## Respuesta 503 en la app
+
+La fixture de `src/mocks/payloads/evidence-error.payload.ts` contiene los cuatro ejemplos 503 que publica el contrato para las rutas de evidencias. Tres se declaran en las cuatro rutas (listado, detalle, descarga y subida) y están en `evidenceServiceUnavailablePayloads`. El cuarto se declara solo en la subida (`POST /api/evidencias`) y `evidenceUploadUnavailablePayloads` lo reúne con los otros tres:
+
+| Caso | Rutas | Formato | Cuerpo | Descripción en el contrato |
+|---|---|---|---|---|
+| `almacenamiento` | Las cuatro | `detail` (MS4) | `{"detail": "El almacenamiento de evidencias no está disponible"}` | El almacenamiento de archivos no responde; no se guarda ninguna fila ni queda archivo suelto |
+| `servicioOrdenes` | Las cuatro | `detail` (MS4) | `{"detail": "El servicio de órdenes no está disponible"}` | MS2 no respondió al verificar la orden |
+| `gatewaySaturada` | Las cuatro | `ErrorRespuesta` (Gateway) | `detail` "La Gateway está ocupada. Intente más tarde." y `error.codigo: GATEWAY_SATURADA` | El pool de conexiones está agotado; la Gateway no llegó a reenviar la petición |
+| `guardado` | Solo la subida | `detail` (MS4) | `{"detail": "No se pudo guardar la evidencia, intenta nuevamente"}` | La base de datos falló al guardar; el archivo ya subido se borra (compensación) y se puede reintentar |
+
+Son ejemplos del contrato, no respuestas reales, porque MS4 estaba operativo durante la revisión. En el ejemplo de la Gateway, el contrato usa la ruta `/api/vehiculos` y el `request_id` `abc-123`; en la fixture, `ruta` se ajustó a `/api/evidencias` y `request_id` se reemplazó por un UUID ficticio.
+
+Resultado esperado en `evidenceService`, con los métodos que usan las pantallas de evidencias:
+
+| Operación | Cuerpos probados | Solicitudes enviadas | Error que entrega |
+|---|---|---|---|
+| Listado (`listEvidence`) | Los tres comunes | 3: la original y dos reintentos automáticos, tras 1 y 2 segundos | `EvidenceServiceError` con `status` 503, `code` `EVIDENCE_HTTP_503`, `outcome` `retryable` y como mensaje el `detail` del cuerpo |
+| Descarga (`getDownloadUrl`) | Los tres comunes | 3, igual que el listado | El mismo |
+| Subida (`uploadEvidence`) | Los cuatro | 1 | El mismo |
+
+- Los reintentos del listado y la descarga los hace el cliente HTTP (`attachRetryInterceptor`, en `src/services/api/retry.ts`), que repite las solicitudes `GET` ante 502, 503, 504, 429, timeouts y fallos de red. Cada reintento repite el mismo método, la misma ruta y los mismos parámetros. Si uno de los reintentos responde bien, la app no recibe el error. La subida es un `POST` y nunca se reintenta automáticamente.
+- `outcome: retryable` es la clasificación que el servicio entrega a las pantallas e indica que la operación puede repetirse. El servicio la asigna a todo 503, y es independiente de los reintentos automáticos: la subida la recibe aunque no se reintente sola.
+- Según el contrato, cuando MS4 responde 503 a una subida, la compensa: no quedan archivos ni filas a medias. Cuando la Gateway responde `GATEWAY_SATURADA`, la solicitud no llegó a MS4.
+- El mensaje es el `detail` del cuerpo. El error de la app no conserva `error.codigo`: un 503 de la Gateway saturada y uno del almacenamiento solo se distinguen por el texto del mensaje.
+- La prueba `__tests__/evidence-503.test.ts` comprueba los tres cuerpos comunes en el listado y la descarga, y los cuatro en la subida.
 
 ## Paginación del listado
 
