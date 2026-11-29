@@ -43,6 +43,7 @@ import {
 } from '@/utils/media-picker';
 import { evidenceResponseDtoSchema } from '@/schemas/evidence-dto.schema';
 import { classifyEvidenceError, type EvidenceFailure } from '@/schemas/evidence-error.schema';
+import { parsePositiveId } from '@/utils/ids';
 
 export { ServiceError, normalizeEvidenceServiceError };
 
@@ -629,13 +630,14 @@ const RETRYABLE_STATUSES = [429, 503];
 
 /** Identificador entero positivo, como exige el contrato. */
 function requirePositiveId(id: string): number {
-  if (!/^[1-9]\d*$/.test(id)) {
+  const parsed = parsePositiveId(id);
+  if (parsed === null) {
     throw new EvidenceServiceError(
       'El identificador de la orden no es válido.',
       'EVIDENCE_INVALID_ORDER',
     );
   }
-  return Number(id);
+  return parsed;
 }
 
 /**

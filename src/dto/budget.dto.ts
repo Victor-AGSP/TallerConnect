@@ -1,3 +1,9 @@
+import type {
+  BUDGET_DECISION_VALUES,
+  BUDGET_ITEM_TYPES,
+  BUDGET_ORDER_EFFECTS,
+  BUDGET_VERSION_STATUSES,
+} from '@/constants/budget';
 import type { BudgetVersionStatus, BudgetItemType } from '@/models/budget.model';
 /**
  * DTO de presupuestos del MS3, tal como los publica su contrato OpenAPI
@@ -5,25 +11,20 @@ import type { BudgetVersionStatus, BudgetItemType } from '@/models/budget.model'
  * (`/api/presupuestos`).
  */
 
-export type BudgetVersionStatusDto =
-  | 'borrador'
-  | 'enviada'
-  | 'aprobada'
-  | 'rechazada';
+/** Los valores de estos catálogos están definidos una sola vez en `@/constants/budget`. */
+export type BudgetVersionStatusDto = (typeof BUDGET_VERSION_STATUSES)[number];
 
-export type BudgetDecisionValueDto = 'aprobado' | 'rechazado';
+export type BudgetDecisionValueDto = (typeof BUDGET_DECISION_VALUES)[number];
 
 /** Efecto que una decisión o un envío produce en la orden del MS2. */
-export type BudgetOrderEffectDto =
-  | 'esperando_aprobacion'
-  | 'en_reparacion'
-  | 'esperando_repuestos'
-  | 'cancelado';
+export type BudgetOrderEffectDto = (typeof BUDGET_ORDER_EFFECTS)[number];
+
+export type BudgetItemTypeDto = (typeof BUDGET_ITEM_TYPES)[number];
 
 /** `ItemSalida`. Los importes llegan como texto decimal. */
 export interface BudgetItemResponseDto {
   item_id: number;
-  tipo: 'repuesto' | 'mano_de_obra';
+  tipo: BudgetItemTypeDto;
   descripcion: string;
   cantidad: string;
   precio_unitario: string;

@@ -20,25 +20,16 @@ import type {
   BudgetSummary,
 } from '@/models/budget.model';
 import type { PaginatedList } from '@/models/pagination.model';
+import {
+  BUDGET_DECISION_VALUES,
+  BUDGET_ORDER_EFFECTS,
+  BUDGET_VERSION_STATUSES,
+} from '@/constants/budget';
 import { DECIMAL_TEXT_PATTERN } from '@/schemas/budget-dto.schema';
 
 /** Mensaje para respuestas que no cumplen el contrato del MS3. */
 export const INVALID_BUDGET_RESPONSE =
   'La respuesta del servicio de presupuestos no es válida.';
-
-const VERSION_STATUSES: readonly BudgetVersionStatus[] = [
-  'borrador',
-  'enviada',
-  'aprobada',
-  'rechazada',
-];
-
-const ORDER_EFFECTS: readonly BudgetOrderEffect[] = [
-  'esperando_aprobacion',
-  'en_reparacion',
-  'esperando_repuestos',
-  'cancelado',
-];
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -58,7 +49,7 @@ function requireArray(value: unknown): unknown[] {
 
 /** Un estado desconocido no se interpreta: se rechaza la respuesta. */
 function requireVersionStatus(value: unknown): BudgetVersionStatus {
-  if (!VERSION_STATUSES.includes(value as BudgetVersionStatus)) {
+  if (!BUDGET_VERSION_STATUSES.includes(value as BudgetVersionStatus)) {
     throw new Error(INVALID_BUDGET_RESPONSE);
   }
   return value as BudgetVersionStatus;
@@ -100,7 +91,7 @@ export function mapBudgetDecisionResponse(
   dto: BudgetDecisionResponseDto,
 ): BudgetDecision {
   if (!isObject(dto)) throw new Error(INVALID_BUDGET_RESPONSE);
-  if (dto.decision !== 'aprobado' && dto.decision !== 'rechazado') {
+  if (!BUDGET_DECISION_VALUES.includes(dto.decision)) {
     throw new Error(INVALID_BUDGET_RESPONSE);
   }
 
@@ -183,7 +174,7 @@ export function mapBudgetOperationResult(
 
   return {
     budget: mapBudgetDetailResponse(dto.presupuesto),
-    orderEffect: ORDER_EFFECTS.includes(effect as BudgetOrderEffect)
+    orderEffect: BUDGET_ORDER_EFFECTS.includes(effect as BudgetOrderEffect)
       ? (effect as BudgetOrderEffect)
       : null,
     missingParts: (dto.repuestos_faltantes ?? []).map(mapMissingPart),
@@ -206,7 +197,7 @@ export function mapBudgetSummaryResponse(
 
   if (
     typeof decimal !== 'string' ||
-    !/^\d+(\.\d+)?$/.test(decimal)
+    !DECIMAL_TEXT_PATTERN.test(decimal)
   ) {
     throw new Error(INVALID_BUDGET_RESPONSE);
   }

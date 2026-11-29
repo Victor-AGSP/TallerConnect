@@ -32,6 +32,7 @@ import { mockParts } from '@/mocks/parts.mock';
 import axios from 'axios';
 import { normalizeApiError } from '@/services/api/interceptors';
 import { INVALID_BUDGET_RESPONSE, mapBudgetDetailResponse as mapLegacyBudgetDetailResponse, mapBudgetOperationResult } from '@/mappers/budget.mapper';
+import { parsePositiveId } from '@/utils/ids';
 
 export { ServiceError, normalizeBudgetServiceError };
 
@@ -1106,10 +1107,11 @@ const DECISION_REASON_MAX_LENGTH = 1000;
 
 /** Identificador entero positivo, como exige el contrato. */
 function requirePositiveId(id: string, message: string): number {
-  if (!/^[1-9]\d*$/.test(id)) {
+  const parsed = parsePositiveId(id);
+  if (parsed === null) {
     throw new Error(message);
   }
-  return Number(id);
+  return parsed;
 }
 
 /** Detecta la respuesta 503 que indica una decisión ya registrada. */

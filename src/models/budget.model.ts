@@ -1,12 +1,17 @@
-export type BudgetVersionStatus = 'borrador' | 'enviada' | 'aprobada' | 'rechazada';
+import type {
+  BUDGET_DECISION_VALUES,
+  BUDGET_ITEM_TYPES,
+  BUDGET_ORDER_EFFECTS,
+  BUDGET_VERSION_STATUSES,
+} from '@/constants/budget';
 
-export type BudgetDecisionValue = 'aprobado' | 'rechazado';
+export type BudgetVersionStatus = (typeof BUDGET_VERSION_STATUSES)[number];
 
-export type BudgetOrderEffect =
-  | 'esperando_aprobacion'
-  | 'en_reparacion'
-  | 'esperando_repuestos'
-  | 'cancelado';
+export type BudgetDecisionValue = (typeof BUDGET_DECISION_VALUES)[number];
+
+export type BudgetOrderEffect = (typeof BUDGET_ORDER_EFFECTS)[number];
+
+export type BudgetItemType = (typeof BUDGET_ITEM_TYPES)[number];
 
 /**
  * Ítem de una versión del presupuesto. Los importes se conservan como el
@@ -14,7 +19,7 @@ export type BudgetOrderEffect =
  */
 export interface BudgetItem {
   id: string;
-  type: 'repuesto' | 'mano_de_obra';
+  type: BudgetItemType;
   description: string;
   quantity: string;
   unitPrice: string;
@@ -92,9 +97,6 @@ export interface BudgetDecisionInput {
   /** Obligatorio al rechazar antes de la primera aprobación (cancela el servicio). */
   confirmCancellation?: boolean;
 }
-
-/** Tipo compartido con Develop. */
-export type BudgetItemType = BudgetItem['type'];
 
 /** Resumen paginado compatible con Develop. */
 export interface BudgetSummary {
