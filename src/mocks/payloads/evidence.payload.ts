@@ -75,3 +75,9 @@ export const evidenceDownloadUrlPayload: EvidenceDownloadUrlResponseDto = {
   url: 'https://storage.tallerconect.vercel.app/evidencias/550e8400-e29b-41d4-a716-446655440001?X-Amz-Expires=300',
   expira_en: 300,
 };
+
+/**
+ * Respuesta de `GET /api/evidencias` para una orden sin evidencias: estado 200 y lista vacía
+ * (ejemplo `sin_evidencias` del contrato de la API Gateway).
+ */
+export const evidenceEmptyListPayload: EvidenceResponseDto[] = [];

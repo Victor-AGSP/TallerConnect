@@ -129,6 +129,25 @@ Resultados con las cuentas de prueba:
 - El contrato no declara 403 para las consultas, solo para la subida (`POST /api/evidencias`). La falta de permiso en una consulta se presenta como 404, igual que un recurso inexistente.
 - Todas las evidencias que ve el administrador están en estado `confirmada`, así que su alcance sobre evidencias eliminadas no se pudo comprobar.
 
+## Lista vacía y evidencia no visible al cliente
+
+Según el contrato, estas son las respuestas que recibe el cliente al consultar las evidencias de una orden:
+
+| Situación | Respuesta | Fixture | Lo que muestra la app |
+|---|---|---|---|
+| Orden propia sin evidencias (ausencia real) | `200 []` (ejemplo `sin_evidencias`) | `evidenceEmptyListPayload`, en `src/mocks/payloads/evidence.payload.ts` | "Sin evidencias", sin error |
+| Orden ajena o inexistente (falta de permiso) | `404 {"detail": "Orden no encontrada"}` (ejemplo `orden_no_encontrada`) | `evidenceNotFoundPayloads.orden`, en `src/mocks/payloads/evidence-error.payload.ts` | El error con el mensaje del servidor, nunca "Sin evidencias" |
+| Orden propia con evidencias visibles y no visibles para el cliente | `200` solo con las visibles (regla del ejemplo `vista_cliente`) | `evidencesClientGatewayResponse`, en `src/mocks/gateway/evidences.gateway.ts` | Solo las evidencias recibidas, sin su visibilidad ni su estado |
+| Detalle o descarga de una evidencia no visible o inexistente | `404 {"detail": "Evidencia no encontrada"}` en los dos casos (ejemplo `evidencia_no_encontrada`) | `evidenceNotFoundPayloads.evidencia`, en `src/mocks/payloads/evidence-error.payload.ts` | El mismo error en los dos casos |
+
+- `evidencesClientGatewayResponse` es la orden de `evidencesGatewayResponse` vista por el cliente: sus evidencias visibles y confirmadas, con los mismos campos. No incluye la evidencia de contexto `diagnostico`, que no es visible para el cliente. No es una respuesta capturada ni una copia del ejemplo `vista_cliente`: se deriva de la respuesta real del mecánico aplicando el alcance del cliente, que se comprobó con respuestas reales (ver [Permisos por rol](#permisos-por-rol)).
+- Las pruebas de la lista vacía y de la orden sin acceso usan las órdenes ficticias 208 y 209, distintas de la orden 207 de la fixture, que sí tiene evidencias.
+- El mecánico y el administrador reciben también las evidencias no visibles para el cliente, y la app se las muestra con "Visible para el cliente: No".
+- Si una respuesta al cliente incluyera una evidencia no visible, la app tampoco la mostraría: `OrderEvidenceList` la descarta cuando el rol es cliente.
+- En `evidenceService`, la lista vacía se entrega como `[]`, y un 404 como `EvidenceServiceError` con `status` 404, `code` `EVIDENCE_HTTP_404`, `outcome` `rejected` y como mensaje el `detail` del cuerpo. Un 404 no se reintenta automáticamente.
+- La falta de permiso solo se distingue de la ausencia real a nivel de orden. MS4 solo entrega al cliente las evidencias que puede ver: si todas las evidencias de una orden propia fueran no visibles, le respondería `200 []`, igual que a una orden sin evidencias, y la app mostraría "Sin evidencias" en los dos casos. Del mismo modo, un 404 no indica si la orden o la evidencia existe. El contrato lo define así para no revelar información.
+- La prueba `__tests__/evidence-empty-vs-private.test.tsx` comprueba las fixtures y estos casos en `evidenceService` y en la lista de evidencias de la orden (`OrderEvidenceList`).
+
 ## Códigos HTTP y origen de los errores
 
 Los errores llegan en dos formatos:

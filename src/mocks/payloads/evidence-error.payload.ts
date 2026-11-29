@@ -37,3 +37,17 @@ export const evidenceUploadUnavailablePayloads = {
     detail: 'No se pudo guardar la evidencia, intenta nuevamente',
   },
 };
+
+/**
+ * Respuestas 404 de MS4 en las consultas de evidencias. El contrato no declara 403 para las
+ * consultas: una orden o una evidencia fuera del alcance del usuario responde lo mismo que una
+ * inexistente, sin revelar si existe.
+ */
+export const evidenceNotFoundPayloads = {
+  orden: {
+    detail: 'Orden no encontrada',
+  },
+  evidencia: {
+    detail: 'Evidencia no encontrada',
+  },
+};

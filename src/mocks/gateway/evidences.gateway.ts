@@ -49,3 +49,16 @@ export const evidencesGatewayResponse: EvidenceResponseDto[] = [
     creada_en: '2026-03-03T10:00:00.000000Z',
   },
 ];
+
+/**
+ * La misma orden vista por el cliente dueño. MS4 solo le entrega las evidencias visibles para él
+ * (`visible_cliente: true`), confirmadas y no eliminadas, con los mismos campos. No es una
+ * respuesta capturada: se deriva de la respuesta real del mecánico (`evidencesGatewayResponse`)
+ * aplicando ese alcance, que se comprobó con respuestas reales del listado y es la regla que
+ * ilustra el ejemplo `vista_cliente` del contrato.
+ */
+export const evidencesClientGatewayResponse: EvidenceResponseDto[] =
+  evidencesGatewayResponse.filter(
+    (evidence) => evidence.visible_cliente && evidence.estado === 'confirmada',
+  );
+  
