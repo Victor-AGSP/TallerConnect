@@ -160,6 +160,7 @@ El formato indica quién construyó la respuesta, no necesariamente dónde se or
 | Código | Formato | Cuerpo | Comprobado con |
 |---|---|---|---|
 | 401 | `detail` | `{"detail": "No autenticado"}` | Respuesta real (sin token y con token inválido) |
+| 403 | `detail` | `{"detail": "No tienes permiso para realizar esta operación"}`, solo en la subida | Contrato |
 | 404 | `detail` | `{"detail": "Orden no encontrada"}` o `{"detail": "Evidencia no encontrada"}` | Respuesta real |
 | 404 | `ErrorRespuesta` | `error.codigo: RUTA_NO_ENCONTRADA` | Respuesta real, en una ruta que la Gateway no enruta |
 | 422 | `detail` | Lista de errores de validación | Respuesta real |
@@ -200,8 +201,54 @@ Resultado esperado en `evidenceService`, con los métodos que usan las pantallas
 - Los reintentos del listado y la descarga los hace el cliente HTTP (`attachRetryInterceptor`, en `src/services/api/retry.ts`), que repite las solicitudes `GET` ante 502, 503, 504, 429, timeouts y fallos de red. Cada reintento repite el mismo método, la misma ruta y los mismos parámetros. Si uno de los reintentos responde bien, la app no recibe el error. La subida es un `POST` y nunca se reintenta automáticamente.
 - `outcome: retryable` es la clasificación que el servicio entrega a las pantallas e indica que la operación puede repetirse. El servicio la asigna a todo 503, y es independiente de los reintentos automáticos: la subida la recibe aunque no se reintente sola.
 - Según el contrato, cuando MS4 responde 503 a una subida, la compensa: no quedan archivos ni filas a medias. Cuando la Gateway responde `GATEWAY_SATURADA`, la solicitud no llegó a MS4.
-- El mensaje es el `detail` del cuerpo. El error de la app no conserva `error.codigo`: un 503 de la Gateway saturada y uno del almacenamiento solo se distinguen por el texto del mensaje.
+- El mensaje es el `detail` del cuerpo. Además, el error indica qué falló (`failure`: `storage` en el caso del almacenamiento y `unavailable` en los otros tres) y conserva `error.codigo` en `gatewayCode` (ver [Clasificación de errores en la app](#clasificación-de-errores-en-la-app)).
 - La prueba `__tests__/evidence-503.test.ts` comprueba los tres cuerpos comunes en el listado y la descarga, y los cuatro en la subida.
+
+## Clasificación de errores en la app
+
+`src/schemas/evidence-error.schema.ts` modela los dos formatos de error del contrato:
+
+- `errorDetailBodySchema`: `ErrorDetalle`, el formato `{"detail": ...}`, con `detail` como texto o como lista.
+- `gatewayErrorBodySchema`: `ErrorRespuesta`, el formato de la Gateway, con `detail` como texto y `error` con `codigo`, `estado`, `ruta` y `request_id`.
+
+`classifyEvidenceError` clasifica cada respuesta de error según su código HTTP y su cuerpo:
+
+| Respuesta | `failure` |
+|---|---|
+| 403 | `permission` (falta de permiso) |
+| 404 con formato `ErrorDetalle` y `detail` como texto, como `Orden no encontrada` o `Evidencia no encontrada` | `not_found` (inexistente o fuera del alcance del usuario) |
+| Cualquier otro 404: con formato `ErrorRespuesta` (incluido `RUTA_NO_ENCONTRADA`), sin cuerpo o con un cuerpo no reconocido | `other` (la respuesta no permite determinar que falte la orden o la evidencia) |
+| 503 con formato `ErrorDetalle` y `detail` "El almacenamiento de evidencias no está disponible" | `storage` (fallo de almacenamiento) |
+| Los demás 502, 503 y 504 | `unavailable` (otro servicio no disponible o sin respuesta) |
+| 500 | `internal` (error interno de la Gateway o de un microservicio) |
+| Cualquier otro código | `other` |
+
+- Cuando el cuerpo tiene el formato de la Gateway, la clasificación incluye su `error.codigo` como `gatewayCode`.
+- Un cuerpo que trae `error` tiene la forma de `ErrorRespuesta` aunque esté incompleto, así que no se toma como `ErrorDetalle`: un 404 así se clasifica como `other`, y un 503 así, como `unavailable`.
+- `EvidenceServiceError` incluye `failure` y `gatewayCode` en las respuestas de error del servidor, de las consultas y de la subida. Sus demás campos (`status`, `code`, `outcome` y el mensaje) no cambian. Los errores sin respuesta (timeout, red y cancelación) y los 200 no válidos no llevan clasificación: ya se distinguen por su `code`.
+- El fallo de almacenamiento solo se reconoce por el texto de `detail`, porque el contrato no le asigna un código propio. Si MS4 cambiara ese texto, el error se clasificaría como `unavailable`.
+- Una consulta sin evidencias no es un error: llega como `200 []` y el servicio la entrega como lista vacía (ver [Lista vacía y evidencia no visible al cliente](#lista-vacía-y-evidencia-no-visible-al-cliente)).
+
+Fixtures de los errores, en `src/mocks/payloads/evidence-error.payload.ts`:
+
+| Fixture | Código | Origen |
+|---|---|---|
+| `evidenceForbiddenPayload` | 403 | Ejemplo `rol_insuficiente`, declarado solo en la subida |
+| `evidenceNotFoundPayloads` | 404 | Ejemplos `orden_no_encontrada` y `evidencia_no_encontrada` |
+| `evidenceInternalErrorPayloads` | 500 | Ejemplos `error_interno` y `error_microservicio`, con el formato de la Gateway |
+| `evidenceServiceUnavailablePayloads` y `evidenceUploadUnavailablePayloads` | 503 | Ver [Respuesta 503 en la app](#respuesta-503-en-la-app) |
+
+- En los ejemplos 500, el contrato usa la ruta `/api/vehiculos` y el `request_id` `abc-123`; en la fixture, `ruta` se ajustó a `/api/evidencias` y `request_id` se reemplazó por un UUID ficticio.
+- El contrato declara que un 500 también puede llegar con el formato `ErrorDetalle`, pero no publica un ejemplo de ese caso. La prueba usa un cuerpo sintético para comprobar que se clasifica como `internal`.
+
+Ningún error ni respuesta inesperada se convierte en una lista vacía:
+
+- Los errores 403, 404, 500 y 503 llegan como `EvidenceServiceError`, con su clasificación.
+- Un 403 en una consulta, que el contrato no declara, se clasifica igualmente como `permission`.
+- Un 500 sin cuerpo JSON se clasifica como `internal`, y el mensaje no muestra el cuerpo recibido.
+- Un 200 cuyo cuerpo no es una lista de evidencias válida (`null`, un objeto, texto o una evidencia incompleta) llega como `EvidenceServiceError` con `code` `EVIDENCE_INVALID_RESPONSE` y el mensaje "La respuesta del servicio de evidencias no es válida.".
+- En todos estos casos, la lista de evidencias de la orden muestra el error y nunca "Sin evidencias".
+- La prueba `__tests__/evidence-http-errors.test.tsx` comprueba los cuerpos de error, la clasificación y estos casos en `evidenceService` y en la lista de evidencias de la orden (`OrderEvidenceList`).
 
 ## Paginación del listado
 

@@ -42,6 +42,7 @@ import {
   type MediaPickerOptions,
 } from '@/utils/media-picker';
 import { evidenceResponseDtoSchema } from '@/schemas/evidence-dto.schema';
+import { classifyEvidenceError, type EvidenceFailure } from '@/schemas/evidence-error.schema';
 
 export { ServiceError, normalizeEvidenceServiceError };
 
@@ -566,23 +567,32 @@ export class EvidenceService extends EvidencesService {
  */
 export type EvidenceErrorOutcome = 'rejected' | 'retryable' | 'uncertain' | 'session';
 
-/** Error de la capa de evidencias con el estado HTTP cuando existe. */
+/**
+ * Error de la capa de evidencias con el estado HTTP cuando existe. En las respuestas de error
+ * del servidor, `failure` indica qué falló y `gatewayCode` conserva `error.codigo` cuando el
+ * error lo construyó la Gateway (ver `classifyEvidenceError`).
+ */
 export class EvidenceServiceError extends Error {
   readonly status?: number;
   readonly code: string;
   readonly outcome: EvidenceErrorOutcome;
+  readonly failure?: EvidenceFailure;
+  readonly gatewayCode?: string;
 
   constructor(
     message: string,
     code: string,
     status?: number,
     outcome: EvidenceErrorOutcome = 'rejected',
+    details: { failure?: EvidenceFailure; gatewayCode?: string } = {},
   ) {
     super(message);
     this.name = 'EvidenceServiceError';
     this.code = code;
     this.status = status;
     this.outcome = outcome;
+    this.failure = details.failure;
+    this.gatewayCode = details.gatewayCode;
   }
 }
 
@@ -668,6 +678,7 @@ function toServiceError(
   }
 
   const messages = phase === 'mutation' ? UPLOAD_MESSAGES : QUERY_MESSAGES;
+  const body: unknown = isAxiosError(error) ? error.response?.data : undefined;
   const detail = isAxiosError(error) ? error.response?.data?.detail : undefined;
   const message =
     (typeof detail === 'string' && detail.trim()) ||
@@ -680,7 +691,13 @@ function toServiceError(
   else if (status !== undefined && RETRYABLE_STATUSES.includes(status)) outcome = 'retryable';
   else if (status !== undefined && status >= 500) outcome = unconfirmed;
 
-  return new EvidenceServiceError(message, `EVIDENCE_HTTP_${status ?? 'ERROR'}`, status, outcome);
+  return new EvidenceServiceError(
+    message,
+    `EVIDENCE_HTTP_${status ?? 'ERROR'}`,
+    status,
+    outcome,
+    classifyEvidenceError(status, body),
+  );
 }
 
 export interface UploadEvidenceInput {
