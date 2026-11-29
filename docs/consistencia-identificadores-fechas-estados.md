@@ -136,7 +136,7 @@ MS3 entrega además `efecto_en_orden` con nombres propios: `esperando_aprobacion
 | `mapEvidenceResponse` | `normalizeContext` reemplaza el contexto por `'diagnostico'` sin aviso |
 | `mapBudgetSummaryResponse`, `mapBudgetVersionResponse` | Copian el estado sin comprobarlo; solo el esquema lo valida |
 
-**Categoría: Inconsistente.** Un dato inesperado del backend se rechaza en órdenes y usuarios, pero se reemplaza en evidencias. Un estado de presupuesto inválido solo se detecta si el servicio valida con el esquema antes de llamar al mapper.
+**Categoría: Inconsistente.** Un dato inesperado del backend se rechaza en órdenes y usuarios, pero se reemplaza en evidencias. Un estado de presupuesto inválido lo rechaza el esquema, que el servicio de presupuestos aplica antes de llamar al mapper.
 
 ### Etiquetas
 

@@ -30,13 +30,34 @@ import {
 import { mockBudgets, mockBudgetsByOrder } from '@/mocks/budgets.mock';
 import { mockParts } from '@/mocks/parts.mock';
 import axios from 'axios';
+import type { ZodType } from 'zod';
 import { normalizeApiError } from '@/services/api/interceptors';
 import { INVALID_BUDGET_RESPONSE, mapBudgetDetailResponse as mapLegacyBudgetDetailResponse, mapBudgetOperationResult } from '@/mappers/budget.mapper';
 import { parsePositiveId } from '@/utils/ids';
+import {
+  budgetDetailResponseDtoSchema,
+  budgetPageResponseDtoSchema,
+  budgetVersionResponseDtoSchema,
+} from '@/schemas/budget-dto.schema';
 
 export { ServiceError, normalizeBudgetServiceError };
 
 const USE_MOCKS = ENV.USE_MOCK_SERVICES;
+
+/**
+ * Comprueba una respuesta del MS3 con su esquema Zod antes de convertirla. Una respuesta
+ * fuera de contrato no llega al mapper: se rechaza con `BUDGET_INVALID_RESPONSE`.
+ */
+function requireBudgetResponse<T>(schema: ZodType<T>, data: unknown): T {
+  if (!schema.safeParse(data).success) {
+    throw new ServiceError({
+      message: INVALID_BUDGET_RESPONSE,
+      code: 'BUDGET_INVALID_RESPONSE',
+      domain: 'budgets',
+    });
+  }
+  return data as T;
+}
 
 /**
  * Construye el objeto de query params oficiales de MS3 para `GET /presupuestos`.
@@ -702,7 +723,9 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
         })
       : await apiClient.get<BudgetPageResponseDto>('/presupuestos');
 
-    const page = mapBudgetPageResponse(response.data);
+    const page = mapBudgetPageResponse(
+      requireBudgetResponse(budgetPageResponseDtoSchema, response.data)
+    );
     const statusFilter = params?.estado ?? params?.status;
     if (statusFilter) {
       const filteredItems = page.items.filter(
@@ -727,7 +750,9 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     const response = await apiClient.get<BudgetDetailResponseDto>(
       `/presupuestos/${budgetId}`
     );
-    return mapBudgetDetailResponse(response.data);
+    return mapBudgetDetailResponse(
+      requireBudgetResponse(budgetDetailResponseDtoSchema, response.data)
+    );
   }
 
   async getBudgetByOrderId(orderId: string | number): Promise<Budget | null> {
@@ -748,7 +773,9 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     const response = await apiClient.get<BudgetVersionResponseDto>(
       `/presupuestos/${String(budgetId)}/versiones/${Number(versionNumber)}`
     );
-    return mapBudgetVersionResponse(response.data);
+    return mapBudgetVersionResponse(
+      requireBudgetResponse(budgetVersionResponseDtoSchema, response.data)
+    );
   }
 
   async createBudget(data: CreateBudgetRequestDto): Promise<Budget> {
@@ -761,7 +788,9 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
       '/presupuestos',
       payload
     );
-    return mapBudgetDetailResponse(response.data);
+    return mapBudgetDetailResponse(
+      requireBudgetResponse(budgetDetailResponseDtoSchema, response.data)
+    );
   }
 
   async createBudgetVersion(
@@ -772,7 +801,9 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
       `/presupuestos/${String(budgetId)}/versiones`,
       data ?? {}
     );
-    return mapBudgetDetailResponse(response.data);
+    return mapBudgetDetailResponse(
+      requireBudgetResponse(budgetDetailResponseDtoSchema, response.data)
+    );
   }
 
   async updateBudgetVersionItems(
@@ -784,7 +815,9 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
       `/presupuestos/${String(budgetId)}/versiones/${Number(versionNumber)}/items`,
       { items: data.items }
     );
-    return mapBudgetVersionResponse(response.data);
+    return mapBudgetVersionResponse(
+      requireBudgetResponse(budgetVersionResponseDtoSchema, response.data)
+    );
   }
 
   async sendBudgetVersion(
@@ -794,7 +827,9 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
     const response = await apiClient.post<BudgetOperationResultDto>(
       `/presupuestos/${String(budgetId)}/versiones/${Number(versionNumber)}/envio`
     );
-    return mapBudgetDetailResponse(response.data.presupuesto);
+    return mapBudgetDetailResponse(
+      requireBudgetResponse(budgetDetailResponseDtoSchema, response.data?.presupuesto)
+    );
   }
 
   async submitBudgetDecision(
@@ -813,7 +848,9 @@ export class RealBudgetAdapter implements BudgetServiceAdapter {
       `/presupuestos/${String(budgetId)}/versiones/${Number(versionNumber)}/decision`,
       payload
     );
-    return mapBudgetDetailResponse(response.data.presupuesto);
+    return mapBudgetDetailResponse(
+      requireBudgetResponse(budgetDetailResponseDtoSchema, response.data?.presupuesto)
+    );
   }
 }
 
@@ -1153,22 +1190,20 @@ class LegacyBudgetService {
     );
 
     try {
-      const page = await apiClient.get<BudgetsPageDto>('/presupuestos', {
+      const pageResponse = await apiClient.get<BudgetsPageDto>('/presupuestos', {
         params: { orden_id: ordenId },
       });
+      const page = requireBudgetResponse(budgetPageResponseDtoSchema, pageResponse.data);
 
-      const summaries = page.data?.presupuestos;
-      if (!Array.isArray(summaries)) {
-        throw new Error(INVALID_BUDGET_RESPONSE);
-      }
-
-      const summary = summaries.find((item) => item?.orden_id === ordenId);
+      const summary = page.presupuestos.find((item) => item.orden_id === ordenId);
       if (!summary) return null;
 
       const detail = await apiClient.get<BudgetDetailResponseDto>(
         `/presupuestos/${summary.presupuesto_id}`,
       );
-      return mapLegacyBudgetDetailResponse(detail.data);
+      return mapLegacyBudgetDetailResponse(
+        requireBudgetResponse(budgetDetailResponseDtoSchema, detail.data),
+      );
     } catch (error: unknown) {
       const normalized = normalizeApiError(error);
       throw new Error(normalized.message || 'No fue posible cargar el presupuesto.');
@@ -1222,6 +1257,7 @@ class LegacyBudgetService {
         `/presupuestos/${presupuestoId}/versiones/${versionNumber}/decision`,
         payload,
       );
+      requireBudgetResponse(budgetDetailResponseDtoSchema, response.data?.presupuesto);
       return mapBudgetOperationResult(response.data);
     } catch (error: unknown) {
       const pending = toPendingApplicationError(error);

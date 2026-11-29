@@ -37,15 +37,22 @@ Los detalles de Zod sirven para las pruebas y la depuración; la app no se los m
 | --- | --- | --- |
 | Órdenes | `mapOrderResponse` (`src/mappers/order.mapper.ts`) lanza `InvalidOrderResponseError`; el servicio lo convierte en un error con código `ORDER_INVALID_RESPONSE` | "El servidor devolvió una orden de trabajo incompleta o inválida." |
 | Evidencias | `mapEvidenceResponse`, `mapEvidenceListResponse` y `mapEvidenceDownloadResponse` (`src/mappers/evidence.mapper.ts`) lanzan `InvalidEvidenceResponseError`; el servicio lo convierte en un `EvidenceServiceError` con código `EVIDENCE_INVALID_RESPONSE` | "La respuesta del servicio de evidencias no es válida." |
+| Presupuestos | `src/services/budgets.service.ts` comprueba la respuesta con su esquema antes de convertirla (ver [Presupuestos: validación en el servicio](#presupuestos-validación-en-el-servicio)); una respuesta que no lo cumple se rechaza con el código `BUDGET_INVALID_RESPONSE` | "La respuesta del servicio de presupuestos no es válida." |
 
-Las pruebas comprueban el mensaje de órdenes y de evidencias llamando al mapper con una respuesta a la que le falta un campo.
+Las pruebas comprueban el mensaje de órdenes y de evidencias llamando al mapper con una respuesta a la que le falta un campo. El de presupuestos lo comprueba `__tests__/budget-response-validation.test.ts`, llamando al servicio.
 
-## Presupuestos: el esquema no se aplica en la app
+## Presupuestos: validación en el servicio
 
-Los esquemas de presupuestos (`budgetDetailResponseDtoSchema`, `budgetPageResponseDtoSchema` y `budgetVersionResponseDtoSchema`) están definidos y estas pruebas los validan, pero el servicio de presupuestos (`src/services/budgets.service.ts`) convierte las respuestas con `src/mappers/budget-management.mapper.ts`, que no usa Zod. En consecuencia:
+`src/services/budgets.service.ts` comprueba cada respuesta del MS3 con su esquema antes de convertirla al modelo:
 
-- Un identificador o un número ausente pasa sin error al modelo de la app; por ejemplo, un identificador ausente queda como el texto `"undefined"`.
-- Un valor decimal ausente o que no es un decimal válido se detecta, con el mensaje "Valor decimal inválido en …".
-- Si falta el campo `versiones`, el mapper intenta recorrerlo y termina en un error de JavaScript (`TypeError`) en lugar de un error controlado. Una lista `versiones` vacía no produce ese error.
+| Respuesta | Esquema | Métodos del servicio |
+| --- | --- | --- |
+| Página de presupuestos | `budgetPageResponseDtoSchema` | `getBudgetsPage`, `getBudgets`, `getBudgetByOrderId` y `getBudgetForOrder` |
+| Presupuesto con sus versiones | `budgetDetailResponseDtoSchema` | `getBudgetById`, `createBudget`, `createBudgetVersion` y `getBudgetForOrder`; en `sendBudgetVersion`, `submitBudgetDecision` y `decideBudgetVersion`, el campo `presupuesto` del resultado |
+| Versión de un presupuesto | `budgetVersionResponseDtoSchema` | `getBudgetVersion` y `updateBudgetVersionItems` |
 
-Por eso, en presupuestos estas pruebas validan el esquema, pero no el mensaje al usuario. Aplicar el esquema en el servicio de presupuestos queda para la semana 4.
+- Una respuesta fuera de contrato no llega a los mappers: un identificador ausente no queda como el texto `"undefined"`, un tipo de ítem desconocido no se convierte en mano de obra y la falta de `versiones` no termina en un error de JavaScript (`TypeError`).
+- En la gestión de presupuestos (`BudgetsService` con el adaptador HTTP real), el error es un `ServiceError` con código `BUDGET_INVALID_RESPONSE`. En el presupuesto de la orden y la decisión del cliente (`getBudgetForOrder` y `decideBudgetVersion`), es un `Error` con el mismo mensaje, como los demás errores de esos métodos.
+- Los demás campos del resultado de una decisión (`efecto_en_orden`, `repuestos_faltantes` y `decision_id`) no tienen esquema Zod. `mapBudgetOperationResult` los convierte con sus propias reglas, que no los validan como el esquema: por ejemplo, un `efecto_en_orden` desconocido queda como `null`.
+- Si la respuesta a una decisión del cliente no cumple el contrato, la app muestra el error aunque el MS3 pudo haber registrado la decisión. Repetirla no la duplica, porque el MS3 responde 409 sobre una versión ya decidida, pero tampoco recupera el resultado de la primera. El estado real se ve al consultar de nuevo el presupuesto con el botón "Actualizar" de `OrderBudgetView`, siempre que el detalle del presupuesto cumpla el contrato.
+- La prueba `__tests__/budget-response-validation.test.ts` comprueba que las respuestas reales anonimizadas se aceptan y que una respuesta con un campo ausente o fuera de contrato se rechaza con ese mensaje.
