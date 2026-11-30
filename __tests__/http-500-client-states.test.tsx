@@ -135,7 +135,7 @@ describe('HTTP 500 en el presupuesto de una orden (MS3)', () => {
   beforeEach(() => mockParams.mockReturnValue({ id: '987' }));
 
   it('muestra error y no el vacío; al reintentar con lista vacía real aparece el vacío', async () => {
-    routeGets({ '/presupuestos': [fail500(), ok({ presupuestos: [], total: 0 })] });
+    routeGets({ '/presupuestos': [fail500(), ok({ presupuestos: [], total: 0, desde: 0, limite: 50 })] });
     await renderWithProviders(<MiOrdenPresupuestoScreen />);
 
     await waitFor(() => expect(screen.getByTestId('order-budget-error')).toBeTruthy());

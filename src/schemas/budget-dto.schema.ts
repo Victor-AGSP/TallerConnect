@@ -1,5 +1,11 @@
 import { z } from 'zod';
 
+import {
+  BUDGET_DECISION_VALUES,
+  BUDGET_ITEM_TYPES,
+  BUDGET_VERSION_STATUSES,
+} from '@/constants/budget';
+
 import type {
   BudgetDetailResponseDto,
   BudgetPageResponseDto,
@@ -14,14 +20,14 @@ export const DECIMAL_TEXT_PATTERN = /^\d+(\.\d+)?$/;
 
 const decimalString = z.string().regex(DECIMAL_TEXT_PATTERN, 'Debe ser un decimal no negativo en texto');
 
-const budgetVersionStatusSchema = z.enum(['borrador', 'enviada', 'aprobada', 'rechazada']);
+const budgetVersionStatusSchema = z.enum(BUDGET_VERSION_STATUSES);
 
 /**
  * Valida un ítem de una versión de presupuesto (contrato `ItemSalida`).
  */
 const budgetItemResponseDtoSchema = z.object({
   item_id: z.number().int(),
-  tipo: z.enum(['repuesto', 'mano_de_obra']),
+  tipo: z.enum(BUDGET_ITEM_TYPES),
   descripcion: z.string(),
   cantidad: decimalString,
   precio_unitario: decimalString,
@@ -36,7 +42,7 @@ const budgetItemResponseDtoSchema = z.object({
  */
 const budgetDecisionResponseDtoSchema = z.object({
   decision_id: z.number().int(),
-  decision: z.enum(['aprobado', 'rechazado']),
+  decision: z.enum(BUDGET_DECISION_VALUES),
   cliente_usuario_id: z.number().int(),
   fecha_hora: z.iso.datetime({ offset: true }),
   motivo: z.string().nullable(),

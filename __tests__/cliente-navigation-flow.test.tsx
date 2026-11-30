@@ -81,7 +81,7 @@ function serveBackend(overrides: Record<string, () => unknown> = {}) {
     [`/vehiculos/${VEHICLE.vehiculo_id}`]: () => ({ data: VEHICLE }),
     '/ordenes': () => ({ data: [ORDER] }),
     [`/ordenes/${ORDER_ID}`]: () => ({ data: ORDER }),
-    '/presupuestos': () => ({ data: { presupuestos: [], total: 0 } }),
+    '/presupuestos': () => ({ data: { presupuestos: [], total: 0, desde: 0, limite: 50 } }),
     ...overrides,
   };
   get.mockImplementation(async (url: string) => {

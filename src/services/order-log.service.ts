@@ -12,6 +12,7 @@ import type {
   CreateOrderLogEntryInput,
   OrderLogEntry,
 } from '@/models/order-log.model';
+import { parsePositiveId } from '@/utils/ids';
 
 /** Mensajes según las respuestas documentadas por MS2 para la bitácora. */
 const LOG_MESSAGES: Record<number, string> = {
@@ -22,10 +23,11 @@ const LOG_MESSAGES: Record<number, string> = {
 
 /** Identificador entero positivo, como exige el contrato. */
 function requirePositiveId(id: string): number {
-  if (!/^[1-9]\d*$/.test(id)) {
+  const parsed = parsePositiveId(id);
+  if (parsed === null) {
     throw new Error('El identificador de la orden no es válido.');
   }
-  return Number(id);
+  return parsed;
 }
 
 function toError(error: unknown, fallback: string): Error {

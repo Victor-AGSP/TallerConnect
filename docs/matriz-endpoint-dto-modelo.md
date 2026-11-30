@@ -32,3 +32,14 @@ Las páginas MS3 de repuestos contienen `repuestos` y las de proveedores `provee
 Los fixtures anonimizados y las suites de contratos/mappers acreditan validación local. El modo demo y la derivación operativa de notificaciones son alternativas explícitas y no acreditan persistencia ni una bandeja autenticada de MS1. No se mantiene la antigua afirmación de “100 % alineado” basada únicamente en esta matriz.
 
 Las diferencias resueltas, límites MS4, D-4 y B-01…B-11 están clasificados en el catálogo final y en [auditoría backend](auditoria-backend-readonly/10-tickets-segundo-anio.md). Los documentos anteriores conservan su carácter histórico; no usar sus rutas retiradas como una especificación actual.
+
+
+## Integración del 30-11-2026
+
+Se conserva la referencia reconciliada del Sprint 3.
+
+Aporte adicional de Leo/Develop:
+[matriz-endpoint-dto-modelo-aporte-leo-20261129](matriz-endpoint-dto-modelo-aporte-leo-20261129.md).
+
+La documentación debe actualizarse nuevamente después de
+validar el código unificado.

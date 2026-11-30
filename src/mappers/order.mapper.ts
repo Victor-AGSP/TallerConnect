@@ -4,7 +4,7 @@ import {
   WorkOrderStatus,
 } from '@/models/order.model';
 import { OrderResponseDto, UpdateOrderStatusRequestDto } from '@/dto/order.dto';
-import { ORDER_STATUS, ORDER_STATUS_BY_CODE } from '@/constants/orderStatus';
+import { ORDER_STATUS_BY_CODE } from '@/constants/orderStatus';
 import { orderResponseDtoSchema } from '@/schemas/order-dto.schema';
 
 /**
@@ -26,17 +26,12 @@ export const CODE_TO_STATUS: Record<number, WorkOrderStatus> = ORDER_STATUS_BY_C
 
 /**
  * Mapeo inverso de WorkOrderStatus al código numérico esperado por MS2 (estado_destino).
+ * Se deriva de `ORDER_STATUS_BY_CODE` para que ambos sentidos usen el mismo catálogo.
+ * Los estados sin código en MS2 no tienen entrada.
  */
-export const STATUS_TO_CODE: Partial<Record<WorkOrderStatus, number>> = {
-  [ORDER_STATUS.RECIBIDO]: 1,
-  [ORDER_STATUS.ESPERANDO_DIAGNOSTICO]: 2,
-  [ORDER_STATUS.ESPERANDO_APROBACION_PRESUPUESTO]: 3,
-  [ORDER_STATUS.ESPERANDO_REPUESTOS]: 4,
-  [ORDER_STATUS.EN_REPARACION]: 5,
-  [ORDER_STATUS.LISTO_PARA_ENTREGA]: 6,
-  [ORDER_STATUS.ENTREGADO]: 7,
-  [ORDER_STATUS.CANCELADO]: 8,
-};
+export const STATUS_TO_CODE: Partial<Record<WorkOrderStatus, number>> = Object.fromEntries(
+  Object.entries(ORDER_STATUS_BY_CODE).map(([code, status]) => [status, Number(code)])
+);
 
 /**
  * Convierte el `estado_codigo` del backend al estado de la aplicación.

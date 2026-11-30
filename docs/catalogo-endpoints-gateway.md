@@ -150,3 +150,14 @@ Los responsables externos son los equipos propietarios de MS2/MS3 para orden/inv
 Fuera de las 61 operaciones de servicios, `src/stores/connectivityStore.ts` hace un GET directo a la base API para conectividad y considera respuestas HTTP de rechazo como señal de servidor alcanzable. No prueba salud funcional. `scripts/smoke-api.mjs` consulta salud Gateway/MS2 y una ruta protegida con token artificial; no se ejecutó contra servicios desplegados en esta fase. Son diagnósticos auxiliares, no endpoints de negocio nuevos.
 
 [Integración final](integracion-final-20261128/08-funcionalidades-preservadas.md), [contratos Gateway vehículos/órdenes](contratos-reales-gateway-vehiculos-ordenes.md), [fixtures y mappers](fixtures-anonimizadas-y-regresion-mappers.md) y documentos de Sprint conservan antecedentes. Cualquier afirmación antigua de notificaciones pendientes o URL Vercel se interpreta con su fecha; este catálogo y la matriz reconciliada describen el estado estático vigente. Las respuestas históricas atribuidas a roles no se reutilizan como si fueran una ejecución actual.
+
+
+## Integración del 30-11-2026
+
+Se conserva la referencia reconciliada del Sprint 3.
+
+Aporte adicional de Leo/Develop:
+[catalogo-endpoints-gateway-aporte-leo-20261129](catalogo-endpoints-gateway-aporte-leo-20261129.md).
+
+La documentación debe actualizarse nuevamente después de
+validar el código unificado.

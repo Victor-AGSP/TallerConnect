@@ -42,6 +42,8 @@ import {
   pickMediaFromLibrary,
   type MediaPickerOptions,
 } from '@/utils/media-picker';
+import { evidenceResponseDtoSchema } from '@/schemas/evidence-dto.schema';
+import { classifyEvidenceError, type EvidenceFailure } from '@/schemas/evidence-error.schema';
 
 export { ServiceError, normalizeEvidenceServiceError };
 
@@ -563,23 +565,32 @@ export class EvidenceService extends EvidencesService {
  */
 export type EvidenceErrorOutcome = 'rejected' | 'retryable' | 'uncertain' | 'session';
 
-/** Error de la capa de evidencias con el estado HTTP cuando existe. */
+/**
+ * Error de la capa de evidencias con el estado HTTP cuando existe. En las respuestas de error
+ * del servidor, `failure` indica qué falló y `gatewayCode` conserva `error.codigo` cuando el
+ * error lo construyó la Gateway (ver `classifyEvidenceError`).
+ */
 export class EvidenceServiceError extends Error {
   readonly status?: number;
   readonly code: string;
   readonly outcome: EvidenceErrorOutcome;
+  readonly failure?: EvidenceFailure;
+  readonly gatewayCode?: string;
 
   constructor(
     message: string,
     code: string,
     status?: number,
     outcome: EvidenceErrorOutcome = 'rejected',
+    details: { failure?: EvidenceFailure; gatewayCode?: string } = {},
   ) {
     super(message);
     this.name = 'EvidenceServiceError';
     this.code = code;
     this.status = status;
     this.outcome = outcome;
+    this.failure = details.failure;
+    this.gatewayCode = details.gatewayCode;
   }
 }
 
@@ -666,6 +677,7 @@ function toServiceError(
   }
 
   const messages = phase === 'mutation' ? UPLOAD_MESSAGES : QUERY_MESSAGES;
+  const body: unknown = isAxiosError(error) ? error.response?.data : undefined;
   const detail = isAxiosError(error) ? error.response?.data?.detail : undefined;
   const message =
     (typeof detail === 'string' && detail.trim()) ||
@@ -678,7 +690,13 @@ function toServiceError(
   else if (status !== undefined && RETRYABLE_STATUSES.includes(status)) outcome = 'retryable';
   else if (status !== undefined && status >= 500) outcome = unconfirmed;
 
-  return new EvidenceServiceError(message, `EVIDENCE_HTTP_${status ?? 'ERROR'}`, status, outcome);
+  return new EvidenceServiceError(
+    message,
+    `EVIDENCE_HTTP_${status ?? 'ERROR'}`,
+    status,
+    outcome,
+    classifyEvidenceError(status, body),
+  );
 }
 
 export interface UploadEvidenceInput {
@@ -706,10 +724,15 @@ export interface LegacyEvidenceDownloadUrl {
   expiresAt: number;
 }
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** Mismo criterio que `evidencia_id` en `evidenceResponseDtoSchema` (UUID según `z.uuid()`). */
+const isValidEvidenceId = (id: string): boolean =>
+  evidenceResponseDtoSchema.shape.evidencia_id.safeParse(id).success;
 
 /** Margen ante relojes desfasados entre el dispositivo y el servidor. */
 const CLOCK_SKEW_MS = 5 * 60_000;
+
+/** Tamaño de página del listado de evidencias: el `limite` por omisión del contrato. */
+const EVIDENCE_PAGE_SIZE = 50;
 
 /**
  * Evidencias fotográficas de las órdenes (MS4) a través de la API Gateway.
@@ -788,18 +811,38 @@ class LegacyEvidenceService {
    * Evidencias de una orden según el alcance que MS4 aplica al solicitante
    * (cliente: solo visibles; personal: no eliminadas; administrador: todas).
    *
-   * Ruta Gateway: GET /api/evidencias?orden_id={id}
+   * El listado es paginado: la primera página se pide solo con `orden_id`
+   * (el servidor aplica `limite` 50 y `desde` 0) y, mientras una página llegue
+   * completa, se piden las siguientes con `desde` y `limite`. Así una orden con
+   * más evidencias que una página no queda truncada.
+   *
+   * Ruta Gateway: GET /api/evidencias?orden_id={id}[&desde={n}&limite={n}]
    */
   async listEvidence(orderId: string): Promise<Evidence[]> {
     const ordenId = requirePositiveId(orderId);
     try {
-      const response = await apiClient.get('/evidencias', { params: { orden_id: ordenId } });
-      const evidence = mapEvidenceListResponse(response.data);
-      // Nunca se muestran evidencias de otra orden aunque el servidor las devuelva.
-      if (evidence.some((item) => item.orderId !== String(ordenId))) {
-        throw new InvalidEvidenceResponseError();
+      const evidence: Evidence[] = [];
+      const seenIds = new Set<string>();
+      let params: Record<string, number> = { orden_id: ordenId };
+
+      for (;;) {
+        const response = await apiClient.get('/evidencias', { params });
+        const page = mapEvidenceListResponse(response.data);
+        // Nunca se muestran evidencias de otra orden aunque el servidor las devuelva.
+        // Una evidencia repetida, en la misma página o en una anterior, indica que las
+        // páginas no son coherentes (por ejemplo, el servidor no avanzó de página): se
+        // rechaza la respuesta en vez de seguir pidiendo páginas.
+        for (const item of page) {
+          if (item.orderId !== String(ordenId) || seenIds.has(item.id)) {
+            throw new InvalidEvidenceResponseError();
+          }
+          seenIds.add(item.id);
+        }
+        evidence.push(...page);
+
+        if (page.length < EVIDENCE_PAGE_SIZE) return evidence;
+        params = { orden_id: ordenId, desde: evidence.length, limite: EVIDENCE_PAGE_SIZE };
       }
-      return evidence;
     } catch (error: unknown) {
       throw toServiceError(error, 'No fue posible cargar las evidencias.', 'query');
     }
@@ -813,7 +856,7 @@ class LegacyEvidenceService {
    * Ruta Gateway: GET /api/evidencias/{evidencia_id}/descarga
    */
   async getDownloadUrl(evidenceId: string): Promise<LegacyEvidenceDownloadUrl> {
-    if (!UUID_PATTERN.test(evidenceId)) {
+    if (!isValidEvidenceId(evidenceId)) {
       throw new EvidenceServiceError(
         'El identificador de la evidencia no es válido.',
         'EVIDENCE_INVALID_ID',
